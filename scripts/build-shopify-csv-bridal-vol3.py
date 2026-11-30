@@ -105,7 +105,7 @@ SIZE_CHART = [
         "inventoryQty": 3,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Tailored down cleanly from the 38 in readymade base before dispatch (+3 business days).",
+        "fitNote": "Tailored down cleanly from the 38 in readymade base before dispatch (3–5 business days to dispatch).",
     },
     {
         "size": "34",
@@ -123,7 +123,7 @@ SIZE_CHART = [
         "inventoryQty": 4,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Tailored down cleanly from the 38 in readymade base before dispatch (+3 business days).",
+        "fitNote": "Tailored down cleanly from the 38 in readymade base before dispatch (3–5 business days to dispatch).",
     },
     {
         "size": "36",
@@ -141,7 +141,7 @@ SIZE_CHART = [
         "inventoryQty": 5,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Tailored cleanly from the 38 in readymade base before dispatch (+3 business days).",
+        "fitNote": "Tailored cleanly from the 38 in readymade base before dispatch (3–5 business days to dispatch).",
     },
     {
         "size": "38",
@@ -159,7 +159,7 @@ SIZE_CHART = [
         "inventoryQty": 6,
         "available": True,
         "fitType": "readymade-base",
-        "fitNote": "Supplied readymade standard fit (38 in bust & waist with inner margin up to 42 in; ships in 3-4 business days).",
+        "fitNote": "Supplied readymade standard fit (38 in bust & waist with inner margin up to 42 in; ships in 1-2 business days).",
     },
     {
         "size": "40",
@@ -177,7 +177,7 @@ SIZE_CHART = [
         "inventoryQty": 5,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Let out cleanly using the built-in 42 in seam allowance before dispatch (+3 business days).",
+        "fitNote": "Let out cleanly using the built-in 42 in seam allowance before dispatch (3–5 business days to dispatch).",
     },
     {
         "size": "42",
@@ -195,7 +195,7 @@ SIZE_CHART = [
         "inventoryQty": 4,
         "available": True,
         "fitType": "max-allowance",
-        "fitNote": "Maximum verified readymade seam capacity (42 in bust & 42 in lehenga waist; +3 business days).",
+        "fitNote": "Maximum verified readymade seam capacity (42 in bust & 42 in lehenga waist; 3–5 business days to dispatch).",
     },
     {
         "size": "44",
@@ -249,7 +249,7 @@ SIZE_CHART = [
         "inventoryQty": 5,
         "available": True,
         "fitType": "custom-tailored",
-        "fitNote": "Tailored to your exact bust (28-42 in), underbust, choli waist, lehenga waist (25-42 in), and skirt length (36-43 in) with customizable finishing preferences (+3 business days after measurements are confirmed).",
+        "fitNote": "Tailored to your exact bust (28-42 in), underbust, choli waist, lehenga waist (25-42 in), and skirt length (36-43 in) with customizable finishing preferences (3–5 business days to dispatch after measurements are confirmed).",
     },
 ]
 
@@ -768,7 +768,7 @@ def build_body_html(item: dict, usd_price: str) -> str:
         "  <li><strong>Embroidery:</strong> Antique-gold zardosi, cutdana, pearl, bead, sequin, and multi-thread resham embroidery with scalloped cutwork border.</li>\n"
         "  <li><strong>Set Weight:</strong> Approx. 7.5 kg (complete 4-piece bridal ensemble with attached cancan and double dupatta).</li>\n"
         "  <li><strong>Garment Care:</strong> Professional dry clean only. Store folded in breathable muslin away from direct sunlight and moisture.</li>\n"
-        "  <li><strong>Shipping &amp; Timing:</strong> Ships from India with tracked delivery to the United States (qualifies for free standard U.S. shipping at $150+; no tariffs or import fees collected at your doorstep for U.S. deliveries), Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Without alterations, estimated dispatch is within 3–4 business days; requested size alterations or custom finishing add 3 business days once after measurements are confirmed.</li>\n"
+        "  <li><strong>Shipping &amp; Timing:</strong> Ships from India with tracked delivery to the United States (qualifies for free standard U.S. shipping at $150+; no tariffs or import fees collected at your doorstep for U.S. deliveries), Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Without alterations, estimated dispatch for standard sizes is within 1–2 business days; custom sizes or requested alterations dispatch in 3–5 business days once after measurements are confirmed.</li>\n"
         "</ul>"
     )
 
@@ -782,7 +782,7 @@ def build_plain_description(item: dict) -> str:
         "sweetheart neckline, keyhole dori back, elbow sleeves), heavy embroidered cutwork Soft Net veil dupatta, and heavy embroidered Viscose shoulder drape dupatta. "
         "Embroidery: zardosi, cutdana, pearl, bead, and multi-thread resham work with scalloped cutwork border. Set weight approx. 7.5 kg. "
         "Available in standard sizes 32, 34, 36, 38, 40, and 42 plus Custom Fit made-to-measure tailoring (submit measurements at checkout or after ordering). "
-        "Dry clean only. Ships from India; without alterations, estimated dispatch is within 3–4 business days, and requested alterations or custom finishing add 3 business days once after measurements are confirmed."
+        "Dry clean only. Ships from India; without alterations, estimated dispatch for standard sizes is within 1–2 business days, and custom sizes or requested alterations dispatch in 3–5 business days once after measurements are confirmed."
     )
 
 
@@ -813,7 +813,7 @@ def build_tags(item: dict) -> list[str]:
         "style:traditional",
         "role:bride",
         "availability:ready-to-ship",
-        "ships-within:3-4 business days",
+        "ships-within:2 business days",
         "new-arrival",
     ]
 
@@ -968,7 +968,7 @@ def main() -> None:
                     "finishing": "Handcrafted multi-tier beaded latkan tassels, drawstring & side closure, removable bust pads",
                     "includedPieces": "4-Piece Set: Stitched Bridal Silk Lehenga (with Cancan), Readymade Embroidered Silk Blouse, Embroidered Soft Net Veil Dupatta & Embroidered Viscose Shoulder Dupatta",
                     "care": "Professional dry clean only",
-                    "shipsWithin": "3-4 business days",
+                    "shipsWithin": "2 business days",
                 },
                 "seoTitle": seo_title,
                 "seoDescription": seo_desc,

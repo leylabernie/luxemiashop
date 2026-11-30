@@ -10,9 +10,9 @@
  * luxemia.shop, with its qualifier intact:
  *
  * - Delivery windows: `src/config/shippingTiming.cjs` (the source of truth
- *   behind /shipping). Ready-to-Ship = 1–2 business days dispatch + 4–5
- *   business days transit = 5–7 business days to US/UK/CA via DHL/FedEx.
- *   Custom Tailored = 15–18 business days total. Orders ship from India.
+ *   behind /shipping). Ready-to-Ship = 1–2 business days dispatch + 5–7
+ *   business days transit = 6–9 business days to US/UK/CA via DHL/FedEx.
+ *   Custom Tailored = 8–12 business days total. Orders ship from India.
  * - Lining: "breathable soft cotton or crepe inner lining where applicable"
  *   (product FAQ). Never "100% cotton" for every style.
  * - Seam allowance: 2-inch (5 cm) internal allowance on both side seams of

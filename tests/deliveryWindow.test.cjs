@@ -24,33 +24,33 @@ test('U.S. delivery window notice is policy-compliant', async () => {
     CUSTOM_TAILORED_TOTAL_MAX_DAYS,
   } = await import(path.join(root, 'src/config/shippingPolicy.ts'));
 
-  assert.equal(US_STANDARD_TRANSIT_MIN_DAYS, 4);
-  assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 5);
-  assert.equal(READY_TO_SHIP_TOTAL_MIN_DAYS, 5);
-  assert.equal(READY_TO_SHIP_TOTAL_MAX_DAYS, 7);
-  assert.equal(CUSTOM_TAILORED_TOTAL_MIN_DAYS, 15);
-  assert.equal(CUSTOM_TAILORED_TOTAL_MAX_DAYS, 18);
+  assert.equal(US_STANDARD_TRANSIT_MIN_DAYS, 5);
+  assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 7);
+  assert.equal(READY_TO_SHIP_TOTAL_MIN_DAYS, 6);
+  assert.equal(READY_TO_SHIP_TOTAL_MAX_DAYS, 9);
+  assert.equal(CUSTOM_TAILORED_TOTAL_MIN_DAYS, 8);
+  assert.equal(CUSTOM_TAILORED_TOTAL_MAX_DAYS, 12);
 
-  // Listing with a dispatch estimate: 3 business days dispatch + 4–5 transit via DHL/FedEx.
+  // Listing with a dispatch estimate: 3 business days dispatch + 5–7 transit via DHL/FedEx.
   const notice3 = usDeliveryWindowNotice({ shipsWithinDays: 3 });
   assert.match(notice3, /Estimated dispatch in 3 business days/);
   assert.match(notice3, /DHL\/FedEx/);
-  assert.match(notice3, /7–8 business days total/);
+  assert.match(notice3, /8–10 business days total/);
   assert.match(notice3, /Dates are estimates, not guaranteed/);
 
-  // Listing with a 4-day dispatch estimate yields 8–9 business days total.
+  // Listing with a 4-day dispatch estimate yields 9–11 business days total.
   const notice4 = usDeliveryWindowNotice({ shipsWithinDays: 4 });
-  assert.match(notice4, /8–9 business days total/);
+  assert.match(notice4, /9–11 business days total/);
 
-  // Custom Tailored / alterations use the 15–18 business day window (or explicit override).
+  // Custom Tailored / alterations use the 8–12 business day window (or explicit override).
   const withAlterations = usDeliveryWindowNotice({ shipsWithinDays: null, hasAlterations: true });
-  assert.match(withAlterations, /Custom Tailored \/ Alterations/);
-  assert.match(withAlterations, /15–18 business days total/);
+  assert.match(withAlterations, /Custom sizes \/ alterations/);
+  assert.match(withAlterations, /8–12 business days total/);
 
-  // No listing dispatch estimate falls back to the 5–7 business day Ready-to-Ship policy.
+  // No listing dispatch estimate falls back to the 6–9 business day Ready-to-Ship policy.
   const fallback = usDeliveryWindowNotice({ shipsWithinDays: null });
   assert.match(fallback, /1–2 business days/);
-  assert.match(fallback, /5–7 business days/);
+  assert.match(fallback, /6–9 business days/);
 
   // Made-to-order / confirm-availability listings ask the shopper to confirm first.
   assert.match(usDeliveryWindowNotice({ shipsWithinDays: 3, isMadeToOrder: true }), /Confirm size and availability before ordering/);
@@ -66,7 +66,7 @@ test('shipBy estimated U.S. delivery range computes dispatch plus transit', asyn
   assert.ok(range.dispatchBy);
   assert.ok(range.deliveryFrom);
   assert.ok(range.deliveryTo);
-  // Transit window is 9–14 business days after dispatch; business-day aware
+  // Transit window is 5–7 business days after dispatch; business-day aware
   // dates differ but stay within a month.
   assert.notEqual(range.deliveryFrom, range.deliveryTo);
   assert.notEqual(range.deliveryTo, range.dispatchBy);

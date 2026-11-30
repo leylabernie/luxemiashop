@@ -20,7 +20,7 @@ const { StaticRouter } = require('react-router-dom');
 test('sizing callouts only make claims backed by the published policies', () => {
   const copy = load('src/data/sizingCalloutCopy.ts');
   const all = [copy.SIZING_CALLOUT_TOP, copy.SIZING_CALLOUT_FIT, copy.SIZING_CALLOUT_END].map(c => c.text).join(' ');
-  assert.match(copy.SIZING_CALLOUT_TOP.text, /5–7 business days.*not a guaranteed date/);
+  assert.match(copy.SIZING_CALLOUT_TOP.text, /6–9 business days.*not a guaranteed date/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /Custom-stitched blouses, cholis, and suit tops/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /up to \$20 USD in Local Alteration Credit/);
   assert.match(copy.SIZING_CALLOUT_END.text, /no tariffs or import fees are collected at your doorstep/);

@@ -68,7 +68,7 @@ export const DeliveryEstimate = ({
                   : confirmAvailability
                     ? `Confirm the selected size and availability before ordering. ${shipsWithinDays ? productShippingTimingNotice(shipsWithinDays) : BASE_SHIPPING_TIMING_NOTICE}`
                     : shipsWithinDays
-                      ? `The listed dispatch estimate excludes Custom Tailored or alteration requests, which take 15–18 business days total (or add 3 business days once on longer dispatch items) after required details are confirmed. Courier transit via DHL/FedEx is ${STANDARD_TRANSIT_MIN_DAYS}–${STANDARD_TRANSIT_MAX_DAYS} business days to US/UK/CA; arrival dates are not guaranteed.`
+                      ? `The listed dispatch estimate excludes custom sizes and alteration requests, which dispatch in 3–5 business days (8–12 business days total) after required details are confirmed. Courier transit via DHL/FedEx is ${STANDARD_TRANSIT_MIN_DAYS}–${STANDARD_TRANSIT_MAX_DAYS} business days to US/UK/CA; arrival dates are not guaranteed.`
                       : BASE_SHIPPING_TIMING_NOTICE}
           </p>
         </div>
@@ -90,7 +90,7 @@ export const DeliveryEstimate = ({
         <div className="flex items-start gap-2">
           <Clock className="mt-0.5 h-3.5 w-3.5 text-amber-600" />
           <p className="text-muted-foreground">
-            Custom Tailored selections and requested alterations or finishing take 15–18 business days total (counted once per outfit after complete measurements and service details are confirmed). Confirm any fabric-piece stitching service separately; the listed construction is unchanged.
+            Custom Tailored selections and requested alterations or finishing take 8–12 business days total (counted once per outfit after complete measurements and service details are confirmed). Confirm any fabric-piece stitching service separately; the listed construction is unchanged.
           </p>
         </div>
       )}

@@ -43,7 +43,7 @@ const product = overrides => ({
 function requireStandardTiming(text) {
   assert.match(text, /Orders ship from India/);
   assert.match(text, /1–2 business days/);
-  assert.match(text, /5–7 business days/);
+  assert.match(text, /6–9 business days/);
   assert.match(text, /DHL\/FedEx/);
   assert.match(text, /estimates/);
 }
@@ -56,7 +56,7 @@ function requireReturnPolicy(text) {
 
 test('shared shipping estimates and every rate/threshold remain unchanged except confirmed India origin', () => {
   requireStandardTiming(shipping.SHIPPING_TIMING_NOTICE);
-  assert.match(shipping.SHIPPING_TIMING_NOTICE, /15–18 business days total/);
+  assert.match(shipping.SHIPPING_TIMING_NOTICE, /8–12 business days total/);
   assert.match(shipping.SHIPPING_TIMING_NOTICE, /separately quoted and confirmed before ordering/);
   assert.equal(shipping.US_STANDARD_SHIPPING_RATE, 14.99);
   assert.equal(shipping.US_FREE_SHIPPING_THRESHOLD, 150);
@@ -95,9 +95,9 @@ test('DeliveryEstimate preserves custom/tailoring exceptions while disclosing In
   for (const props of [{ isMadeToOrder:true },{ requiresTailoringTimingConfirmation:true },{ shipsWithinDays:6 }]) {
     const html = render(props);
     assert.match(html,/Orders ship from India/);
-    assert.doesNotMatch(html,/5–7 business days/);
+    assert.doesNotMatch(html,/6–9 business days/);
   }
-  assert.match(render({hasStitching:true}),/15–18 business days total/);
+  assert.match(render({hasStitching:true}),/8–12 business days total/);
 });
 
 test('real crawler shipping, customs, FAQ and return pages agree with shared shopper policy', async () => {
@@ -133,9 +133,9 @@ test('product-specific dispatch and made-to-order branches do not inherit the st
   for (const overrides of [{ shipsWithinMetafield:{value:'6'} }, { tags:['made to order'] }]) {
     const p=product(overrides);
     const html=generateHtml(template,{path:'/product/policy-fixture',title:p.title,h1:p.title,description:p.description,product:p},new Map());
-    if (overrides.shipsWithinMetafield) assert.doesNotMatch(html,/5–7 business days to the US/);
+    if (overrides.shipsWithinMetafield) assert.doesNotMatch(html,/6–9 business days to the US/);
     if (overrides.shipsWithinMetafield) assert.match(html,/Ships within 6 business days/);
-    if (overrides.tags) { assert.match(html,/15–18 business days total/); assert.doesNotMatch(html,/Made to order. Confirm production/); }
+    if (overrides.tags) { assert.match(html,/8–12 business days total/); assert.doesNotMatch(html,/Made to order. Confirm production/); }
     assert.match(html,/Ships from/);requireReturnPolicy(html);
   }
 });
@@ -150,7 +150,7 @@ test('crawler confirmation and unstitched guards override default and explicit p
       const faq = schemas.find(s=>s['@type']==='FAQPage');
       const answer = faq.mainEntity.find(q=>q.name==='How is this product shipped?').acceptedAnswer.text;
       for (const text of [html,answer]) {
-        assert.match(text,/15–18 business days total/);
+        assert.match(text,/8–12 business days total/);
         if (shipsWithinMetafield) assert.match(text,/Ships within 6 business days/);
         if (tag==='availability:Confirm before ordering') assert.match(text,/Confirm .*availability/);
         if(tag==='construction:Unstitched') assert.match(text,/supplied unstitched/);
@@ -172,11 +172,11 @@ test('runtime crawler HTML uses shared timing and return terms with product-spec
   requireStandardTiming(render(product({variants:{edges:[{node:{...product().variants.edges[0].node,selectedOptions:undefined}}]}})));
   const mapped = loadTs('src/middleware/htmlGenerator.ts', [{handle:'policy-fixture',sku:'fixture',title:'Custom fixture',etsyUrl:'',imageId:''}]).generateProductHtml(product(),'https://luxemia.shop/product/policy-fixture');
   assert.doesNotMatch(mapped,/4–5 week total order window/);
-  assert.match(mapped,/15–18 business days total/);requireReturnPolicy(mapped);
+  assert.match(mapped,/8–12 business days total/);requireReturnPolicy(mapped);
   assert.match(render(product({shipsWithinMetafield:{value:'6'}})),/Ships within 6 business days/);
   for (const p of [native,product({tags:['made to order']}), ...['availability:Confirm before ordering','construction:Unstitched'].flatMap(tag=>[product({tags:[tag]}),product({tags:[tag],shipsWithinMetafield:{value:'6'}})])]) {
     const html = render(p);
-    assert.match(html,/15–18 business days total|20–23 business days total/);
+    assert.match(html,/8–12 business days total|11–13 business days total/);
     assert.doesNotMatch(html,/Made to order\. Confirm production/);
     assert.match(html,/<dt>Ships from<\/dt><dd>India/);
     assert.match(html,/79.08/);requireReturnPolicy(html);

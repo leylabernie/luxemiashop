@@ -19,7 +19,7 @@ const Shipping = () => {
     <div className="min-h-screen flex flex-col">
       <SEOHead
         title="Shipping Rates, DHL/FedEx Delivery Windows & Policy | LuxeMia"
-        description="Ready-to-Ship delivery in 5–7 business days to US/UK/CA via DHL/FedEx, Custom Tailored delivery in 15–18 business days total, and route-based rates."
+        description="Ready-to-Ship delivery in 6–9 business days to US/UK/CA via DHL/FedEx, Custom Tailored delivery in 8–12 business days total, and route-based rates."
         canonical="https://luxemia.shop/shipping"
       />
       <Header />
@@ -34,7 +34,7 @@ const Shipping = () => {
               Shipping Rates, Delivery Windows &amp; Policy
             </h1>
             <p className="text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              LuxeMia ships tracked orders from India via <strong className="text-foreground font-medium">DHL / FedEx</strong> and partner international couriers to {SUPPORTED_DESTINATION_LIST}. <strong className="text-foreground font-medium">Ready-to-Ship</strong> selections arrive in <strong className="text-foreground font-medium">5–7 business days</strong> to the US, UK &amp; Canada, while <strong className="text-foreground font-medium">Custom Tailored</strong> outfits arrive in <strong className="text-foreground font-medium">15–18 business days total</strong>.
+              LuxeMia ships tracked orders from India via <strong className="text-foreground font-medium">DHL / FedEx</strong> and partner international couriers to {SUPPORTED_DESTINATION_LIST}. <strong className="text-foreground font-medium">Ready-to-Ship</strong> selections arrive in <strong className="text-foreground font-medium">6–9 business days</strong> to the US, UK &amp; Canada, while <strong className="text-foreground font-medium">Custom Tailored</strong> outfits arrive in <strong className="text-foreground font-medium">8–12 business days total</strong>.
             </p>
           </div>
         </section>
@@ -114,7 +114,7 @@ const Shipping = () => {
               <p>{SHIPPING_PROCESSING_NOTICE}</p>
               <p className="mt-3">{SHIPPING_TIMING_NOTICE}</p>
               <p className="mt-3">
-                Processing and carrier transit are stated separately: Ready-to-Ship items complete our 3-Point Quality Assurance Check and dispatch in 1–2 business days (delivering in 5–7 business days to the US, UK &amp; Canada via DHL/FedEx), whereas Custom Tailored outfits and alteration requests deliver in 15–18 business days total once measurements are confirmed. Browse{' '}
+                Processing and carrier transit are stated separately: Ready-to-Ship items complete our 3-Point Quality Assurance Check and dispatch in 1–2 business days (delivering in 6–9 business days to the US, UK &amp; Canada via DHL/FedEx), whereas Custom Tailored outfits and alteration requests deliver in 8–12 business days total once measurements are confirmed. Browse{' '}
                 <a href="/ready-to-ship" className="text-primary underline underline-offset-4">
                   Ready-to-Ship styles
                 </a>{' '}

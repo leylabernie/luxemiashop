@@ -1,5 +1,6 @@
 import { addDays, format } from 'date-fns';
 import type { ShopifyProduct } from '@/lib/shopify';
+import { STANDARD_TRANSIT_MIN_DAYS, STANDARD_TRANSIT_MAX_DAYS } from '../config/shippingTiming.cjs';
 
 type ShopifyProductNode = ShopifyProduct['node'];
 
@@ -84,7 +85,7 @@ export function getShipByLabel(product?: ShopifyProductNode | null): string | nu
 }
 
 /** Estimated U.S. standard delivery window from today: dispatch date plus
- * 9–14 business days of carrier transit. Returns null when the listing has
+ * 5–7 business days of carrier transit. Returns null when the listing has
  *  no dispatch estimate. */
 export interface UsDeliveryRange {
   dispatchBy: string;
@@ -92,8 +93,8 @@ export interface UsDeliveryRange {
   deliveryTo: string;
 }
 
-const US_TRANSIT_MIN_DAYS = 9;
-const US_TRANSIT_MAX_DAYS = 14;
+const US_TRANSIT_MIN_DAYS = STANDARD_TRANSIT_MIN_DAYS;
+const US_TRANSIT_MAX_DAYS = STANDARD_TRANSIT_MAX_DAYS;
 
 export function getEstimatedUsDeliveryRange(shipsWithinDays: number | null): UsDeliveryRange | null {
   if (!shipsWithinDays) return null;

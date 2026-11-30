@@ -25,8 +25,8 @@ const FORBIDDEN_PIN_CLAIMS = [
   [/handcraft/i, 'handcrafted (stripped by productDescriptionEnrichment.ts)'],
   [/guarantee/i, 'fit guarantee'],
   [/on all stitched outfits/i, 'margins on every outfit'],
-  [/dispatch(?:es|ing)?[^.]{0,40}5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
-  [/\b3[–-]5\s*(?:business\s*)?days\b/i, 'unsupported 3-5 day window'],
+  [/dispatch(?:es|ing)?\\s+(?:in|within)\\s+5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
+  [/\b(?:15[–-]18|3[–-]4)\s*(?:business\s*)?days\b/i, 'stale shipping window'],
   [/\bluxemia\.shop\/products\//i, 'non-canonical /products/ path'],
 ];
 

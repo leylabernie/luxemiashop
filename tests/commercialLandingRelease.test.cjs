@@ -45,8 +45,8 @@ test('commercial titles retain target phrases without truncation', () => {
 
 test('USA buyer terms share one source across browser and prerender', () => {
   assert.equal(usa.buyerDetails.length, 4);
-  assert.match(usa.buyerDetails[1].copy, /5–7 business days.*via DHL\/FedEx/);
-  assert.match(usa.buyerDetails[1].copy, /15–18 business days total/);
+  assert.match(usa.buyerDetails[1].copy, /6–9 business days.*via DHL\/FedEx/);
+  assert.match(usa.buyerDetails[1].copy, /8–12 business days total/);
   assert.match(usa.buyerDetails[3].copy, /48 hours/);
   for (const source of ['src/pages/nri/USA.tsx', 'src/pages/nri/NRILandingPage.tsx', 'src/lib/seoMetadata.ts', 'scripts/prerender.js']) {
     assert.ok(read(source).includes('usaLandingPage.json'), source);

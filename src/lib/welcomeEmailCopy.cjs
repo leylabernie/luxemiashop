@@ -15,10 +15,10 @@
  *
  * 1. "Delivery Guarantee: 5–7 Day Expedited International Shipping via DHL".
  *    `shippingTiming.cjs` states verbatim: "Delivery dates are estimates and are
- *    not guaranteed." And 5–7 business days is the **Ready-to-Ship** window to
+ *    not guaranteed." And 6–9 business days is the **Ready-to-Ship** window to
  *    the US, UK and Canada only (1–2 business days dispatch after the 3-Point
- *    Quality Assurance Check + 4–5 business days DHL/FedEx transit). Custom
- *    Tailored outfits are 15–18 business days total. Quoting one number for both
+ *    Quality Assurance Check + 5–7 business days DHL/FedEx transit). Custom
+ *    Tailored outfits are 8–12 business days total. Quoting one number for both
  *    would promise the fast window on made-to-measure orders, which is exactly
  *    the error corrected across the Pinterest copy.
  *

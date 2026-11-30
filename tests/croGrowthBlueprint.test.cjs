@@ -52,8 +52,8 @@ test('Task 1: /alterations page, policy redirects, and Footer policy/contact lin
 
   assert.match(html, /2-inch.*internal seam allowance|2-Inch Internal Seam Allowance/i);
   assert.match(html, /\$20.*Local Alteration Credit/i);
-  assert.match(html, /5–7 business days/);
-  assert.match(html, /15–18 business days/);
+  assert.match(html, /6–9 business days/);
+  assert.match(html, /8–12 business days/);
   assert.match(html, /3-Point Quality Assurance Check/);
   assert.match(html, /hello@luxemia\.shop/);
   assert.match(html, /\+1-215-341-9990/);
@@ -98,37 +98,36 @@ test('Task 2: EstimatedDeliveryBadge computes US business-day ranges and SizingA
   const { SizingAlterationCallout } = loadTsModule('src/components/pdp/SizingAlterationCallout.tsx');
 
   // Fixed Friday reference date (2026-10-16T15:00:00Z):
-  // +5 US business days -> Fri Oct 23; +7 US business days -> Tue Oct 27
-  // +15 US business days -> Fri Nov 6; +18 US business days -> Wed Nov 11
+  // +6 US business days -> Mon Oct 26; +9 US business days -> Thu Oct 29
+  // +8 US business days -> Wed Oct 28; +12 US business days -> Tue Nov 3
   const refDate = new Date('2026-10-16T15:00:00Z');
   const readyModel = buildEstimatedDeliveryBadgeModel({
     shipsWithinDays: null,
     isCustomTailored: false,
     referenceDate: refDate,
   });
-  assert.equal(readyModel.minDays, 5);
-  assert.equal(readyModel.maxDays, 7);
-  assert.equal(readyModel.dateRangeLabel, 'Oct 23 – Oct 27');
-  assert.match(readyModel.headline, /Order today for delivery to US by Oct 23 – Oct 27/);
-  assert.match(readyModel.subline, /Ready-to-Ship \(5–7 business days to US\/UK\/CA via DHL\/FedEx\)/);
+  assert.equal(readyModel.minDays, 6);
+  assert.equal(readyModel.maxDays, 9);
+  assert.equal(readyModel.dateRangeLabel, 'Oct 26 – Oct 29');
+  assert.match(readyModel.headline, /Order today for delivery to US by Oct 26 – Oct 29/);
+  assert.match(readyModel.subline, /Ready-to-Ship \(6–9 business days to US\/UK\/CA via DHL\/FedEx\)/);
 
   const customModel = buildEstimatedDeliveryBadgeModel({
     shipsWithinDays: null,
     isCustomTailored: true,
     referenceDate: refDate,
   });
-  assert.equal(customModel.minDays, 15);
-  assert.equal(customModel.maxDays, 18);
-  // Nov 11 is Veterans Day (skipped by addUsBusinessDays), so +18 US business days lands on Nov 12.
-  assert.equal(customModel.dateRangeLabel, 'Nov 6 – Nov 12');
-  assert.match(customModel.headline, /Order today for custom-tailored delivery to US by Nov 6 – Nov 12/);
-  assert.match(customModel.subline, /Custom Tailored \(15–18 business days total via DHL\/FedEx\)/);
+  assert.equal(customModel.minDays, 8);
+  assert.equal(customModel.maxDays, 12);
+  assert.equal(customModel.dateRangeLabel, 'Oct 28 – Nov 3');
+  assert.match(customModel.headline, /Order today for custom-tailored delivery to US by Oct 28 – Nov 3/);
+  assert.match(customModel.subline, /Custom Tailored \(8–12 business days total via DHL\/FedEx\)/);
 
   const badgeHtml = renderToStaticMarkup(
     React.createElement(EstimatedDeliveryBadge, { referenceDate: refDate, isCustomTailored: false }),
   );
   assert.match(badgeHtml, /data-testid="estimated-delivery-badge"/);
-  assert.match(badgeHtml, /Oct 23 – Oct 27/);
+  assert.match(badgeHtml, /Oct 26 – Oct 29/);
 
   // Verify EstimatedDeliveryBadge sits directly inside #product-add-to-bag in ProductInfo.tsx
   const productInfoSource = read('src/components/product/ProductInfo.tsx');

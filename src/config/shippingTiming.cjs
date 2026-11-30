@@ -1,33 +1,41 @@
 'use strict';
 
+// Single source of truth for shipping timing copy and numbers (approved by the
+// store owner 2026-11-27). Business days, shipping from India via DHL/FedEx.
+//   Ready-to-Ship, standard sizes: dispatch 1–2 + transit 5–7 = 6–9 total
+//   Custom sizes / alterations:    dispatch 3–5 + transit 5–7 = 8–12 total
 const STANDARD_DISPATCH_MIN_DAYS = 1;
 const STANDARD_DISPATCH_MAX_DAYS = 2;
 const DEFAULT_READY_DISPATCH_MIN_DAYS = STANDARD_DISPATCH_MIN_DAYS;
 const DEFAULT_READY_DISPATCH_MAX_DAYS = STANDARD_DISPATCH_MAX_DAYS;
-const STANDARD_TRANSIT_MIN_DAYS = 4;
-const STANDARD_TRANSIT_MAX_DAYS = 5;
+const STANDARD_TRANSIT_MIN_DAYS = 5;
+const STANDARD_TRANSIT_MAX_DAYS = 7;
 
-const READY_TO_SHIP_TOTAL_MIN_DAYS = 5;
-const READY_TO_SHIP_TOTAL_MAX_DAYS = 7;
+const READY_TO_SHIP_TOTAL_MIN_DAYS = STANDARD_DISPATCH_MIN_DAYS + STANDARD_TRANSIT_MIN_DAYS;
+const READY_TO_SHIP_TOTAL_MAX_DAYS = STANDARD_DISPATCH_MAX_DAYS + STANDARD_TRANSIT_MAX_DAYS;
 
-const CUSTOM_TAILORING_PREP_MIN_DAYS = 10;
-const CUSTOM_TAILORING_PREP_MAX_DAYS = 12;
-const CUSTOM_TAILORED_TOTAL_MIN_DAYS = 15;
-const CUSTOM_TAILORED_TOTAL_MAX_DAYS = 18;
+const CUSTOM_DISPATCH_MIN_DAYS = 3;
+const CUSTOM_DISPATCH_MAX_DAYS = 5;
+// Legacy names kept for existing importers: they now describe custom-size dispatch.
+const CUSTOM_TAILORING_PREP_MIN_DAYS = CUSTOM_DISPATCH_MIN_DAYS;
+const CUSTOM_TAILORING_PREP_MAX_DAYS = CUSTOM_DISPATCH_MAX_DAYS;
+const CUSTOM_TAILORED_TOTAL_MIN_DAYS = CUSTOM_DISPATCH_MIN_DAYS + STANDARD_TRANSIT_MIN_DAYS;
+const CUSTOM_TAILORED_TOTAL_MAX_DAYS = CUSTOM_DISPATCH_MAX_DAYS + STANDARD_TRANSIT_MAX_DAYS;
 
-const ALTERATION_EXTRA_BUSINESS_DAYS = 10;
+const READY_TOTAL_LABEL = `${READY_TO_SHIP_TOTAL_MIN_DAYS}–${READY_TO_SHIP_TOTAL_MAX_DAYS}`;
+const CUSTOM_TOTAL_LABEL = `${CUSTOM_TAILORED_TOTAL_MIN_DAYS}–${CUSTOM_TAILORED_TOTAL_MAX_DAYS}`;
 
 const BASE_SHIPPING_TIMING_NOTICE =
-  'Orders ship from India. Ready-to-Ship items complete our 3-Point Quality Assurance Check within 1–2 business days and deliver in 5–7 business days to the US, UK & Canada via DHL/FedEx. Delivery dates are estimates and are not guaranteed.';
+  `Orders ship from India. Ready-to-Ship items in standard sizes dispatch in 1–2 business days after our 3-Point Quality Assurance Check and arrive in ${READY_TOTAL_LABEL} business days total to the US, UK & Canada via tracked DHL/FedEx (5–7 business days of transit after dispatch). Delivery dates are estimates and are not guaranteed.`;
 
 const SHIPPING_TIMING_NOTICE =
-  'Orders ship from India. Ready-to-Ship items complete our 3-Point Quality Assurance Check within 1–2 business days and deliver in 5–7 business days to the US, UK & Canada via DHL/FedEx. Custom Tailored outfits and alteration requests require 10–12 business days of workshop preparation and tailoring plus tracked courier transit (15–18 business days total after measurements are confirmed). Express options, when offered, are separately quoted and confirmed before ordering. Delivery dates are estimates and are not guaranteed.';
+  `Orders ship from India. Ready-to-Ship items in standard sizes dispatch in 1–2 business days after our 3-Point Quality Assurance Check and arrive in ${READY_TOTAL_LABEL} business days total to the US, UK & Canada via tracked DHL/FedEx. Custom sizes and alteration requests dispatch in 3–5 business days once measurements are confirmed (${CUSTOM_TOTAL_LABEL} business days total including 5–7 business days of transit). Express options, when offered, are separately quoted and confirmed before ordering. Delivery dates are estimates and are not guaranteed.`;
 
 const SHIPPING_PROCESSING_NOTICE =
-  'Each listing states the construction actually supplied — fully stitched, semi-stitched, or unstitched fabric, including unstitched lehenga, blouse or dupatta pieces. Ready-to-Ship pieces dispatch in 1–2 business days after our 3-Point Quality Assurance Check (5–7 business days total to US/UK/CA via DHL/FedEx); Custom Tailored pieces and requested alterations or finishing require 10–12 business days of workshop preparation and deliver in 15–18 business days total (counted once per outfit, not stacked per service, after complete measurements and service details are confirmed).';
+  `Each listing states the construction actually supplied — fully stitched, semi-stitched, or unstitched fabric, including unstitched lehenga, blouse or dupatta pieces. Ready-to-Ship pieces in standard sizes dispatch in 1–2 business days after our 3-Point Quality Assurance Check (${READY_TOTAL_LABEL} business days total to US/UK/CA via DHL/FedEx); custom sizes and requested alterations or finishing dispatch in 3–5 business days (${CUSTOM_TOTAL_LABEL} business days total, counted once per outfit, not stacked per service, after complete measurements and service details are confirmed).`;
 
 const ALTERATION_TIMING_NOTICE =
-  'Custom Tailored / alteration timeline: 15–18 business days total (10–12 business days of tailoring and 3-Point Quality Assurance Check, counted once per outfit not per service, plus tracked DHL/FedEx transit after complete measurements and service details are confirmed). Delivery dates are estimates and are not guaranteed.';
+  `Custom size / alteration timeline: ${CUSTOM_TOTAL_LABEL} business days total (3–5 business days to dispatch, counted once per outfit not per service, after complete measurements and service details are confirmed, plus 5–7 business days of tracked DHL/FedEx transit). Delivery dates are estimates and are not guaranteed.`;
 
 const normalizeExplicitDays = (shipsWithinDays) =>
   Number.isFinite(shipsWithinDays) && Number(shipsWithinDays) > 0 ? Number(shipsWithinDays) : null;
@@ -35,12 +43,11 @@ const normalizeExplicitDays = (shipsWithinDays) =>
 const getDispatchBusinessDayRange = ({ shipsWithinDays, hasAlterations = false } = {}) => {
   const explicit = normalizeExplicitDays(shipsWithinDays);
   if (hasAlterations) {
-    if (!explicit) {
-      return { min: CUSTOM_TAILORING_PREP_MIN_DAYS, max: CUSTOM_TAILORING_PREP_MAX_DAYS };
-    }
+    // Custom sizes dispatch in 3–5 business days; an item that already needs
+    // longer than that keeps its own (longer) listed dispatch time.
     return {
-      min: explicit + CUSTOM_TAILORING_PREP_MIN_DAYS,
-      max: explicit + CUSTOM_TAILORING_PREP_MAX_DAYS,
+      min: Math.max(CUSTOM_DISPATCH_MIN_DAYS, explicit || 0),
+      max: Math.max(CUSTOM_DISPATCH_MAX_DAYS, explicit || 0),
     };
   }
   if (!explicit) {
@@ -52,15 +59,10 @@ const getDispatchBusinessDayRange = ({ shipsWithinDays, hasAlterations = false }
 const getEstimatedTotalDeliveryBusinessDayRange = ({ shipsWithinDays, hasAlterations = false } = {}) => {
   const explicit = normalizeExplicitDays(shipsWithinDays);
   if (hasAlterations) {
-    if (!explicit) {
-      return {
-        min: CUSTOM_TAILORED_TOTAL_MIN_DAYS,
-        max: CUSTOM_TAILORED_TOTAL_MAX_DAYS,
-      };
-    }
+    const dispatch = getDispatchBusinessDayRange({ shipsWithinDays: explicit, hasAlterations: true });
     return {
-      min: Math.max(CUSTOM_TAILORED_TOTAL_MIN_DAYS, explicit + CUSTOM_TAILORING_PREP_MIN_DAYS + STANDARD_TRANSIT_MIN_DAYS),
-      max: Math.max(CUSTOM_TAILORED_TOTAL_MAX_DAYS, explicit + CUSTOM_TAILORING_PREP_MAX_DAYS + STANDARD_TRANSIT_MAX_DAYS),
+      min: dispatch.min + STANDARD_TRANSIT_MIN_DAYS,
+      max: dispatch.max + STANDARD_TRANSIT_MAX_DAYS,
     };
   }
   if (!explicit) {
@@ -119,23 +121,21 @@ const productShippingTimingNotice = (shipsWithinDays) => {
     totalMin +
     '–' +
     totalMax +
-    ' business days total). Custom Tailored or alteration selections take 15–18 business days total after required details are confirmed. Delivery dates are estimates and are not guaranteed.'
+    ' business days total). Custom sizes or alteration selections dispatch in 3–5 business days (' + CUSTOM_TOTAL_LABEL + ' business days total) after required details are confirmed. Delivery dates are estimates and are not guaranteed.'
   );
 };
 
 const alterationShippingTimingNotice = (shipsWithinDays) => {
   const explicit = normalizeExplicitDays(shipsWithinDays);
   if (!explicit) return ALTERATION_TIMING_NOTICE;
+  const dispatch = getDispatchBusinessDayRange({ shipsWithinDays: explicit, hasAlterations: true });
   const range = getEstimatedTotalDeliveryBusinessDayRange({
     shipsWithinDays: explicit,
     hasAlterations: true,
   });
-  const prepDays = explicit + CUSTOM_TAILORING_PREP_MIN_DAYS;
   return (
     'Orders ship from India. With requested alterations or finishing, allow ' +
-    prepDays +
-    '–' +
-    (explicit + CUSTOM_TAILORING_PREP_MAX_DAYS) +
+    (dispatch.min === dispatch.max ? String(dispatch.min) : dispatch.min + '–' + dispatch.max) +
     ' business days before dispatch (counted once per outfit, not per service) plus tracked DHL/FedEx transit (' +
     range.min +
     '–' +
@@ -157,7 +157,8 @@ module.exports = {
   CUSTOM_TAILORING_PREP_MAX_DAYS,
   CUSTOM_TAILORED_TOTAL_MIN_DAYS,
   CUSTOM_TAILORED_TOTAL_MAX_DAYS,
-  ALTERATION_EXTRA_BUSINESS_DAYS,
+  CUSTOM_DISPATCH_MIN_DAYS,
+  CUSTOM_DISPATCH_MAX_DAYS,
   BASE_SHIPPING_TIMING_NOTICE,
   SHIPPING_TIMING_NOTICE,
   SHIPPING_PROCESSING_NOTICE,

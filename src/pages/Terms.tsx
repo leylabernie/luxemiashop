@@ -191,7 +191,7 @@ const Terms = () => {
                       <h3 className="font-semibold text-foreground mb-2">5.3 Custom Order Terms</h3>
                       <ul className="list-disc pl-6 space-y-2">
                         <li>Custom and made-to-measure orders are final sale.</li>
-                        <li>Requested alterations or finishing add 3 business days once after complete measurements and service details are confirmed. With the standard 3–4-business-day dispatch estimate and 9–14-business-day carrier transit, allow approximately 15–21 business days total. Listing-specific dispatch estimates take precedence, with the same additional 3-business-day alteration allowance. Arrival dates are estimates, not guarantees.</li>
+                        <li>Custom sizes and requested alterations or finishing dispatch in 3–5 business days once after complete measurements and service details are confirmed. With 5–7 business days of tracked DHL/FedEx transit after dispatch, allow approximately 8–12 business days total. Standard-size Ready-to-Ship items dispatch in 1–2 business days (6–9 business days total). Listing-specific dispatch estimates take precedence. Arrival dates are estimates, not guarantees.</li>
                         <li>Custom orders require full payment upfront before production begins.</li>
                         <li>Customization requests (color changes, design modifications) must be specified at order placement and may incur additional charges.</li>
                       </ul>

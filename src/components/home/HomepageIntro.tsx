@@ -73,7 +73,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     eyebrow: 'Need It Sooner · Tracked Dispatch',
     heading: 'Ready-to-Ship Ethnic Wear',
     description:
-      'Ready-stock styles dispatch within 3–4 business days with tracked delivery from India to seven supported countries. Optional stitching and alterations add processing time.',
+      'Ready-to-Ship styles in standard sizes dispatch in 1–2 business days with tracked delivery from India to seven supported countries. Custom sizes and alterations dispatch in 3–5 business days.',
     primaryCta: { label: 'Shop Ready to Ship', href: '/ready-to-ship' },
     secondaryCta: { label: 'View Shipping Rates', href: '/shipping' },
     theme: 'ivory',

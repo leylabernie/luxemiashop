@@ -1499,7 +1499,7 @@ const ALTERATIONS_FAQ_SCHEMA = {
       name: 'How long do Custom Tailored outfits take to arrive compared with Ready-to-Ship?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ready-to-Ship selections deliver in 5–7 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 15–18 business days total after complete measurements are confirmed.',
+        text: 'Ready-to-Ship selections deliver in 6–9 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 8–12 business days total after complete measurements are confirmed.',
       },
     },
   ],
@@ -1816,9 +1816,9 @@ const routes = [
     image: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4584171319-1.jpg?v=1791590961',
     category: 'collection:ready-to-wear-palazzo-suits',
     title: 'Ready-to-Wear Palazzo Suits | Stitched 3-Piece | LuxeMia',
-    description: 'Shop readymade, ready-to-wear palazzo suit sets: stitched 3-piece with embroidered top, trousers & dupatta. 3–4 day dispatch; free U.S. shipping $150+.',
+    description: 'Shop readymade, ready-to-wear palazzo suit sets: stitched 3-piece with embroidered top, trousers & dupatta. 1–2 day dispatch; free U.S. shipping $150+.',
     h1: 'Ready-to-Wear Palazzo Suits',
-    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Stocked, non-custom selections dispatch within 3–4 business days; carrier transit is additional.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
+    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Stocked, non-custom selections dispatch within 1–2 business days; carrier transit is additional.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
   },
   {
     path: '/collections/silk-sarees',
@@ -2048,7 +2048,7 @@ const routes = [
     path: '/collections/customizable-indian-outfits',
     category: 'customizable',
     title: 'Customizable Indian Outfits | Custom Color & Measurements | LuxeMia',
-    description: 'Review listed fit and color choices. Alterations add 3 business days after complete details are confirmed; additional colors require written confirmation.',
+    description: 'Review listed fit and color choices. Custom sizes and alterations dispatch in 3–5 business days after complete details are confirmed; additional colors require written confirmation.',
     h1: 'Customizable Indian Outfits',
     content: `
       <p>Review supplied construction and available options on each listing. Fit adjustments and additional colors are requests requiring confirmation, not guaranteed unlisted options.</p>
@@ -2243,8 +2243,8 @@ const routes = [
       <h3>Mauritius</h3><p>$59.99 per order.</p>
       <h2>Explicit delivery windows (US, UK &amp; Canada via DHL / FedEx)</h2>
       <ul>
-        <li><strong>Ready-to-Ship:</strong> 1–2 business days dispatch (3-Point QA) + 4–5 business days transit = <strong>5–7 business days</strong></li>
-        <li><strong>Custom Tailored &amp; Alterations:</strong> 10–12 business days tailoring + 4–6 business days transit = <strong>15–18 business days total</strong></li>
+        <li><strong>Ready-to-Ship:</strong> 1–2 business days dispatch (3-Point QA) + 5–7 business days transit = <strong>6–9 business days</strong></li>
+        <li><strong>Custom Tailored &amp; Alterations:</strong> 3–5 business days dispatch + 5–7 business days transit = <strong>8–12 business days total</strong></li>
       </ul>
       <h2>Processing and carrier transit</h2>
       <p>${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
@@ -2262,7 +2262,7 @@ const routes = [
     description: 'Shop LuxeMia ready-to-ship sarees, lehengas, suits, menswear and jewelry. Review the selected construction and allow extra processing for requested alterations or finishing.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: `
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately. Without alterations, Ready-to-Ship orders deliver in 5–7 business days to the US, UK &amp; Canada via DHL/FedEx (1–2 business days dispatch plus 4–5 business days transit). Custom Tailored selections and requested alterations or finishing take 15–18 business days total (counted once per outfit after complete measurements are confirmed). These are estimates, not guaranteed arrival dates.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately. Without alterations, Ready-to-Ship orders deliver in 6–9 business days to the US, UK &amp; Canada via DHL/FedEx (1–2 business days dispatch plus 5–7 business days transit). Custom Tailored selections and requested alterations or finishing take 8–12 business days total (counted once per outfit after complete measurements are confirmed). These are estimates, not guaranteed arrival dates.</p>
       <h2>Stocked and custom selections are different</h2>
       <p>Some stocked products also offer Custom Size, Custom Stitching or Made-to-Measure selections. Standard stocked selections remain Ready to Ship, while a custom selection requires the additional processing stated on the product page.</p>
       <h2>Shipping rates and timing</h2>
@@ -2296,10 +2296,10 @@ const routes = [
   {
     path: '/alterations',
     title: 'Alterations, Fit Guarantee & $20 Credit | LuxeMia',
-    description: 'LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 15–18 business day tailoring timeline.',
+    description: 'LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 8–12 business day custom-size timeline.',
     h1: 'Alterations, Seam Allowance & $20 Fit Credit',
     schemas: [ALTERATIONS_FAQ_SCHEMA],
-    content: `<p>Every custom-stitched LuxeMia blouse, choli, and suit top includes a <strong>2-inch (5 cm) internal seam allowance on both side seams</strong> where garment construction permits so any local tailor in the US, UK, or Canada can easily let out or take in the fit.</p><h2>$20 Local Alteration Credit</h2><p>If your custom-stitched blouse or suit needs a minor local posture or fit adjustment after delivery, LuxeMia reimburses up to <strong>$20 USD in store credit</strong> when you email your LuxeMia order number and a clear photo of your local tailor’s receipt to <a href="mailto:hello@luxemia.shop">hello@luxemia.shop</a> within 14 days of delivery.</p><h2>Tailoring &amp; Delivery Windows</h2><p>Ready-to-Ship selections deliver in <strong>5–7 business days</strong> to the US, UK &amp; Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in <strong>15–18 business days total</strong> after complete measurements are confirmed. Read our <a href="/shipping">Shipping Policy</a> and <a href="/returns">Returns &amp; Quality Guarantee</a>, or contact our Philadelphia, PA support desk at <a href="tel:+12153419990">+1-215-341-9990</a>.</p><h2>Alterations &amp; Fit Guarantee FAQs</h2><h3>How much internal seam allowance do LuxeMia custom-stitched outfits include?</h3><p>Custom-stitched LuxeMia blouses, cholis, and suit tops include a 2-inch (5 cm) internal seam allowance on both side seams where garment construction permits, giving any local tailor up to 4 inches of total let-out margin.</p><h3>How does the $20 Local Alteration Credit work?</h3><p>If your custom-stitched blouse, choli, or suit needs a minor local fit adjustment after delivery, email your LuxeMia order number and a clear photo of your local tailor’s itemized receipt to hello@luxemia.shop within 14 calendar days of delivery to receive up to $20 USD in LuxeMia store credit.</p><h3>How long do Custom Tailored outfits take to arrive compared with Ready-to-Ship?</h3><p>Ready-to-Ship selections deliver in 5–7 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 15–18 business days total after complete measurements are confirmed.</p>`,
+    content: `<p>Every custom-stitched LuxeMia blouse, choli, and suit top includes a <strong>2-inch (5 cm) internal seam allowance on both side seams</strong> where garment construction permits so any local tailor in the US, UK, or Canada can easily let out or take in the fit.</p><h2>$20 Local Alteration Credit</h2><p>If your custom-stitched blouse or suit needs a minor local posture or fit adjustment after delivery, LuxeMia reimburses up to <strong>$20 USD in store credit</strong> when you email your LuxeMia order number and a clear photo of your local tailor’s receipt to <a href="mailto:hello@luxemia.shop">hello@luxemia.shop</a> within 14 days of delivery.</p><h2>Tailoring &amp; Delivery Windows</h2><p>Ready-to-Ship selections deliver in <strong>6–9 business days</strong> to the US, UK &amp; Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in <strong>8–12 business days total</strong> after complete measurements are confirmed. Read our <a href="/shipping">Shipping Policy</a> and <a href="/returns">Returns &amp; Quality Guarantee</a>, or contact our Philadelphia, PA support desk at <a href="tel:+12153419990">+1-215-341-9990</a>.</p><h2>Alterations &amp; Fit Guarantee FAQs</h2><h3>How much internal seam allowance do LuxeMia custom-stitched outfits include?</h3><p>Custom-stitched LuxeMia blouses, cholis, and suit tops include a 2-inch (5 cm) internal seam allowance on both side seams where garment construction permits, giving any local tailor up to 4 inches of total let-out margin.</p><h3>How does the $20 Local Alteration Credit work?</h3><p>If your custom-stitched blouse, choli, or suit needs a minor local fit adjustment after delivery, email your LuxeMia order number and a clear photo of your local tailor’s itemized receipt to hello@luxemia.shop within 14 calendar days of delivery to receive up to $20 USD in LuxeMia store credit.</p><h3>How long do Custom Tailored outfits take to arrive compared with Ready-to-Ship?</h3><p>Ready-to-Ship selections deliver in 6–9 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 8–12 business days total after complete measurements are confirmed.</p>`,
   },
   {
     path: '/contact',
@@ -3076,9 +3076,9 @@ function generateHtml(template, route, allShopifyProducts) {
     const shippingEstimate = (isMadeToOrderProduct(p)
       ? alterationShippingTimingNotice(productAttributes.shipsWithinDays)
       : productShippingTimingNotice(productAttributes.shipsWithinDays)) + (nativeStitching
-      ? ' The Fabric Only selection retains its listed semi-stitched / unstitched pieces and requires finishing before wearing. Standard Stitched and Custom Stitched fitting selections take 15–18 business days total.'
+      ? ' The Fabric Only selection retains its listed semi-stitched / unstitched pieces and requires finishing before wearing. Standard Stitched and Custom Stitched fitting selections take 8–12 business days total.'
       : p.tags?.includes('construction:Unstitched')
-      ? ' This listing is supplied unstitched, not as a ready-to-wear garment. Optional Custom Tailored or alteration requests take 15–18 business days total.' : '') + (p.tags?.includes('availability:Confirm before ordering') ? ' Confirm the selected size and current availability before ordering; Custom Tailored or alteration requests take 15–18 business days total.' : '') + (!isMadeToOrderProduct(p) && !productAttributes.shipsWithinDays && !nativeStitching && !p.tags?.includes('construction:Unstitched') && !p.tags?.includes('availability:Confirm before ordering') ? ' Express options, when offered, are separately quoted and confirmed before ordering.' : '');
+      ? ' This listing is supplied unstitched, not as a ready-to-wear garment. Optional Custom Tailored or alteration requests take 8–12 business days total.' : '') + (p.tags?.includes('availability:Confirm before ordering') ? ' Confirm the selected size and current availability before ordering; Custom Tailored or alteration requests take 8–12 business days total.' : '') + (!isMadeToOrderProduct(p) && !productAttributes.shipsWithinDays && !nativeStitching && !p.tags?.includes('construction:Unstitched') && !p.tags?.includes('availability:Confirm before ordering') ? ' Express options, when offered, are separately quoted and confirmed before ordering.' : '');
     // Specification rows render as a real <table> (th/td) so answer engines and
     // AI crawlers can lift fabric, sizing, and shipping facts as structured
     // key-value pairs instead of parsing prose.

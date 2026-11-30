@@ -54,7 +54,7 @@ const FORBIDDEN = [
   [/handcraft/i, 'handcrafted'],
   [/guarantee/i, 'fit guarantee'],
   [/on all stitched outfits/i, 'margins on every outfit'],
-  [/dispatch(?:es|ing)?[^.]{0,40}5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
+  [/dispatch(?:es|ing)?\\s+(?:in|within)\\s+5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
   [/luxemia\.shop\/products\//i, 'non-canonical /products/ path'],
 ];
 
@@ -108,8 +108,8 @@ test('pin copy stays inside Pinterest limits and keeps the delivery truth', () =
     assert.ok(description.includes(pin['Destination URL']), `${pin['Pin ID']}: description lost the destination URL`);
     // The scheduled pin cannot know the shopper's PDP selection, so it must
     // state both published windows instead of promising the fast one.
-    assert.match(description, /5–7 business days/, `${pin['Pin ID']}: missing Ready-to-Ship window`);
-    assert.match(description, /15–18 business days total/, `${pin['Pin ID']}: missing Custom Tailored window`);
+    assert.match(description, /6–9 business days/, `${pin['Pin ID']}: missing Ready-to-Ship window`);
+    assert.match(description, /8–12 business days total/, `${pin['Pin ID']}: missing Custom Tailored window`);
     assert.match(title, /\|\s*LuxeMia$/, `${pin['Pin ID']}: title is not branded`);
   });
 });
