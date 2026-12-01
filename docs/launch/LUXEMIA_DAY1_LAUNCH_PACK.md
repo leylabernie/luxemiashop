@@ -116,7 +116,7 @@ analytics.subscribe('checkout_completed', (event) => {
 ### Policy-Verified Responsive Search Ad (RSA) Copy
 - **Headlines (30 chars max each)**:
   1. `LuxeMia Indian Wedding Wear`
-  2. `5–7 Day US/UK/CA Delivery`
+  2. `6–9 Day US/UK/CA Delivery`
   3. `Ready-to-Wear Sarees & Suits`
   4. `Free US Shipping Over $150`
   5. `2" Seam Allowance Guarantee`
@@ -128,7 +128,7 @@ analytics.subscribe('checkout_completed', (event) => {
   11. `First Order? Code FIRST10`
   12. `Tracked DHL & FedEx Transit`
 - **Descriptions (90 chars max each)**:
-  1. `Ready-to-Ship sarees, lehengas & suits deliver in 5–7 business days to US, UK & Canada.`
+  1. `Ready-to-Ship sarees, lehengas & suits deliver in 6–9 business days to US, UK & Canada.`
   2. `Custom-stitched tops include 2" internal seam margins + up to $20 Local Alteration Credit.`
   3. `Every garment passes our 3-Point Quality Check before dispatch. Free US shipping $150+.`
   4. `U.S. support desk in Philadelphia (+1-215-341-9990). Use FIRST10 for 10% off 1st order.`
@@ -350,7 +350,7 @@ Configure an **Abandoned Checkout / Added to Bag** flow with Smart Sending ON an
 
 ### Email 2 — Send `+20 Hours` After Abandonment (Delivery Timeline & 3-Point QA Trust)
 - **Subject Line**: `Planning for an upcoming wedding date? Here is your delivery window`
-- **Preview Text**: `5–7 business day US/UK/CA Ready-to-Ship transit via DHL/FedEx + 3-Point Quality Check.`
+- **Preview Text**: `5–7 business day US/UK/CA DHL/FedEx transit after dispatch via DHL/FedEx + 3-Point Quality Check.`
 - **Body Copy**:
   > Hi `{{ first_name|default:'there' }}`,
   >
@@ -359,8 +359,8 @@ Configure an **Abandoned Checkout / Added to Bag** flow with Smart Sending ON an
   > **How LuxeMia protects your order before it leaves our studio:**
   > 1. **3-Point Quality Assurance Check:** Every outfit passes (1) a fabric & embroidery inspection, (2) a physical tape-measurement check against your ordered size, and (3) moisture-barrier protective packaging.
   > 2. **Clear DHL / FedEx Delivery Windows:**
-  >    - **Ready-to-Ship selections:** Arrive in **5–7 business days** to the US, UK & Canada (`$14.99` US standard shipping, **FREE at $150+**; no US doorstep import fees).
-  >    - **Custom Tailored & alteration selections:** Arrive in **15–18 business days total** after measurements are confirmed.
+  >    - **Ready-to-Ship selections:** Arrive in **6–9 business days** to the US, UK & Canada (`$14.99` US standard shipping, **FREE at $150+**; no US doorstep import fees).
+  >    - **Custom Tailored & alteration selections:** Arrive in **8–12 business days total** after measurements are confirmed.
   > 3. **48-Hour Photo-Verified Order Protection:** In the rare event an item arrives damaged, defective, or materially off from published specs, simply email 2–3 clear photos within 48 hours of delivery — no unboxing video required (`https://luxemia.shop/returns`).
   >
   > `[Insert Dynamic Cart Block -> Checkout URL]`

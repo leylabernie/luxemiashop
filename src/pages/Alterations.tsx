@@ -28,7 +28,7 @@ export const ALTERATIONS_FAQS = [
   {
     question: 'How long do Custom Tailored outfits take to arrive compared with Ready-to-Ship?',
     answer:
-      'Ready-to-Ship selections deliver in 5–7 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 15–18 business days total after complete measurements are confirmed.',
+      'Ready-to-Ship selections deliver in 6–9 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 8–12 business days total after complete measurements are confirmed.',
   },
 ] as const;
 
@@ -51,7 +51,7 @@ const Alterations = () => {
     <div className="min-h-screen flex flex-col">
       <SEOHead
         title="Alterations, Fit Guarantee & $20 Credit | LuxeMia"
-        description="LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 15–18 business day tailoring timeline."
+        description="LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 8–12 business day custom-size timeline."
         canonical="https://luxemia.shop/alterations"
         jsonLd={[ALTERATIONS_FAQ_SCHEMA]}
       />
@@ -99,7 +99,7 @@ const Alterations = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Custom Tailored timeline</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">15–18 business days total</strong> (tailoring + tracked DHL/FedEx transit), compared with <strong className="text-foreground font-medium">5–7 business days</strong> for Ready-to-Ship selections to the US, UK &amp; Canada.
+                  <strong className="text-foreground font-medium">8–12 business days total</strong> (3–5 business days dispatch + 5–7 business days tracked DHL/FedEx transit), compared with <strong className="text-foreground font-medium">6–9 business days</strong> for Ready-to-Ship selections to the US, UK &amp; Canada.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -172,12 +172,12 @@ const Alterations = () => {
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    <strong className="text-foreground font-medium">Ready-to-Ship (5–7 business days to US/UK/CA via DHL/FedEx):</strong>{' '}
-                    Stocked standard sizes and unstitched sets without custom stitching or alterations dispatch in 1–2 business days and arrive in 5–7 business days total to the United States, United Kingdom, and Canada.
+                    <strong className="text-foreground font-medium">Ready-to-Ship (6–9 business days to US/UK/CA via DHL/FedEx):</strong>{' '}
+                    Stocked standard sizes and unstitched sets without custom stitching or alterations dispatch in 1–2 business days and arrive in 6–9 business days total to the United States, United Kingdom, and Canada.
                   </li>
                   <li>
-                    <strong className="text-foreground font-medium">Custom Tailored &amp; Alterations (15–18 business days total):</strong>{' '}
-                    Orders with custom blouse stitching, custom suit stitching, fall/edging + blouse tailoring, or made-to-measure fit requests take 15–18 business days total including quality inspection and express courier transit after complete measurements are confirmed.
+                    <strong className="text-foreground font-medium">Custom Tailored &amp; Alterations (8–12 business days total):</strong>{' '}
+                    Orders with custom blouse stitching, custom suit stitching, fall/edging + blouse tailoring, or made-to-measure fit requests take 8–12 business days total including quality inspection, 3–5 business days to dispatch and 5–7 business days of tracked DHL/FedEx transit, after complete measurements are confirmed.
                   </li>
                 </ul>
                 <p>

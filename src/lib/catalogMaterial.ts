@@ -29,7 +29,18 @@ export function getCatalogMaterial(
   }
   // Only explicit textile names in the main garment title; never infer fiber
   // composition from a weave/style or use a supplementary blouse's fabric.
-  const title = (product.title || '').split(/\bwith\b/i)[0];
+  const fullTitle = product.title || '';
+  const mainTitle = fullTitle.split(/\bwith\b/i)[0];
+  const fromMain = explicitTitleFabrics(mainTitle);
+  if (fromMain) return fromMain;
+  // "Kurta Pajama with Jacket in Brown Silk for Festive Wear": the set's own
+  // fabric follows "in" after the supplementary piece. Read only that phrase.
+  const afterWith = fullTitle.split(/\bwith\b/i).slice(1).join(' with ');
+  const inPhrase = afterWith.match(/\bin\s+([^,|]+?)(?=\s+(?:for|with|and)\b|[,|]|$)/i)?.[1] || '';
+  return explicitTitleFabrics(inPhrase);
+}
+
+function explicitTitleFabrics(title: string): string {
   const fabrics = [
     'Georgette Silk', 'Chinon Silk', 'Chinnon Silk', 'Viscose Silk',
     'Cotton Silk', 'Art Silk', 'Faux Georgette', 'Tissue Silk',

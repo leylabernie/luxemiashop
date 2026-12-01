@@ -557,8 +557,8 @@ export function buildGmcFeedRows(
     const baseDescription = sanitizeGmcText(product.description);
     const enrichedDescription = (
       baseDescription
-        ? `${baseDescription} Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. Ready-to-Ship items deliver in 5-7 business days to US/UK/CA via DHL/FedEx; Custom Tailored selections deliver in 15-18 business days total.`
-        : `LuxeMia ${titleGender} ${occasionCategory} in ${fabric} with ${work}. Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. Ready-to-Ship items deliver in 5-7 business days to US/UK/CA via DHL/FedEx; Custom Tailored selections deliver in 15-18 business days total.`
+        ? `${baseDescription} Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. Ready-to-Ship items deliver in 6-9 business days to US/UK/CA via DHL/FedEx; Custom Tailored selections deliver in 8-12 business days total.`
+        : `LuxeMia ${titleGender} ${occasionCategory} in ${fabric} with ${work}. Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. Ready-to-Ship items deliver in 6-9 business days to US/UK/CA via DHL/FedEx; Custom Tailored selections deliver in 8-12 business days total.`
     ).slice(0, 4900);
 
     for (const variant of activeVariants) {

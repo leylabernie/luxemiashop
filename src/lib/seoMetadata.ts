@@ -128,7 +128,7 @@ export const STATIC_PAGE_METADATA: Record<string, PageMetadata> = {
   },
   '/alterations': {
     title: 'Alterations, Fit Guarantee & $20 Credit | LuxeMia',
-    description: 'LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 15–18 business day tailoring timeline.',
+    description: 'LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 8–12 business day custom-size timeline.',
     canonical: `${SITE_URL}/alterations`,
   },
   '/privacy': {

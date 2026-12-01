@@ -9,7 +9,7 @@ import { ALTERATION_CREDIT_SUMMARY } from '../lib/returnPolicyCopy.js';
  * 48-hour window is the damage / defect reporting window.
  */
 export const SIZING_CALLOUT_TOP = {
-  text: 'Found your measurements? Shop authentic Ready-to-Ship sarees, lehengas and suits. Orders ship from India via tracked DHL/FedEx and typically arrive in 5–7 business days to the U.S. (an estimate, not a guaranteed date). U.S. standard shipping is free at $150+.',
+  text: 'Found your measurements? Shop authentic Ready-to-Ship sarees, lehengas and suits. Orders ship from India via tracked DHL/FedEx and typically arrive in 6–9 business days to the U.S. (an estimate, not a guaranteed date). U.S. standard shipping is free at $150+.',
   label: 'Shop Ready-to-Ship Collection',
   href: '/ready-to-ship',
 } as const;
@@ -28,14 +28,16 @@ export const SIZING_CALLOUT_END = {
   href: '/collections',
 } as const;
 
-const ASIDE_CLASS = 'my-8 rounded-xl border border-primary/20 bg-primary/5 p-5';
+const ASIDE_CLASS = 'not-prose my-10 rounded-xl border border-primary/30 bg-primary/10 p-5 sm:p-6';
+const TEXT_CLASS = 'mb-4 text-sm leading-relaxed text-foreground';
+const CTA_CLASS = 'inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground no-underline hover:opacity-90';
 
 type Callout = { heading?: string; text: string; label: string; href: string };
 
 const htmlCallout = (callout: Callout, ariaLabel: string) =>
-  `<aside class="${ASIDE_CLASS}" aria-label="${ariaLabel}"><p>${
+  `<aside class="${ASIDE_CLASS}" aria-label="${ariaLabel}"><p class="${TEXT_CLASS}">${
     callout.heading ? `<strong>${callout.heading}</strong> ` : ''
-  }${callout.text}</p><p><a href="${callout.href}">${callout.label} →</a></p></aside>`;
+  }${callout.text}</p><p><a class="${CTA_CLASS}" href="${callout.href}">${callout.label} →</a></p></aside>`;
 
 /** Static HTML versions for blog article bodies (sanitized by the blog renderer). */
 export const sizingFitCalloutHtml = htmlCallout(SIZING_CALLOUT_FIT, 'Fit support');

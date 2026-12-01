@@ -73,7 +73,7 @@ const PROMO_BANNERS: readonly {
     slot: 'ready-to-ship',
     eyebrow: 'Fast Tracked Dispatch',
     title: 'Ready to Ship',
-    copy: 'Ready-stock orders dispatch within 3–4 business days. Optional stitching and made-to-measure selections take additional processing time.',
+    copy: 'Ready-to-Ship orders in standard sizes dispatch in 1–2 business days. Custom sizes and alterations dispatch in 3–5 business days.',
     href: '/ready-to-ship',
     cta: 'Shop Ready to Ship',
     fallbackImage:

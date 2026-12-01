@@ -57,7 +57,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -110,7 +110,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -163,7 +163,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -216,7 +216,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -269,7 +269,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -322,7 +322,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -376,7 +376,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -429,7 +429,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -484,7 +484,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -537,7 +537,7 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:3-4 business days",
+      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -593,7 +593,7 @@ export function getBridalVol3ProductByHandle(handle: string): ShopifyProduct | n
     };
   });
 
-  const fullDescription = `${entry.description} Includes bridal lehenga skirt, matching choli blouse, and coordinated dupatta. Dispatches from India in 3–4 business days (add 3 business days once when custom sizing or alterations are selected) with 9–14 business days tracked carrier delivery and free U.S. standard shipping at $150+.`;
+  const fullDescription = `${entry.description} Includes bridal lehenga skirt, matching choli blouse, and coordinated dupatta. Dispatches from India in 1–2 business days in standard sizes (3–5 business days when custom sizing or alterations are selected), with 5–7 business days of tracked DHL/FedEx delivery after dispatch and free U.S. standard shipping at $150+.`;
 
   return {
     id: `gid://luxemia-preview/Product/${entry.sku}`,

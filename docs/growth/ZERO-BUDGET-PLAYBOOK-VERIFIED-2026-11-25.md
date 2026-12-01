@@ -17,8 +17,8 @@ Every outreach reply, pin, DM and creator brief must stay inside this table. Eac
 
 | Claim | Exact published wording | Source of truth |
 |---|---|---|
-| Ready-to-Ship delivery | **5–7 business days** to US, UK & Canada via DHL/FedEx = **1–2 business days** dispatch after the 3-Point QA Check + **4–5 business days** transit | `src/config/shippingTiming.cjs`, `src/config/shippingPolicy.ts` (`DELIVERY_WINDOW_TIERS`), `/shipping` |
-| Custom Tailored delivery | **15–18 business days total** (10–12 tailoring + QA, then transit), counted once per outfit after complete measurements are confirmed | same as above |
+| Ready-to-Ship delivery | **6–9 business days** to US, UK & Canada via DHL/FedEx = **1–2 business days** dispatch after the 3-Point QA Check + **5–7 business days** transit | `src/config/shippingTiming.cjs`, `src/config/shippingPolicy.ts` (`DELIVERY_WINDOW_TIERS`), `/shipping` |
+| Custom Tailored delivery | **8–12 business days total** (3–5 business days dispatch, then 5–7 business days transit), counted once per outfit after complete measurements are confirmed | same as above |
 | Ship-from | "Orders ship from India." (`SHIPPING_ORIGIN_NOTICE`) | `src/config/shippingPolicy.ts:189` |
 | U.S. shipping cost | **$14.99**, free at **$150+** (`US_STANDARD_SHIPPING_RATE`, `US_FREE_SHIPPING_THRESHOLD`) | `src/config/shippingPolicy.ts` |
 | Lining | "breathable soft **cotton or crepe** inner lining **where applicable**" | `src/pages/ProductDetail.tsx` FAQ |
@@ -35,7 +35,7 @@ Every outreach reply, pin, DM and creator brief must stay inside this table. Eac
 |---|---|---|
 | "100% breathable cotton lining" | playbook Scenario B, pin PIN-001/002 copy, boards 1/2/4 | The FAQ promises cotton **or crepe** lining **where applicable** — not every style, not always cotton. `src/lib/productDescriptionEnrichment.ts` deliberately strips unverified fabric claims. |
 | "Includes 2-inch alteration margins" on a ready-to-wear saree; "on all stitched outfits" (board 4) | playbook Scenarios A/C, pins PIN-001/002/004, board 4 | Margins apply to **custom-stitched** blouses/cholis/suit tops **where construction permits**. A readymade saree has none. |
-| "Dispatches via DHL Express in 5-7 days" / "Fast 5-day shipping" | pins PIN-001, board 4 | 5–7 business days is **delivery**, not dispatch. Dispatch is 1–2 business days. Also "Express" is a separately quoted option, not the default. |
+| "Dispatches via DHL Express in 5-7 days" / "Fast 5-day shipping" | pins PIN-001, board 4 | 6–9 business days is **delivery**, not dispatch. Dispatch is 1–2 business days. Also "Express" is a separately quoted option, not the default. |
 | "100% insured DHL Express international shipping" | pin PIN-005 | Shipment insurance is **not published anywhere** in the storefront, policies or feed (`grep -ri insur src/ public/` → 0 hits). |
 | "Handcrafted in India with luxury detailing" | pin PIN-005, board 3 | `productDescriptionEnrichment.ts:65-66` **strips** `handcrafted` from catalog copy as unverified craftsmanship. |
 | "$20 alteration credit **guarantee**" / "$30 fit guarantee" | pin PIN-002, older growth kits | It is **up to** $20 store credit with a receipt photo inside 14 days. The $30 figure is retired (see §7). |
@@ -102,8 +102,8 @@ Title: `[Color] [Fabric] [Category] for [Occasion] | LuxeMia` — occasion comes
 `occasion:` tag, or the board's target event; never invented from the title.
 
 > **Onion Pink Silk Saree for Wedding Guest | LuxeMia**
-> Onion Pink Silk Saree for Wedding Guest. Tracked DHL/FedEx from India: Ready-to-Ship 5–7 business days to
-> US/UK/CA, Custom Tailored 15–18 business days total. Lined pieces use a breathable soft cotton or crepe
+> Onion Pink Silk Saree for Wedding Guest. Tracked DHL/FedEx from India: Ready-to-Ship 6–9 business days to
+> US/UK/CA, Custom Tailored 8–12 business days total. Lined pieces use a breathable soft cotton or crepe
 > inner lining where applicable — the listing states this style's construction. U.S. shipping $14.99, free at
 > $150+. Philadelphia support: +1-215-341-9990. Shop at LuxeMia: https://luxemia.shop/product/onion-pink-floral-embroidered-silk-saree-with-cutwork-border
 
@@ -122,8 +122,8 @@ Only the **numbers inside the templates** were wrong. Use these instead:
 
 > Founder here, so weigh my bias accordingly. If the event is under two weeks away, filter for
 > **Ready-to-Ship** only — at LuxeMia those dispatch in 1–2 business days after a 3-Point QA check and
-> arrive in **5–7 business days** to the US, UK and Canada via DHL/FedEx. Anything custom-stitched is a
-> different clock: **15–18 business days total** after measurements are confirmed. Whichever store you use,
+> arrive in **6–9 business days** to the US, UK and Canada via DHL/FedEx. Anything custom-stitched is a
+> different clock: **8–12 business days total** after measurements are confirmed. Whichever store you use,
 > get the handling time in writing before you pay — "ships from India" plus unstitched fabric plus a
 > tailor is where two-week deadlines die.
 > Custom-stitched blouses/cholis carry a **2-inch (5 cm) internal seam allowance** where construction
@@ -142,7 +142,7 @@ Only the **numbers inside the templates** were wrong. Use these instead:
 **Scenario C — comparing stores**
 
 > Quick policy comparison for US/UK buyers, with our own numbers stated plainly:
-> **LuxeMia** — Ready-to-Ship 5–7 business days, Custom Tailored 15–18 business days total, ships from India
+> **LuxeMia** — Ready-to-Ship 6–9 business days, Custom Tailored 8–12 business days total, ships from India
 > via DHL/FedEx. U.S. shipping $14.99, **free at $150+**. Up to $20 USD Local Alteration Credit within 14
 > days. Most styles $55–$220; median $121.99.
 > For the other stores, check their published handling time and returns window on the day you order — those
@@ -258,7 +258,7 @@ These will re-infect outreach copy if left as-is. They predate the current polic
 
 | Doc | Stale claim | Current truth |
 |---|---|---|
-| `docs/growth/ANSWER_THREAD_OUTREACH_KIT_2026-09.md` | "free over $199", "$30 tailoring credit", "$30 fit guarantee", "most items ship in days" | free at **$150+**; **up to $20** Local Alteration Credit within 14 days; Ready-to-Ship **5–7 business days** |
+| `docs/growth/ANSWER_THREAD_OUTREACH_KIT_2026-09.md` | "free over $199", "$30 tailoring credit", "$30 fit guarantee", "most items ship in days" | free at **$150+**; **up to $20** Local Alteration Credit within 14 days; Ready-to-Ship **6–9 business days** |
 | `docs/growth/FREE_LISTINGS_WHATSAPP_CHECKLIST.md` | GMC/Bing shipping "free at $199+", "/fit ($30 fit guarantee)" | free at **$150+**; **$20** credit |
 | `docs/audits/LUXEMIA_FULL_AUDIT_2026-09-18.md`, `docs/audits/META_COPY_OPTIMIZATION_2026-09-18.csv`, `docs/audits/SEO-AEO-GEO-REVIEW-2026-11-05.md`, `docs/growth/ZERO-CLICK-RECOVERY-2026-11-05.md`, `docs/launch/LUXEMIA_DAY1_LAUNCH_PACK.md`, `docs/growth/module-1-keyword-map-2026-09-14.md`, `docs/catalog-fulfillment-rule.md`, `docs/utsav-comparison-2026-10-08.md` | various `$199` / `$30` references | same as above |
 

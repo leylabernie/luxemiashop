@@ -160,7 +160,7 @@ YOUR FIRST10 CODE
 Use code FIRST10 at checkout for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.
 
 WHEN IT ARRIVES
-Orders ship from India after our 3-Point Quality Assurance Check. Ready-to-Ship pieces dispatch in 1–2 business days and arrive in 5–7 business days to the US, UK and Canada via tracked DHL/FedEx (4–5 business days in transit). Custom Tailored outfits take 15–18 business days total once your measurements are confirmed. Every listing states which one you are ordering, and you get tracking after dispatch. Delivery dates are estimates and are not guaranteed.
+Orders ship from India after our 3-Point Quality Assurance Check. Ready-to-Ship pieces dispatch in 1–2 business days and arrive in 6–9 business days to the US, UK and Canada via tracked DHL/FedEx (5–7 business days in transit). Custom Tailored outfits take 8–12 business days total once your measurements are confirmed. Every listing states which one you are ordering, and you get tracking after dispatch. Delivery dates are estimates and are not guaranteed.
 
 IF THE FIT NEEDS A TOUCH-UP
 Custom-stitched blouses, cholis and suit tops include a 2-inch internal seam allowance on both side seams where garment construction permits, plus up to $20 USD in Local Alteration Credit when you email your local tailor's receipt to hello@luxemia.shop within 14 days of delivery. All sales are final except where applicable law provides otherwise; if something arrives damaged, defective, misdescribed or incomplete, contact us within 48 hours of delivery with photos for a full refund or replacement.
@@ -188,7 +188,7 @@ the Pinterest copy was held to in
 
 | Brief asked for | Published truth | Source |
 |---|---|---|
-| "Delivery **Guarantee**: 5–7 Day **Expedited International** Shipping via DHL" | 5–7 business days is the **Ready-to-Ship** window to **US/UK/CA** only: 1–2 business days dispatch after the 3-Point QA Check + 4–5 business days DHL/FedEx transit. **Custom Tailored is 15–18 business days total.** Shipping is tracked, not expedited, and the module states verbatim: *"Delivery dates are estimates and are not guaranteed."* | `src/config/shippingTiming.cjs` (`SHIPPING_TIMING_NOTICE`), `/shipping` |
+| "Delivery **Guarantee**: 5–7 Day **Expedited International** Shipping via DHL" | 6–9 business days is the **Ready-to-Ship** window to **US/UK/CA** only: 1–2 business days dispatch after the 3-Point QA Check + 5–7 business days DHL/FedEx transit. **Custom Tailored is 8–12 business days total.** Shipping is tracked, not expedited, and the module states verbatim: *"Delivery dates are estimates and are not guaranteed."* | `src/config/shippingTiming.cjs` (`SHIPPING_TIMING_NOTICE`), `/shipping` |
 | "$20 Saree/Lehenga Custom Alteration Credit **Guarantee**" | **Up to $20 USD** in **Local Alteration Credit** on custom-stitched **blouses, cholis and suit tops**, claimed by emailing a local tailor's receipt to hello@luxemia.shop **within 14 days of delivery**, backed by a **2-inch internal seam allowance where garment construction permits**. It is a credit against a local tailor's work — not a guarantee, and not an alteration service for sarees or lehengas. | `src/lib/returnPolicyCopy.ts` (`ALTERATION_CREDIT_SUMMARY`), `/alterations`, `/returns` |
 
 Quoting one delivery number for both fulfillment modes would promise the fast

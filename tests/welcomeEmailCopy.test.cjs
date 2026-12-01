@@ -37,14 +37,14 @@ test('the delivery numbers are read from shippingTiming.cjs, not retyped', () =>
     copy.CUSTOM_TAILORED_WINDOW,
     `${timing.CUSTOM_TAILORED_TOTAL_MIN_DAYS}–${timing.CUSTOM_TAILORED_TOTAL_MAX_DAYS}`,
   );
-  assert.equal(copy.READY_TO_SHIP_WINDOW, '5–7');
-  assert.equal(copy.CUSTOM_TAILORED_WINDOW, '15–18');
+  assert.equal(copy.READY_TO_SHIP_WINDOW, '6–9');
+  assert.equal(copy.CUSTOM_TAILORED_WINDOW, '8–12');
 });
 
 test('the email states BOTH fulfillment windows, so made-to-measure is not promised the fast one', () => {
   const delivery = email.blocks.find((block) => block.id === 'delivery').body;
-  assert.match(delivery, /Ready-to-Ship pieces dispatch in 1–2 business days and arrive in 5–7 business days to the US, UK and Canada/);
-  assert.match(delivery, /Custom Tailored outfits take 15–18 business days total once your measurements are confirmed/);
+  assert.match(delivery, /Ready-to-Ship pieces dispatch in 1–2 business days and arrive in 6–9 business days to the US, UK and Canada/);
+  assert.match(delivery, /Custom Tailored outfits take 8–12 business days total once your measurements are confirmed/);
   assert.match(delivery, /Orders ship from India/);
   assert.match(delivery, /3-Point Quality Assurance Check/);
   assert.match(delivery, /tracking after dispatch/);

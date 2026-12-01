@@ -33,3 +33,9 @@ test('explicit title fabrics preserve compounds and omit style or supplementary 
   assert.equal(getCatalogMaterial({ title: 'Silk-inspired wedding outfit' }), '');
   assert.equal(getCatalogMaterial({ title: 'Silk Lehenga, Net Blouse and Net Dupatta' }), 'Silk / Net');
 });
+
+test('a set whose fabric follows "in" after a supplementary piece keeps its fabric', () => {
+  assert.equal(getCatalogMaterial({ title: 'Kurta Pajama with Jacket in Brown Silk for Festive Wear' }), 'Silk');
+  assert.equal(getCatalogMaterial({ title: 'Kurta Pajama with Jacket in Pink' }), '');
+  assert.equal(getCatalogMaterial({ title: 'Banarasi Saree with Silk Blouse' }), '');
+});
