@@ -219,7 +219,7 @@ function generateOfferSchema(
     availability: `https://schema.org/${input.availability}`,
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': `${SITE_URL}/#organization` },
-    hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://' + 'schema.org/MerchantReturnNotPermitted', merchantReturnDays: 2, description: 'Final sale on made-to-order and clearance items. 48-hour coverage for genuine shipping damage, defect, or incorrect/missing items with 2-3 clear photos (no unboxing video required).' }, shippingDetails: [{ '@type': 'OfferShippingDetails', name: 'Standard US Shipping (Orders under $150)', hasShippingService: { '@id': `${SITE_URL}/#shipping-standard` }, shippingRate: { '@type': 'MonetaryAmount', value: '14.99', currency: 'USD' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 4, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 6, maxValue: 9, unitCode: 'DAY' } } }, { '@type': 'OfferShippingDetails', name: 'Free US Shipping (Orders $150+)', hasShippingService: { '@id': `${SITE_URL}/#shipping-free` }, shippingRate: { '@type': 'MonetaryAmount', value: '0.00', currency: 'USD' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 4, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 6, maxValue: 9, unitCode: 'DAY' } } }],
+    shippingDetails: generateOfferShippingReferences(),
   };
 }
 
