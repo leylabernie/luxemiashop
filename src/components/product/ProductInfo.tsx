@@ -1295,7 +1295,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                     </button>
                   );
                 })}
-              </div>
+              </div> 
+            {option.kind === 'size' && option.values.some((value) => !isVariantOptionValueAvailable(variantNodes, option.name, value)) && (<p className="text-xs text-muted-foreground">Need size 44+? Select Custom Tailored (MTM) above — includes 2&quot; seam allowance + $20 fit credit.</p>)}
             </div>
           ))}
         </div>
