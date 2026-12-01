@@ -46,3 +46,10 @@ test('blog callouts render as visible, button-styled banners that survive saniti
   assert.match(blog, /ALLOWED_ATTR: \[[\s\S]*?'class'[\s\S]*?\]/);
   assert.match(blog, /ALLOWED_ATTR: \[[\s\S]*?'href'[\s\S]*?\]/);
 });
+
+test('Why Buy From LuxeMia box states dispatch plus the Ready-to-Ship total, not transit alone', () => {
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'src/components/pdp/WhyBuyFromLuxeMia.tsx'), 'utf8');
+  assert.doesNotMatch(source, /arrive in 5[–-]7/);
+  assert.match(source, /dispatch in 1–2/);
+  assert.match(source, /READY_TO_SHIP_TOTAL_MIN_DAYS/);
+});
