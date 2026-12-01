@@ -118,8 +118,11 @@ const STALE_COPY_PATTERNS = [
     pattern: /5[- ]day\s+express\s+delivery\s+to\s+usa\s+and\s+canada/i,
   },
   {
+    // 5-7 business days is the approved carrier-transit window after dispatch
+    // (src/config/shippingTiming.cjs), so it is no longer an unverified claim.
+    // Any other fixed window (7-10, 10-15) still fails the build.
     label: 'unverified fixed delivery-window claim',
-    pattern: /(?:standard\s+delivery|express\s+shipping|delivery\s+(?:takes|within|in))[^.!?\n]{0,80}(?:5[–-]7|7[–-]10|10[–-]15)\s+business\s+days/i,
+    pattern: /(?:standard\s+delivery|express\s+shipping|delivery\s+(?:takes|within|in))[^.!?\n]{0,80}(?:7[–-]10|10[–-]15)\s+business\s+days/i,
   },
   {
     label: 'unverified one-to-two-day USA processing claim',
