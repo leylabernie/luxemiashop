@@ -147,3 +147,15 @@ test('ProductGroup omits variants that lack a size the group varies by (Custom F
   assert.deepEqual(group.hasVariant.map((item) => item.sku), ['A-32', 'A-34']);
   assert.ok(group.hasVariant.every((item) => item.size));
 });
+
+test('ProductGroup structured data uses absolute image URLs', async () => {
+  const { generateProductGroupSchema } = await load('src/lib/schema.ts');
+  const group = generateProductGroupSchema({
+    name: 'Lehenga', description: 'd', url: 'https://luxemia.shop/product/x', image: ['/images/a.webp', 'https://cdn.example/b.jpg'],
+    productGroupId: 'px', variesBy: ['https://schema.org/size'],
+    variants: [{ id: 'A-32', name: 'Lehenga — 32', description: 'd', url: 'https://luxemia.shop/product/x?variant=A-32',
+      image: ['/images/a.webp'], sku: 'A-32', size: '32', price: '1.00', currency: 'USD', availability: 'InStock' }],
+  });
+  assert.deepEqual(group.image, ['https://luxemia.shop/images/a.webp', 'https://cdn.example/b.jpg']);
+  assert.deepEqual(group.hasVariant[0].image, ['https://luxemia.shop/images/a.webp']);
+});

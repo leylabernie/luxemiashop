@@ -146,19 +146,27 @@ export function generateMetaDescription(
   const amount = price && /^\d+(?:\.\d{1,2})?$/.test(price) ? Number(price) : NaN;
   const priceText = Number.isFinite(amount) && amount > 0 ? ` ($${amount.toFixed(2)})` : '';
   const facts = [cleanAttribute(material), cleanAttribute(includedComponents) ? `Includes ${cleanAttribute(includedComponents)}` : ''].filter(Boolean);
-  const segments = [`Shop ${safeTitle}${priceText} at LuxeMia.`, facts.length ? `${facts.join(' · ')}.` : '', 'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts.', 'No U.S. doorstep import fees.'].filter(Boolean);
   const max = 153; // leave room for the shared description normalizer's period
-  let result = '';
-  for (const segment of segments) {
-    const next = result ? `${result} ${segment}` : segment;
-    if (next.length <= max) { result = next; continue; }
-    if (!result) {
-      const prefix = segment.slice(0, max + 1);
-      const cut = prefix.lastIndexOf(' ');
-      result = (cut > 0 ? prefix.slice(0, cut) : prefix.slice(0, max)).replace(/[\s,;·.-]+$/, '');
-    }
-    break;
+  const lead = `Shop ${safeTitle}${priceText} at LuxeMia.`;
+  const factsText = facts.length ? `${facts.join(' · ')}.` : '';
+  // Fixed-priority shipping sentences; the longest one that still fits is used.
+  const shippingOptions = [
+    'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts. No U.S. doorstep import fees.',
+    'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts.',
+    'Tracked delivery from India. Free U.S. shipping at $150+.',
+    'Free U.S. shipping at $150+.',
+  ];
+  let result = lead;
+  if (result.length > max) {
+    const prefix = result.slice(0, max + 1);
+    const cut = prefix.lastIndexOf(' ');
+    return (cut > 0 ? prefix.slice(0, cut) : prefix.slice(0, max)).replace(/[\s,;·.-]+$/, '');
   }
+  const shortestShipping = shippingOptions[shippingOptions.length - 1];
+  // Keep the shipping hook for long titles: add the facts only if both still fit.
+  if (factsText && `${result} ${factsText} ${shortestShipping}`.length <= max) result = `${result} ${factsText}`;
+  const shipping = shippingOptions.find((option) => `${result} ${option}`.length <= max);
+  if (shipping) result = `${result} ${shipping}`;
   return result;
 }
 

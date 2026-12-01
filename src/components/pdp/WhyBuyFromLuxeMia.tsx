@@ -4,6 +4,12 @@ import {
   RETURN_CLAIM_WINDOW,
 } from '@/lib/returnPolicyCopy';
 import { US_FREE_SHIPPING_THRESHOLD } from '@/config/shippingPolicy';
+import {
+  READY_TO_SHIP_TOTAL_MAX_DAYS,
+  READY_TO_SHIP_TOTAL_MIN_DAYS,
+} from '@/config/shippingTiming.cjs';
+
+const READY_TOTAL_LABEL = `${READY_TO_SHIP_TOTAL_MIN_DAYS}–${READY_TO_SHIP_TOTAL_MAX_DAYS}`;
 
 /**
  * Trust & guarantee highlights shown under Add to Bag on every product page.
@@ -23,8 +29,8 @@ export const WhyBuyFromLuxeMia = () => (
       <li className="flex gap-2">
         <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         <span>
-          <strong className="text-foreground">Tracked delivery:</strong> Ready-to-Ship items arrive in 5–7 business
-          days to the U.S. via DHL/FedEx (estimate, not guaranteed). Free U.S. standard shipping at ${US_FREE_SHIPPING_THRESHOLD}+.
+          <strong className="text-foreground">Tracked delivery:</strong> Ready-to-Ship items dispatch in 1–2
+          business days and arrive in {READY_TOTAL_LABEL} business days total to the U.S. via DHL/FedEx (estimate, not guaranteed). Free U.S. standard shipping at ${US_FREE_SHIPPING_THRESHOLD}+.
         </span>
       </li>
       <li className="flex gap-2">

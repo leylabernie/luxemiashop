@@ -223,6 +223,9 @@ function generateOfferSchema(
   };
 }
 
+const toAbsoluteUrl = (value: string) =>
+  value.startsWith('/') && !value.startsWith('//') ? `${SITE_URL}${value}` : value;
+
 export function generateProductGroupSchema(input: {
   name: string;
   description: string;
@@ -261,7 +264,7 @@ export function generateProductGroupSchema(input: {
     '@type': 'ProductGroup',
     '@id': groupId,
     name: input.name,
-    image: input.image,
+    image: input.image.map(toAbsoluteUrl),
     description: input.description,
     url: input.url,
     brand: { '@type': 'Brand', name: normalizeBrandName(input.brand) },
@@ -283,7 +286,7 @@ export function generateProductGroupSchema(input: {
       '@id': `${variant.url}#product`,
       isVariantOf: { '@id': groupId },
       name: variant.name,
-      image: variant.image,
+      image: variant.image.map(toAbsoluteUrl),
       description: variant.description,
       ...(variant.sku && { sku: variant.sku }),
       ...(variant.mpn && { mpn: variant.mpn }),
