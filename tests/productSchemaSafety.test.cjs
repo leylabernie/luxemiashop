@@ -131,3 +131,19 @@ test('current parity fixtures emit all source variants and factual size/color di
     }
   } finally { fs.unlinkSync(file); }
 });
+
+test('ProductGroup omits variants that lack a size the group varies by (Custom Fit)', async () => {
+  const { generateProductGroupSchema } = await load('src/lib/schema.ts');
+  const variant = (id, size) => ({
+    id, name: `Lehenga — ${size || 'Custom Fit'}`, description: 'd',
+    url: `https://luxemia.shop/product/x?variant=${id}`, image: ['/a.webp'],
+    sku: id, size, price: '415.44', currency: 'USD', availability: 'InStock',
+  });
+  const group = generateProductGroupSchema({
+    name: 'Lehenga', description: 'd', url: 'https://luxemia.shop/product/x', image: ['/a.webp'],
+    productGroupId: 'px', variesBy: ['https://schema.org/size'],
+    variants: [variant('A-32', '32'), variant('A-34', '34'), variant('A-CUSTOM', undefined)],
+  });
+  assert.deepEqual(group.hasVariant.map((item) => item.sku), ['A-32', 'A-34']);
+  assert.ok(group.hasVariant.every((item) => item.size));
+});

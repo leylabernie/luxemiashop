@@ -244,6 +244,18 @@ export function generateProductGroupSchema(input: {
 }) {
   const groupId = `${input.url}#productgroup`;
   const groupAggregateRating = buildAggregateRating(input.aggregateRating);
+  // Google requires every variant in a ProductGroup to carry each property named
+  // in variesBy. A tailoring request such as "Custom Fit" is not a supplied size,
+  // so it has no size value and was reported as a critical Merchant listings
+  // error. Keep it purchasable on the page, but leave it out of the structured data.
+  // Only explicit tailoring-request variants are dropped; any other variant stays.
+  const variesBySize = input.variesBy.includes('https://schema.org/size');
+  const isTailoringRequest = (variant: ProductVariantSchemaInput) =>
+    !variant.size && /(?:^|[\s—–-])(?:custom(?:\s|-)?(?:fit|size|tailor\w*)|made(?:\s|-)to(?:\s|-)measure)\s*$/i.test(variant.name.trim());
+  const keptVariants = variesBySize
+    ? input.variants.filter((variant) => !isTailoringRequest(variant))
+    : input.variants;
+  const schemaVariants = keptVariants.length > 0 ? keptVariants : input.variants;
   return {
     '@context': 'https://schema.org',
     '@type': 'ProductGroup',
@@ -266,7 +278,7 @@ export function generateProductGroupSchema(input: {
     productGroupID: input.productGroupId,
     variesBy: input.variesBy,
     ...(groupAggregateRating && { aggregateRating: groupAggregateRating }),
-    hasVariant: input.variants.map((variant) => ({
+    hasVariant: schemaVariants.map((variant) => ({
       '@type': 'Product',
       '@id': `${variant.url}#product`,
       isVariantOf: { '@id': groupId },
