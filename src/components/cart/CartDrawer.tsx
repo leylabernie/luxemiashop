@@ -290,14 +290,14 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                   {subtotal >= FREE_SHIPPING_THRESHOLD ? (
                     <div className="flex items-center gap-1.5 text-xs text-green-700 dark:text-green-400 font-medium">
                       <Truck className="w-3.5 h-3.5 shrink-0" />
-                      <span>Your current subtotal meets the free U.S. shipping threshold before checkout discounts</span>
+                      <span>Your current subtotal meets the free U.S. shipping threshold after discounts</span>
                     </div>
                   ) : (
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs text-foreground/75 mb-1">
                         <span className="flex items-center gap-1.5">
                           <Truck className="w-3.5 h-3.5 shrink-0" />
-                          <span>Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal, currencyCode)} more for free U.S. standard shipping before checkout discounts</span>
+                          <span>Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal, currencyCode)} more for free U.S. standard shipping after discounts</span>
                         </span>
                         <span className="shrink-0 font-medium">${FREE_SHIPPING_THRESHOLD}</span>
                       </div>
@@ -349,6 +349,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                       </p>
                     </>
                   )}
+               <p className="text-[11px] text-center text-muted-foreground">Order Ready-to-Ship styles by Dec 12 for estimated U.S. arrival before Dec 25</p>   
                   {checkoutUrl && unavailableItems.length === 0 ? (
                     <Button
                       asChild
