@@ -60,7 +60,7 @@ test('quantity changes update the actual subtotal and shipping progress',()=>{
 });
 test('free-shipping progress uses the $150 undiscounted boundary and qualifies the estimate',()=>{
  assert.ok(render(149.99).includes('Add $0.01 more for free U.S. standard shipping after discounts'));
- assert.ok(render(150).includes('before checkout discounts'));
+ assert.ok(render(150).includes('after discounts'));
  assert.ok(render(150).includes('Discounts are applied before shipping eligibility.'));
 });
 
