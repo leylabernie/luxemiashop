@@ -1674,7 +1674,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               <Button
                 onClick={handleAddToCart}
                 disabled={!isAvailable || isAdding || selectionRequiresEnquiry}
-                className="w-full h-14 text-base relative overflow-hidden group"
+                className="w-full h-14 text-base whitespace-nowrap relative overflow-hidden group"
                 variant="luxury"
               >
                 <motion.span
@@ -1718,7 +1718,9 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-primary text-primary' : ''}`} />
             </Button>
 
-            <SocialShare
+            
+          </div>
+          <SocialShare
               productTitle={product.title}
               productUrl={`https://luxemia.shop/product/${product.handle}`}
               productImage={product.images.edges[0]?.node.url || undefined}
@@ -1729,7 +1731,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               fulfillment={pinFulfillment}
               className="hidden sm:flex gap-2"
             />
-          </div>
 
           {/* Dynamic Estimated Delivery Badge directly under Add to Cart */}
           <EstimatedDeliveryBadge

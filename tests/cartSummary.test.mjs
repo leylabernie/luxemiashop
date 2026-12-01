@@ -43,7 +43,7 @@ test('two $79.99 suits show the real $159.98 subtotal without fictitious discoun
  assert.ok(html.includes('For US deliveries, no tariffs or import fees are collected at your doorstep.'));
  assert.ok(html.includes('Outside the United States, the customer is responsible'));
  assert.ok(!html.includes('$143.99'));
- assert.ok(html.includes('before checkout discounts'));
+ assert.ok(html.includes('after discounts'));
 });
 test('no subtotal or date resurrects the retired campaign',()=>{
  for(const amount of [0,74.99,75,159.98,200,400,1000]) {
@@ -54,13 +54,13 @@ test('no subtotal or date resurrects the retired campaign',()=>{
  }
 });
 test('quantity changes update the actual subtotal and shipping progress',()=>{
- assert.ok(render(79.99,1).includes('Add $70.01 more for free U.S. standard shipping before checkout discounts'));
+ assert.ok(render(79.99,1).includes('Add $70.01 more for free U.S. standard shipping after discounts'));
  assert.ok(render(79.99,2).includes('$159.98'));
  assert.ok(render(79.99,3).includes('$239.97'));
 });
 test('free-shipping progress uses the $150 undiscounted boundary and qualifies the estimate',()=>{
- assert.ok(render(149.99).includes('Add $0.01 more for free U.S. standard shipping before checkout discounts'));
- assert.ok(render(150).includes('before checkout discounts'));
+ assert.ok(render(149.99).includes('Add $0.01 more for free U.S. standard shipping after discounts'));
+ assert.ok(render(150).includes('after discounts'));
  assert.ok(render(150).includes('Discounts are applied before shipping eligibility.'));
 });
 

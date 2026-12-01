@@ -291,7 +291,7 @@ const ProductDetail = () => {
     }] : []),
     ...(productOccasions.length > 0 ? [{
       question: `When can I wear the ${product.title}?`,
-      answer: `This saree is listed for ${productOccasions.join(' and ')}.`,
+      answer: `This ${product.productType?.trim().toLowerCase() || 'outfit'} is listed for ${productOccasions.join(' and ')}.`,
     }] : []),
     {
       question: `Where does LuxeMia ship the ${product.title}?`,
