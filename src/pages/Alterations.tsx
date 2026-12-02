@@ -32,20 +32,6 @@ export const ALTERATIONS_FAQS = [
   },
 ] as const;
 
-const ALTERATIONS_FAQ_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://luxemia.shop/alterations#faq',
-  mainEntity: ALTERATIONS_FAQS.map(({ question, answer }) => ({
-    '@type': 'Question',
-    name: question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: answer,
-    },
-  })),
-};
-
 const Alterations = () => {
   return (
     <div className="min-h-screen flex flex-col">
@@ -53,7 +39,10 @@ const Alterations = () => {
         title="Alterations, Fit Guarantee & $20 Credit | LuxeMia"
         description="LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 8–12 business day custom-size timeline."
         canonical="https://luxemia.shop/alterations"
-        jsonLd={[ALTERATIONS_FAQ_SCHEMA]}
+        // SEOHead builds the FAQPage JSON-LD from these answers. Passing a hand-built
+        // schema as `jsonLd` was silently dropped after hydration, which removed the
+        // page's structured data once React mounted.
+        faqs={ALTERATIONS_FAQS.map((faq) => ({ ...faq }))}
       />
       <Header />
 

@@ -69,3 +69,17 @@ test('SocialShare does not reference retired discount codes', () => {
   const source = read('src/components/product/SocialShare.tsx');
   assert.doesNotMatch(source, retiredCodes);
 });
+
+test('share buttons are real anchors, not buttons carrying an href', () => {
+  const source = read('src/components/product/SocialShare.tsx');
+
+  // A <button as="a" href="..."> renders a button element whose href does
+  // nothing, so the WhatsApp/Pinterest/Facebook share controls never navigated.
+  assert.doesNotMatch(source, /as="a"/);
+  assert.equal((source.match(/asChild/g) || []).length, 3);
+  assert.equal((source.match(/target="_blank"/g) || []).length, 3);
+  assert.equal((source.match(/rel="noopener noreferrer"/g) || []).length, 3);
+  for (const label of ['Share on WhatsApp', 'Pin to Pinterest', 'Share on Facebook']) {
+    assert.match(source, new RegExp(`aria-label="${label}"`));
+  }
+});

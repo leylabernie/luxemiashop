@@ -34,6 +34,11 @@ const architecture = /* seo-architecture-json:start */ {
       "description": "Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.",
       "h1": "Indian Bridal Jewelry Sets & Wedding Necklaces"
     },
+    "/indowestern": {
+      "title": "Indo-Western Dresses & Fusion Wear Online USA | LuxeMia",
+      "description": "Shop Indo-Western dresses and fusion outfits for sangeet, reception and festive parties. Compare fabrics, included pieces and free U.S. shipping at $150+.",
+      "h1": "Indo-Western Dresses & Fusion Outfits Online in the USA"
+    },
     "/collections/bridal-lehengas": {
       "title": "Bridal Lehenga Online USA | Silk & Embroidered | LuxeMia",
       "description": "Shop silk bridal lehengas online in the USA: red, rani pink & saffron with embroidered choli & dupatta. Free U.S. standard shipping at $150+.",

@@ -78,3 +78,17 @@ test('product snippets use supplied facts without inventing missing pieces or am
   assert.ok(clampDescription(long).length <= 155);
   assert.doesNotMatch(long, /…/);
 });
+
+test('a mid-title brand mention is never emitted twice', () => {
+  const emitted = clampTitle('Lookbook 2026 — LuxeMia | Editorial Indian Ethnic Wear');
+  assert.equal((emitted.match(/LuxeMia/g) || []).length, 1, emitted);
+  assert.ok(emitted.startsWith('Lookbook 2026'), emitted);
+  assert.ok(emitted.endsWith(' | LuxeMia'), emitted);
+
+  const about = clampTitle('About LuxeMia — Indian Ethnic Wear Online');
+  assert.equal((about.match(/LuxeMia/g) || []).length, 1, about);
+  assert.ok(about.startsWith('About') && about.endsWith(' | LuxeMia'), about);
+
+  // No dangling separator survives the brand removal.
+  assert.doesNotMatch(clampTitle('Press — LuxeMia in the Media | Indian Ethnic Wear Online'), /[|—–]\s*\|/);
+});

@@ -6,6 +6,19 @@ function normalizeWhitespace(value: string): string {
   return value.replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * Collapse separator runs left behind after a brand mention is removed, e.g.
+ * "Lookbook 2026 — | Editorial …" -> "Lookbook 2026 — Editorial …".
+ */
+function tidySeparators(value: string): string {
+  return value
+    .replace(/\s+/g, ' ')
+    .replace(/([|\u2014\u2013,:-])\s*[|\u2014\u2013,:]+/g, '$1')
+    .replace(/^\s*[|\u2014\u2013,:]+\s*/, '')
+    .replace(/\s*[|\u2014\u2013,:]+\s*$/, '')
+    .trim();
+}
+
 function truncateAtWord(value: string, maxLength: number): string {
   if (value.length <= maxLength) return value;
 
@@ -46,12 +59,20 @@ export function clampTitle(
 
   if (!withoutBrand) return brand.slice(0, maxLength);
 
+  // A brand mention can also appear mid-title ("Lookbook 2026 — LuxeMia | …").
+  // Left in place it survived truncation and produced SERP titles such as
+  // "Lookbook 2026 — LuxeMia | Editorial Indian… | LuxeMia". Remove it before
+  // the brand is appended so every emitted title names the brand exactly once.
+  const interiorBrand = new RegExp(`\\s*[|\u2014\u2013:,-]?\\s*${escapedBrand}${geoSuffix}\\b`, 'gi');
+  const core = withoutBrand.replace(interiorBrand, ' ');
+  const deduped = tidySeparators(core) || withoutBrand;
+
   const suffix = ` | ${brand}`;
-  const title = `${withoutBrand}${suffix}`;
+  const title = `${deduped}${suffix}`;
   if (title.length <= maxLength) return title;
 
   const coreMaxLength = Math.max(1, maxLength - suffix.length);
-  return `${truncateAtWord(withoutBrand, coreMaxLength)}${suffix}`;
+  return `${truncateAtWord(deduped, coreMaxLength)}${suffix}`;
 }
 
 /** Clamp a meta description on a word boundary without altering its meaning. */

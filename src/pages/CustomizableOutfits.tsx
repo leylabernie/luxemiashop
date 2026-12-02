@@ -122,7 +122,7 @@ const CustomizableOutfits = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Customizable Indian Outfits | Custom Color & Measurements | LuxeMia"
+        title="Customizable Indian Outfits & Custom Colors | LuxeMia"
         description="Review listed fit and color choices. Custom sizes and alterations dispatch in 3–5 business days after complete details are confirmed; additional colors require written confirmation."
         canonical="https://luxemia.shop/collections/customizable-indian-outfits"
         type="collection"

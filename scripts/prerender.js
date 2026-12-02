@@ -2,6 +2,7 @@ import { setProductSocialMetadata } from '../src/lib/productSocialMetadata.cjs';
 import { getFulfillmentGuidanceRoutes } from '../src/lib/fulfillmentGuidance.cjs';
 import { renderReviewedShoppingLinks } from '../src/lib/reviewedShoppingLinks.cjs';
 import { stripPausedCustomizationLinks } from '../src/lib/pausedCollectionLinks.cjs';
+import { guides as BUYING_GUIDES, renderIndowesternBuyingGuideHtml, renderShararaBuyingGuideHtml } from '../src/lib/collectionBuyingGuide.cjs';
 import { serializeJsonLd } from '../src/lib/serializeJsonLd.cjs';
 /**
  * Build-time prerender script
@@ -38,6 +39,7 @@ const SEO_ARCHITECTURE = JSON.parse(
 const EMPTY_CATALOG_ROUTES = new Set(JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'src/config/emptyCatalogRoutes.json'), 'utf8')));
 const INDEXABLE_ROUTE_SEO = SEO_ARCHITECTURE.routes;
 const USA_LANDING = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'src/config/usaLandingPage.json'), 'utf8'));
+
 const SUBCATEGORY_LANDING_PATHS = SEO_ARCHITECTURE.subcategoryLandingPaths;
 
 function getIndexableRouteSeo(routePath) {
@@ -1641,7 +1643,7 @@ const routes = [
   {
     path: '/sitemap',
     htmlSitemap: true,
-    title: 'LuxeMia Product Directory | All Current Indian Ethnic Wear',
+    title: 'Indian Ethnic Wear Product Directory | LuxeMia',
     description: 'Browse LuxeMia’s current Indian ethnic wear product directory, including lehengas, sarees, salwar suits, menswear and jewelry.',
     h1: 'LuxeMia Product Directory',
     content: '<p>Use this product directory to browse all current LuxeMia listings by category.</p>',
@@ -2047,7 +2049,7 @@ const routes = [
   {
     path: '/collections/customizable-indian-outfits',
     category: 'customizable',
-    title: 'Customizable Indian Outfits | Custom Color & Measurements | LuxeMia',
+    title: 'Customizable Indian Outfits & Custom Colors | LuxeMia',
     description: 'Review listed fit and color choices. Custom sizes and alterations dispatch in 3–5 business days after complete details are confirmed; additional colors require written confirmation.',
     h1: 'Customizable Indian Outfits',
     content: `
@@ -2095,12 +2097,11 @@ const routes = [
     title: getIndexableRouteSeo('/collections/sharara-suits').title,
     description: getIndexableRouteSeo('/collections/sharara-suits').description,
     h1: getIndexableRouteSeo('/collections/sharara-suits').h1,
-    content: `<p>Shop sharara suits online for mehendi, sangeet, wedding-guest looks and festive celebrations. Explore embroidered kurti-and-flared-bottom styles, compare colors and sizes, and check each listing for its exact included pieces. U.S. standard shipping is free at $150 and above.</p>
-      <h2>Compare Sharara Suit Fabric, Work and Included Pieces</h2>
-      <p>Use the current product grid to compare color, stated fabric, embroidery or work, price and available options. Open the exact listing to confirm the supplied kurti, bottoms, dupatta, lining, size and current availability rather than assuming every set includes the same pieces.</p>
-      <h3>Size and Event Planning</h3>
-      <p>For a time-sensitive celebration, compare your measurements with the selected listing before ordering. See the <a href="/size-guide">size guide</a>, <a href="/shipping">U.S. shipping information</a> and <a href="/suits">all current suits</a> for planning and comparison.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+    content: `
+      <h2>${escapeHtml(BUYING_GUIDES.sharara.heading)}</h2>
+      ${renderShararaBuyingGuideHtml()}
+      <p>Shop sharara suits online for mehendi, sangeet, wedding-guest looks and festive celebrations, and open each listing for its exact included pieces, size options and current availability.</p>
+    `,
   },
   {
     path: '/collections/gharara-suits',
@@ -2184,8 +2185,8 @@ const routes = [
 
   {
     path: '/size-guide',
-    title: 'Indian Clothing Size Guide — Compare Product Measurements | LuxeMia',
-    description: 'Choose Indian clothing sizes online by comparing your current body measurements with the exact LuxeMia product listing. Free printable measurement worksheet included.',
+    title: 'Saree & Lehenga Size Guide for US Sizes | LuxeMia',
+    description: 'Compare your measurements with US sizes for sarees, lehengas, suits and sherwanis. Free printable worksheet; check each listing’s exact chart.',
     h1: 'Indian Clothing Size Guide',
     content: '<p>Indian clothing does not follow one reliable universal conversion. Take current body measurements, then compare every relevant number with the size, stitching and construction details on the exact product page.</p><p><a href="/sizing-measurements-guide">Use the printable measurement worksheet</a> and contact LuxeMia before ordering if the listing is unclear.</p>',
   },
@@ -2201,7 +2202,7 @@ const routes = [
   },
   {
     path: '/care-guide',
-    title: 'Indian Clothing Care Guide — Read the Garment Label First | LuxeMia',
+    title: 'Indian Clothing Care Guide: Silk & Zari Care | LuxeMia',
     description: 'Care for sarees, lehengas, suits and embellished Indian clothing without one-size-fits-all washing claims. Start with the exact label and product instructions.',
     h1: 'Indian Clothing Care Guide',
     content: '<p>Fabric names alone do not reveal every fiber, dye, lining, adhesive or embellishment. Begin with the care label and exact product instructions.</p><p>If instructions are missing or conflict, ask a qualified cleaner to inspect the garment before treatment. Store items clean and completely dry, away from direct light, heat and damp.</p>',
@@ -2311,7 +2312,7 @@ const routes = [
   // --- Additional routes previously missing from prerender ---
   {
     path: '/lookbook',
-    title: 'Lookbook 2026 — LuxeMia | Editorial Indian Ethnic Wear',
+    title: 'Lookbook 2026: Indian Ethnic Wear Edits | LuxeMia',
     description: 'Explore the LuxeMia 2026 Lookbook — curated styling stories with wedding lehengas & festive ethnic wear. Editorial inspiration for the modern Indian wardrobe.',
     h1: 'Lookbook 2026',
     content: `
@@ -2328,7 +2329,7 @@ const routes = [
   },
   {
     path: '/about',
-    title: 'About LuxeMia — Indian Ethnic Wear Online',
+    title: 'About Our Indian Ethnic Wear Store | LuxeMia',
     description: 'Learn about LuxeMia, an online Indian ethnic wear store with clear product details, U.S.-based support, and tracked U.S. shipping.',
     h1: 'About LuxeMia',
     content: '<p>LuxeMia is an online Indian ethnic wear store shipping to addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Product pages explain the available fabric, work, stitching status, sizing, and package contents for each listing.</p><p>USA-based customer support: hello@luxemia.shop or +1 215-341-9990.</p>',
@@ -2350,14 +2351,13 @@ const routes = [
   {
     path: '/indowestern',
     category: 'indowestern',
-    title: 'Indo-Western Dresses & Fusion Wear Online USA | LuxeMia',
-    description: 'Shop Indo-Western dresses, fusion wear & embroidered gown sets for modern Indian weddings, sangeet and receptions. Free U.S. standard shipping $150+.',
-    h1: 'Indo-Western Collection',
+    title: getIndexableRouteSeo('/indowestern').title,
+    description: getIndexableRouteSeo('/indowestern').description,
+    h1: getIndexableRouteSeo('/indowestern').h1,
     content: `
-      <p>Where tradition meets modernity. Explore our Indo-Western collection featuring fusion silhouettes, contemporary cuts, and ethnic embellishments for the modern woman.</p>
-      <h2>Fusion Style</h2>
-      <p>Our Indo-Western collection blends the elegance of Indian craftsmanship with contemporary global fashion. Think asymmetrical hemlines, cape-style dupattas, dhoti pants paired with crop tops, and jacket-style anarkalis.</p>
-      <p>Compare Indo-Western dresses and fusion wedding-guest outfits for receptions, sangeet, mehendi, and office Diwali parties. If you are shopping for an Indo-Western dress for an office Diwali party or an American wedding guest, open the exact listing for its fabric, embellishment, included pieces, sizes, and availability. Free U.S. standard shipping applies at $150 and above.</p>
+      <h2>${escapeHtml(BUYING_GUIDES.indowestern.heading)}</h2>
+      ${renderIndowesternBuyingGuideHtml()}
+      <p>Explore fusion silhouettes, contemporary cuts, and ethnic embellishments across the current collection. Compare Indo-Western dresses and fusion wedding-guest outfits for receptions, sangeet, mehendi, and office Diwali parties, then open the exact listing for its fabric, embellishment, included pieces, sizes, and availability.</p>
     `,
   },
   {
@@ -2537,7 +2537,7 @@ const routes = [
   },
   {
     path: '/press',
-    title: 'Press — LuxeMia in the Media | Indian Ethnic Wear Online',
+    title: 'Press & Media Features | Indian Ethnic Wear | LuxeMia',
     description: 'Contact LuxeMia for press, media, brand asset and partnership inquiries.',
     h1: 'Press',
     content: '<p>For press, media, brand asset or partnership inquiries, contact LuxeMia through the details on this page.</p>',

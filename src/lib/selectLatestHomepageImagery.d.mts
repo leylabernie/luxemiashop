@@ -75,3 +75,7 @@ export function selectLatestHomepageImagery(
   data: Record<string, unknown>,
   options?: { archivedHandles?: string[]; goneHandles?: string[] },
 ): SelectedHomepageImagery | null;
+
+export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS: Record<string, SelectedImageEntry>;
+
+export function applyCuratedBridalVol3Slots<T extends object>(imagery: T, livePayload?: unknown): T;
