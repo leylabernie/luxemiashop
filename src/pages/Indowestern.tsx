@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
@@ -22,7 +23,11 @@ import ProductCard from '@/components/ui/ProductCard';
 import { sortProducts } from '@/lib/productFilters';
 import ImageCategoryHero from '@/components/collections/ImageCategoryHero';
 import { FEATURED_CATEGORY_PRODUCTS } from '@/config/featuredCategoryProducts';
+import { getIndexableRouteSeo } from '@/config/seoArchitecture';
+import indowesternGuide from '@/config/indowesternBuyingGuide.json';
 import { RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
+
+const indowesternSeo = getIndexableRouteSeo('/indowestern');
 
 const indowesternFaqs = [
   {
@@ -65,8 +70,8 @@ const Indowestern = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Indo-Western Dresses & Fusion Wear Online USA | LuxeMia"
-        description="Shop Indo-Western dresses, fusion wear & embroidered gown sets for modern Indian weddings, sangeet and receptions. Free U.S. standard shipping $150+."
+        title={indowesternSeo.title}
+        description={indowesternSeo.description}
         canonical="https://luxemia.shop/indowestern"
         breadcrumbs={[
           { name: 'Home', url: '/' },
@@ -82,11 +87,11 @@ const Indowestern = () => {
           imageWebp={FEATURED_CATEGORY_PRODUCTS.indowestern.imageWebp}
           alt={FEATURED_CATEGORY_PRODUCTS.indowestern.alt}
           eyebrow="Fusion Fashion"
-          title="Indo-Western"
+          title={indowesternSeo.h1}
           description="Browse the Indo-Western and fusion styles currently available. Each listing shows the exact design, included pieces, size options, price, and availability."
         />
 
-        {/* Keyword-rich intro — helps Google understand page topic */}
+        {/* Short orientation line — the full buying guide sits below the grid */}
         <div className="bg-background border-b border-border/20 py-6">
           <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
             <p className="text-sm text-muted-foreground leading-relaxed text-center">
@@ -153,6 +158,44 @@ const Indowestern = () => {
               ))}
             </motion.div>
           )}
+        </section>
+
+        {/* Buying guide — 150–200 words of long-tail, high-intent guidance for
+            shoppers comparing fusion outfits, and for search engines that need
+            on-page text (not just a product grid) to rank the collection. */}
+        <section
+          id="indowestern-buying-guide"
+          aria-labelledby="indowestern-buying-guide-heading"
+          className="border-t border-border bg-card/30 py-14"
+        >
+          <div className="container mx-auto max-w-4xl px-4 lg:px-8">
+            <h2 id="indowestern-buying-guide-heading" className="font-serif text-2xl mb-5 text-center">
+              {indowesternGuide.heading}
+            </h2>
+            <div className="space-y-4 text-sm leading-7 text-muted-foreground md:text-base">
+              <p>{indowesternGuide.intro}</p>
+              {indowesternGuide.sections.map((section) => (
+                <div key={section.heading}>
+                  <h3 className="mt-6 mb-2 font-serif text-lg text-foreground">{section.heading}</h3>
+                  <p>{section.body}</p>
+                </div>
+              ))}
+            </div>
+            <nav aria-label="Indo-Western shopping links" className="mt-6">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {indowesternGuide.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="font-medium text-link underline underline-offset-4 hover:text-link/80"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </section>
       </main>
 

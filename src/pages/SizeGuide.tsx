@@ -27,8 +27,8 @@ const faqs = [
 const SizeGuide = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
-      title="Indian Clothing Size Guide — Compare Product Measurements | LuxeMia"
-      description="Choose Indian clothing sizes online by comparing your current body measurements with the exact LuxeMia product listing. Free printable measurement worksheet included."
+      title="Saree & Lehenga Size Guide for US Sizes | LuxeMia"
+      description="Compare your measurements with US sizes for sarees, lehengas, suits and sherwanis. Free printable worksheet; check each listing’s exact chart."
       canonical="https://luxemia.shop/size-guide"
       faqs={faqs}
     />

@@ -1,0 +1,113 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+
+const architecture = JSON.parse(read('src/config/seoArchitecture.json'));
+const runtimeArchitecture = read('src/config/seoArchitecture.ts');
+const prerender = read('scripts/prerender.js');
+const page = read('src/pages/Indowestern.tsx');
+const landings = read('src/config/commercialLandingPages.tsx');
+const { guides, renderBuyingGuideHtml, renderIndowesternBuyingGuideHtml, renderShararaBuyingGuideHtml } =
+  require('../src/lib/collectionBuyingGuide.cjs');
+
+const wordCount = (guide) =>
+  [guide.intro, ...guide.sections.map((section) => section.body)]
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+test('the Indo-Western collection has one shared, long-tail H1 and metadata', () => {
+  const seo = architecture.routes['/indowestern'];
+  assert.ok(seo, 'SEO architecture must define /indowestern');
+  assert.match(seo.h1, /Indo-Western/);
+  assert.match(seo.h1, /Fusion/);
+  assert.match(seo.h1, /USA$/, 'H1 should name the U.S. market the collection ships to');
+  // Mirrors the emitted limits enforced by validate-seo-architecture.cjs.
+  assert.ok(seo.title.length <= 58, `title is ${seo.title.length} chars`);
+  assert.ok(seo.description.length <= 155, `description is ${seo.description.length} chars`);
+  assert.match(seo.title, /\| LuxeMia$/);
+});
+
+test('the runtime architecture block stays byte-identical to the JSON file', () => {
+  const match = runtimeArchitecture.match(
+    /\/\* seo-architecture-json:start \*\/\s*([\s\S]*?)\s*\/\* seo-architecture-json:end \*\//,
+  );
+  assert.ok(match, 'runtime SEO architecture marker block is missing');
+  assert.deepEqual(JSON.parse(match[1]), architecture);
+});
+
+test('every collection buying guide stays within the 150–200 word target', () => {
+  for (const [slug, guide] of Object.entries(guides)) {
+    const words = wordCount(guide);
+    assert.ok(words >= 150 && words <= 200, `${slug} guide is ${words} words`);
+    assert.ok(guide.sections.length >= 3, `${slug} should separate silhouettes, fabric and delivery`);
+    for (const section of guide.sections) {
+      assert.ok(section.heading.length > 0 && section.body.length > 0);
+    }
+    assert.ok(guide.heading.length > 0 && guide.intro.length > 0);
+  }
+});
+
+test('guides link to occasion hubs with site-relative, indexable paths only', () => {
+  for (const [slug, guide] of Object.entries(guides)) {
+    assert.ok(guide.links.length >= 4, `${slug} should link to the hubs it sells from`);
+    for (const link of guide.links) {
+      assert.match(link.href, /^\/(?!\/)/, `${slug}: ${link.href} must be site-relative`);
+      assert.doesNotMatch(link.href, /\?/, `${slug}: crawlable links must not point at noindex facets`);
+    }
+  }
+});
+
+test('guides state the approved shipping and tailoring timing, not invented promises', () => {
+  for (const [slug, guide] of Object.entries(guides)) {
+    const delivery = guide.sections.at(-1).body;
+    assert.match(delivery, /\$14\.99/, slug);
+    assert.match(delivery, /\$150/, slug);
+    assert.match(delivery, /1–2 business days/, slug);
+    assert.match(delivery, /3–5 business days/, slug);
+    assert.match(delivery, /estimates, not guarantees/, slug);
+  }
+});
+
+test('the prerendered guide HTML is complete, escaped and crawlable', () => {
+  const renderers = {
+    indowestern: renderIndowesternBuyingGuideHtml,
+    sharara: renderShararaBuyingGuideHtml,
+  };
+  for (const [slug, guide] of Object.entries(guides)) {
+    const html = renderers[slug]();
+    assert.equal(html, renderBuyingGuideHtml(guide), `${slug} wrapper must use the shared renderer`);
+    assert.ok(html.includes(guide.intro), `${slug}: prerendered HTML must carry the guide intro`);
+    for (const section of guide.sections) {
+      assert.ok(html.includes(`<h3>${section.heading}</h3>`), `${slug}: missing section ${section.heading}`);
+      assert.ok(html.includes(section.body), `${slug}: missing body for ${section.heading}`);
+    }
+    for (const link of guide.links) {
+      assert.ok(html.includes(`<li><a href="${link.href}">${link.label}</a></li>`), `${slug}: missing ${link.href}`);
+    }
+    assert.equal((html.match(/<h3>/g) || []).length, guide.sections.length + 1);
+    assert.doesNotMatch(html, /<script|on\w+=/i, `${slug}: guide markup must stay plain text and links`);
+  }
+});
+
+test('the React pages and prerenderer all read the shared architecture and guide JSON', () => {
+  assert.match(page, /getIndexableRouteSeo\('\/indowestern'\)/);
+  assert.match(page, /from '@\/config\/indowesternBuyingGuide\.json'/);
+  assert.match(page, /title=\{indowesternSeo\.h1\}/);
+  assert.doesNotMatch(page, /Indo-Western Dresses & Fusion Wear Online USA \| LuxeMia/, 'page must not hardcode a parallel title');
+
+  assert.match(landings, /from '@\/config\/shararaBuyingGuide\.json'/);
+  assert.match(landings, /shararaBuyingGuide\.sections\.map/);
+  assert.doesNotMatch(landings, /Compare Sharara Suit Details Before Ordering/, 'landing must not keep a parallel copy of the guide');
+
+  assert.match(prerender, /from '\.\.\/src\/lib\/collectionBuyingGuide\.cjs'/);
+  assert.match(prerender, /title: getIndexableRouteSeo\('\/indowestern'\)\.title/);
+  assert.match(prerender, /h1: getIndexableRouteSeo\('\/indowestern'\)\.h1/);
+  assert.match(prerender, /<h2>\$\{escapeHtml\(BUYING_GUIDES\.indowestern\.heading\)\}<\/h2>/);
+  assert.match(prerender, /renderShararaBuyingGuideHtml\(\)/);
+  assert.match(prerender, /<h2>\$\{escapeHtml\(BUYING_GUIDES\.sharara\.heading\)\}<\/h2>/);
+});

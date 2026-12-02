@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { CategoryConfig, Subcategory } from '@/config/categoryConfig';
 import { getCategoryConfig } from '@/config/categoryConfig';
 import { getIndexableRouteSeo } from '@/config/seoArchitecture';
+import shararaBuyingGuide from '@/config/shararaBuyingGuide.json';
 
 export type CommercialLandingSlug =
   | 'sharara-suits'
@@ -39,20 +40,28 @@ const LANDINGS: Record<CommercialLandingSlug, CommercialLandingDefinition> = {
     title: 'Sharara Suits Online USA | Designer Sets | LuxeMia',
     description: 'Shop sharara suits online in the USA. Compare current colors, stated fabric, embroidery, included kurti, sharara and dupatta pieces, sizing and availability.',
     editorialTitle: 'Shop Sharara Suits Online for Weddings and Celebrations',
+    // Copy comes from src/config/shararaBuyingGuide.json, which also renders the
+    // prerendered crawler HTML, so the guide cannot drift between the two.
     editorialContent: (
       <>
+        <p>{shararaBuyingGuide.intro}</p>
+        {shararaBuyingGuide.sections.map((section) => (
+          <div key={section.heading}>
+            <h3>{section.heading}</h3>
+            <p>{section.body}</p>
+          </div>
+        ))}
         <p>
-          Shop sharara suits online for mehendi, sangeet, wedding-guest looks and festive celebrations. Explore embroidered kurti-and-flared-bottom styles, compare colors and sizes, and check each listing for its exact included pieces. U.S. standard shipping is free at $150 and above.
+          Shop sharara suits online for mehendi, sangeet, wedding-guest looks and festive celebrations, and open each listing for its exact included pieces, size options and current availability.
         </p>
-        <h3>Compare Sharara Suit Details Before Ordering</h3>
-        <p>
-          Use the filters to compare color, fabric, embroidery and price. Open the exact product page to confirm the listed kurti, bottoms, dupatta, lining, size options and current availability rather than assuming every set includes the same pieces.
-        </p>
-        <h3>Wedding and Festive Sharara Sets</h3>
-        <p>
-          For a time-sensitive celebration, compare the selected size and product-specific dispatch information before ordering. See the <a href="/size-guide">size guide</a> and <a href="/shipping">shipping information</a> for planning details.
-        </p>
-        {US_SHIPPING_COPY}
+        <h3>Keep comparing</h3>
+        <ul>
+          {shararaBuyingGuide.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
       </>
     ),
     faqs: [

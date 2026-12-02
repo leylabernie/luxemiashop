@@ -1,0 +1,76 @@
+{
+  "capturedOn": "2026-12-01",
+  "expiresOn": "2026-12-31",
+  "reason": "These listings lost their fabric attribute in Shopify: live titles and the PDP 'Fabric Details' row no longer state a fabric and custom.material is empty, so getCatalogMaterial() has no catalog fact to publish. The previously published feed snapshot carried a material for every one of them, which is why the retained-baseline check fails. Restore custom.material (or the fabric noun in the title) to remove an entry; do not extend the list to hide a fabric the listing no longer supplies.",
+  "exceptions": [
+    {
+      "productIdPrefix": "p9095461339307",
+      "handle": "dusty-rose-embroidered-palazzo-suit-chinon-digital-print-indian-wedding-outfit",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (the handle, image alt text and 2026-11 feed all name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9095461273771",
+      "handle": "purple-embroidered-palazzo-suit-chinon-digital-print-designer-indian-wedding-outfit",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle, image alt text and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9095375126699",
+      "handle": "coral-peach-embroidered-sharara-suit-chinon-wedding-outfit-with-dupatta",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9095370113195",
+      "handle": "purple-embroidered-indo-western-suit-set-chinon-kurti-palazzo-dupatta",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9095369097387",
+      "handle": "wine-burgundy-embroidered-indo-western-suit-chinon-kurti-palazzo-pants-dupatta-wedding-party-wear",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9095366344875",
+      "handle": "olive-green-embroidered-indo-western-suit-chinon-kurti-palazzo-pants-dupatta-wedding-guest-wear",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9095365591211",
+      "handle": "mustard-yellow-embroidered-indo-western-suit-chinon-kurti-set-palazzo-pants-wedding-outfit",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9094561366187",
+      "handle": "sage-green-embroidered-palazzo-suit-chinon-indian-wedding-outfit",
+      "previousMaterial": "Chinon",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Chinon)."
+    },
+    {
+      "productIdPrefix": "p9094559498411",
+      "handle": "teal-green-vechitra-silk-embroidered-jacket-skirt-set-floral-hand-work-indo-western-party-outfit",
+      "previousMaterial": "Silk",
+      "action": "Set custom.material to the fabric the listing supplies (handle and 2026-11 feed name Silk)."
+    },
+    {
+      "handlePrefix": "sharara-pink",
+      "previousMaterial": "Georgette",
+      "action": "Set custom.material on the magenta georgette sharara suit; its 2026-11 feed rows carried Georgette."
+    },
+    {
+      "handlePrefix": "navratri-blouse-green-9",
+      "previousMaterial": "Art Silk",
+      "action": "Set custom.material on the green art silk Navratri blouse; its 2026-11 feed rows carried Art Silk."
+    },
+    {
+      "handlePrefix": "anarkali-mustard",
+      "previousMaterial": "Georgette",
+      "action": "Set custom.material on the mustard georgette anarkali gown; its 2026-11 feed rows carried Georgette."
+    }
+  ]
+}

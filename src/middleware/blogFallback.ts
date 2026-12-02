@@ -12,10 +12,14 @@ export function generateBlogFallback(slug: string): string | null {
   if (!post && !group) return null;
   const title = post?.title || group!.name;
   const description = post?.excerpt || group!.metaDescription;
+  // Head metadata may use the SERP-length seoTitle/seoDescription overrides;
+  // the H1 and BlogPosting headline keep the full title/excerpt.
+  const headTitle = post?.seoTitle || title;
+  const headDescription = post?.seoDescription || description;
   const url = `https://luxemia.shop/blog/${slug}`;
   const schema = post ? {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title,
-    description, mainEntityOfPage: url, datePublished: post.publishedAt,
+    description: headDescription, mainEntityOfPage: url, datePublished: post.publishedAt,
     dateModified: post.updatedAt, author: { '@type': 'Organization', name: post.author },
     publisher: { '@type': 'Organization', name: 'LuxeMia' },
   } : { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url };
@@ -32,5 +36,5 @@ export function generateBlogFallback(slug: string): string | null {
     : `<p>${escapeHtml(group!.longDescription)}</p><ul>${blogPosts.filter(item => PUBLISHED_BLOG_SLUGS.some(value => value === item.slug) && BLOG_POST_CATEGORY_MAP[item.slug] === slug)
       .map(item => `<li><a href="/blog/${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>`;
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} | LuxeMia</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(url)}"><meta name="robots" content="index, follow"><script type="application/ld+json">${serializeJsonLd(schema)}</script></head><body><main><nav><a href="/blog">Blog</a></nav><article><h1>${escapeHtml(title)}</h1>${body}</article></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(headTitle)} | LuxeMia</title><meta name="description" content="${escapeHtml(headDescription)}"><link rel="canonical" href="${escapeHtml(url)}"><meta name="robots" content="index, follow"><script type="application/ld+json">${serializeJsonLd(schema)}</script></head><body><main><nav><a href="/blog">Blog</a></nav><article><h1>${escapeHtml(title)}</h1>${body}</article></main></body></html>`;
 }

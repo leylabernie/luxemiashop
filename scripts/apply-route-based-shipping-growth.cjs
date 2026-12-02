@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 const fs = require('fs');
+const { STANDARD_TRANSIT_MIN_DAYS, STANDARD_TRANSIT_MAX_DAYS } = require('../src/config/shippingTiming.cjs');
+const PUBLISHED_TRANSIT_COUNTRIES = ['US', 'CA', 'GB'];
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -126,25 +128,32 @@ function patchTextSurfaces() {
 }
 
 const shippingServicesFunction = `export function generateUsShippingServiceSchema() {
-  const createService = (id: string, name: string, countries: string | string[], rate: number, freeThreshold?: number) => ({
-    '@type': 'ShippingService',
-    '@id': \`${'${SITE_URL}'}/#${'${id}'}\`,
-    name,
-    shippingConditions: [
-      {
-        '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-        ...(freeThreshold ? { orderValue: { '@type': 'MonetaryAmount', minValue: 0, maxValue: freeThreshold - 0.01, currency: 'USD' } } : {}),
-        shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
-      },
-      ...(freeThreshold ? [{
-        '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-        orderValue: { '@type': 'MonetaryAmount', minValue: freeThreshold, currency: 'USD' },
-        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-      }] : []),
-    ],
-  });
+  const createService = (id: string, name: string, countries: string | string[], rate: number, freeThreshold?: number) => {
+    const transitCondition = hasPublishedTransitWindow(countries)
+      ? { transitTime: generatePublishedTransitTime() }
+      : {};
+    return {
+      '@type': 'ShippingService',
+      '@id': \`${'${SITE_URL}'}/#${'${id}'}\`,
+      name,
+      shippingConditions: [
+        {
+          '@type': 'ShippingConditions',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
+          ...(freeThreshold ? { orderValue: { '@type': 'MonetaryAmount', minValue: 0, maxValue: freeThreshold - 0.01, currency: 'USD' } } : {}),
+          shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
+          ...transitCondition,
+        },
+        ...(freeThreshold ? [{
+          '@type': 'ShippingConditions',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
+          orderValue: { '@type': 'MonetaryAmount', minValue: freeThreshold, currency: 'USD' },
+          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+          ...transitCondition,
+        }] : []),
+      ],
+    };
+  };
 
   return [
     createService('us-standard-shipping', 'LuxeMia U.S. Standard Shipping', 'US', 14.99, 150),
@@ -209,25 +218,44 @@ function patchHomepageJsonLd() {
     returnPolicy.returnPolicyCountry = ALL_COUNTRIES;
   }
 
-  const makeService = (id, name, countries, rate, threshold) => ({
-    '@type': 'ShippingService',
-    '@id': `https://luxemia.shop/#${id}`,
-    name,
-    shippingConditions: [
-      {
-        '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-        ...(threshold ? { orderValue: { '@type': 'MonetaryAmount', minValue: 0, maxValue: threshold - 0.01, currency: 'USD' } } : {}),
-        shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
-      },
-      ...(threshold ? [{
-        '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-        orderValue: { '@type': 'MonetaryAmount', minValue: threshold, currency: 'USD' },
-        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-      }] : []),
-    ],
+  // Published transit window (src/config/shippingTiming.cjs): 5–7 business days
+  // after dispatch, stated for the US, UK and Canada only. Other destinations
+  // carry no transit estimate.
+  const publishedTransitTime = () => ({
+    '@type': 'ServicePeriod',
+    duration: {
+      '@type': 'QuantitativeValue',
+      minValue: STANDARD_TRANSIT_MIN_DAYS,
+      maxValue: STANDARD_TRANSIT_MAX_DAYS,
+      unitCode: 'DAY',
+    },
   });
+  const makeService = (id, name, countries, rate, threshold) => {
+    const transitCondition = [].concat(countries).every(code => PUBLISHED_TRANSIT_COUNTRIES.includes(code))
+      ? { transitTime: publishedTransitTime() }
+      : {};
+    return {
+      '@type': 'ShippingService',
+      '@id': `https://luxemia.shop/#${id}`,
+      name,
+      shippingConditions: [
+        {
+          '@type': 'ShippingConditions',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
+          ...(threshold ? { orderValue: { '@type': 'MonetaryAmount', minValue: 0, maxValue: threshold - 0.01, currency: 'USD' } } : {}),
+          shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
+          ...transitCondition,
+        },
+        ...(threshold ? [{
+          '@type': 'ShippingConditions',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
+          orderValue: { '@type': 'MonetaryAmount', minValue: threshold, currency: 'USD' },
+          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+          ...transitCondition,
+        }] : []),
+      ],
+    };
+  };
 
   data['@graph'] = graph.filter((node) => node['@type'] !== 'ShippingService');
   data['@graph'].push(

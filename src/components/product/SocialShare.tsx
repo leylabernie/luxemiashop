@@ -77,46 +77,55 @@ export const SocialShare = ({
       {/* WhatsApp — direct to a contact or status */}
 
       <Button
-        as="a"
-        href={buildWhatsAppUrl(whatsappText, whatsappDestination)}
-        target="_blank"
-        rel="noopener noreferrer"
+        asChild
         variant="outline"
         size="icon"
-        aria-label="Share on WhatsApp"
         className="h-10 w-10 sm:h-11 sm:w-11 bg-[#25D366] text-white hover:bg-[#20BD5E] transition-colors"
       >
-        <WhatsAppIcon />
+        <a
+          href={buildWhatsAppUrl(whatsappText, whatsappDestination)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share on WhatsApp"
+        >
+          <WhatsAppIcon />
+        </a>
       </Button>
 
       {/* Pinterest — save the product pin */}
 
       <Button
-        as="a"
-        href={buildPinterestUrl(pinterestDestination, productImage, pinterestDescription)}
-        target="_blank"
-        rel="noopener noreferrer"
+        asChild
         variant="outline"
         size="icon"
-        aria-label="Pin to Pinterest"
         className="h-10 w-10 sm:h-11 sm:w-11 bg-[#E60023] text-white hover:bg-[#CC001F] transition-colors"
       >
-        <PinterestIcon />
+        <a
+          href={buildPinterestUrl(pinterestDestination, productImage, pinterestDescription)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Pin to Pinterest"
+        >
+          <PinterestIcon />
+        </a>
       </Button>
 
       {/* Facebook — share to timeline or message */}
 
       <Button
-        as="a"
-        href={buildFacebookUrl(facebookDestination)}
-        target="_blank"
-        rel="noopener noreferrer"
+        asChild
         variant="outline"
         size="icon"
-        aria-label="Share on Facebook"
         className="h-10 w-10 sm:h-11 sm:w-11 bg-[#1877F2] text-white hover:bg-[#166FE5] transition-colors"
       >
-        <Facebook className="h-5 w-5" />
+        <a
+          href={buildFacebookUrl(facebookDestination)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share on Facebook"
+        >
+          <Facebook className="h-5 w-5" />
+        </a>
       </Button>
 
       {/* Generic share — Web Share API with clipboard fallback */}

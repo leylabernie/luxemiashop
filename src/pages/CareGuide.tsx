@@ -28,7 +28,7 @@ const faqs = [
 const CareGuide = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
-      title="Indian Clothing Care Guide — Read the Garment Label First | LuxeMia"
+      title="Indian Clothing Care Guide: Silk & Zari Care | LuxeMia"
       description="Care for sarees, lehengas, suits and embellished Indian clothing without one-size-fits-all washing claims. Start with the exact label and product instructions."
       canonical="https://luxemia.shop/care-guide"
       faqs={faqs}

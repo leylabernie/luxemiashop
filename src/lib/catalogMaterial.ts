@@ -44,7 +44,7 @@ function explicitTitleFabrics(title: string): string {
   const fabrics = [
     'Georgette Silk', 'Chinon Silk', 'Chinnon Silk', 'Viscose Silk',
     'Cotton Silk', 'Art Silk', 'Faux Georgette', 'Tissue Silk',
-    'Vichitra Silk', 'Rangoli Silk', 'Dola Silk', 'Fendi Silk',
+    'Vichitra Silk', 'Vechitra Silk', 'Rangoli Silk', 'Dola Silk', 'Fendi Silk',
     'Malai Satin', 'Chinon', 'Chinnon', 'Georgette', 'Organza',
     'Chiffon', 'Velvet', 'Crepe', 'Satin', 'Viscose', 'Cotton',
     'Rayon', 'Linen', 'Silk', 'Net',
