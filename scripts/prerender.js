@@ -3449,8 +3449,10 @@ async function main() {
         : '';
       routes.push({
         path: `/blog/${post.slug}`,
-        title: `${post.title} | LuxeMia`,
-        description: post.excerpt || `${post.title} — read the full guide on the LuxeMia blog.`,
+        // seoTitle/seoDescription override head metadata only; h1 and the
+        // BlogPosting headline below keep post.title/post.excerpt.
+        title: post.seoTitle || `${post.title} | LuxeMia`,
+        description: post.seoDescription || post.excerpt || `${post.title} — read the full guide on the LuxeMia blog.`,
         h1: post.title,
         content: `${post.slug === 'indian-to-us-clothing-size-conversion-guide' ? sizingNextStepsHtml : ''}${post.content || `<p>${escapeHtml(post.excerpt || post.title)}</p>`}${sourceReview}`,
         blogPost: {

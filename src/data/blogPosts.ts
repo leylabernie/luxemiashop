@@ -14,6 +14,15 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  /**
+   * Optional SERP-length overrides consumed ONLY by head metadata
+   * (`<title>`, meta/OG/Twitter description) in BlogPost.tsx,
+   * scripts/prerender.js and middleware/blogFallback.ts. The H1, URL, link
+   * anchors and BlogPosting headline keep `title`/`excerpt`, so these fields
+   * never change visible on-page copy. Guarded by tests/blogSeoMetadata.test.cjs.
+   */
+  seoTitle?: string;
+  seoDescription?: string;
   content: string;
   author: string;
   publishedAt: string;
@@ -220,6 +229,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 'saree-outfit-cost-20261023',
     slug: 'saree-outfit-cost-blouse-stitching-finishing-shipping',
+    seoTitle: 'True Cost of a Saree Outfit: Blouse & Shipping',
     title: 'What Does a Saree Outfit Cost Beyond the Saree Price?',
     excerpt: 'Budget for a saree, optional blouse stitching, finishing, petticoat and shipping with three current LuxeMia examples and a clear pre-checkout checklist.',
     author: EDITORIAL_TEAM,
@@ -283,6 +293,8 @@ export const blogPosts: BlogPost[] = [
     id: 'winter-wedding-guest-20261011',
     imageFit: 'contain',
     slug: 'winter-indian-wedding-guest-outfits-layering-guide',
+    seoTitle: 'Winter Indian Wedding Guest Outfits & Layering',
+    seoDescription: 'Plan a winter Indian wedding guest outfit by venue and dress code; compare sarees, lehengas and suits, then check layers and included pieces.',
     title: 'What to Wear to an Indian Wedding in Winter: Guest Outfit and Layering Guide',
     excerpt: 'Plan a winter Indian wedding guest outfit around the venue, dress code and fit. Compare sarees, lehengas, suits and menswear, then check layers, included pieces and ordering time before buying.',
     author: EDITORIAL_TEAM,
@@ -401,6 +413,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: '10',
     slug: 'wedding-guest-outfit-ideas',
+    seoTitle: 'Indian Wedding Guest Outfit Guide, Fact-Checked',
     title: 'What to Wear to an Indian Wedding: A Fact-Checked Guest Guide',
     excerpt: 'Plan an Indian wedding guest outfit by event, then compare three lehengas with fabric-only, standard-stitched and custom-stitched prices explained.',
     content: `
@@ -453,6 +466,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '6',
     slug: 'wedding-saree-for-mother-of-bride',
+    seoTitle: 'Wedding Saree for Mother of the Bride: A Guide',
+    seoDescription: 'No universal age, color or blouse rule applies. Start with the family dress code, the wearer’s preferences, measurements and product details.',
     title: 'Choosing a Wedding Saree for the Mother of the Bride: A Practical Guide',
     excerpt: 'There is no universal age, color or blouse rule for a mother of the bride. Start with the family dress code, the wearer’s preferences, accurate measurements and the exact product details.',
     content: `
@@ -488,6 +503,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '4',
     slug: 'accessorize-indian-ethnic-wear',
+    seoTitle: 'Accessorize Indian Ethnic Wear: No Fixed Rules',
+    seoDescription: 'Match accessory scale and comfort to the outfit and event; verify materials instead of assuming kundan, polki or gold mean precious contents.',
     title: 'How to Accessorize Indian Ethnic Wear Without Inventing Rules',
     excerpt: 'Accessories are a styling choice, not a fixed formula. Match scale and comfort to the outfit and event, and verify materials instead of assuming that terms such as kundan, polki or gold describe precious contents.',
     content: `
@@ -523,6 +540,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '16',
     slug: 'fabric-guide-indian-ethnic-wear-georgette-silk-chiffon',
+    seoTitle: 'Indian Ethnic-Wear Fabric Guide: Fiber & Weave',
+    seoDescription: 'Georgette, chiffon and satin describe weaves or finishes; silk, cotton and polyester are fibers. One term does not reveal composition, weight or care.',
     title: 'Indian Ethnic-Wear Fabric Guide: Fiber, Weave and Product Claims',
     excerpt: 'Georgette, chiffon and satin describe fabric structures or finishes, while silk, cotton and polyester identify fibers. One term does not reveal the full composition, weight, lining, care or performance of a garment.',
     content: `
@@ -567,6 +586,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '17',
     slug: 'styling-indian-ethnic-wear-festive-occasions-abroad',
+    seoTitle: 'Styling Indian Wear for U.S. Festivals',
+    seoDescription: 'Festival dress varies by family, region and event. Confirm the organizer’s expectations, then choose by venue, weather, movement and listing details.',
     title: 'Styling Indian Ethnic Wear for U.S. Festivals: A Practical, Respectful Guide',
     excerpt: 'Festival practices and dress vary by family, region, faith and event. Confirm the organizer’s expectations, then choose the garment for venue, weather, movement and the exact listing details.',
     content: `
@@ -602,6 +623,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '18',
     slug: 'lehenga-vs-sharara-vs-anarkali-comparison',
+    seoTitle: 'Lehenga vs Sharara vs Anarkali: What They Mean',
+    seoDescription: 'A lehenga has a separate skirt, sharara flared divided bottoms, anarkali a long flared top. Retail names vary; the listing’s pieces decide.',
     title: 'Lehenga, Sharara and Anarkali: What the Garment Terms Mean',
     excerpt: 'A lehenga is built around a separate skirt, a sharara around flared divided bottoms, and an anarkali around a long flared top. Retail use varies, so the included pieces and measurements on the listing are decisive.',
     content: `
@@ -642,6 +665,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '19',
     slug: 'how-to-drape-saree-beginner-guide',
+    seoTitle: 'How to Drape a Saree: One Beginner Method',
+    seoDescription: 'Sarees are worn in many drapes. This explains one common pleated front-and-shoulder method, recognizing it is only one approach.',
     title: 'How to Drape a Saree: One Beginner Method, Not a Universal Rule',
     excerpt: 'Sarees are worn in many regional and personal drapes. This guide explains a common pleated front-and-shoulder method while recognizing that it is only one approach.',
     content: `
@@ -682,6 +707,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '20',
     slug: 'how-to-choose-salwar-kameez-body-type',
+    seoTitle: 'Choose a Salwar Kameez by Measurements',
+    seoDescription: 'Body-shape labels do not decide fit. Compare exact garment measurements, cut, included pieces and your own fit preference when choosing.',
     title: 'How to Choose a Salwar Kameez by Measurements, Not Body-Type Rules',
     excerpt: 'Body-shape labels do not determine which salwar kameez someone may wear. Compare the exact garment measurements, cut, included pieces and your own fit preference.',
     content: `
@@ -720,6 +747,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '21',
     slug: 'sherwani-vs-jodhpuri-vs-bandhgala-groom-guide',
+    seoTitle: 'Sherwani vs Jodhpuri vs Bandhgala: Compared',
+    seoDescription: 'Retail terms overlap, especially Jodhpuri and bandhgala. Use construction, length, included pieces and measurements, not the name, to compare.',
     title: 'Sherwani, Jodhpuri and Bandhgala: A Factual Menswear Comparison',
     excerpt: 'Retail terminology overlaps, especially for Jodhpuri and bandhgala styles. Use the product construction, length, included pieces and measurements rather than assuming the name guarantees a specific outfit.',
     content: `
@@ -757,6 +786,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: '48',
     slug: 'anamika-khanna-designer-profile-kolkata-couture',
+    seoDescription: 'Anamika Khanna is a Kolkata-based Indian designer; this profile keeps only claims supported by her official site and industry sources.',
     title: 'Anamika Khanna: A Source-Based Designer Profile',
     excerpt: 'Anamika Khanna is an Indian fashion designer working from Kolkata. This profile limits itself to claims supported by her official site and an established industry profile.',
     content: `
@@ -791,6 +821,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: 'cc2',
     slug: 'bindi-meaning-history-indian-women',
+    seoTitle: 'The Bindi: Meanings and Respectful Context',
+    seoDescription: 'From Sanskrit bindu (point or dot), bindi meanings vary across religions, regions, families and occasions; no single explanation fits every wearer.',
     title: 'The Bindi: Meanings, Names and Respectful Context',
     excerpt: 'Bindi comes from the Sanskrit bindu, meaning a point or dot. Meanings and practices vary across religions, regions, families and occasions, so no single explanation applies to every wearer.',
     content: `
@@ -824,6 +856,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: '46',
     slug: 'tarun-tahiliani-designer-profile-india-modern-couture',
+    seoDescription: 'Per his official chronology: Ensemble founded 1987, FIT study, FDCI co-founded 1999, Milan Fashion Week 2003.',
     title: 'Tarun Tahiliani: A Source-Based Designer Profile',
     excerpt: 'Tarun Tahiliani’s official chronology records the 1987 founding of Ensemble, fashion study at FIT, participation in founding FDCI in 1999 and a 2003 Milan Fashion Week presentation.',
     content: `
@@ -858,6 +891,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '47',
     slug: 'rahul-mishra-designer-profile-paris-haute-couture-sustainable',
+    seoTitle: 'Rahul Mishra: Woolmark & Paris Couture Profile',
+    seoDescription: 'Official bio records the 2014 International Woolmark Prize and Paris Haute Couture Week; the brand cites craft communities and the “3 E’s”.',
     title: 'Rahul Mishra: Woolmark, Paris Couture and Craft—With Sources',
     excerpt: 'Rahul Mishra’s official biography records his 2014 International Woolmark Prize and Paris Haute Couture Week participation. The brand describes its work through craft-community participation and the “3 E’s.”',
     content: `
@@ -943,6 +978,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: 'fc1',
     slug: 'sabyasachi-mukherjee-designer-profile-handloom-revival',
+    seoTitle: 'Sabyasachi: A Source-Based Fashion House History',
+    seoDescription: 'Official chronology: NIFT Kolkata graduation, label started with three workers, fashion-week milestones, later bridalwear, jewelry and accessories.',
     title: 'Sabyasachi: A Source-Based History of the Fashion House',
     excerpt: 'Sabyasachi’s official chronology records the founder’s NIFT Kolkata graduation, the start of the label with three workers, fashion-week milestones and later expansion into bridalwear, jewelry and accessories.',
     content: `
@@ -978,6 +1015,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '68',
     slug: 'custom-bridesmaid-wedding-guest-lehenga-online-usa',
+    seoTitle: 'Custom Bridesmaid Lehenga Online in the USA',
+    seoDescription: 'Selected occasionwear can be ordered with the customization shown on its product page; confirm measurements, colors, included pieces and timeline.',
     title: 'Custom Bridesmaid & Wedding Guest Lehenga Online USA',
     excerpt: 'Selected LuxeMia occasionwear can be ordered with the customization shown on its current product page. Confirm measurements, color availability, included pieces and the event timeline before checkout.',
     content: `
@@ -1038,6 +1077,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '69',
     slug: 'custom-deep-neckline-elbow-sleeve-saree-blouse-online-usa',
+    seoTitle: 'Custom Saree Blouse Design Online in the USA',
+    seoDescription: 'Deep necklines and elbow sleeves are product-specific requests, not universal options; verify cut and measurements on the exact listing in writing.',
     title: 'Custom Deep Neckline Elbow Sleeve Saree Blouse Online USA',
     excerpt: 'A deep neckline and elbow sleeve are product-specific design requests, not universal LuxeMia options. Use the exact listing and written confirmation to verify the cut, measurements, coverage and event timeline.',
     content: `

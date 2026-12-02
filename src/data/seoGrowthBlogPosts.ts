@@ -107,6 +107,8 @@ export const seoGrowthBlogPosts: BlogPost[] = [
   {
     id: 'growth-sharara-gharara-20260828',
     slug: 'sharara-vs-gharara-difference',
+    seoTitle: 'Sharara vs Gharara: Construction Difference',
+    seoDescription: 'A gharara has a visible knee joint; a sharara is divided bottomwear without one. Retail names vary, so confirm seams and pieces in the listing.',
     title: 'Sharara vs Gharara: The Exact Construction and Shopping Difference',
     excerpt: 'A gharara has a visible knee construction: its upper leg and flared lower section meet at a joint, usually with gathering. A sharara is also divided bottomwear, but it does not have that defining knee joint. Retail names can be inconsistent, so confirm the seam, rise, waistband, measurements and every included piece in the actual listing.',
     content: `
@@ -184,6 +186,8 @@ export const seoGrowthBlogPosts: BlogPost[] = [
   {
     id: 'growth-ready-made-order-20260828',
     slug: 'ready-to-ship-vs-made-to-order-indian-outfits',
+    seoTitle: 'Ready to Ship vs Made to Order: What Changes',
+    seoDescription: 'Ready to Ship is stocked for dispatch, not same-day delivery; Made to Order is produced after purchase. Verify size, pieces and timing per listing.',
     title: 'Ready to Ship vs Made to Order Indian Outfits: What Changes?',
     excerpt: 'Ready to Ship describes a listed non-custom selection stocked for order handling and dispatch; it does not mean same-day delivery. Made to Order means production or tailoring occurs before dispatch. For either status, confirm the selected size, included pieces, processing estimate, carrier transit, return terms and current availability on the exact product page before paying.',
     content: `
@@ -259,6 +263,8 @@ export const seoGrowthBlogPosts: BlogPost[] = [
   {
     id: 'growth-saree-blouse-20260828',
     slug: 'does-a-saree-come-with-a-blouse',
+    seoTitle: 'Does a Saree Come With a Blouse?',
+    seoDescription: 'Not automatically: a listing may offer no blouse material, an unstitched piece, a stitched blouse or a tailoring option; petticoats are not automatic.',
     title: 'Does a Saree Come With a Blouse? What Is Actually Included',
     excerpt: 'A saree does not automatically include a wearable blouse. Depending on the exact listing, it may come with no blouse material, an unstitched blouse piece, a stitched standard-size blouse or a separately selected tailoring option. A petticoat is also not automatic. Read the included-pieces section and selected variant instead of inferring the package from photographs or the word “saree.”',
     content: `
@@ -342,6 +348,8 @@ export const seoGrowthBlogPosts: BlogPost[] = [
   {
     id: 'growth-sherwani-fit-20260828',
     slug: 'how-should-a-sherwani-fit-measurement-checklist',
+    seoTitle: 'How a Sherwani Should Fit: Measurements',
+    seoDescription: 'It should button, sit, walk and raise arms without severe pulling. Measure chest, waist, shoulder, sleeve and length against the product’s own chart.',
     title: 'How Should a Sherwani Fit? Online Measurement Checklist',
     excerpt: 'A sherwani should match the exact product’s intended tailored shape while still allowing you to button it, sit, walk and raise your arms without severe pulling or restriction. Measure chest, waist, shoulder, sleeve and garment length, distinguish body from finished-garment measurements, account for planned layers, and use the selected product’s chart rather than a universal size conversion.',
     content: `
@@ -425,6 +433,8 @@ export const seoGrowthBlogPosts: BlogPost[] = [
   {
     id: 'growth-bridal-lehenga-online-20260828',
     slug: 'how-to-buy-a-bridal-lehenga-online-checklist',
+    seoTitle: 'Buying a Bridal Lehenga Online: Checklist',
+    seoDescription: 'Verify included pieces, stitching, measurements, materials, variant, shipping stages, total cost and return terms. Save the listing and written answers.',
     title: 'How to Buy a Bridal Lehenga Online: A Verification Checklist',
     excerpt: 'To buy a bridal lehenga online, verify the exact skirt, blouse or choli and dupatta included; stitching status; body versus garment measurements; materials and care information; current images; selected variant; processing and shipping stages; total checkout cost; and return terms. Save the listing and written answers. Never infer customization, delivery, fit or accessories from a category title or styled photograph.',
     content: `

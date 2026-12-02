@@ -100,7 +100,7 @@ for (const post of blogPosts) {
   const category = BLOG_POST_CATEGORY_MAP[post.slug];
   if (!category || !categorySlugs.has(category)) fail(`${label} is not assigned to an active topic hub.`);
 
-  const articleText = `${post.title}\n${post.excerpt}\n${post.content}`;
+  const articleText = `${post.title}\n${post.excerpt}\n${post.seoTitle || ''}\n${post.seoDescription || ''}\n${post.content}`;
   for (const pattern of unsupportedClaimPatterns) {
     if (pattern.test(articleText)) fail(`${label} contains blocked legacy copy matching ${pattern}.`);
   }

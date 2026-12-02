@@ -22,8 +22,8 @@ export const BLOG_CATEGORY_GROUPS: BlogCategoryGroup[] = [
     shortDescription: 'Compare sarees, lehengas, suits, menswear and accessories before you shop',
     longDescription: 'Use these practical outfit guides to compare silhouettes, occasion fit and styling choices. Then open the relevant LuxeMia collection and confirm the exact fabric or materials, included pieces, stitching status, size options and current availability on each product listing.',
     icon: 'Shirt',
-    metaTitle: 'Indian Outfit Guides — Sarees, Lehengas, Suits & Menswear | LuxeMia',
-    metaDescription: 'Compare Indian outfit silhouettes and styling choices, then shop current LuxeMia sarees, lehengas, suits, menswear and jewelry with tracked shipping to seven countries.',
+    metaTitle: 'Wedding Guest Outfit Guides: Sarees to Menswear | LuxeMia',
+    metaDescription: 'Compare outfit silhouettes and styling, then shop current LuxeMia sarees, lehengas, suits and menswear with tracked shipping to seven countries.',
   },
   {
     slug: 'indian-textiles-and-embroidery',

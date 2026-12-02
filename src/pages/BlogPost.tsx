@@ -367,9 +367,14 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead 
-        title={`${post.title} | LuxeMia Blog`}
-        description={post.excerpt}
+      <SEOHead
+        // seoTitle/seoDescription are SERP-length head overrides only; the H1
+        // and BlogPosting headline below keep post.title/post.excerpt. Passing
+        // the bare value lets clampTitle append the ` | LuxeMia` suffix exactly
+        // as the prerendered HTML does, instead of the old `| LuxeMia Blog`
+        // input that clampTitle mangled into `… | Blog | LuxeMia`.
+        title={post.seoTitle || post.title}
+        description={post.seoDescription || post.excerpt}
         image={post.image}
         canonical={`https://luxemia.shop/blog/${post.slug}`}
       />

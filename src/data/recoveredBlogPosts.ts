@@ -7,6 +7,8 @@ export const recoveredBlogPosts: BlogPost[] = [
   {
     id: 'recovery-plus-size-66',
     slug: 'plus-size-indian-ethnic-wear-guide',
+    seoTitle: 'Plus-Size Indian Wear: Measurement Fit Guide',
+    seoDescription: 'Built around current measurements, product-specific construction and fit ease, with clear questions to ask before ordering Indian ethnic wear online.',
     title: 'Plus Size Indian Ethnic Wear: Measurement & Fit Guide',
     excerpt: 'A practical plus-size Indian ethnic-wear guide built around current measurements, product-specific construction, fit ease and clear questions to ask before ordering online.',
     content: `
@@ -97,6 +99,8 @@ export const recoveredBlogPosts: BlogPost[] = [
   {
     id: 'recovery-manish-malhotra-fc2',
     slug: 'manish-malhotra-bollywood-bridal-designer-profile',
+    seoTitle: 'Manish Malhotra: Source-Based House Profile',
+    seoDescription: 'Source-based profile of the move from film costume design to a fashion house spanning couture, bridal, menswear, ready-to-wear, jewelry and beauty.',
     title: 'Manish Malhotra: A Source-Based Fashion House Profile',
     excerpt: 'A concise, source-based profile of Manish Malhotra’s move from film costume design into a fashion house spanning couture, bridalwear, menswear, ready-to-wear, jewelry, beauty and production.',
     content: `
@@ -172,6 +176,8 @@ export const recoveredBlogPosts: BlogPost[] = [
   {
     id: 'recovery-wedding-terms-53',
     slug: 'indian-wedding-terms-glossary-50-events-rituals-roles',
+    seoTitle: 'Indian Wedding Terms: 50-Event Glossary',
+    seoDescription: '50 wedding terms guests may encounter, with a reminder that language and ceremonies vary by region, religion, community and family.',
     title: 'Indian Wedding Terms Glossary: 50 Events, Rituals & Roles',
     excerpt: 'A careful orientation to 50 terms guests and shoppers may encounter across Indian weddings, with a clear reminder that language and ceremonies vary by region, religion, community and family.',
     content: `
@@ -293,6 +299,7 @@ export const recoveredBlogPosts: BlogPost[] = [
   // Restored at original URLs after editorial review; retired products stay retired.
   {
     slug: "nri-guide-buying-indian-ethnic-wear-online-usa-uk-canada",
+    seoTitle: "Buying Indian Wear Online from USA, UK & Canada",
     title: "Buying Indian Ethnic Wear Online from the USA, UK & Canada",
     excerpt: "Compare measurements, included pieces, availability and delivery before ordering Indian occasionwear from abroad.",
     publishedAt: "2026-04-11",
@@ -331,6 +338,7 @@ export const recoveredBlogPosts: BlogPost[] = [
   },
   {
     slug: "what-to-pack-indian-wedding-from-usa-nri-guide",
+    seoTitle: "Packing for an Indian Wedding from the USA",
     title: "What to Pack for an Indian Wedding When Traveling from the USA",
     excerpt: "Build an event-by-event packing list for outfits, accessories and garment care without overpacking.",
     publishedAt: "2026-07-22",
@@ -369,6 +377,7 @@ export const recoveredBlogPosts: BlogPost[] = [
   },
   {
     slug: "haldi-vs-mehendi-outfits-complete-guide",
+    seoTitle: "Haldi vs Mehendi Outfits: Guest Guide",
     title: "Haldi vs Mehendi Outfits: A Practical Guest Planning Guide",
     excerpt: "Choose between ceremony outfits using the host instructions, planned activities, comfort and garment care.",
     publishedAt: "2026-07-09",
@@ -408,6 +417,7 @@ export const recoveredBlogPosts: BlogPost[] = [
   },
   {
     slug: "diwali-outfit-ideas-nri-women-usa-canada-australia",
+    seoTitle: "Diwali Outfit Ideas for USA, Canada & Australia",
     title: "Diwali Outfit Ideas for Celebrations in the USA, Canada & Australia",
     excerpt: "Plan a Diwali outfit around your invitation, local weather, venue and the pieces you already own.",
     publishedAt: "2026-07-09",
