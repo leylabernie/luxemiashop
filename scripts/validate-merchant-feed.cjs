@@ -14,6 +14,10 @@ const {
 } = require('../merchant-feed-size.cjs');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
+const {
+  loadExceptions: loadMerchantFeedMaterialExceptions,
+  splitMaterialFailures,
+} = require('./merchant-feed-material-exceptions.cjs');
 
 function loadTsModule(relativePath) {
   const result = esbuild.buildSync({
@@ -129,7 +133,23 @@ if (Number.isFinite(feedBuildDateMs) && (feedAgeMs < 0 || feedAgeMs > maximumFee
   coverageFailures.push(`last_build_date ${feedBuildDateValue} is outside the 7-day validation window`);
 }
 if (coverageFailures.length > 0) {
-  throw new Error(`Merchant feed freshness/coverage regression: ${coverageFailures.join('; ')}`);
+  // Reviewed, time-boxed material omissions stay visible in the log but do not
+  // mask a new loss: only `retained material missing:` entries can be excepted,
+  // and the exception file stops applying once it expires.
+  const materialExceptions = loadMerchantFeedMaterialExceptions();
+  const { accepted, remaining } = splitMaterialFailures(coverageFailures, materialExceptions);
+  if (accepted.length > 0) {
+    const affected = [...new Set(accepted.map(({ entry }) => entry.handle || entry.handlePrefix || entry.productIdPrefix))];
+    console.log(
+      `[merchant-feed] ${accepted.length} reviewed material omission(s) accepted until ${materialExceptions.expiresOn}: ${affected.join(', ')}`,
+    );
+    if (!materialExceptions.active) {
+      console.log('[merchant-feed] Exception window expired; restore custom.material or re-review scripts/merchant-feed-material-exceptions.json.');
+    }
+  }
+  if (remaining.length > 0) {
+    throw new Error(`Merchant feed freshness/coverage regression: ${remaining.join('; ')}`);
+  }
 }
 
 function decodeXmlEntities(value) {

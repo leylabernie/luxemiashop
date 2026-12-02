@@ -32,6 +32,9 @@ test('explicit title fabrics preserve compounds and omit style or supplementary 
   assert.equal(getCatalogMaterial({ title: 'Banarasi Saree with Silk Blouse' }), '');
   assert.equal(getCatalogMaterial({ title: 'Silk-inspired wedding outfit' }), '');
   assert.equal(getCatalogMaterial({ title: 'Silk Lehenga, Net Blouse and Net Dupatta' }), 'Silk / Net');
+  // The store's own spelling for Vichitra silk must resolve like the canonical one.
+  assert.equal(getCatalogMaterial({ title: 'Teal Green Vechitra Silk Embroidered Jacket Skirt Set' }), 'Vechitra Silk');
+  assert.equal(getCatalogMaterial({ title: 'Teal Green Vichitra Silk Embroidered Jacket Skirt Set' }), 'Vichitra Silk');
 });
 
 test('a set whose fabric follows "in" after a supplementary piece keeps its fabric', () => {
