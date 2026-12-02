@@ -1,4 +1,5 @@
 import { getMerchantGoogleProductCategory } from './merchantTaxonomy.js';
+import { STANDARD_TRANSIT_MIN_DAYS, STANDARD_TRANSIT_MAX_DAYS } from '../config/shippingTiming.cjs';
 
 /**
  * Shared Schema.org Module — Single source of truth for structured data generation.
@@ -74,26 +75,58 @@ export function generateReturnPolicySchema() {
 
 // Shipping terms are defined once at the Organization level.
 // Offers reference these policies rather than copying rates or delivery estimates.
+//
+// Published transit window: 5–7 business days of tracked DHL/FedEx transit after
+// dispatch. Source: src/config/shippingTiming.cjs (owner-approved 2026-11-27),
+// which states that window for the US, UK and Canada only. Australia, New
+// Zealand, South Africa and Mauritius have no published transit window, so no
+// delivery estimate is emitted for them instead of inventing one.
+export const PUBLISHED_TRANSIT_COUNTRIES = ['US', 'CA', 'GB'];
+
+export function hasPublishedTransitWindow(countries: string | string[]) {
+  return (Array.isArray(countries) ? countries : [countries])
+    .every(country => PUBLISHED_TRANSIT_COUNTRIES.includes(country));
+}
+
+export function generatePublishedTransitTime() {
+  return {
+    '@type': 'ServicePeriod',
+    duration: {
+      '@type': 'QuantitativeValue',
+      minValue: STANDARD_TRANSIT_MIN_DAYS,
+      maxValue: STANDARD_TRANSIT_MAX_DAYS,
+      unitCode: 'DAY',
+    },
+  };
+}
+
 export function generateUsShippingServiceSchema() {
-  const createService = (id: string, name: string, countries: string | string[], rate: number, freeThreshold?: number) => ({
-    '@type': 'ShippingService',
-    '@id': `${SITE_URL}/#${id}`,
-    name,
-    shippingConditions: [
-      {
-        '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-        ...(freeThreshold ? { orderValue: { '@type': 'MonetaryAmount', minValue: 0, maxValue: freeThreshold - 0.01, currency: 'USD' } } : {}),
-        shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
-      },
-      ...(freeThreshold ? [{
-        '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-        orderValue: { '@type': 'MonetaryAmount', minValue: freeThreshold, currency: 'USD' },
-        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-      }] : []),
-    ],
-  });
+  const createService = (id: string, name: string, countries: string | string[], rate: number, freeThreshold?: number) => {
+    const transitCondition = hasPublishedTransitWindow(countries)
+      ? { transitTime: generatePublishedTransitTime() }
+      : {};
+    return {
+      '@type': 'ShippingService',
+      '@id': `${SITE_URL}/#${id}`,
+      name,
+      shippingConditions: [
+        {
+          '@type': 'ShippingConditions',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
+          ...(freeThreshold ? { orderValue: { '@type': 'MonetaryAmount', minValue: 0, maxValue: freeThreshold - 0.01, currency: 'USD' } } : {}),
+          shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
+          ...transitCondition,
+        },
+        ...(freeThreshold ? [{
+          '@type': 'ShippingConditions',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
+          orderValue: { '@type': 'MonetaryAmount', minValue: freeThreshold, currency: 'USD' },
+          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+          ...transitCondition,
+        }] : []),
+      ],
+    };
+  };
 
   return [
     createService('us-standard-shipping', 'LuxeMia U.S. Standard Shipping', 'US', 14.99, 150),

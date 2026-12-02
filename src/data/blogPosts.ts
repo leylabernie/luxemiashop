@@ -331,8 +331,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '67',
     slug: 'indian-to-us-clothing-size-conversion-guide',
-    title: 'Indian to US Clothing Sizes: M, L & XL Fit Guide',
-    excerpt: 'What is Indian M, L or XL in US clothing sizes? Compare bust, chest, waist and hip measurements, with inch-to-cm examples and outfit-specific fit checks.',
+    title: 'Indian to US Clothing Size Conversion: M, L & XL',
+    excerpt: 'Indian to US clothing size conversion: what M, L or XL means in US dress sizes, with bust, waist and hip measurements plus inch-to-cm examples.',
     content: `
       ${editorialNote}
       <h2>The factual answer: there is no universal conversion</h2>

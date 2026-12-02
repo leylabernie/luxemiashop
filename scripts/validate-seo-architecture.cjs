@@ -168,7 +168,12 @@ requireText(schema, "BRAND_LOGO_URL = `${SITE_URL}/og-image.jpg`", 'shared exist
 forbidText(schema, "logo: `${SITE_URL}/favicon.ico`", 'Lovable favicon as Organization logo');
 forbidText(schema, 'merchantReturnLink:', 'misplaced return link on Offer');
 requireText(schema, 'shippingDetails: generateOfferShippingReferences()', 'shared product shipping policy references');
-forbidText(schema, 'transitTime:', 'invented carrier transit time');
+// Transit is published for three destinations only (5–7 business days after
+// dispatch). The window must come from src/config/shippingTiming.cjs rather than
+// a literal typed into the schema module.
+requireText(schema, "from '../config/shippingTiming.cjs'", 'published transit window source');
+forbidText(schema, 'minValue: 5', 'hardcoded transit day count');
+forbidText(schema, 'maxValue: 7', 'hardcoded transit day count');
 
 const prerender = read('scripts/prerender.js');
 requireText(prerender, "src/config/seoArchitecture.json", 'shared prerender SEO architecture');
@@ -193,6 +198,59 @@ const { generateUsShippingServiceSchema, generateProductSchema } = schemaModule.
 const services = generateUsShippingServiceSchema();
 if (services.length !== 5 || services[0].shippingConditions[1].orderValue.minValue !== 150) {
   failures.push('Organization shipping policies must preserve the U.S. order-total threshold.');
+}
+
+// Delivery estimates may only restate the transit window the site publishes
+// (src/config/shippingTiming.cjs: 5–7 business days after dispatch, stated for
+// the US, UK and Canada). Destinations without a published window must stay
+// free of any delivery estimate.
+const {
+  STANDARD_TRANSIT_MIN_DAYS,
+  STANDARD_TRANSIT_MAX_DAYS,
+} = require('../src/config/shippingTiming.cjs');
+const transitServiceIds = services
+  .filter(service => service.shippingConditions.some(condition => condition.transitTime))
+  .map(service => service['@id'].split('#').pop())
+  .sort();
+const expectedTransitServiceIds = ['canada-uk-standard-shipping', 'us-standard-shipping'];
+if (JSON.stringify(transitServiceIds) !== JSON.stringify(expectedTransitServiceIds)) {
+  failures.push(
+    `Transit estimates must stay limited to the published US/Canada/UK window: found ${transitServiceIds.join(', ') || 'none'}`,
+  );
+}
+for (const service of services) {
+  for (const condition of service.shippingConditions || []) {
+    if (!condition.transitTime) continue;
+    const duration = condition.transitTime.duration || {};
+    if (
+      condition.transitTime['@type'] !== 'ServicePeriod'
+      || duration.minValue !== STANDARD_TRANSIT_MIN_DAYS
+      || duration.maxValue !== STANDARD_TRANSIT_MAX_DAYS
+      || duration.unitCode !== 'DAY'
+    ) {
+      failures.push(
+        `Transit estimate on ${service['@id']} must restate the published ${STANDARD_TRANSIT_MIN_DAYS}–${STANDARD_TRANSIT_MAX_DAYS} business-day ServicePeriod.`,
+      );
+    }
+  }
+}
+
+// The homepage graph is the only place the full Organization shipping policies
+// are defined, so it cannot drift from the schema module that product pages and
+// the hydrated storefront read from.
+const homepageHtml = read('index.html');
+const homepageGraphMatch = homepageHtml.match(/<script type="application\/ld\+json">\s*(\{[\s\S]*?)\s*<\/script>/);
+try {
+  const homepageGraph = JSON.parse(homepageGraphMatch[1]);
+  const homepageServices = (homepageGraph['@graph'] || []).filter(node => node['@type'] === 'ShippingService');
+  const normalize = list => JSON.stringify(
+    [...list].sort((a, b) => String(a['@id']).localeCompare(String(b['@id']))),
+  );
+  if (normalize(homepageServices) !== normalize(services)) {
+    failures.push('Homepage Organization shipping services must match generateUsShippingServiceSchema() exactly.');
+  }
+} catch (error) {
+  failures.push(`Homepage Organization shipping services could not be compared: ${error.message}`);
 }
 
 // Allow only Google's documented reference form, not incomplete per-offer rates
