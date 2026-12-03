@@ -284,7 +284,7 @@ test('Meta InitiateCheckout fires with cart value and content IDs', () => {
   assert.equal(call[2].content_type, 'product');
 });
 
-test('Pinterest addtocart and checkout events fire', () => {
+test('Pinterest fires addtocart but never checkout on initiateCheckout', () => {
   installBrowserHost();
   const tracker = createMarketingTracker({ pinterest: '2612345678901' });
   tracker.init();
@@ -296,10 +296,14 @@ test('Pinterest addtocart and checkout events fire', () => {
   assert.ok(addToCart, 'Pinterest addtocart was fired');
   assert.equal(addToCart[2].content_ids?.[0], 'saree-1');
   assert.equal(addToCart[2].value, 48);
-  const checkout = window.pintrk.queue.find((args) => args[1] === 'checkout');
-  assert.ok(checkout, 'Pinterest checkout was fired');
-  assert.equal(checkout[2].value, 148);
-  assert.deepEqual(checkout[2].content_ids, ['saree-1']);
+  // Pinterest's `checkout` event means a completed purchase. It must not fire
+  // when the shopper merely starts checkout, or Pinterest counts unpaid
+  // carts as orders.
+  assert.equal(
+    window.pintrk.queue.find((args) => args[1] === 'checkout'),
+    undefined,
+    'Pinterest checkout must not fire on initiateCheckout',
+  );
 });
 
 test('TikTok AddToCart and InitiateCheckout fire through the queue stub', () => {
