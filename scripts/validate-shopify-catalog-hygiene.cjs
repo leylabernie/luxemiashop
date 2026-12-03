@@ -140,6 +140,22 @@ const STALE_COPY_PATTERNS = [
     label: 'blanket no-returns-or-exchanges product claim',
     pattern: /no\s+returns?\s+or\s+exchanges?/i,
   },
+  {
+    label: 'forbidden word: handwork',
+    pattern: /\bhand[\s-]?work(?:ed)?\b/i,
+  },
+  {
+    label: 'forbidden word: bespoke',
+    pattern: /\bbespoke\b/i,
+  },
+  {
+    label: 'uncertified pure silk claim',
+    pattern: /\bpure\s+silk\b/i,
+  },
+  {
+    label: 'unverified vendor/catalog name',
+    pattern: /\b(?:keshav|wholesalesalwar|out\s*luk\s*vol)\b/i,
+  },
 ];
 
 const MADE_TO_ORDER_TAGS = new Set([

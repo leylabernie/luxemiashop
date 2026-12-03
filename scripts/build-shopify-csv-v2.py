@@ -10,7 +10,7 @@ Key changes from v1:
 - SEO Title + Description: include occasion + audience + shipping
 - Compare-at: 28.7% above sale price ($399 vs $310)
 
-Output: /home/z/my-project/download/shopify-sherwani-out-luk-vol-144-v2.csv
+Output: /home/z/my-project/download/shopify-groom-sherwani-v2.csv
 """
 
 import csv
@@ -20,14 +20,14 @@ import os
 
 OUT_DIR = '/home/z/my-project/download'
 os.makedirs(OUT_DIR, exist_ok=True)
-OUT_CSV = os.path.join(OUT_DIR, 'shopify-sherwani-out-luk-vol-144-v2.csv')
+OUT_CSV = os.path.join(OUT_DIR, 'shopify-groom-sherwani-v2.csv')
 
 with open('/tmp/sherwani-final-v2.json') as f:
     products = json.load(f)
 
 # Pricing config — INR wholesale × 2 ÷ 90 = USD
 INR_WHOLESALE = 13990  # Mid-tier wholesale rate per sherwani
-PRICE_USD = round((INR_WHOLESALE * 2) / 90, 2)
+PRICE_USD = round((INR_WHOLESALE * 2) / 90)
 # Round to .00 ending — use $310.00
 PRICE_USD = 310.00
 COMPARE_AT_USD = 399.00  # ~28.7% above — clean number, looks like a deal
@@ -125,8 +125,9 @@ def build_handle(item):
 
 
 def build_full_title(item):
-    """Shopify product title — SEO title + ' | LuxeMia' suffix."""
-    return f"{item['seo_title']} | LuxeMia"
+    a = item['analysis']
+    occ = item['occasions'][0] if item.get('occasions') else 'Wedding'
+    return f"{a['embroidery']} Sherwani in {a['color_primary']} {a['fabric']} for {occ}"
 
 
 def build_image_alt(item):
@@ -181,9 +182,7 @@ def build_tags(item):
         # Fabric
         fabric,
         f'{fabric} sherwani',
-        f'pure {fabric}',
         'armani silk',  # Collection name
-        'pure heavy armani',
 
         # Embroidery
         embroidery,
@@ -222,9 +221,6 @@ def build_tags(item):
         f'sherwani for {occ1} in australia',
 
         # Collection
-        'out luk vol 144',
-        'out luk volume 144',
-        'pure heavy armani collection',
         'sequence work collection',
 
         # Brand + status
@@ -301,7 +297,7 @@ for p in products:
         'Gift Card': 'FALSE',
         'SEO Title': p['seo_title'],
         'SEO Description': p['seo_description'],
-        'Google Shopping / Google Product Category': '1604',
+        'Google Shopping / Google Product Category': '5388',
         'Google Shopping / Gender': 'male',
         'Google Shopping / Age Group': 'adult',
         'Google Shopping / MPN': sku,
@@ -311,7 +307,7 @@ for p in products:
         'Google Shopping / Custom Label 1': a['fabric'],
         'Google Shopping / Custom Label 2': a['color_primary'],
         'Google Shopping / Custom Label 3': a['embroidery'],
-        'Google Shopping / Custom Label 4': 'Out Luk Vol 144',
+        'Google Shopping / Custom Label 4': 'Groom Sherwani Collection',
         'Variant Image': p['image_url'],
         'Variant Weight Unit': 'g',
         'Variant Tax Code': '',

@@ -47,6 +47,8 @@ export interface ShopifyFeedProductNode {
   vendor?: string | null;
   availableForSale: boolean;
   tags?: string[];
+  materialMetafield?: { value: string } | null;
+  fabricMetafield?: { value: string } | null;
   images?: { edges: Array<{ node: { url: string; altText?: string | null } }> };
   variants?: { edges: Array<{ node: ShopifyFeedVariantNode }> };
 }
@@ -111,6 +113,12 @@ const STOREFRONT_CATALOG_QUERY = `
           vendor
           availableForSale
           tags
+          materialMetafield: metafield(namespace: "custom", key: "material") {
+            value
+          }
+          fabricMetafield: metafield(namespace: "custom", key: "fabric") {
+            value
+          }
           images(first: 5) {
             edges {
               node {
@@ -162,6 +170,10 @@ export function sanitizeGmcText(raw?: string | null): string {
     .replace(/\b100%\s+authentic\b/gi, 'curated')
     .replace(/\bartisan[- ]made\b/gi, 'detailed')
     .replace(/\bhandcrafted\b/gi, 'detailed')
+    .replace(/\bhand[\s-]?work(?:ed)?\b/gi, 'embroidered detail')
+    .replace(/\bbespoke\b/gi, 'custom-tailored')
+    .replace(/\bpure\s+silk\b/gi, 'silk blend')
+    .replace(/\b(?:out\s*luk\s*vol(?:ume)?\s*\d+|wholesalesalwar|keshav\s*fab)\b/gi, '')
     .replace(/\bworldwide\b/gi, 'international')
     .replace(/\b(?:hassle[- ]free|free|\d+[- ]day)\s+returns?\b/gi, '48-hour photo-verified order protection')
     .replace(/\bcontinuous\s+unboxing(?:\/opening)?\s+video\b/gi, '2–3 clear photos')
@@ -262,56 +274,56 @@ function inferOccasionAndCategory(product: ShopifyFeedProductNode): {
   if (haystack.includes('lehenga')) {
     return {
       occasionCategory: `${occasion} Lehenga Choli`,
-      googleProductCategory: '2271',
+      googleProductCategory: '8248',
       productTypeLabel: 'Lehenga Choli',
     };
   }
   if (haystack.includes('saree') || haystack.includes('sari')) {
     return {
       occasionCategory: `${occasion} Saree`,
-      googleProductCategory: '2271',
+      googleProductCategory: '8248',
       productTypeLabel: 'Saree',
     };
   }
   if (haystack.includes('sherwani')) {
     return {
       occasionCategory: `${occasion} Sherwani`,
-      googleProductCategory: '1594',
+      googleProductCategory: '5388',
       productTypeLabel: 'Sherwani',
     };
   }
   if (haystack.includes('sharara')) {
     return {
       occasionCategory: `${occasion} Sharara Suit`,
-      googleProductCategory: '1594',
+      googleProductCategory: '7313',
       productTypeLabel: 'Sharara Suit',
     };
   }
   if (haystack.includes('gharara')) {
     return {
       occasionCategory: `${occasion} Gharara Suit`,
-      googleProductCategory: '1594',
+      googleProductCategory: '7313',
       productTypeLabel: 'Gharara Suit',
     };
   }
   if (haystack.includes('anarkali')) {
     return {
       occasionCategory: `${occasion} Anarkali Suit`,
-      googleProductCategory: '2271',
+      googleProductCategory: '5388',
       productTypeLabel: 'Anarkali Suit',
     };
   }
   if (haystack.includes('palazzo')) {
     return {
       occasionCategory: `${occasion} Palazzo Suit`,
-      googleProductCategory: '1594',
+      googleProductCategory: '7313',
       productTypeLabel: 'Palazzo Suit',
     };
   }
   if (haystack.includes('kurta')) {
     return {
       occasionCategory: `${occasion} Kurta Set`,
-      googleProductCategory: '1594',
+      googleProductCategory: '7313',
       productTypeLabel: 'Kurta Set',
     };
   }
@@ -324,7 +336,7 @@ function inferOccasionAndCategory(product: ShopifyFeedProductNode): {
   }
   return {
     occasionCategory: `${occasion} Salwar Kameez`,
-    googleProductCategory: '1594',
+    googleProductCategory: '7313',
     productTypeLabel: sanitizeGmcText(product.productType) || 'Salwar Kameez',
   };
 }
@@ -403,6 +415,11 @@ const COLOR_MATCHERS: Array<[RegExp, string]> = [
 ];
 
 function inferFabric(product: ShopifyFeedProductNode): string {
+  const metafieldMaterial = sanitizeGmcText(
+    product.materialMetafield?.value || product.fabricMetafield?.value,
+  );
+  if (metafieldMaterial) return metafieldMaterial.split(';')[0].trim();
+
   const tags = product.tags || [];
   const tagFabric = getTagValue(tags, ['fabric:', 'material:']);
   if (tagFabric) return tagFabric.split(';')[0].trim();
@@ -469,42 +486,30 @@ function inferSize(
 }
 
 export interface GmcTitleParts {
-  gender: string;
-  occasionCategory: string;
-  fabric?: string;
-  work?: string;
-  color?: string;
+  silhouette: string;
+  color: string;
+  fabric: string;
+  occasion: string;
   size?: string;
 }
 
 /**
  * Builds GMC-optimized title strictly following:
- * `LuxeMia [Gender] [Occasion/Category] [Fabric] [Work/Detail] [Color] [Size]`
+ * `[Style/Silhouette Name] in [Color] [Fabric Name] for [Occasion]`
  */
 export function buildGmcOptimizedTitle(parts: GmcTitleParts): string {
-  const rawSegments = [
-    'LuxeMia',
-    parts.gender,
-    parts.occasionCategory,
-    parts.fabric || '',
-    parts.work || '',
-    parts.color || '',
-    parts.size || '',
-  ]
-    .map((segment) => sanitizeGmcText(segment))
-    .filter(Boolean);
+  const silhouette = sanitizeGmcText(parts.silhouette);
+  const color = sanitizeGmcText(parts.color);
+  const fabric = sanitizeGmcText(parts.fabric);
+  const occasion = sanitizeGmcText(parts.occasion);
+  const sizeSuffix =
+    parts.size && !/^(?:one size|free size|default title)$/i.test(parts.size)
+      ? ` (${sanitizeGmcText(parts.size)})`
+      : '';
 
-  // Deduplicate exact consecutive or overlapping case-insensitive phrases while preserving formula order.
-  const seenPhrases = new Set<string>();
-  const dedupedSegments: string[] = [];
-  for (const segment of rawSegments) {
-    const key = segment.toLowerCase();
-    if (seenPhrases.has(key)) continue;
-    seenPhrases.add(key);
-    dedupedSegments.push(segment);
-  }
-
-  const joined = dedupedSegments.join(' ').replace(/\s+/g, ' ').trim();
+  const joined = `${silhouette} in ${color} ${fabric} for ${occasion}${sizeSuffix}`
+    .replace(/\s+/g, ' ')
+    .trim();
   return joined.length <= 150 ? joined : `${joined.slice(0, 147).trimEnd()}...`;
 }
 
@@ -555,11 +560,19 @@ export function buildGmcFeedRows(
     );
 
     const baseDescription = sanitizeGmcText(product.description);
+    const shippingSupportNote =
+      "Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. " +
+      'Free U.S. shipping on orders $150+ ($14.99 flat rate below $150). ' +
+      'Ready-to-Ship items deliver in 6-9 business days from India via DHL/FedEx; ' +
+      'custom blouse/garment stitching adds 2-4 business days. ' +
+      'U.S. support: +1-215-341-9990 or hello@luxemia.shop.';
     const enrichedDescription = (
       baseDescription
-        ? `${baseDescription} Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. Ready-to-Ship items deliver in 6-9 business days to US/UK/CA via DHL/FedEx; Custom Tailored selections deliver in 8-12 business days total.`
-        : `LuxeMia ${titleGender} ${occasionCategory} in ${fabric} with ${work}. Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. Ready-to-Ship items deliver in 6-9 business days to US/UK/CA via DHL/FedEx; Custom Tailored selections deliver in 8-12 business days total.`
+        ? `${baseDescription} ${shippingSupportNote}`
+        : `${productTypeLabel} in ${fabric} with ${work} for ${occasionCategory}. ${shippingSupportNote}`
     ).slice(0, 4900);
+    const occasionOnly =
+      occasionCategory.replace(new RegExp(`\\s*${productTypeLabel}$`, 'i'), '').trim() || 'Wedding';
 
     for (const variant of activeVariants) {
       const numericVariantId = extractNumericId(variant.id);
@@ -573,12 +586,11 @@ export function buildGmcFeedRows(
       const color = inferColor(product, variant);
       const size = inferSize(product, variant);
       const title = buildGmcOptimizedTitle({
-        gender: titleGender,
-        occasionCategory,
-        fabric,
-        work,
+        silhouette: productTypeLabel,
         color,
-        size,
+        fabric,
+        occasion: occasionOnly,
+        size: isMultiVariant ? size : undefined,
       });
 
       const canonicalBase = `${SITE_URL}/product/${encodeURIComponent(product.handle)}`;
@@ -594,12 +606,14 @@ export function buildGmcFeedRows(
         : productImages[0];
       const additionalImages = productImages.filter((img) => img !== primaryImage).slice(0, 4);
 
-      const amount = Number.parseFloat(variant.price?.amount || '0');
-      if (!Number.isFinite(amount) || amount <= 0) continue;
+      const rawAmount = Number.parseFloat(variant.price?.amount || '0');
+      if (!Number.isFinite(rawAmount) || rawAmount <= 0) continue;
+      const amount = Math.round(rawAmount);
       const currency = (variant.price?.currencyCode || 'USD').toUpperCase();
-      const compareAt = variant.compareAtPrice?.amount
+      const rawCompareAt = variant.compareAtPrice?.amount
         ? Number.parseFloat(variant.compareAtPrice.amount)
         : NaN;
+      const compareAt = Number.isFinite(rawCompareAt) ? Math.round(rawCompareAt) : NaN;
       const hasDiscount = Number.isFinite(compareAt) && compareAt > amount;
       const priceStr = `${(hasDiscount ? compareAt : amount).toFixed(2)} ${currency}`;
       const salePriceStr = hasDiscount ? `${amount.toFixed(2)} ${currency}` : undefined;
@@ -632,7 +646,7 @@ export function buildGmcFeedRows(
         color,
         material: fabric,
         size,
-        identifierExists: gtin ? 'yes' : 'no',
+        identifierExists: gtin || mpn ? 'yes' : 'no',
         gtin,
         mpn,
         customLabel0,
