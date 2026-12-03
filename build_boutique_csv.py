@@ -5,102 +5,102 @@ from pathlib import Path
 
 # ============ SCRAPED DATA ============
 sarees = [
-    {"name": "Lycra Mauve Festival Wear Sequins Work Readymade Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61108/Mauve-Lycra-Festival-Wear-Sequins-Work--Readymade-Saree-AQUA-66683(1).jpg"},
-    {"name": "Lycra Blue Festival Wear Sequins Work Readymade Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61108/BluE-Lycra-Festival-Wear-Sequins-Work--Readymade-Saree-AQUA-66682(1).jpg"},
-    {"name": "Lycra Brown Festival Wear Sequins Work Readymade Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61108/BROWN-Lycra-Festival-Wear-Sequins-Work--Readymade-Saree-AQUA-66681(1).jpg"},
-    {"name": "Silk Blue Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Blue-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8309(1).jpg"},
-    {"name": "Silk Beige Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Beige-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8308(1).jpg"},
-    {"name": "Silk Yellow Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Yellow-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8307(1).jpg"},
-    {"name": "Silk Pink Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Pink-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8306(1).jpg"},
-    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8305(1).jpg"},
-    {"name": "Silk Beige Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Beige-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8304(1).jpg"},
-    {"name": "Silk Grey Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Grey-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8303(1).jpg"},
-    {"name": "Silk Silver Grey Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Silver-Grey-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8302(1).jpg"},
-    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61118/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8301(1).jpg"},
-    {"name": "Silk Blend Rani Pink Casual Wear Jari Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61120/Rani-Pink-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1006(1).jpg"},
-    {"name": "Silk Blend Navy Blue Casual Wear Jari Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61120/Navy-Blue-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1005(1).jpg"},
-    {"name": "Silk Blend Red Casual Wear Jari Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61120/Red-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1004(1).jpg"},
-    {"name": "Silk Blend Green Casual Wear Jari Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61120/Green-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1003(1).jpg"},
-    {"name": "Silk Blend Orange Casual Wear Jari Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61120/Orange-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1002(1).jpg"},
-    {"name": "Silk Blend Green Casual Wear Jari Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61120/Green-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1001(1).jpg"},
-    {"name": "Silk Yellow Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Yellow-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5611(1).jpg"},
-    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5610(1).jpg"},
-    {"name": "Silk Yellow Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Yellow-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5609(1).jpg"},
-    {"name": "Silk Rama Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Rama-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5608(1).jpg"},
-    {"name": "Silk Rani Pink Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Rani-Pink-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5607(1).jpg"},
-    {"name": "Silk Light Green Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Light-Green-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5606(1).jpg"},
-    {"name": "Silk Purple Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Purple-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5605(1).jpg"},
-    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5604(1).jpg"},
-    {"name": "Silk Light Pink Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Light-Pink-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5603(1).jpg"},
-    {"name": "Silk Orange Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Orange-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5602(1).jpg"},
-    {"name": "Silk Navy Blue Wedding Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61121/Navy-Blue-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5601(1).jpg"},
-    {"name": "Pure Silk Multi Color Occasional Wear Embroidery Work Saree", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61032/Multi-Color-Pure-Silk-Occasional-Wear-Embroidery-Work-Saree-4177-8714(1).jpg"},
+    {"name": "Lycra Mauve Festival Wear Sequins Work Readymade Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Mauve-Lycra-Festival-Wear-Sequins-Work--Readymade-Saree-AQUA-66683(1).jpg"},
+    {"name": "Lycra Blue Festival Wear Sequins Work Readymade Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/BluE-Lycra-Festival-Wear-Sequins-Work--Readymade-Saree-AQUA-66682(1).jpg"},
+    {"name": "Lycra Brown Festival Wear Sequins Work Readymade Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/BROWN-Lycra-Festival-Wear-Sequins-Work--Readymade-Saree-AQUA-66681(1).jpg"},
+    {"name": "Silk Blue Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Blue-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8309(1).jpg"},
+    {"name": "Silk Beige Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Beige-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8308(1).jpg"},
+    {"name": "Silk Yellow Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Yellow-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8307(1).jpg"},
+    {"name": "Silk Pink Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Pink-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8306(1).jpg"},
+    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8305(1).jpg"},
+    {"name": "Silk Beige Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Beige-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8304(1).jpg"},
+    {"name": "Silk Grey Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Grey-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8303(1).jpg"},
+    {"name": "Silk Silver Grey Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Silver-Grey-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8302(1).jpg"},
+    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-SHAHI-POSHAK-8301(1).jpg"},
+    {"name": "Silk Blend Rani Pink Casual Wear Jari Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Rani-Pink-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1006(1).jpg"},
+    {"name": "Silk Blend Navy Blue Casual Wear Jari Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1005(1).jpg"},
+    {"name": "Silk Blend Red Casual Wear Jari Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Red-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1004(1).jpg"},
+    {"name": "Silk Blend Green Casual Wear Jari Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Green-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1003(1).jpg"},
+    {"name": "Silk Blend Orange Casual Wear Jari Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Orange-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1002(1).jpg"},
+    {"name": "Silk Blend Green Casual Wear Jari Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Green-Silk-Blend-Casual-Wear-Jari-Work-Saree-Rajwada-1001(1).jpg"},
+    {"name": "Silk Yellow Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Yellow-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5611(1).jpg"},
+    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5610(1).jpg"},
+    {"name": "Silk Yellow Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Yellow-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5609(1).jpg"},
+    {"name": "Silk Rama Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Rama-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5608(1).jpg"},
+    {"name": "Silk Rani Pink Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Rani-Pink-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5607(1).jpg"},
+    {"name": "Silk Light Green Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Green-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5606(1).jpg"},
+    {"name": "Silk Purple Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Purple-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5605(1).jpg"},
+    {"name": "Silk Multi Color Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5604(1).jpg"},
+    {"name": "Silk Light Pink Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Pink-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5603(1).jpg"},
+    {"name": "Silk Orange Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Orange-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5602(1).jpg"},
+    {"name": "Silk Navy Blue Wedding Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Silk-Wedding-Wear-Embroidery-Work-Saree-KS--5601(1).jpg"},
+    {"name": "Silk Blend Multi Color Occasional Wear Embroidery Work Saree", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Pure-Silk-Occasional-Wear-Embroidery-Work-Saree-4177-8714(1).jpg"},
 ]
 
 suits = [
-    {"name": "Crepe Silk Multi Color Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61157/Multi-Color-Crepe-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-ANIKA-10115(1).jpg"},
-    {"name": "Crepe Silk Multi Color Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61157/Multi-Color-Crepe-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-ANIKA-10114(1).jpg"},
-    {"name": "Crepe Silk Multi Color Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61157/Multi-Color-Crepe-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-ANIKA-10112(1).jpg"},
-    {"name": "Chinon Silk Wine Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61156/Wine-Chinon-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-BARKHA-10040(1).jpg"},
-    {"name": "Chinon Silk Lime Yellow Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61156/Lime-Yellow-Chinon-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-BARKHA-10039(1).jpg"},
-    {"name": "Chinon Silk Rani Pink Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61156/Rani-Pink-Chinon-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-BARKHA-10038(1).jpg"},
-    {"name": "Shimmer Silk Light Green Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61099/Light-Green-Shimmer-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-NAZIA-COLOUR-7453-F(1).jpg"},
-    {"name": "Shimmer Silk Pink Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61099/Pink-Shimmer-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-NAZIA-COLOUR-7453-E(1).jpg"},
-    {"name": "Shimmer Silk Turquoise Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61099/Turquise--Shimmer-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-NAZIA-COLOUR-7453-D(1).jpg"},
-    {"name": "Chinon Silk Orange Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61026/Orange-Chinon-Silk-Occasional-Wear-Embroidery-Work-Readymade-Paty-Wear-HOF-402(1).jpg"},
-    {"name": "Chinon Silk Navy Blue Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61026/Navy-Blue-Chinon-Silk-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-401(1).jpg"},
-    {"name": "Fendy Silk Maroon Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61029/Maroon-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-433(1).jpg"},
-    {"name": "Fendy Silk Black Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61029/Black-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-432(1).jpg"},
-    {"name": "Fendy Silk Navy Blue Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61029/Navy-Blue-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-431(1).jpg"},
-    {"name": "Chinon Navy Blue Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61068/Navy-Blue-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1904(1).jpg"},
-    {"name": "Chinon Hot Pink Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61068/Hot-Pink-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1903(1).jpg"},
-    {"name": "Chinon Green Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61068/GREEN-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1902(1).jpg"},
-    {"name": "Chinon Violet Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61068/Violet-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1901(1).jpg"},
-    {"name": "Georgette Pink Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61067/Pink-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1004(1).jpg"},
-    {"name": "Georgette Wine Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61067/Wine-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1003(1).jpg"},
-    {"name": "Georgette Green Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61067/GREEN-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1002(1).jpg"},
-    {"name": "Georgette Purple Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61067/Purple-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1001(1).jpg"},
-    {"name": "Fendy Silk Teal Blue Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/60992/Teal-Blue-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-Rose-950(1).jpg"},
-    {"name": "Fendy Silk Rani Pink Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/60992/Rani-Pink-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-Rose-949(1).jpg"},
-    {"name": "Silk Black Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61009/Black-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-261(1).jpg"},
-    {"name": "Silk Light Pink Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61009/Light-Pink-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-260(1).jpg"},
-    {"name": "Silk Green Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61009/Green-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-259(1).jpg"},
-    {"name": "Silk Maroon Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61009/Maroon-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-258(1).jpg"},
-    {"name": "Silk Rani Pink Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61009/Rani-Pink-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-257(1).jpg"},
-    {"name": "Silk Purple Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://kesimg.b-cdn.net/images/650/2026y/April/61009/Purple-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-256(1).jpg"},
+    {"name": "Crepe Silk Multi Color Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Crepe-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-ANIKA-10115(1).jpg"},
+    {"name": "Crepe Silk Multi Color Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Crepe-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-ANIKA-10114(1).jpg"},
+    {"name": "Crepe Silk Multi Color Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Multi-Color-Crepe-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-ANIKA-10112(1).jpg"},
+    {"name": "Chinon Silk Wine Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Wine-Chinon-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-BARKHA-10040(1).jpg"},
+    {"name": "Chinon Silk Lime Yellow Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Lime-Yellow-Chinon-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-BARKHA-10039(1).jpg"},
+    {"name": "Chinon Silk Rani Pink Party Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Rani-Pink-Chinon-Silk-Party-Wear-Embroidery-Work-Readymade-Plazzo-Suit-BARKHA-10038(1).jpg"},
+    {"name": "Shimmer Silk Light Green Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Green-Shimmer-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-NAZIA-COLOUR-7453-F(1).jpg"},
+    {"name": "Shimmer Silk Pink Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Pink-Shimmer-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-NAZIA-COLOUR-7453-E(1).jpg"},
+    {"name": "Shimmer Silk Turquoise Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Turquise--Shimmer-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-NAZIA-COLOUR-7453-D(1).jpg"},
+    {"name": "Chinon Silk Orange Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Orange-Chinon-Silk-Occasional-Wear-Embroidery-Work-Readymade-Paty-Wear-HOF-402(1).jpg"},
+    {"name": "Chinon Silk Navy Blue Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Chinon-Silk-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-401(1).jpg"},
+    {"name": "Fendy Silk Maroon Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Maroon-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-433(1).jpg"},
+    {"name": "Fendy Silk Black Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Black-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-432(1).jpg"},
+    {"name": "Fendy Silk Navy Blue Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-HOF-431(1).jpg"},
+    {"name": "Chinon Navy Blue Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1904(1).jpg"},
+    {"name": "Chinon Hot Pink Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Hot-Pink-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1903(1).jpg"},
+    {"name": "Chinon Green Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/GREEN-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1902(1).jpg"},
+    {"name": "Chinon Violet Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Violet-Chinon-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-SARIKA-1901(1).jpg"},
+    {"name": "Georgette Pink Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Pink-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1004(1).jpg"},
+    {"name": "Georgette Wine Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Wine-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1003(1).jpg"},
+    {"name": "Georgette Green Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/GREEN-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1002(1).jpg"},
+    {"name": "Georgette Purple Occasional Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Purple-Georgette-Occasional-Wear-Embroidery-Work-Readymade-Plazzo-Suit-AMAIRA-1001(1).jpg"},
+    {"name": "Fendy Silk Teal Blue Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Teal-Blue-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-Rose-950(1).jpg"},
+    {"name": "Fendy Silk Rani Pink Festival Wear Embroidery Work Readymade Plazzo Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Rani-Pink-Fendy-Silk-Festival-Wear-Embroidery-Work-Readymade-Plazzo-Suit-Rose-949(1).jpg"},
+    {"name": "Silk Black Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Black-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-261(1).jpg"},
+    {"name": "Silk Light Pink Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Pink-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-260(1).jpg"},
+    {"name": "Silk Green Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Green-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-259(1).jpg"},
+    {"name": "Silk Maroon Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Maroon-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-258(1).jpg"},
+    {"name": "Silk Rani Pink Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Rani-Pink-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-257(1).jpg"},
+    {"name": "Silk Purple Occasional Wear Mirror Work Readymade Patiyala Suit", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Purple-Silk-Occasional-Wear-Mirror-Work-Readymade-Patiyala-Suit-HOF-256(1).jpg"},
 ]
 
 sherwanis = [
-    {"name": "Art Silk Grey Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Grey-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4032(1).jpg"},
-    {"name": "Art Silk Purple Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Purple-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4031(1).jpg"},
-    {"name": "Art Silk Off White Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Off-White-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4030(1).jpg"},
-    {"name": "Art Silk Light Pink Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Light-Pink-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4029(1).jpg"},
-    {"name": "Art Silk White Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/White-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4028(1).jpg"},
-    {"name": "Art Silk White Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/White-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4027(1).jpg"},
-    {"name": "Banarasi Jacquard Black Wedding Wear Neck Work Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Black-Banarasi-Jacquard-Wedding-Wear-Neck-Work-Readymade-Groom-Sherwani-4026(1).jpg"},
-    {"name": "Banarasi Jacquard Blue Wedding Wear Neck Work Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Blue-Banarasi-Jacquard-Wedding-Wear-Neck-Work-Readymade-Groom-Sherwani-4025(1).jpg"},
-    {"name": "Banarasi Jacquard Maroon Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Maroon-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4024(1).jpg"},
-    {"name": "Banarasi Jacquard Mustard Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Mustard-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4023(1).jpg"},
-    {"name": "Banarasi Jacquard Peach Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Peach-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4022(1).jpg"},
-    {"name": "Banarasi Jacquard Pink Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/59064/Pink-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4021(1).jpg"},
-    {"name": "Embosed Velvet Navy Blue Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Navy-Blue-Embosed-Velvet-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4151(1).jpg"},
-    {"name": "Embosed Velvet Magenta Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Magenta-Embosed-Velvet-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4150(1).jpg"},
-    {"name": "Art Silk Navy Blue Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Navy-Blue-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4149(1).jpg"},
-    {"name": "Embosed Velvet Black Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Black-Embosed-Velvet-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4148(1).jpg"},
-    {"name": "Art Silk Wine Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Wine-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4147(1).jpg"},
-    {"name": "Art Silk Black Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Black-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4146(1).jpg"},
-    {"name": "Art Silk Teal Blue Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Teal-Blue-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4145(1).jpg"},
-    {"name": "Art Silk Pista Green Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Pista-Green-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4144(1).jpg"},
-    {"name": "Art Silk Beige Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Beige-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4143(1).jpg"},
-    {"name": "Art Silk Light Pink Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58974/Light-Pink-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4141(1).jpg"},
-    {"name": "Art Silk Onion Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Onion-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4014(1).jpg"},
-    {"name": "Art Silk Firozi Green Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Firozi-Green-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4013(1).jpg"},
-    {"name": "Art Silk Onion Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Onion-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4012(1).jpg"},
-    {"name": "Art Silk Beige Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Beige-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4011(1).jpg"},
-    {"name": "Art Silk Cream Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Cream-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4010(1).jpg"},
-    {"name": "Art Silk Light Pink Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Light-Pink-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4009(1).jpg"},
-    {"name": "Art Silk Pista Green Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Pista-Green-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4008(1).jpg"},
-    {"name": "Art Silk Off White Groom Wear Thread Work Readymade Sherwani", "img": "https://kesimg.b-cdn.net/images/650/2025y/October/58972/Off-White-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4007(1).jpg"},
+    {"name": "Art Silk Grey Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Grey-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4032(1).jpg"},
+    {"name": "Art Silk Purple Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Purple-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4031(1).jpg"},
+    {"name": "Art Silk Off White Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Off-White-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4030(1).jpg"},
+    {"name": "Art Silk Light Pink Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Pink-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4029(1).jpg"},
+    {"name": "Art Silk White Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/White-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4028(1).jpg"},
+    {"name": "Art Silk White Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/White-Art-Silk-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4027(1).jpg"},
+    {"name": "Banarasi Jacquard Black Wedding Wear Neck Work Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Black-Banarasi-Jacquard-Wedding-Wear-Neck-Work-Readymade-Groom-Sherwani-4026(1).jpg"},
+    {"name": "Banarasi Jacquard Blue Wedding Wear Neck Work Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Blue-Banarasi-Jacquard-Wedding-Wear-Neck-Work-Readymade-Groom-Sherwani-4025(1).jpg"},
+    {"name": "Banarasi Jacquard Maroon Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Maroon-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4024(1).jpg"},
+    {"name": "Banarasi Jacquard Mustard Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Mustard-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4023(1).jpg"},
+    {"name": "Banarasi Jacquard Peach Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Peach-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4022(1).jpg"},
+    {"name": "Banarasi Jacquard Pink Wedding Wear Hand Embroidery Readymade Groom Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Pink-Banarasi-Jacquard-Wedding-Wear-Hand-Embroidery-Readymade-Groom-Sherwani-4021(1).jpg"},
+    {"name": "Embosed Velvet Navy Blue Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Embosed-Velvet-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4151(1).jpg"},
+    {"name": "Embosed Velvet Magenta Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Magenta-Embosed-Velvet-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4150(1).jpg"},
+    {"name": "Art Silk Navy Blue Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4149(1).jpg"},
+    {"name": "Embosed Velvet Black Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Black-Embosed-Velvet-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4148(1).jpg"},
+    {"name": "Art Silk Wine Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Wine-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4147(1).jpg"},
+    {"name": "Art Silk Black Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Black-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4146(1).jpg"},
+    {"name": "Art Silk Teal Blue Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Teal-Blue-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4145(1).jpg"},
+    {"name": "Art Silk Pista Green Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Pista-Green-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4144(1).jpg"},
+    {"name": "Art Silk Beige Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Beige-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4143(1).jpg"},
+    {"name": "Art Silk Light Pink Wedding Wear Embroidery Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Pink-Art-Silk-Wedding-Wear-Embroidery-Work-Readymade-Sherwani-4141(1).jpg"},
+    {"name": "Art Silk Onion Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Onion-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4014(1).jpg"},
+    {"name": "Art Silk Firozi Green Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Firozi-Green-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4013(1).jpg"},
+    {"name": "Art Silk Onion Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Onion-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4012(1).jpg"},
+    {"name": "Art Silk Beige Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Beige-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4011(1).jpg"},
+    {"name": "Art Silk Cream Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Cream-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4010(1).jpg"},
+    {"name": "Art Silk Light Pink Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Light-Pink-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4009(1).jpg"},
+    {"name": "Art Silk Pista Green Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Pista-Green-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4008(1).jpg"},
+    {"name": "Art Silk Off White Groom Wear Thread Work Readymade Sherwani", "img": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Off-White-Art-Silk-Groom-Wear-Thread-Work-Readymade-Sherwani-4007(1).jpg"},
 ]
 
 # ============ HELPER FUNCTIONS ============
@@ -166,7 +166,7 @@ def extract_color(name):
     return ''
 
 def extract_fabric(name):
-    fabrics = ['Embosed Velvet', 'Banarasi Jacquard', 'Pure Silk', 'Silk Blend', 'Crepe Silk',
+    fabrics = ['Embosed Velvet', 'Banarasi Jacquard', 'Silk Blend', 'Crepe Silk',
                'Chinon Silk', 'Shimmer Silk', 'Fendy Silk', 'Art Silk', 'Chinon', 'Georgette',
                'Lycra', 'Silk']
     for fabric in sorted(fabrics, key=len, reverse=True):
@@ -191,11 +191,25 @@ def extract_work(name):
             return work
     return ''
 
+def format_canonical_title(name, product_type):
+    color = extract_color(name) or 'Multicolor'
+    fabric = extract_fabric(name) or 'Silk Blend'
+    occasion_kw, _ = extract_occasion(name)
+    occasion = occasion_kw.replace(' Wear', '')
+    if product_type == 'Saree':
+        silhouette = 'Readymade Sequin Saree' if 'Readymade' in name and 'Sequin' in name else (
+            'Readymade Saree' if 'Readymade' in name else 'Embroidered Saree'
+        )
+    elif product_type == 'Suit':
+        silhouette = 'Readymade Salwar Suit' if 'Readymade' in name else 'Salwar Kameez Suit'
+    else:
+        silhouette = 'Readymade Sherwani Set'
+    return f"{silhouette} in {color} {fabric} for {occasion}"
+
 def fabric_description(fabric):
     descs = {
         'Lycra': '<strong>Lycra.</strong> Fluid, figure-flattering, and effortlessly comfortable — lycra drapes like a dream and moves with you, making it the perfect canvas for sequin artistry.',
         'Silk': '<strong>Silk.</strong> Luxurious, luminous, and steeped in tradition — silk catches the light with every fold, creating a regal presence that transforms any occasion into something extraordinary.',
-        'Pure Silk': '<strong>Pure Silk.</strong> The pinnacle of Indian textile luxury — pure silk offers unmatched lustre, a buttery-soft hand feel, and a weight that drapes with architectural precision. This is fabric that commands attention.',
         'Silk Blend': '<strong>Silk Blend.</strong> The best of both worlds — silk blend combines the natural sheen and elegance of silk with the practical durability of blended fibres, creating a fabric that looks luxurious and wears beautifully.',
         'Crepe Silk': '<strong>Crepe Silk.</strong> Modern, textured, and incredibly chic — crepe silk offers a matte-sheen finish that photographs exquisitely, with a fluid drape that flatters every silhouette.',
         'Chinon Silk': '<strong>Chinon Silk.</strong> Soft, flowy, and effortlessly elegant — chinon silk drapes beautifully against the body, catching light with a subtle sheen that makes every silhouette look intentional and refined.',
@@ -203,7 +217,7 @@ def fabric_description(fabric):
         'Shimmer Silk': '<strong>Shimmer Silk.</strong> Catching light from every angle — shimmer silk brings a modern glamour to traditional embroidery, creating a fabric that sparkles with every step.',
         'Fendy Silk': '<strong>Fendy Silk.</strong> Rich in texture and generous in drape — fendy silk offers a structured yet flowing silhouette that holds embroidery beautifully and creates a commanding presence.',
         'Georgette': '<strong>Georgette.</strong> Light, airy, and effortlessly graceful — georgette is the fabric of choice for those who value movement and comfort without compromising on style.',
-        'Art Silk': '<strong>Art Silk.</strong> The intelligent alternative to pure silk — art silk delivers the same lustrous sheen and structured drape at a fraction of the weight, making it perfect for long celebrations.',
+        'Art Silk': '<strong>Art Silk.</strong> A lightweight alternative to traditional silk — art silk delivers a lustrous sheen and structured drape that stays comfortable through long celebrations.',
         'Banarasi Jacquard': '<strong>Banarasi Jacquard.</strong> Woven with centuries of Banarasi weaving heritage — the jacquard technique creates intricate patterns that are part of the fabric itself, not merely embroidered on top. This is textile artistry.',
         'Embosed Velvet': '<strong>Embosed Velvet.</strong> Rich, textured, and unapologetically luxurious — embosed velvet creates a three-dimensional pattern that catches light differently from every angle. Made for the groom who commands the room.',
     }
@@ -302,6 +316,12 @@ def generate_boutique_description(name, product_type, idx):
     else:
         tags_text = f'sherwani, {color.lower()} sherwani, buy sherwani online, groom wear, Indian menswear USA, boutique men\'s fashion, {occasion_keyword.lower()} sherwani, designer sherwani, wedding sherwani online, groom boutique'
     
+    desc += (
+        '<p><strong>Shipping &amp; Tailoring:</strong> Free U.S. shipping on orders $150+ '
+        '($14.99 flat rate under $150). Ready-to-ship pieces arrive from India in 6–9 business days '
+        'via DHL/FedEx; custom blouse or garment stitching adds 2–4 business days. '
+        'Questions about wedding dates or sizing? Call +1-215-341-9990 or email hello@luxemia.shop.</p>\n\n'
+    )
     desc += f'<p><small>Tags: {tags_text}</small></p>'
     
     return desc
@@ -370,17 +390,17 @@ for i, p in enumerate(sarees):
     desc = generate_boutique_description(p['name'], 'Saree', sku_counters['SAR'])
     tags = generate_tags(p['name'], 'Saree')
     
-    if 'Pure Silk' in p['name']:
-        price = '98.99'
+    if 'Silk Blend' in p['name'] and 'Multi Color' in p['name']:
+        price = '99.00'
     elif 'Lycra' in p['name']:
-        price = '64.99'
+        price = '65.00'
     elif 'Silk Blend' in p['name']:
-        price = '69.99'
+        price = '70.00'
     else:
-        price = '78.99'
+        price = '79.00'
     
     row = {
-        'Handle': handle, 'Title': p['name'], 'Body (HTML)': desc,
+        'Handle': handle, 'Title': format_canonical_title(p['name'], 'Saree'), 'Body (HTML)': desc,
         'Vendor': 'LuxeMia', 'Product Category': 'Apparel & Accessories > Clothing',
         'Type': 'Saree', 'Tags': tags, 'Published': 'true',
         'Option1 Name': '', 'Option1 Value': 'Free Size',
@@ -416,14 +436,14 @@ for i, p in enumerate(suits):
     tags = generate_tags(p['name'], 'Suit')
     
     if 'Fendy Silk' in p['name']:
-        price = '84.99'
+        price = '85.00'
     elif 'Crepe Silk' in p['name'] or 'Shimmer Silk' in p['name']:
-        price = '79.99'
+        price = '80.00'
     else:
-        price = '74.99'
+        price = '75.00'
     
     row = {
-        'Handle': handle, 'Title': p['name'], 'Body (HTML)': desc,
+        'Handle': handle, 'Title': format_canonical_title(p['name'], 'Suit'), 'Body (HTML)': desc,
         'Vendor': 'LuxeMia', 'Product Category': 'Apparel & Accessories > Clothing',
         'Type': 'Suit', 'Tags': tags, 'Published': 'true',
         'Option1 Name': '', 'Option1 Value': 'Free Size',
@@ -458,15 +478,15 @@ for i, p in enumerate(sherwanis):
     tags = generate_tags(p['name'], "Men's Indian Wear")
     
     if 'Embosed Velvet' in p['name']:
-        price = '149.99'
+        price = '150.00'
     elif 'Banarasi Jacquard' in p['name']:
-        price = '134.99'
+        price = '135.00'
     else:
-        price = '124.86'
+        price = '125.00'
     
     # First variant with size 38 and primary image
     row = {
-        'Handle': handle, 'Title': p['name'], 'Body (HTML)': desc,
+        'Handle': handle, 'Title': format_canonical_title(p['name'], "Men's Indian Wear"), 'Body (HTML)': desc,
         'Vendor': 'LuxeMia', 'Product Category': 'Apparel & Accessories > Clothing',
         'Type': "Men's Indian Wear", 'Tags': tags, 'Published': 'true',
         'Option1 Name': 'Size', 'Option1 Value': '38',

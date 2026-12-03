@@ -9,8 +9,8 @@ def js(handle):
     req = urllib.request.Request(BASE + "/products/" + handle + ".js", headers=UA)
     return json.load(urllib.request.urlopen(req, timeout=30))
 
-NOTE_A = "<em>Note: Refer to the size chart for fit. Custom measurement tailoring is available on request. Slight colour variation may occur due to screen settings.</em>"
-NOTE_B = "<em>Note: Refer to the size chart for fit. Minor alterations are complimentary within 7 days of delivery; custom measurement tailoring is available on request. Slight colour variation may occur due to screen settings.</em>"
+NOTE_A = "<em>Note: Refer to the size chart for fit. Custom blouse/garment stitching adds 2–4 business days; ready-to-ship items deliver from India in 6–9 business days (Free U.S. shipping on $150+). Need help with wedding dates? Call +1-215-341-9990 or email hello@luxemia.shop.</em>"
+NOTE_B = "<em>Note: Minor alterations are complimentary within 7 days of delivery; custom measurement tailoring adds 2–4 business days. Free U.S. shipping on $150+ (6–9 business days transit via DHL/FedEx). U.S. support: +1-215-341-9990 or hello@luxemia.shop.</em>"
 
 def details(fabric, work, includes, perfect):
     return ("<p><strong>Product Details:</strong></p><ul>"
@@ -132,6 +132,9 @@ for it in items:
     else:
         w.writerow([h, it["title"], it["body"], it["tags"]])
 
-open(r"C:/Users/bhami/Downloads/luxemia-batch2-import.csv", "w", encoding="utf-8", newline="").write(out.getvalue())
-print("CSV written: C:/Users/bhami/Downloads/luxemia-batch2-import.csv")
+import os
+out_path = os.environ.get("LUXEMIA_BATCH2_CSV_OUTPUT", "artifacts/luxemia-batch2-import.csv")
+os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+open(out_path, "w", encoding="utf-8", newline="").write(out.getvalue())
+print(f"CSV written: {out_path}")
 print("products:", len(items), "| total rows:", out.getvalue().count("\r\n"))

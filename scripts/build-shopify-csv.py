@@ -8,7 +8,7 @@ default variant ("Default Title") since the source catalog has no size
 variants — the user can add size variants in Shopify admin later if
 needed.
 
-Output: /home/z/my-project/download/shopify-sherwani-out-luk-vol-144.csv
+Output: /home/z/my-project/download/shopify-groom-sherwani.csv
 
 Shopify CSV format reference:
 https://help.shopify.com/en/manual/products/import-export/using-csv
@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 
 OUT_DIR = '/home/z/my-project/download'
 os.makedirs(OUT_DIR, exist_ok=True)
-OUT_CSV = os.path.join(OUT_DIR, 'shopify-sherwani-out-luk-vol-144.csv')
+OUT_CSV = os.path.join(OUT_DIR, 'shopify-groom-sherwani.csv')
 
 with open('/tmp/sherwani-final.json') as f:
     products = json.load(f)
@@ -130,9 +130,7 @@ def dedupe_titles(products):
 def get_compare_at_price(price):
     """Set compare-at price ~30% above the sale price for discount display."""
     p = float(price)
-    c = round(p * 1.3, 2)
-    # Round to nearest 0.99
-    c = int(c) - 0.01
+    c = round(p * 1.3)
     return f"{c:.2f}"
 
 
@@ -154,7 +152,6 @@ def build_tags(item):
         a['fabric'].lower(),
         a['embroidery'].lower().replace(' work', '').replace('thread', '').strip(),
         a['color_primary'].lower(),
-        'out luk vol 144',
         'armani silk',
         'sequence work',
         'LuxeMia',
@@ -173,8 +170,8 @@ def build_tags(item):
 
 
 def build_full_title(item):
-    """Full Shopify product title — append ' | LuxeMia' to the SEO title."""
-    return f"{item['analysis']['seo_title']} | LuxeMia"
+    a = item['analysis']
+    return f"{a['embroidery']} Sherwani in {a['color_primary']} {a['fabric']} for Wedding"
 
 
 products = dedupe_titles(products)
@@ -231,7 +228,7 @@ for p in products:
         'Gift Card': 'FALSE',
         'SEO Title': a['seo_title'],
         'SEO Description': p['seo_description'],
-        'Google Shopping / Google Product Category': '1604',
+        'Google Shopping / Google Product Category': '5388',
         'Google Shopping / Gender': 'male',
         'Google Shopping / Age Group': 'adult',
         'Google Shopping / MPN': sku,
@@ -241,7 +238,7 @@ for p in products:
         'Google Shopping / Custom Label 1': a['fabric'],
         'Google Shopping / Custom Label 2': a['color_primary'],
         'Google Shopping / Custom Label 3': a['embroidery'],
-        'Google Shopping / Custom Label 4': 'Out Luk Vol 144',
+        'Google Shopping / Custom Label 4': 'Groom Sherwani Collection',
         'Variant Image': p['image_url'],
         'Variant Weight Unit': 'g',
         'Variant Tax Code': '',

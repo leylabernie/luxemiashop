@@ -93,7 +93,7 @@ def generate_body_html(p):
 
 <h3>Shipping</h3>
 <p>Shipping is available to United States addresses only. U.S. standard shipping is $12 below $150 and free at $150 and above. Tracking is provided after dispatch.</p>"""
-    
+
     return body
 
 
@@ -107,7 +107,7 @@ def generate_seo_title(p):
         type_label = 'Necklace Set'
     else:
         type_label = jtype.replace('_', ' ').title()
-    
+
     candidates = [
         f"{stone} {type_label} for Wedding",
         f"{stone} {type_label} for Bridal",
@@ -125,7 +125,7 @@ def generate_seo_description(p):
     stone = a['stone_type'].replace(' with stone', ' with Stone').lower()
     jtype = a['jewelry_type'].replace('_', ' ').lower()
     color = a['color_primary'].lower()
-    
+
     candidates = [
         f"Shop this {color} {stone} {jtype} for weddings. Handcrafted for brides. Free shipping United States.",
         f"{a['color_primary']} {stone} {jtype} for brides — handcrafted Indian bridal jewelry. Free U.S. shipping at $150 and above to the United States.",
@@ -142,7 +142,7 @@ def disambiguate_seo_titles(products):
     title_counts = {}
     for p in products:
         title_counts[p['seo_title']] = title_counts.get(p['seo_title'], 0) + 1
-    
+
     seen = {}
     for p in products:
         if title_counts[p['seo_title']] > 1:
@@ -215,7 +215,7 @@ def build_handle(p):
     color = slugify(a['color_primary'])
     stone = slugify(a['stone_type'].replace(' with stone', ''))
     jtype = 'necklace-set' if a['jewelry_type'] != 'full bridal set' else 'bridal-set'
-    
+
     handle = f"{color}-{stone}-{jtype}-for-wedding"
     if len(handle) > 80:
         handle = f"{color}-{stone}-{jtype}-for-wedding"
@@ -225,7 +225,11 @@ def build_handle(p):
 
 
 def build_full_title(p):
-    return f"{p['seo_title']} | LuxeMia"
+    a = p['analysis']
+    jtype = a['jewelry_type'].replace('_', ' ').title()
+    stone = a['stone_type'].replace(' with stone', ' with Stone')
+    occ = a.get('occasion', 'Bridal').title()
+    return f"{jtype} in {a['color_primary']} {stone} for {occ}"
 
 
 def build_image_alt(p):
@@ -244,7 +248,7 @@ def build_tags(p):
     jtype = a['jewelry_type'].replace('_', ' ').lower()
     occasion = a.get('occasion', 'bridal').lower()
     catalog_num = f"KJ{p['product_idx']:02d}"  # KJ = Kundan Jewelry
-    
+
     tags = [
         # ─── Tag-prefixes (preferred by productFilters.ts v2) ───
         f'color:{color}',
@@ -258,31 +262,31 @@ def build_tags(p):
         'audience:nri',
         'gender:female',
         f'metal:{a.get("metal_color", "gold")}',
-        
+
         # ─── Bare tags ───
-        
+
         # Product type
         'kundan jewelry', 'indian jewelry', 'bridal jewelry', 'wedding jewelry',
         'kundan necklace', 'kundan necklace set', 'bridal necklace set',
         'indian bridal jewelry', 'wedding necklace set',
-        
+
         # Stone
         stone,
         f'{stone} jewelry',
         f'{stone} necklace',
         'kundan', 'polki', 'uncut polki',
-        
+
         # Color
         color,
         f'{color} jewelry',
         f'{color} necklace',
         f'{color} kundan necklace',
-        
+
         # Jewelry type
         jtype,
         f'{jtype} for wedding',
         'necklace set', 'choker necklace', 'bridal set',
-        
+
         # Occasion
         occasion, 'wedding', 'bridal', 'reception', 'engagement',
         'mehendi', 'sangeet',
@@ -290,17 +294,17 @@ def build_tags(p):
         'wedding jewelry set',
         f'jewelry for {occasion}',
         f'jewelry for wedding',
-        
+
         # Audience
         'bride', 'bridesmaid', 'mother of bride', 'wedding guest',
         'nri', 'nri bride', 'indian american bride',
-        
+
         # Mid-tail keywords (3-4 words)
         f'{color} kundan for wedding',
         f'{stone} necklace for wedding',
         f'indian bride {occasion} jewelry',
         f'kundan jewelry for wedding',
-        
+
         # Long-tail keywords (5-7 words)
         f'{color} {stone} necklace for wedding',
         f'{color} kundan {jtype} for bride',
@@ -311,19 +315,19 @@ def build_tags(p):
         f'bridal jewelry for wedding in usa',
         f'bridal jewelry for wedding in canada',
         f'bridal jewelry for wedding in australia',
-        
+
         # Collection
         'kundan bridal jewelry collection',
-        
+
         # Brand + status
         'LuxeMia', 'gender:female', 'women', 'womenswear',
         'new arrival', 'jewelry',
         'US shipping', 'international shipping',
-        
+
         # Catalog number
         f'catalog:{catalog_num}',
     ]
-    
+
     # Remove duplicates
     seen = set()
     unique = []
@@ -359,7 +363,7 @@ seen_handles = set()
 for p in products:
     title = build_full_title(p)
     handle = build_handle(p)
-    
+
     # Ensure handle uniqueness — append catalog number if collision
     base_handle = handle
     suffix = 2
@@ -370,21 +374,21 @@ for p in products:
             handle = f"{base_handle}-{p['product_idx']}"
             break
     seen_handles.add(handle)
-    
+
     sku = f"LUX-KJ-KJ{p['product_idx']:02d}"
-    
+
     # Primary image (mockup if available, else product-only)
     primary_image_url = get_image_url(p['primary_image'])
     secondary_image_url = get_image_url(p['secondary_image']) if p['secondary_image'] else None
-    
+
     # If we have 2 images, the primary row gets Image Position 1, and we add a second row for Image Position 2
     # Shopify CSV format: 1 row per product variant, plus additional rows for additional images
     # (each additional image gets its own row with same Handle but blank Variant fields)
-    
+
     a = p['analysis']
     color_gs = a['color_primary']
     stone_gs = a['stone_type'].replace(' with stone', ' with Stone')
-    
+
     # Main row (with variant + primary image)
     main_row = {
         'Handle': handle,
@@ -440,7 +444,7 @@ for p in products:
         'Status': 'active',
     }
     rows.append(main_row)
-    
+
     # Second image row (mockup or product-only — whichever is the secondary)
     if secondary_image_url:
         second_row = {field: '' for field in FIELDNAMES}

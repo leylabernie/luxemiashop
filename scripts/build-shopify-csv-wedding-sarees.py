@@ -11,7 +11,7 @@ Same structure as the sherwani CSV (v3):
 - Color swatches via Google Shopping custom labels
 - Catalog number tag for inventory traceability
 
-Output: /home/z/my-project/download/shopify-wedding-sarees-wholesalesalwar.csv
+Output: /home/z/my-project/download/shopify-wedding-sarees.csv
 """
 
 import csv
@@ -19,9 +19,9 @@ import json
 import re
 import os
 
-OUT_DIR = '/home/z/my-project/download'
+OUT_DIR = os.environ.get('LUXEMIA_CSV_OUT_DIR', 'artifacts')
 os.makedirs(OUT_DIR, exist_ok=True)
-OUT_CSV = os.path.join(OUT_DIR, 'shopify-wedding-sarees-wholesalesalwar.csv')
+OUT_CSV = os.path.join(OUT_DIR, 'shopify-wedding-sarees.csv')
 
 with open('/tmp/wedding-sarees-final.json') as f:
     products = json.load(f)
@@ -90,7 +90,7 @@ def build_handle(p, idx):
     color = slugify(p.get('color') or 'saree')
     fabric = slugify(p.get('fabric') or 'silk')
     work = slugify(p.get('work') or 'embroidery')
-    
+
     handle = f"{color}-{fabric}-wedding-saree-{work}-for-wedding"
     # Ensure ≤80 chars
     if len(handle) > 80:
@@ -101,7 +101,11 @@ def build_handle(p, idx):
 
 
 def build_full_title(p):
-    return f"{p['seo_title']} | LuxeMia"
+    color = (p.get('color') or 'Multicolor').replace('Turquiose', 'Turquoise')
+    fabric = p.get('fabric') or 'Silk Blend'
+    work = p.get('work') or 'Embroidered'
+    occasion = p.get('occasion') or 'Wedding'
+    return f"{work} Wedding Saree in {color} {fabric} for {occasion}"
 
 
 def build_image_alt(p):
@@ -123,10 +127,10 @@ def build_tags(p, idx):
     work_slug = work.replace(' ', '-')
     occasion = 'wedding'  # primary
     occasion_secondary = (p.get('occasion') or 'party wear').lower()
-    
+
     # Catalog number (1-30 for the 30 products on page 1)
     catalog_num = f"WS{idx:02d}"  # WS = Wedding Sarees
-    
+
     tags = [
         # ─── Tag-prefixes (preferred by the new productFilters.ts v2 logic) ───
         # These match first via tag-prefix matching: color:red, fabric:silk, etc.
@@ -139,31 +143,30 @@ def build_tags(p, idx):
         'role:bridesmaid',
         'audience:nri',
         'gender:female',
-        
+
         # ─── Bare tags (kept for backward compat + title-substring fallback) ───
-        
+
         # Product type
         'saree', 'indian saree', 'sari', 'wedding saree', 'bridal saree',
         'saree for wedding', 'indian wedding saree',
-        
+
         # Color
         color,
         f'{color} saree',
         f'{color} wedding saree',
         f'{color} {fabric} saree',
-        
+
         # Fabric
         fabric,
         f'{fabric} saree',
         f'{fabric} wedding saree',
-        f'pure {fabric}',
-        
+
         # Work
         work,
         f'{work} work',
         f'{work} saree',
         f'{work} wedding saree',
-        
+
         # Occasion
         occasion, 'bridal', 'reception', 'engagement', 'mehendi',
         f'{occasion} saree',
@@ -172,18 +175,18 @@ def build_tags(p, idx):
         f'saree for {occasion} guest',
         f'saree for {occasion} bride',
         f'{occasion_secondary} saree',
-        
+
         # Audience
         'bride', 'bridesmaid', 'mother of bride', 'wedding guest',
         'nri', 'nri bride', 'indian american bride',
-        
+
         # Mid-tail keywords (3-4 words)
         f'{color} saree for wedding',
         f'{color} {fabric} for wedding',
         f'{work} saree for wedding',
         f'indian bride {occasion} wear',
         f'saree for indian {occasion}',
-        
+
         # Long-tail keywords (5-7 words)
         f'{color} {fabric} saree for wedding',
         f'{color} {fabric} {work} saree for wedding',
@@ -194,20 +197,19 @@ def build_tags(p, idx):
         f'saree for wedding in usa',
         f'saree for wedding in canada',
         f'saree for wedding in australia',
-        
+
         # Collection
         'wedding sarees collection',
-        'wholesalesalwar wedding sarees',
-        
+
         # Brand + status
         'LuxeMia', 'gender:female', 'women', 'womenswear',
         'new arrival', 'wedding saree',
         'US shipping', 'international shipping',
-        
+
         # Catalog number for inventory traceability
         f'catalog:{catalog_num}',
     ]
-    
+
     # Remove duplicates while preserving order
     seen = set()
     unique = []
@@ -226,7 +228,7 @@ seen_handles = set()
 for idx, p in enumerate(products, 1):
     title = build_full_title(p)
     handle = build_handle(p, idx)
-    
+
     # Ensure handle uniqueness — append catalog number if collision
     base_handle = handle
     suffix = 2
@@ -237,20 +239,20 @@ for idx, p in enumerate(products, 1):
             handle = f"{base_handle}-{p.get('sku') or idx}"
             break
     seen_handles.add(handle)
-    
+
     # SKU — use source SKU if available, otherwise use catalog number
     source_sku = p.get('sku') or f'WS{idx:02d}'
     sku = f"LUX-SAR-WS-{source_sku}"
-    
+
     # Pricing
     usd_price = calc_usd_price(p['price_inr'])
     usd_compare_at = calc_compare_at(p['mrp_inr'])
-    
+
     # Color for Google Shopping (normalize typo)
     color_gs = p.get('color') or ''
     if color_gs.lower() == 'turquiose':
         color_gs = 'Turquoise'
-    
+
     row = {
         'Handle': handle,
         'Title': title,
@@ -281,7 +283,7 @@ for idx, p in enumerate(products, 1):
         'Gift Card': 'FALSE',
         'SEO Title': p['seo_title'],
         'SEO Description': p['seo_description'],
-        'Google Shopping / Google Product Category': '5424',  # Sarees & Blouses
+        'Google Shopping / Google Product Category': '8248',  # Sarees & Blouses
         'Google Shopping / Gender': 'female',
         'Google Shopping / Age Group': 'adult',
         'Google Shopping / MPN': sku,
@@ -314,7 +316,7 @@ with open(OUT_CSV, 'w', newline='', encoding='utf-8') as f:
 
 # Validation + summary
 print(f"\n{'='*70}")
-print(f"  Shopify CSV generated: Wedding Sarees from wholesalesalwar.com")
+print(f"  Shopify CSV generated: Wedding Sarees Catalog")
 print(f"{'='*70}")
 print(f"  File: {OUT_CSV}")
 print(f"  Size: {os.path.getsize(OUT_CSV):,} bytes")

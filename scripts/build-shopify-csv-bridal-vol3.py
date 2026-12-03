@@ -29,7 +29,7 @@ JSON_OUT = ROOT / "src" / "data" / "bridalVol3Catalog.json"
 CSV_OUT = ROOT / "catalog-imports" / "luxemia-royal-bridal-silk-vol3-shopify.csv"
 IMAGE_DIR = ROOT / "public" / "images" / "bridal-vol3"
 SITE_URL = "https://luxemia.shop"
-COLLECTION_NAME = "Royal Bridal Silk Edit — Vol. 3"
+COLLECTION_NAME = "Royal Bridal Silk Edit"
 PUBLISHED_AT = "2026-11-18T12:00:00Z"
 
 SHOPIFY_COLUMNS = [
@@ -553,7 +553,7 @@ DESIGNS = [
         "inrPrice": 19975,
         "status": "active",
         "motifLead": (
-            "Our most intricately worked Vol. 3 silhouette: dense chevron-lattice kalis flow into grand architectural "
+            "Our most intricately worked bridal silhouette: dense chevron-lattice kalis flow into grand architectural "
             "jharokha pavilions, floral urns, and scalloped cutwork borders across 4.50 meters of vibrant rani pink bridal silk in zardosi, cutdana, pearl, and resham embroidery."
         ),
         "dupattaNote": (
@@ -728,7 +728,7 @@ DESIGNS = [
 def usd_from_inr(inr: int) -> str:
     """Strict conversion formula: USD = (INR * 2) / 90 rounded half-up to cents."""
     val = (Decimal(inr) * Decimal(2)) / Decimal(90)
-    return str(val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return f"{val.quantize(Decimal('1'), rounding=ROUND_HALF_UP)}.00"
 
 
 def cost_from_inr(inr: int) -> str:
@@ -740,7 +740,7 @@ def cost_from_inr(inr: int) -> str:
 def compare_at_from_usd(usd_str: str) -> str:
     """Consistent 1.30x reference compare-at price."""
     val = Decimal(usd_str) * Decimal("1.30")
-    return str(val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return f"{val.quantize(Decimal('1'), rounding=ROUND_HALF_UP)}.00"
 
 
 def build_body_html(item: dict, usd_price: str) -> str:
@@ -1012,7 +1012,7 @@ def main() -> None:
                 row["Google Shopping / Custom Product"] = "false"
                 row["Google Shopping / Custom Label 0"] = "Bridal Lehenga"
                 row["Google Shopping / Custom Label 1"] = item["color"]
-                row["Google Shopping / Custom Label 2"] = "Royal Bridal Silk Vol-3"
+                row["Google Shopping / Custom Label 2"] = "Royal Bridal Silk Edit"
                 row["Google Shopping / Custom Label 3"] = "Double Dupatta"
                 row["Google Shopping / Custom Label 4"] = "Standard & Custom Fit"
                 row["Included / United States"] = "true"

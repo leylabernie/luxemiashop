@@ -765,6 +765,10 @@ const staleClaimPatterns = [
   /ships? within 1[–-]2 business days from the USA/i,
   /5-day express delivery/i,
   /artisan[- ]made|handcrafted/i,
+  /\bhand[\s-]?work(?:ed)?\b/i,
+  /\bbespoke\b/i,
+  /\bpure\s+silk\b/i,
+  /\b(?:keshav|wholesalesalwar|out\s*luk\s*vol)\b/i,
 ];
 const generatedCopy = [...descriptions, ...highlights].join('\n');
 for (const pattern of staleClaimPatterns) {

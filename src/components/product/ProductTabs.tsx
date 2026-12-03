@@ -111,7 +111,7 @@ const MATERIAL_INFO: Record<ProductCategory, MaterialInfo> = {
   lehenga: {
     fabrics: [
       { name: 'Velvet', description: 'Luxurious and regal — ideal for bridal and winter lehengas. Heavy drape with rich sheen that elevates embroidery.' },
-      { name: 'Silk', description: 'Timeless and opulent. Raw silk and pure silk lehengas offer a structured fall with natural luster.' },
+      { name: 'Silk', description: 'Timeless and opulent. Raw silk and silk-blend lehengas offer a structured fall with natural luster.' },
       { name: 'Georgette', description: 'Lightweight and flowy — perfect for destination weddings and dancing. Holds embroidery beautifully.' },
       { name: 'Net', description: 'Sheer and ethereal. Net overlays create dreamy volume, often layered over satin or crepe.' },
       { name: 'Raw Silk', description: 'Matte texture with a subtle sheen. A favorite for bridal lehengas with heavy zardozi or resham work.' },
@@ -164,8 +164,8 @@ const MATERIAL_INFO: Record<ProductCategory, MaterialInfo> = {
       { name: 'Silk', description: 'The classic choice for sherwanis and wedding ensembles. Rich luster and natural drape command attention.' },
       { name: 'Jacquard', description: 'Woven patterns that create a textured, regal look without heavy embellishment. Subtle yet sophisticated.' },
       { name: 'Brocade', description: 'Heavy fabric with raised patterns in gold or silver zari. The hallmark of ceremonial and wedding wear.' },
-      { name: 'Art Silk', description: 'Practical alternative to pure silk with similar sheen and drape. Great for pre-wedding events.' },
-      { name: 'Cotton Silk', description: 'Lighter than pure silk with a matte finish — comfortable for haldi, mehndi, and daytime ceremonies.' },
+      { name: 'Art Silk', description: 'Practical alternative to traditional silk with similar sheen and drape. Great for pre-wedding events.' },
+      { name: 'Cotton Silk', description: 'Lighter than heavy silk with a matte finish — comfortable for haldi, mehndi, and daytime ceremonies.' },
     ],
     careInstructions: [
       'Dry clean only for silk, brocade, and jacquard fabrics',

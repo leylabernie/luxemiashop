@@ -10,7 +10,7 @@ Key changes from v2:
 - SKU uses catalog number (14401-14411) instead of source image ID
 - Catalog number added to tags for searchability
 
-Output: /home/z/my-project/download/shopify-sherwani-out-luk-vol-144-v3.csv
+Output: /home/z/my-project/download/shopify-groom-sherwani-v3.csv
 """
 
 import csv
@@ -20,7 +20,7 @@ import os
 
 OUT_DIR = '/home/z/my-project/download'
 os.makedirs(OUT_DIR, exist_ok=True)
-OUT_CSV = os.path.join(OUT_DIR, 'shopify-sherwani-out-luk-vol-144-v3.csv')
+OUT_CSV = os.path.join(OUT_DIR, 'shopify-groom-sherwani-v3.csv')
 
 with open('/tmp/sherwani-final-v2.json') as f:
     products_by_source_sku = {p['sku']: p for p in json.load(f)}
@@ -147,8 +147,9 @@ def build_handle(item):
 
 
 def build_full_title(item):
-    """Shopify product title — SEO title + ' | LuxeMia' suffix."""
-    return f"{item['seo_title']} | LuxeMia"
+    a = item['analysis']
+    occ = item['occasions'][0] if item.get('occasions') else 'Wedding'
+    return f"{a['embroidery']} Sherwani in {a['color_primary']} {a['fabric']} for {occ}"
 
 
 def build_image_alt(item):
@@ -211,9 +212,7 @@ def build_tags(item, catalog_num=None):
         # Fabric
         fabric,
         f'{fabric} sherwani',
-        f'pure {fabric}',
         'armani silk',  # Collection name
-        'pure heavy armani',
 
         # Embroidery
         embroidery,
@@ -252,9 +251,6 @@ def build_tags(item, catalog_num=None):
         f'sherwani for {occ1} in australia',
 
         # Collection
-        'out luk vol 144',
-        'out luk volume 144',
-        'pure heavy armani collection',
         'sequence work collection',
 
         # Brand + status
@@ -354,7 +350,7 @@ for m in mapping:
         'Gift Card': 'FALSE',
         'SEO Title': p['seo_title'],
         'SEO Description': p['seo_description'],
-        'Google Shopping / Google Product Category': '1604',
+        'Google Shopping / Google Product Category': '5388',
         'Google Shopping / Gender': 'male',
         'Google Shopping / Age Group': 'adult',
         'Google Shopping / MPN': sku,
@@ -364,7 +360,7 @@ for m in mapping:
         'Google Shopping / Custom Label 1': a['fabric'],
         'Google Shopping / Custom Label 2': a['color_primary'],
         'Google Shopping / Custom Label 3': a['embroidery'],
-        'Google Shopping / Custom Label 4': 'Out Luk Vol 144',
+        'Google Shopping / Custom Label 4': 'Groom Sherwani Collection',
         'Variant Image': image_url,
         'Variant Weight Unit': 'g',
         'Variant Tax Code': '',
