@@ -182,7 +182,6 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
   }
   return { init, pageView, viewContent, addToCart, initiateCheckout, revoke };
 }
-
 const defaultTracker = createMarketingTracker(MARKETING_PIXEL_IDS);
 subscribeMarketingConsent(consent => {
   if (consent === 'granted') defaultTracker.pageView();
