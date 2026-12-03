@@ -141,7 +141,8 @@ const STALE_COPY_PATTERNS = [
     pattern: /no\s+returns?\s+or\s+exchanges?/i,
   },
   {
-    label: 'forbidden word: handwork',
+    label: 'forbidden word: handwork in product title',
+    fields: ['title'],
     pattern: /\bhand[\s-]?work(?:ed)?\b/i,
   },
   {
@@ -185,6 +186,17 @@ function sourceText(product) {
     product.seo?.description,
     ...(product.tags || []),
   ].filter(Boolean).join(' '));
+}
+
+function findStaleCopyMatches(product) {
+  return STALE_COPY_PATTERNS
+    .filter(({ pattern, fields }) => {
+      const text = fields
+        ? normalize(fields.map((field) => product[field]).filter(Boolean).join(' '))
+        : sourceText(product);
+      return pattern.test(text);
+    })
+    .map(({ label }) => label);
 }
 
 function isMadeToOrder(product) {
@@ -380,10 +392,7 @@ async function main() {
     handleCounts.set(product.handle, (handleCounts.get(product.handle) || 0) + 1);
     if (REMOVED_HANDLES.has(product.handle)) removedProducts.push(product);
 
-    const text = sourceText(product);
-    const matches = STALE_COPY_PATTERNS
-      .filter(({ pattern }) => pattern.test(text))
-      .map(({ label }) => label);
+    const matches = findStaleCopyMatches(product);
     if (matches.length > 0) {
       staleProducts.push({ id: product.id, title: product.title, handle: product.handle, matches });
     }
@@ -477,7 +486,11 @@ async function main() {
   );
 }
 
-main().catch((error) => {
-  console.error(`[shopify-catalog] ${error.stack || error.message}`);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(`[shopify-catalog] ${error.stack || error.message}`);
+    process.exit(1);
+  });
+}
+
+module.exports = { findStaleCopyMatches };
