@@ -159,7 +159,11 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
       ? { ...price, content_ids: contentIds, content_type: 'product' }
       : price;
     if (ids.meta) safely(() => window.fbq?.('track', 'InitiateCheckout', payload));
-    if (ids.pinterest) safely(() => window.pintrk?.('track', 'checkout', payload));
+    // Pinterest has no InitiateCheckout event: its `checkout` event means a
+    // completed purchase. Firing it here counted every checkout click as a
+    // paid order (Dec 2026: Pinterest reported 3 checkouts / $432 with zero
+    // real Shopify orders). Purchase tracking belongs on the thank-you page
+    // via the Pinterest app, not here.
     if (ids.tiktok) safely(() => window.ttq?.track('InitiateCheckout', payload));
   }
   function revoke() {
@@ -178,6 +182,7 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
   }
   return { init, pageView, viewContent, addToCart, initiateCheckout, revoke };
 }
+
 const defaultTracker = createMarketingTracker(MARKETING_PIXEL_IDS);
 subscribeMarketingConsent(consent => {
   if (consent === 'granted') defaultTracker.pageView();
