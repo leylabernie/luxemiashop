@@ -1,5 +1,8 @@
 # Pinterest Kit — Corrected Scheduler + Board Architecture
 
+> **Conversion tracking:** the official Pinterest Shopify app install + dedup policy +
+> verification runbook live in `CONVERSION-TRACKING-SETUP.md` in this folder.
+
 Generated 2026-11-25 from the live catalog. Replaces the owner's
 `luxemia-pinterest-scheduler.xlsx`, whose five filled pins pointed at four product handles that do not
 exist and used the non-canonical `/products/` path.
