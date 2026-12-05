@@ -191,10 +191,7 @@ function updateArchitectureObject(architecture) {
     description: HOME_DESCRIPTION,
     h1: HOME_H1,
   };
-  if (routes['/lehengas']) {
-    routes['/lehengas'].title = 'Bridal & Party Wear Lehengas Online USA | LuxeMia';
-    routes['/lehengas'].description = 'Shop bridal and wedding-guest lehengas online in the USA. Compare fabric, included pieces, stitching, sizing, availability and product-level processing details.';
-  }
+  // Collection titles/descriptions stay in seoArchitecture.json; preserve approved search copy.
   if (routes['/suits']) {
     routes['/suits'].description = 'Shop salwar kameez, Anarkali, sharara and palazzo suits online. Compare fabric, included pieces, stitching, sizing and availability. Tracked shipping is available to seven countries.';
   }

@@ -19,6 +19,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import esbuild from 'esbuild';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import catalogSource from './storefront-catalog.cjs';
 import reviewedLehengaCatalog from '../src/lib/reviewedLehengaCollections.cjs';
 const { reviewedLehengaCollections, isReviewedLehengaCollection, filterReviewedLehengaProducts } = reviewedLehengaCatalog;
@@ -150,8 +152,10 @@ async function loadTsModule(relativeSrcPath, externalPackages = false) {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
-const { measurementTitle, measurementHtml, sizingNextStepsHtml } = await loadTsModule('scripts/render-sizing-content.tsx', true);
+const { measurementTitle, measurementDescription, sizeGuideTitle, sizeGuideDescription, measurementHtml, sizingNextStepsHtml } = await loadTsModule('scripts/render-sizing-content.tsx', true);
 const { getCatalogMaterial } = await loadTsModule('src/lib/catalogMaterial.ts');
+const { getCanonicalUrl } = await loadTsModule('src/lib/canonicalUrl.ts');
+const { default: CommercialCollectionIntro } = await loadTsModule('src/components/collections/CommercialCollectionIntro.tsx', true);
 const { generateOfferShippingReferences } = await loadTsModule('src/lib/schema.ts');
 const { US_IMPORT_COVERAGE_NOTICE, DESTINATION_IMPORT_NOTICE, SHIPPING_ORIGIN_NOTICE, SHIPPING_TIMING_NOTICE, SHIPPING_PROCESSING_NOTICE, ALTERATION_TIMING_NOTICE, productShippingTimingNotice, alterationShippingTimingNotice } = await loadTsModule('src/config/shippingPolicy.ts');
 const { RETURN_POLICY_FAQ_ANSWER, RETURN_POLICY_SUMMARY, SUPPORT_CLAIM_SUMMARY } = await loadTsModule('src/lib/returnPolicyCopy.ts');
@@ -2161,7 +2165,7 @@ const routes = [
     title: getIndexableRouteSeo('/collections/designer-sarees').title,
     description: getIndexableRouteSeo('/collections/designer-sarees').description,
     h1: getIndexableRouteSeo('/collections/designer-sarees').h1,
-    content: `<p>Browse current designer saree listings for receptions, parties and celebrations. The word “designer” describes a category or style label; it does not by itself confirm a particular maker, fabric, handwork method or included piece. Use the exact product page as the source of truth.</p>
+    content: `<p>Browse current designer saree listings for receptions, parties and celebrations. The word “designer” describes a category or style label; it does not by itself confirm a particular maker, fabric, production method or included piece. Use the exact product page as the source of truth.</p>
       <h2>Compare Designer Saree Fabric, Work and Blouse Details</h2>
       <p>Use the product grid to compare currently listed colors, stated fabric, embroidery or work, price and available options. Open the selected listing to verify its blouse details, dimensions, included pieces and current availability before ordering.</p>
       <h3>Plan for a Reception or Celebration</h3>
@@ -2185,8 +2189,8 @@ const routes = [
 
   {
     path: '/size-guide',
-    title: 'Saree & Lehenga Size Guide for US Sizes | LuxeMia',
-    description: 'Compare your measurements with US sizes for sarees, lehengas, suits and sherwanis. Free printable worksheet; check each listing’s exact chart.',
+    title: sizeGuideTitle,
+    description: sizeGuideDescription,
     h1: 'Indian Clothing Size Guide',
     content: '<p>Indian clothing does not follow one reliable universal conversion. Take current body measurements, then compare every relevant number with the size, stitching and construction details on the exact product page.</p><p><a href="/sizing-measurements-guide">Use the printable measurement worksheet</a> and contact LuxeMia before ordering if the listing is unclear.</p>',
   },
@@ -2194,7 +2198,7 @@ const routes = [
     path: '/sizing-measurements-guide',
     title: measurementTitle,
     titleMaxLength: 60,
-    description: 'Measure for a saree blouse, lehenga, salwar suit, kurta or sherwani with a free printable measurement template. Compare your measurements with the exact product listing before ordering.',
+    description: measurementDescription,
     h1: 'Indian Clothing Measurement Guide',
     contentIncludesH1: true,
     schemas: [MEASUREMENT_HOW_TO_SCHEMA],
@@ -2638,9 +2642,11 @@ function generateHtml(template, route, allShopifyProducts) {
     route.noIndexFollow = true;
   }
   let html = template;
+  const canonical = getCanonicalUrl(route.product?.handle ? `/product/${route.product.handle}` : route.path);
   const seoTitle = clampTitle(route.title, undefined, route.path.startsWith('/product/') ? Infinity : route.titleMaxLength);
   const seoDescription = clampDescription(route.description);
-  const routeContent = normalizeInternalNavigationHtml(route.content) +
+  const routeContent = renderToStaticMarkup(createElement(CommercialCollectionIntro, { pathname: route.path })) +
+    normalizeInternalNavigationHtml(route.content) +
     (['/lehengas', '/collections'].includes(route.path)
       ? '<nav aria-label="Lehenga fabrics and details">' + Object.values(reviewedLehengaCollections)
         .filter(config => !EMPTY_CATALOG_ROUTES.has(`/collections/${config.handle}`))
@@ -2698,7 +2704,6 @@ function generateHtml(template, route, allShopifyProducts) {
     );
   } else {
     // Replace canonical URL
-    const canonical = route.path === '/' ? SITE_URL + '/' : SITE_URL + route.path;
     html = html.replace(
       /<link rel="canonical" href="[^"]*" \/>/,
       () => `<link rel="canonical" href="${canonical}" />`
@@ -2757,7 +2762,6 @@ function generateHtml(template, route, allShopifyProducts) {
   // Organization/OnlineStore/WebSite graph remains in index.html; React removes
   // this route-scoped copy before Helmet mounts the hydrated equivalent.
   if (!route.noIndex) {
-    const canonical = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
     const webPageSchema = {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -2810,7 +2814,6 @@ function generateHtml(template, route, allShopifyProducts) {
 
   // Inject structured data (JSON-LD) for product pages
   if (route.path.startsWith('/product/')) {
-    const canonical = SITE_URL + route.path;
     const handle = route.path.slice('/product/'.length);
 
     // Look up live product data (image, price, description) from Shopify map.
@@ -3221,7 +3224,6 @@ function generateHtml(template, route, allShopifyProducts) {
       const itemListJsonLd = generateItemListJsonLd(collectionProducts, route.category, route.path);
       html = html.replace('</head>', () => `    <script type="application/ld+json">${serializeJsonLd(itemListJsonLd)}</script>\n</head>`);
 
-      const canonical = `${SITE_URL}${route.path}`;
       const collectionPageJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',

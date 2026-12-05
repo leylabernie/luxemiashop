@@ -14,6 +14,7 @@ export const SITE_URL = 'https://luxemia.shop';
 export const SITE_NAME = 'LuxeMia';
 import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 import usaLanding from '@/config/usaLandingPage.json';
+import { sizeGuideTitle, sizeGuideDescription, measurementTitle, measurementDescription } from '@/data/sizingMeasurements';
 
 const homepageSeo = getIndexableRouteSeo('/');
 export const DEFAULT_TITLE = homepageSeo.title;
@@ -152,9 +153,14 @@ export const STATIC_PAGE_METADATA: Record<string, PageMetadata> = {
     canonical: `${SITE_URL}/faq`,
   },
   '/size-guide': {
-    title: 'Size Guide | Indian Ethnic Wear Sizing | LuxeMia',
-    description: "Use LuxeMia's general size guide together with the size options and measurements shown on the individual product listing. Contact support before ordering if needed.",
+    title: sizeGuideTitle,
+    description: sizeGuideDescription,
     canonical: `${SITE_URL}/size-guide`,
+  },
+  '/sizing-measurements-guide': {
+    title: measurementTitle,
+    description: measurementDescription,
+    canonical: `${SITE_URL}/sizing-measurements-guide`,
   },
   '/care-guide': {
     title: 'Care Guide | How to Care for Indian Ethnic Wear | LuxeMia',

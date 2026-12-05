@@ -10,13 +10,13 @@ const architecture = /* seo-architecture-json:start */ {
       "h1": "Curated Indian Wedding & Festive Wear, Delivered to Your Door."
     },
     "/lehengas": {
-      "title": "Bridal & Party Wear Lehengas Online USA | LuxeMia",
-      "description": "Shop bridal lehenga, wedding & party wear lehengas online in the USA. Stitching options, 2-inch seam allowance on custom blouses, free U.S. shipping $150+.",
+      "title": "Bridal & Party Lehengas Online USA | LuxeMia",
+      "description": "Shop bridal, sangeet & reception lehengas with custom blouse stitching in 2–4 business days. Free U.S. shipping over $150 & 6–9 day delivery.",
       "h1": "Wedding & Festive Lehenga Choli Online in the USA"
     },
     "/sarees": {
-      "title": "Wedding Sarees Online USA | Silk & Designer | LuxeMia",
-      "description": "Shop Indian wedding sarees online in the USA: Banarasi, silk & designer. Tracked DHL/FedEx shipping, 48-hour damage protection, free U.S. shipping $150+.",
+      "title": "Indian Wedding & Festive Sarees Online USA | LuxeMia",
+      "description": "Shop Indian wedding, reception & festive sarees online. Free U.S. shipping over $150, 2–4 day blouse stitching, and 6–9 day U.S. delivery.",
       "h1": "Indian Wedding Sarees Online in the USA"
     },
     "/suits": {
@@ -55,13 +55,13 @@ const architecture = /* seo-architecture-json:start */ {
       "h1": "Indian Wedding Guest & Reception Sarees in the USA"
     },
     "/collections/designer-sarees": {
-      "title": "Designer Wedding Sarees USA | Embroidered | LuxeMia",
-      "description": "Shop designer wedding sarees & embroidered party styles in silk, satin and georgette. Pre-draped options & free U.S. standard shipping at $150+.",
+      "title": "Designer Wedding & Party Sarees Online USA | LuxeMia",
+      "description": "Shop designer sarees for weddings, receptions & parties. Free U.S. shipping over $150, optional blouse stitching & 6–9 day U.S. delivery.",
       "h1": "Designer & Party-Wear Sarees Online in the USA"
     },
     "/collections/sharara-suits": {
-      "title": "Sharara Suits Online USA | Party & Wedding | LuxeMia",
-      "description": "Shop sharara suits & sharara sets for women for weddings & sangeet. Tracked DHL/FedEx delivery, 48-hour damage protection, free U.S. shipping $150+.",
+      "title": "Sharara Suits & Festive Sets Online USA | LuxeMia",
+      "description": "Shop wedding-ready sharara suits and palazzo sets in the USA. Free shipping over $150, custom sizing, and 6–9 business day U.S. delivery.",
       "h1": "Sharara Suits Online in the USA"
     },
     "/collections/gharara-suits": {
@@ -80,9 +80,9 @@ const architecture = /* seo-architecture-json:start */ {
       "h1": "Navratri Chaniya Choli for Garba in the USA"
     },
     "/collections/wedding-guest-outfits": {
-      "title": "Indian Wedding Guest Outfits & Dresses USA | LuxeMia",
-      "description": "Shop Indian wedding guest outfits & dresses for sangeet, mehendi & receptions, plus guest sarees. Free U.S. shipping at $150+, no doorstep tariffs.",
-      "h1": "Indian Wedding Guest Sarees & Lehengas in the USA"
+      "title": "Indian Wedding Guest Outfits Online USA | LuxeMia",
+      "description": "Find sarees, lehengas, and sharara sets for Indian weddings in the USA. Free shipping over $150 and fast 6–9 business day delivery.",
+      "h1": "Indian Wedding Guest Outfits Online in the USA"
     },
     "/kids": {
       "title": "Kids Indian Ethnic Wear Online USA | LuxeMia",

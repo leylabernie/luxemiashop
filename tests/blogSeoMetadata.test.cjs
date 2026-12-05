@@ -47,7 +47,9 @@ test('every published blog post emits an untruncated SERP title', () => {
   for (const post of blogPosts) {
     assert.ok(PUBLISHED_BLOG_SLUGS.includes(post.slug), `${post.slug} must stay allowlisted`);
     const route = blogRoute(post);
-    const raw = `${post.seoTitle || post.title} | LuxeMia`;
+    const raw = post.seoTitle?.endsWith(' | LuxeMia')
+      ? post.seoTitle
+      : `${post.seoTitle || post.title} | LuxeMia`;
     assert.ok(raw.length <= TITLE_MAX,
       `/blog/${post.slug}: head title is ${raw.length} chars (> ${TITLE_MAX}): ${raw}`);
     const emitted = clampTitle(route.title);
@@ -70,10 +72,13 @@ test('every published blog post emits an untruncated meta description', () => {
   }
 });
 
-test('seoTitle overrides never carry the brand or duplicate the headline field semantics', () => {
+test('seoTitle overrides allow one normalized brand suffix without changing headline semantics', () => {
   for (const post of blogPosts) {
     if (!post.seoTitle) continue;
-    assert.ok(!/luxemia/i.test(post.seoTitle), `/blog/${post.slug}: seoTitle must not contain the brand`);
+    if (/luxemia/i.test(post.seoTitle)) {
+      assert.match(post.seoTitle, / \| LuxeMia$/, `/blog/${post.slug}: brand belongs only at the end`);
+      assert.equal((post.seoTitle.match(/luxemia/gi) || []).length, 1, `/blog/${post.slug}: brand must appear once`);
+    }
     assert.ok(post.seoTitle.trim().length > 0, `/blog/${post.slug}: empty seoTitle`);
     // The H1/anchor title must remain untouched so links and headings do not churn.
     assert.ok(post.title.length > 0 && post.excerpt.length > 0, `/blog/${post.slug}: title/excerpt must stay for H1 and anchors`);

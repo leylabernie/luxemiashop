@@ -12,6 +12,7 @@ import {
 } from '@/lib/schema';
 import type { FAQItem as SchemaFAQItem } from '@/lib/schema';
 import { clampDescription, clampTitle } from '@/lib/meta/clamp';
+import { getCanonicalUrl } from '@/lib/canonicalUrl';
 
 // Re-export FAQItem for consumers that import it from this module
 export type FAQItem = SchemaFAQItem;
@@ -111,9 +112,8 @@ const SEOHead = ({
   // route whose component accidentally omits the prop.
   const canonicalSource = canonical
     || (typeof window !== 'undefined' ? window.location.pathname : '/');
-  const canonicalPath = new URL(canonicalSource, `${siteUrl}/`).pathname
-    .replace(/\/+$/, '') || '/';
-  const canonicalUrl = `${siteUrl}${canonicalPath}`;
+  const canonicalUrl = getCanonicalUrl(canonicalSource);
+  const canonicalPath = new URL(canonicalUrl).pathname;
   const followWithoutIndex = noIndexFollow || emptyCatalogRoutes.includes(canonicalPath);
 
   // The current default locale and shipping market remain en-US.

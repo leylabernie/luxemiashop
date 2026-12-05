@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
+import { sizeGuideTitle, sizeGuideDescription } from '@/data/sizingMeasurements';
 import { ArrowRight, CheckCircle2, HelpCircle, Ruler, Tag } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -27,8 +28,8 @@ const faqs = [
 const SizeGuide = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
-      title="Saree & Lehenga Size Guide for US Sizes | LuxeMia"
-      description="Compare your measurements with US sizes for sarees, lehengas, suits and sherwanis. Free printable worksheet; check each listing’s exact chart."
+      title={sizeGuideTitle}
+      description={sizeGuideDescription}
       canonical="https://luxemia.shop/size-guide"
       faqs={faqs}
     />

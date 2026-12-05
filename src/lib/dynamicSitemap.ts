@@ -65,6 +65,7 @@ export const staticPages = [
   { loc: '/shipping', changefreq: 'monthly', priority: '0.5', title: 'Shipping Policy' },
   { loc: '/returns', changefreq: 'monthly', priority: '0.4', title: 'Returns Policy' },
   { loc: '/size-guide', changefreq: 'monthly', priority: '0.5', title: 'Size Guide' },
+  { loc: '/sizing-measurements-guide', changefreq: 'monthly', priority: '0.5', title: 'Measurement Worksheet' },
   { loc: '/care-guide', changefreq: 'monthly', priority: '0.5', title: 'Care Guide' },
   // Legal
   { loc: '/privacy', changefreq: 'yearly', priority: '0.3', title: 'Privacy Policy' },
@@ -74,7 +75,7 @@ export const staticPages = [
 // Fetch all products for sitemap.
 // Uses LIVE Shopify data instead of hardcoded local product data files
 // (which were stale and causing the sitemap to advertise deleted products).
-// Falls back to scraped_products in Supabase if Shopify API fails.
+// If Shopify fails, no database-only or variant URLs are advertised.
 export const fetchAllSitemapProducts = async (): Promise<SitemapProduct[]> => {
   const products: SitemapProduct[] = [];
 
@@ -82,6 +83,8 @@ export const fetchAllSitemapProducts = async (): Promise<SitemapProduct[]> => {
   try {
     const shopifyProducts = await fetchAllProducts();
     shopifyProducts.forEach(({ node }) => {
+      // A sitemap advertises parent products only, never query, hash or slash variants.
+      if (typeof node.handle !== 'string' || !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(node.handle)) return;
       products.push({
         handle: node.handle,
         title: node.title,

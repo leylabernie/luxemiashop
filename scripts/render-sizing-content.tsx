@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import SizingMeasurementsContent from '../src/components/SizingMeasurementsContent';
 import { measurementTitle } from '../src/data/sizingMeasurements';
+export { sizeGuideTitle, sizeGuideDescription, measurementDescription } from '../src/data/sizingMeasurements';
 import SizingNextSteps from '../src/components/SizingNextSteps';
 
 export { measurementTitle };

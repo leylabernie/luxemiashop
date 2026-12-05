@@ -39,6 +39,7 @@ const staticPages = [
   { loc: '/shipping', changefreq: 'monthly', priority: '0.4' },
   { loc: '/returns', changefreq: 'monthly', priority: '0.4' },
   { loc: '/size-guide', changefreq: 'monthly', priority: '0.5' },
+  { loc: '/sizing-measurements-guide', changefreq: 'monthly', priority: '0.5' },
   { loc: '/care-guide', changefreq: 'monthly', priority: '0.5' },
   { loc: '/privacy', changefreq: 'yearly', priority: '0.3' },
   { loc: '/terms', changefreq: 'yearly', priority: '0.3' },
@@ -98,6 +99,8 @@ function generateProductUrl(
   category: string,
   lastmod?: string
 ): string {
+  // Never publish a query-string variant or a malformed source_id as a page URL.
+  if (typeof handle !== 'string' || !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(handle)) return ''
   const imageTags = generateImageTags(images, title, category)
   const lastmodTag = lastmod ? `\n    <lastmod>${formatDate(lastmod)}</lastmod>` : ''
   

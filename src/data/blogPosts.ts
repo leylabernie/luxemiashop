@@ -344,6 +344,8 @@ export const blogPosts: BlogPost[] = [
     id: '67',
     slug: 'indian-to-us-clothing-size-conversion-guide',
     title: 'Indian to US Clothing Size Conversion: M, L & XL',
+    seoTitle: "Indian to US Clothing Size Chart (S, M, L, XL) | LuxeMia",
+    seoDescription: "Convert Indian women's and men's clothing sizes (S, M, L, XL, 36-44) to US dress and shirt sizes with bust, waist & hip measurements.",
     excerpt: 'Indian to US clothing size conversion: what M, L or XL means in US dress sizes, with bust, waist and hip measurements plus inch-to-cm examples.',
     content: `
       ${editorialNote}
@@ -363,6 +365,33 @@ export const blogPosts: BlogPost[] = [
         </tbody>
       </table>
       ${sizingFitCalloutHtml}
+
+      <h2>Indian-to-US Size Reference Table</h2>
+      <p>Use these illustrative adult retail ranges to start a measurement comparison, not as a universal conversion or a LuxeMia product chart. Indian S, M, L and XL labels may cover different measurements from the example letters below. The approximate U.S. dress sizes are shopping starting points only; the exact product chart takes priority.</p>
+      <h3>Women's S, M, L and XL: body measurements in inches</h3>
+      <table>
+        <thead><tr><th>Example letter label</th><th>Approx. U.S. dress sizes to compare</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>4–6</td><td>33–35</td><td>26–28</td><td>36–38</td></tr>
+          <tr><td>M</td><td>8–10</td><td>35–37</td><td>28–30</td><td>38–40</td></tr>
+          <tr><td>L</td><td>12–14</td><td>38–40</td><td>31–33</td><td>41–43</td></tr>
+          <tr><td>XL</td><td>16–18</td><td>41–43</td><td>34–36</td><td>44–46</td></tr>
+        </tbody>
+      </table>
+      <p><strong>What is India XL size in US sizing?</strong> There is no fixed equivalent. For example, if an Indian XL listing specifies a body bust of 38–40 inches, compare U.S. charts for that measurement range, not automatically the sample XL row. Check waist and hip too; letters and dress numbers vary by brand.</p>
+      <h3>Men's shirts and kurtas: chest sizes 36–44</h3>
+      <p>Use the next table only when the Indian listing explicitly defines its number as a <strong>body chest measurement in inches</strong>. A size code or finished-kurta measurement is not interchangeable with body chest size. U.S. shirt letters below are approximate; some U.S. dress shirts instead use neck and sleeve measurements.</p>
+      <table>
+        <thead><tr><th>Indian chest label (if inches)</th><th>Body chest (in)</th><th>Body chest (cm)</th><th>Approx. U.S. shirt label to check</th></tr></thead>
+        <tbody>
+          <tr><td>36</td><td>36</td><td>91.4</td><td>S</td></tr>
+          <tr><td>38</td><td>38</td><td>96.5</td><td>S–M</td></tr>
+          <tr><td>40</td><td>40</td><td>101.6</td><td>M</td></tr>
+          <tr><td>42</td><td>42</td><td>106.7</td><td>L</td></tr>
+          <tr><td>44</td><td>44</td><td>111.8</td><td>L–XL</td></tr>
+        </tbody>
+      </table>
+      <p>These examples compare body measurements, not finished garments. Clothing needs room for movement, so check which measurement type and fit allowance a chart uses. When a listing is unclear, <a href="/contact">ask LuxeMia</a> with the product link and your measurements.</p>
 
       <h2>What is Indian shirt size 42 in US sizing?</h2>
       <p>A shirt label marked 42 does not establish a U.S. size. First check the seller's chart: does 42 refer to a body chest measurement, a finished-shirt measurement, or a size code? Only if the chart explicitly says <strong>42-inch chest</strong> can you convert that measurement to <strong>106.68 cm</strong>. It still does not establish a universal U.S. L or XL.</p>
@@ -398,6 +427,20 @@ export const blogPosts: BlogPost[] = [
 
       <h2>What LuxeMia does and does not promise</h2>
       <p>Available sizes, stitching status, margins and customization options vary by product. A general guide cannot guarantee fit. Review the exact listing and the <a href="/sizing-measurements-guide">LuxeMia measurement guide</a>; for a final-sale order, ask about any unclear measurement before purchasing. If you are comparing silhouettes while checking measurements, browse <a href="/collections/gharara-suits">Gharara Suits</a>, <a href="/collections/anarkali-suits">Anarkali Suits</a>, and <a href="/collections/sharara-suits">Sharara Suits</a>.</p>
+
+      <aside class="not-prose my-10 rounded-xl border border-primary/30 bg-primary/10 p-5 sm:p-6" aria-label="Shop by your measurements">
+        <h2 class="text-2xl font-serif mb-4">Shop Ready-to-Wear &amp; Custom-Stitched Outfits</h2>
+        <p class="mb-4">Found your measurements? Compare ready-to-wear and custom-stitched options on each listing, then choose your outfit:</p>
+        <ul class="flex flex-wrap gap-3 mb-4">
+          <li><a class="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline hover:opacity-90" href="/sarees">Shop sarees</a></li>
+          <li><a class="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline hover:opacity-90" href="/lehengas">Shop lehengas</a></li>
+          <li><a class="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline hover:opacity-90" href="/collections/sharara-suits">Shop sharara suits</a></li>
+          <li><a class="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline hover:opacity-90" href="/collections/wedding-guest-outfits">Shop wedding guest outfits</a></li>
+          <li><a class="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary no-underline hover:opacity-90" href="/sizing-measurements-guide">Use the measurement guide</a></li>
+        </ul>
+        <p><strong>Free U.S. shipping over $150.</strong> Where offered, allow a <strong>2–4 business day stitching turnaround</strong> after measurements are confirmed. Ready-to-Ship standard sizes have estimated <strong>6–9 business day U.S. delivery</strong>; custom sizes and alterations take longer. Confirm the selected listing and <a href="/shipping">shipping information</a> before ordering for a fixed event date.</p>
+        <p class="mt-3">For sizing help before you order, contact U.S. support at <a href="tel:+12153419990">+1-215-341-9990</a> or <a href="mailto:hello@luxemia.shop">hello@luxemia.shop</a>.</p>
+      </aside>
       ${sizingEndCalloutHtml}
     `,
     author: EDITORIAL_TEAM,

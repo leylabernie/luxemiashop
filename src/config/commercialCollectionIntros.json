@@ -1,0 +1,51 @@
+{
+  "/sarees": {
+    "intro": "Shop Indian wedding sarees online for ceremonies, receptions and festive celebrations in the USA. Compare each listing’s fabric, blouse options and included pieces before choosing.",
+    "links": [
+      { "href": "/collections/designer-sarees", "label": "Designer sarees" },
+      { "href": "/lehengas", "label": "Bridal & party lehengas" },
+      { "href": "/collections/sharara-suits", "label": "Sharara suits" },
+      { "href": "/collections/wedding-guest-outfits", "label": "Wedding guest outfits" },
+      { "href": "/sizing-measurements-guide", "label": "Measurement guide" }
+    ]
+  },
+  "/lehengas": {
+    "intro": "Find a bridal lehenga or compare sangeet, reception and party lehengas online for U.S. delivery. Check each design’s blouse stitching, size options and included dupatta.",
+    "links": [
+      { "href": "/collections/bridal-lehengas", "label": "Bridal lehengas" },
+      { "href": "/sarees", "label": "Wedding sarees" },
+      { "href": "/collections/sharara-suits", "label": "Sharara suits" },
+      { "href": "/collections/wedding-guest-outfits", "label": "Wedding guest outfits" },
+      { "href": "/sizing-measurements-guide", "label": "Measurement guide" }
+    ]
+  },
+  "/collections/sharara-suits": {
+    "intro": "Shop sharara suits and festive sets online in the USA for mehendi, sangeet and wedding-guest celebrations. Compare the listed kurta, flared bottoms, dupatta and sizing options.",
+    "links": [
+      { "href": "/collections/ready-to-wear-palazzo-suits", "label": "Ready-to-wear palazzo sets" },
+      { "href": "/sarees", "label": "Wedding sarees" },
+      { "href": "/lehengas", "label": "Bridal & party lehengas" },
+      { "href": "/collections/wedding-guest-outfits", "label": "Wedding guest outfits" },
+      { "href": "/sizing-measurements-guide", "label": "Measurement guide" }
+    ]
+  },
+  "/collections/wedding-guest-outfits": {
+    "intro": "Find Indian wedding guest outfits online in the USA, from sarees and lehengas to sharara sets. Follow the invitation’s dress code, then compare each outfit’s measurements, stitching and included pieces.",
+    "links": [
+      { "href": "/sarees", "label": "Wedding sarees" },
+      { "href": "/lehengas", "label": "Party & reception lehengas" },
+      { "href": "/collections/sharara-suits", "label": "Sharara suits" },
+      { "href": "/sizing-measurements-guide", "label": "Measurement guide" }
+    ]
+  },
+  "/collections/designer-sarees": {
+    "intro": "Shop designer sarees online in the USA for weddings, receptions and parties. Compare embroidery, blouse options and the fabric stated on each listing rather than assuming a fiber or maker from the style name.",
+    "links": [
+      { "href": "/sarees", "label": "All wedding & festive sarees" },
+      { "href": "/lehengas", "label": "Bridal & party lehengas" },
+      { "href": "/collections/sharara-suits", "label": "Sharara suits" },
+      { "href": "/collections/wedding-guest-outfits", "label": "Wedding guest outfits" },
+      { "href": "/sizing-measurements-guide", "label": "Measurement guide" }
+    ]
+  }
+}
