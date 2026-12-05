@@ -343,7 +343,9 @@ export const blogPosts: BlogPost[] = [
   {
     id: '67',
     slug: 'indian-to-us-clothing-size-conversion-guide',
-    title: 'Indian to US Clothing Size Conversion: M, L & XL',
+    title: 'Indian to US Clothing Size Conversion: M, L & XL', 
+    seoTitle: "Indian to US Clothing Size Chart (S, M, L, XL) | LuxeMia",
+    seoDescription: "Convert Indian women's and men's clothing sizes (S, M, L, XL, 36-44) to US dress and shirt sizes with bust, waist & hip measurements.",
     excerpt: 'Indian to US clothing size conversion: what M, L or XL means in US dress sizes, with bust, waist and hip measurements plus inch-to-cm examples.',
     content: `
       ${editorialNote}
