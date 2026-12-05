@@ -51,6 +51,7 @@ const {
 const { getCatalogMaterial } = loadTsModule('src/lib/catalogMaterial.ts');
 const { getTitleDesignDetails } = loadTsModule('src/lib/merchantDesignDetails.ts');
 const { selectMerchantImage } = loadTsModule('src/lib/merchantImages.ts');
+const { normalizeShopifyMerchantImageUrl } = loadTsModule('src/lib/merchantImageUrl.ts');
 
 const SITE_URL = 'https://luxemia.shop';
 // Retired products return a real 410 from the storefront (see
@@ -229,23 +230,14 @@ function rewriteShopifyWebpToGmcJpg(url) {
 
 function forceJpeg(url) {
   if (!url) return url;
+  // Match the live GMC feed: drop thumbnail/crop transforms before JPEG routing.
+  url = normalizeShopifyMerchantImageUrl(url);
   if (/\.webp(\?|$)/i.test(url)) {
     const basename = (url.match(/\/([^/?]+)\.webp/i) || [])[1] || '';
     if (WEBP_SOURCE_LOCAL_JPG[basename]) return `${SITE_URL}${WEBP_SOURCE_LOCAL_JPG[basename]}`;
     const proxiedJpg = rewriteShopifyWebpToGmcJpg(url);
     if (proxiedJpg) return proxiedJpg;
     console.warn(`[merchant-feed] .webp image URL has no local JPG conversion: ${url}`);
-  }
-  if (url.includes('cdn.shopify.com') || url.includes('myshopify.com')) {
-    try {
-      const parsed = new URL(url);
-      parsed.searchParams.set('format', 'jpg');
-      parsed.searchParams.set('width', '1500');
-      return parsed.toString();
-    } catch {
-      const sep = url.includes('?') ? '&' : '?';
-      return `${url}${sep}format=jpg&width=1500`;
-    }
   }
   if (url.includes('kesimg.b-cdn.net')) {
     try {

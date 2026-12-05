@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl';
 import legacyGoneProductHandles from '../src/data/legacyGoneProductHandles.json';
 import reversiblyArchivedProductHandles from '../src/data/reversiblyArchivedProductHandles.json';
 
@@ -96,6 +97,8 @@ const INTERNATIONAL_SHIPPING_XML = [
   )
   .join('\n');
 
+// Request original Image.url fields for both gallery and variant images.
+// Display-only url(transform: ...) / thumbnail helpers must not enter this feed.
 const STOREFRONT_CATALOG_QUERY = `
   query GmcFeedProducts($first: Int!, $after: String) {
     products(first: $first, after: $after) {
@@ -183,7 +186,7 @@ export function sanitizeGmcText(raw?: string | null): string {
 
 export function forceGmcSafeImageUrl(url?: string | null): string {
   if (!url) return '';
-  const trimmed = url.trim();
+  const trimmed = normalizeShopifyMerchantImageUrl(url.trim());
   const shopifyWebp = trimmed.match(
     /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0746\/4707\/7035\/files\/([A-Za-z0-9][A-Za-z0-9._-]{0,200})\.webp(?:\?(.*))?$/i,
   );
@@ -196,17 +199,6 @@ export function forceGmcSafeImageUrl(url?: string | null): string {
     return `${SITE_URL}/gmc-images/${encodeURIComponent(name)}.jpg${
       version && /^\d{1,20}$/.test(version) ? `?v=${version}` : ''
     }`;
-  }
-
-  if (trimmed.includes('cdn.shopify.com') || trimmed.includes('myshopify.com')) {
-    const cleaned = trimmed
-      .replace(/[&?]width=\d+/g, '')
-      .replace(/[&?]height=\d+/g, '')
-      .replace(/[&?]crop=[^&]+/g, '')
-      .replace(/[&?]quality=\d+/g, '')
-      .replace(/[&?]format=\w+/g, '');
-    const sep = cleaned.includes('?') ? '&' : '?';
-    return `${cleaned}${sep}width=1500&quality=90&format=jpg`;
   }
 
   return trimmed;

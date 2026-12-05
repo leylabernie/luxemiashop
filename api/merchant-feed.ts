@@ -3,6 +3,7 @@ const { getSizeOption, getMerchantAgeGroup, normalizeOptionName, isSizeOptionNam
 import { getCatalogMaterial } from '../src/lib/catalogMaterial.js';
 import { getTitleDesignDetails } from '../src/lib/merchantDesignDetails.js';
 import { selectMerchantImage } from '../src/lib/merchantImages.js';
+import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl.js';
 import {
   getMerchantGoogleProductCategory,
   isMerchantApparelCategory,
@@ -238,24 +239,13 @@ const SHOPIFY_STORE_FILES_WEBP_RE =
 
 function forceJpeg(url: string): string {
   if (!url) return url;
+  url = normalizeShopifyMerchantImageUrl(url);
 
   const shopifyWebp = url.match(SHOPIFY_STORE_FILES_WEBP_RE);
   if (shopifyWebp && !shopifyWebp[1].includes("..")) {
     const versionMatch = (shopifyWebp[2] || "").match(/(?:^|&)v=(\d{1,15})(?:&|$)/);
     const versionSuffix = versionMatch ? `?v=${versionMatch[1]}` : "";
     return `${SITE_URL}/gmc-images/${shopifyWebp[1]}.jpg${versionSuffix}`;
-  }
-
-  if (url.includes("cdn.shopify.com") || url.includes("myshopify.com")) {
-    try {
-      const parsed = new URL(url);
-      parsed.searchParams.set("width", "1500");
-      parsed.searchParams.set("format", "jpg");
-      return parsed.toString();
-    } catch {
-      const separator = url.includes("?") ? "&" : "?";
-      return `${url}${separator}width=1500&format=jpg`;
-    }
   }
 
   if (url.includes("kesimg.b-cdn.net")) {
