@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { hasNativeFullStitchingOptions, hasNativeStitchingChoices } from '../src/lib/serviceAddOns.ts';
+import { productShippingTimingNotice, alterationShippingTimingNotice } from '../src/config/shippingTiming.cjs';
 
 const source = readFileSync(new URL('../src/pages/ProductDetail.tsx', import.meta.url), 'utf8');
-// Exercise the actual FAQ expressions shared by visible answers and JSON-LD.
+// Evaluate the real expressions with their real shared timing dependencies.
 const deliveryExpression = source.match(/question: `What is the delivery time[^\n]+\n\s*answer: ([\s\S]+?)\n    \},/)[1];
 const careExpression = source.match(/question: `How should I care[^\n]+\n\s*answer: ([\s\S]+?)\n    \}/)[1];
-const delivery = new Function('product', 'madeToOrderProduct', 'hasNativeFullStitchingOptions', `return ${deliveryExpression};`);
+const evaluateDelivery = new Function('product', 'productShipsWithinDays', 'productShippingTimingNotice', `return ${deliveryExpression};`);
+const delivery = (product, days = null) => evaluateDelivery(product, days, productShippingTimingNotice);
 const care = new Function('product', 'productCare', 'hasNativeFullStitchingOptions', 'isJewelryProduct', `return ${careExpression};`);
 const productFor = sizes => ({
   title: 'Net Lehenga Choli', productType: 'Lehenga Choli', description: '', tags: [],
@@ -24,16 +26,17 @@ const productFor = sizes => ({
   ] } })) },
 });
 
-test('native FAQs explain fabric and stitched timing for 32–42, 32–44 and 32–46', () => {
+test('native FAQs use shared timing and construction cautions for 32–42, 32–44 and 32–46', () => {
   for (const count of [6, 7, 8]) {
     const product = productFor(['32', '34', '36', '38', '40', '42', '44', '46'].slice(0, count));
     for (const tags of [[], ['construction:Unstitched'], ['availability:Confirm before ordering']]) {
       product.tags = tags;
-      const answer = delivery(product, false, hasNativeFullStitchingOptions);
-      assert.match(answer, /Unstitched \(Fabric Only\).*requires tailoring before wearing/);
-      assert.match(answer, /Standard Stitched and Custom Stitched.*dispatch timing is confirmed after measurements/);
-      assert.match(answer, /Confirm current availability/);
-      assert.doesNotMatch(answer, /Ready to Ship|3–4|4–5/);
+      const answer = delivery(product);
+      assert.ok(answer.startsWith(productShippingTimingNotice(null)));
+      assert.match(answer, /explicit fabric-only or unstitched pieces are not ready-to-wear garments/);
+      assert.match(answer, /6–9 business days total/);
+      assert.match(answer, /Delivery dates are estimates and are not guaranteed/);
+      assert.doesNotMatch(answer, /3–4 business|4–5 week/);
     }
     assert.doesNotMatch(care(product, null, hasNativeFullStitchingOptions, false), /dry clean|hand wash|iron/i);
     assert.match(care(product, null, hasNativeFullStitchingOptions, false), /not specified.*care label.*contact LuxeMia/);
@@ -41,12 +44,12 @@ test('native FAQs explain fabric and stitched timing for 32–42, 32–44 and 32
   }
 });
 
-test('non-native delivery and care FAQ behavior is unchanged', () => {
+test('non-native delivery uses the same approved timing helper and care remains product-specific', () => {
   const product = { title: 'Ready-made suit', description: '', tags: [] };
-  assert.match(delivery(product, false, hasNativeFullStitchingOptions), /Ready to Ship/);
-  assert.match(delivery(product, true, hasNativeFullStitchingOptions), /4–5 week/);
+  assert.ok(delivery(product).startsWith(productShippingTimingNotice(null)));
+  assert.ok(delivery(product, 4).startsWith(productShippingTimingNotice(4)));
   product.tags = ['construction:Unstitched'];
-  assert.match(delivery(product, false, hasNativeFullStitchingOptions), /This set is supplied unstitched/);
+  assert.match(delivery(product), /unstitched pieces are not ready-to-wear garments/);
   assert.match(care(product, null, hasNativeFullStitchingOptions, false), /Dry cleaning is recommended/);
   assert.match(care(product, null, hasNativeFullStitchingOptions, true), /Keep jewelry away/);
   assert.match(source, /faqs=\{productFaqs\}/);
@@ -73,21 +76,32 @@ test('catalog-only variant data gets neutral stitching copy without weakening bi
   }
 });
 
-test('crawler HTML and FAQ JSON-LD use the same native timing and source-only care', () => {
+test('crawler delivery and FAQ JSON-LD retain shared timing plus native construction and source-only care', () => {
   const prerender = readFileSync(new URL('../scripts/prerender.js', import.meta.url), 'utf8');
   assert.match(prerender, /hasNativeFullStitchingOptions.*loadTsModule\('src\/lib\/serviceAddOns.ts'\)/);
   assert.match(prerender, /const nativeStitching = hasNativeFullStitchingOptions\(p\)/);
   const evalStatic = (name, p, nativeStitching) => {
-    const expression = prerender.match(new RegExp(`const ${name} = ([\\s\\S]+?);\\n`))[1];
-    return new Function('p', 'nativeStitching', 'isCustomizable', 'productAttributes', `return ${expression};`)(p, nativeStitching, false, { jewelry: false, shipsWithinDays: 4 });
+    const scope = {
+      p, nativeStitching, isCustomizable: false, productAttributes: { jewelry: false, shipsWithinDays: null },
+      isMadeToOrderProduct: () => false, productShippingTimingNotice, alterationShippingTimingNotice,
+    };
+    const evaluate = key => {
+      const expression = prerender.match(new RegExp(`const ${key} = ([\\s\\S]+?);\\n`))[1];
+      return new Function(...Object.keys(scope), `return ${expression};`)(...Object.values(scope));
+    };
+    if (name === 'deliveryAnswer') scope.shippingEstimate = evaluate('shippingEstimate');
+    return evaluate(name);
   };
   const product = productFor(['32', '34', '36', '38', '40', '42']);
-  assert.equal(evalStatic('deliveryAnswer', product, true), delivery(product, false, hasNativeFullStitchingOptions));
+  const serverDelivery = evalStatic('deliveryAnswer', product, true);
+  assert.ok(serverDelivery.startsWith(productShippingTimingNotice(null)));
+  assert.ok(delivery(product).startsWith(productShippingTimingNotice(null)));
+  assert.equal(serverDelivery, evalStatic('shippingEstimate', product, true));
+  assert.match(serverDelivery, /requires finishing before wearing/);
+  assert.match(serverDelivery, /Standard Stitched and Custom Stitched fitting selections take 8–12 business days total/);
   assert.equal(evalStatic('careAnswer', product, true), care(product, null, hasNativeFullStitchingOptions, false));
   product.careInstructionsMetafield = { value: 'Verified care.' };
   assert.equal(evalStatic('careAnswer', product, true), 'Verified care.');
-  assert.match(evalStatic('shippingEstimate', product, true), /confirmed after measurements/);
-  assert.doesNotMatch(evalStatic('shippingEstimate', product, true), /Ships within 4/);
   assert.match(prerender, /careInstructionsMetafield: metafield\(namespace: "custom", key: "care_instructions"\)/);
   assert.match(prerender, /answer: deliveryAnswer/);
   assert.match(prerender, /answer: careAnswer/);

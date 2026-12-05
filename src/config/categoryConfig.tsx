@@ -13,6 +13,7 @@
 
 import type { ReactNode } from 'react';
 import reviewedShoppingLinks from '@/config/reviewedShoppingLinks.json';
+import collectionIntros from '@/config/commercialCollectionIntros.json';
 import { canPromoteCollection } from '@/lib/collectionPromotion';
 import { FEATURED_CATEGORY_PRODUCTS } from '@/config/featuredCategoryProducts';
 import {
@@ -199,7 +200,7 @@ const LEHENGAS: CategoryConfig = {
   heroImageWebp: FEATURED_CATEGORY_PRODUCTS.lehengas.imageWebp,
   heroAlt: FEATURED_CATEGORY_PRODUCTS.lehengas.alt,
   heroTitle: getIndexableRouteSeo('/lehengas').h1,
-  heroSubtitle: 'Bridal, wedding guest and festive lehengas for U.S. delivery. Use the Ready to Ship filter for listings explicitly tagged that way, then confirm fabric, included pieces, sizing and shipping timing on the product page.',
+  heroSubtitle: collectionIntros['/lehengas'].intro,
   seoTitle: getIndexableRouteSeo('/lehengas').title,
   seoDescription: getIndexableRouteSeo('/lehengas').description,
   canonical: 'https://luxemia.shop/lehengas',
@@ -382,7 +383,7 @@ const SAREES: CategoryConfig = {
   heroImageWebp: FEATURED_CATEGORY_PRODUCTS.sarees.imageWebp,
   heroAlt: FEATURED_CATEGORY_PRODUCTS.sarees.alt,
   heroTitle: getIndexableRouteSeo('/sarees').h1,
-  heroSubtitle: 'Shop Banarasi-style, silk, georgette, wedding and festive sarees online in the U.S. Review each listing for its exact fabric, blouse information, dimensions and stitching status.',
+  heroSubtitle: collectionIntros['/sarees'].intro,
   seoTitle: getIndexableRouteSeo('/sarees').title,
   seoDescription: getIndexableRouteSeo('/sarees').description,
   canonical: 'https://luxemia.shop/sarees',

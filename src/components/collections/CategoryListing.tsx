@@ -1,4 +1,5 @@
 import reviewedShoppingLinks from '@/config/reviewedShoppingLinks.json';
+import collectionIntros from '@/config/commercialCollectionIntros.json';
 import { canPromoteCollection } from '@/lib/collectionPromotion';
 /**
  * CategoryListing — shared listing component for all category pages.
@@ -62,6 +63,7 @@ import { useListingFilters } from '@/hooks/useListingFilters';
 import { filterSortAndSubcategorize, listingPriceBounds } from '@/lib/productFilters';
 import ProductCard from '@/components/ui/ProductCard';
 import ImageCategoryHero from '@/components/collections/ImageCategoryHero';
+import CommercialCollectionIntro from '@/components/collections/CommercialCollectionIntro';
 import { FilterSidebar, ActiveFilterTags } from './FilterSidebar';
 import type { CategoryConfig } from '@/config/categoryConfig';
 
@@ -83,6 +85,8 @@ interface CategoryListingProps {
 
 export function CategoryListing({ config, defaultSubcategory }: CategoryListingProps) {
   const location = useLocation();
+  const collectionIntroPath = new URL(config.canonical).pathname;
+  const hasCollectionIntro = collectionIntroPath in collectionIntros;
   // Fetch products from Shopify Storefront API (via the shared hook).
   // Note: useShopifyPaginatedProducts is currently stubbed (returns all
   // products in one fetch) — the "Load More" button below does real
@@ -227,10 +231,15 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
                 : `${activeSubcategory.label} ${config.name}`}
             </h1>
           )}
-          {activeSubcategory?.seoDescription && (
+          {activeSubcategory?.seoDescription && !(defaultSubcategory && hasCollectionIntro) && (
             <p className="text-sm text-muted-foreground max-w-2xl mb-2">
               {activeSubcategory.seoDescription}
             </p>
+          )}
+          {hasCollectionIntro && (
+            <div className="mt-4 max-w-5xl">
+              <CommercialCollectionIntro pathname={collectionIntroPath} showDescription={Boolean(activeSubcategory)} />
+            </div>
           )}
         </div>
 

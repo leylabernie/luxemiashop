@@ -3,6 +3,7 @@ import type { CategoryConfig, Subcategory } from '@/config/categoryConfig';
 import { getCategoryConfig } from '@/config/categoryConfig';
 import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 import shararaBuyingGuide from '@/config/shararaBuyingGuide.json';
+import collectionIntros from '@/config/commercialCollectionIntros.json';
 
 export type CommercialLandingSlug =
   | 'sharara-suits'
@@ -37,8 +38,8 @@ const LANDINGS: Record<CommercialLandingSlug, CommercialLandingDefinition> = {
     categorySlug: 'suits',
     subcategorySlug: 'sharara',
     name: 'Sharara Suits',
-    title: 'Sharara Suits Online USA | Designer Sets | LuxeMia',
-    description: 'Shop sharara suits online in the USA. Compare current colors, stated fabric, embroidery, included kurti, sharara and dupatta pieces, sizing and availability.',
+    title: getIndexableRouteSeo('/collections/sharara-suits').title,
+    description: getIndexableRouteSeo('/collections/sharara-suits').description,
     editorialTitle: 'Shop Sharara Suits Online for Weddings and Celebrations',
     // Copy comes from src/config/shararaBuyingGuide.json, which also renders the
     // prerendered crawler HTML, so the guide cannot drift between the two.
@@ -163,13 +164,13 @@ const LANDINGS: Record<CommercialLandingSlug, CommercialLandingDefinition> = {
     subcategorySlug: 'designer',
     subcategoryLabel: 'Designer',
     name: 'Designer Sarees',
-    title: 'Designer Sarees Online USA | Embroidered & Party-Wear Styles | LuxeMia',
-    description: 'Shop designer sarees online in the USA. Compare current colors, stated fabric, embroidery or work, blouse details, price and availability before ordering.',
+    title: getIndexableRouteSeo('/collections/designer-sarees').title,
+    description: getIndexableRouteSeo('/collections/designer-sarees').description,
     editorialTitle: 'Shop Designer Sarees Online for Receptions and Celebrations',
     editorialContent: (
       <>
         <p>
-          Browse current LuxeMia designer saree listings for receptions, parties and celebrations. The word “designer” describes a product category or style label; it does not by itself confirm a particular maker, fabric, handwork method or included piece. Use the exact product page as the source of truth.
+          Browse current LuxeMia designer saree listings for receptions, parties and celebrations. The word “designer” describes a product category or style label; it does not by itself confirm a particular maker, fabric, production method or included piece. Use the exact product page as the source of truth.
         </p>
         <h3>Compare Designer Saree Fabric, Work and Blouse Details</h3>
         <p>
@@ -273,7 +274,7 @@ function cloneConfigForLanding(
     ...base,
     name: definition.name,
     heroTitle: routeSeo.h1,
-    heroSubtitle: routeSeo.description,
+    heroSubtitle: collectionIntros[routePath as keyof typeof collectionIntros]?.intro ?? routeSeo.description,
     seoTitle: routeSeo.title,
     seoDescription: routeSeo.description,
     canonical: `https://luxemia.shop${routePath}`,

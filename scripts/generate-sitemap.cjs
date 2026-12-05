@@ -280,6 +280,9 @@ function validatePrerenderedRoute(routePath, manifestRoutes, exactRedirectSource
   if (routePath.startsWith('/product/') && !/^\/product\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(routePath)) {
     throw new Error(`Noncanonical product path in sitemap: ${routePath}`);
   }
+  if (/[?#]/.test(routePath) || (routePath !== '/' && routePath.endsWith('/'))) {
+    throw new Error(`Noncanonical page path in sitemap: ${routePath}`);
+  }
   if (exactRedirectSources.has(routePath)) {
     throw new Error(`Sitemap route is an exact redirect source: ${routePath}`);
   }

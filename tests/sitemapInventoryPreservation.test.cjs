@@ -327,3 +327,18 @@ test('middleware-retired and reversible products cannot enter a sitemap even if 
   assert.ok(!result.productSitemap.includes(`/product/${archived}</loc>`));
   assert.ok(result.logs.log.some(message => message.includes('exact redirect source')));
 });
+
+
+test('new query-string, fragment and slash product handles never enter generated page sitemaps', async () => {
+  for (const suffix of ['?variant=100', '#size', '/']) {
+    const polluted = `new-sitemap-fixture${suffix}`;
+    const result = await runGenerator({ responseHandles: [...baselineHandles, polluted] });
+    assert.equal(result.exitCode, 0, suffix);
+    assert.ok(!result.productSitemap.includes(`/product/${polluted}</loc>`));
+    assert.ok(result.logs.log.some(message => message.includes('Noncanonical product path')));
+    for (const [, loc] of result.productSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      assert.doesNotMatch(loc, /[?#]/);
+      assert.ok(!loc.endsWith('/'));
+    }
+  }
+});

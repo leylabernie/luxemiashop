@@ -38,3 +38,8 @@ export const measurementFaqs = [
 ];
 
 export const measurementTitle = 'Indian Clothing Measurements & Printable Worksheet | LuxeMia';
+
+// Separate search intents: choosing a listed garment size versus taking measurements.
+export const sizeGuideTitle = 'Saree & Lehenga Size Guide for US Sizes | LuxeMia';
+export const sizeGuideDescription = 'Choose saree blouse, lehenga, suit and kurta sizes using product-specific measurements. Compare fit and stitching options before ordering.';
+export const measurementDescription = 'Learn how to measure for a saree blouse, lehenga, suit, kurta or sherwani. Use the free printable measurement worksheet before choosing a size.';

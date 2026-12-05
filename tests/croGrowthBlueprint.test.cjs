@@ -311,10 +311,11 @@ test('Task 4: /api/gmc-feed builds optimized titles, canonical luxemia.shop link
 
   assert.equal(row.id, 'LM-99001');
   assert.equal(row.itemGroupId, 'teal-georgette-sequin-sangeet-lehenga-choli');
-  assert.match(row.title, /^LuxeMia Women's /);
+  // Merchant titles now lead with garment, color and fabric; the brand has its own field.
+  assert.match(row.title, /^Lehenga Choli in /);
   assert.match(row.title, /Georgette/);
   assert.match(row.title, /Teal/);
-  assert.match(row.title, /\bM$/);
+  assert.match(row.title, /for Sangeet \(M\)$/);
   assert.ok(row.title.length <= 150);
   assert.doesNotMatch(row.title, /handcrafted|artisan|100%|worldwide/i);
   assert.doesNotMatch(row.description, /handcrafted|artisan|100%\s*authentic|worldwide|free returns|<p>/i);

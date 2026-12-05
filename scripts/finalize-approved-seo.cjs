@@ -9,13 +9,10 @@ const HOME_DESCRIPTION = 'Shop authentic South Asian bridal wear, sarees, leheng
 const HOME_H1 = 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.';
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
 
+// Commercial collection metadata is maintained in seoArchitecture.json, not rewritten here.
 const routeDescriptions = {
-  '/lehengas': 'Shop bridal lehenga, wedding & party wear lehengas online in the USA. Stitching options, 2-inch seam allowance on custom blouses, free U.S. shipping $150+.',
-  '/sarees': 'Shop Indian wedding sarees online in the USA: Banarasi, silk & designer. Tracked DHL/FedEx shipping, 48-hour damage protection, free U.S. shipping $150+.',
   '/suits': 'Shop Anarkali, sharara & ready-to-wear palazzo suits for Indian weddings and festivals. Clear sizing & free U.S. standard shipping on orders $150+.',
   '/menswear': 'Shop Indian groom sherwanis, embroidered kurta pajama & jacket sets for weddings and receptions. Tracked delivery & free U.S. standard shipping $150+.',
-  '/collections/sharara-suits': 'Shop sharara suits & sharara sets for women for weddings & sangeet. Tracked DHL/FedEx delivery, 48-hour damage protection, free U.S. shipping $150+.',
-  '/collections/wedding-guest-outfits': 'Shop Indian wedding guest outfits & dresses for sangeet, mehendi & receptions, plus guest sarees. Free U.S. shipping at $150+, no doorstep tariffs.',
   '/jewelry': 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.',
 };
 

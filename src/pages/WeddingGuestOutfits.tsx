@@ -12,6 +12,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { useShopifyProducts } from '@/hooks/useShopifyProducts';
 import ProductCard from '@/components/ui/ProductCard';
 import { sortProducts } from '@/lib/productFilters';
+import { getIndexableRouteSeo } from '@/config/seoArchitecture';
+import CommercialCollectionIntro from '@/components/collections/CommercialCollectionIntro';
+
+const weddingGuestSeo = getIndexableRouteSeo('/collections/wedding-guest-outfits');
 
 const sortOptions = [
   { label: 'Featured', value: 'featured' },
@@ -52,8 +56,8 @@ const WeddingGuestOutfits = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Indian Wedding Guest Outfits & Dresses USA | LuxeMia"
-        description="Shop Indian wedding guest outfits & dresses for sangeet, mehendi & receptions, plus guest sarees. Free U.S. shipping at $150+, no doorstep tariffs."
+        title={weddingGuestSeo.title}
+        description={weddingGuestSeo.description}
         canonical="https://luxemia.shop/collections/wedding-guest-outfits"
         breadcrumbs={[
           { name: 'Home', url: '/' },
@@ -69,19 +73,10 @@ const WeddingGuestOutfits = () => {
         <div className="bg-secondary/40 border-b border-border/30 py-10 lg:py-14">
           <div className="container mx-auto px-4 lg:px-8 text-center">
             <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-3">Wedding Season</span>
-            <h1 className="font-serif text-3xl lg:text-5xl mb-4">Indian Wedding Guest Sarees &amp; Lehengas in the USA</h1>
-            <p className="text-muted-foreground font-light max-w-2xl mx-auto text-sm lg:text-base leading-relaxed">
-                Shop sarees and lehengas listed for Indian wedding guests, receptions and sangeet. Compare fabric, included pieces, blouse and stitching details, sizes and availability before ordering.
-              </p>
-          </div>
-        </div>
-
-        {/* Keyword intro */}
-        <div className="bg-background border-b border-border/20 py-5">
-          <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-            <p className="text-sm text-muted-foreground leading-relaxed text-center">
-              Use the invitation and host guidance for dress code, color, and formality. Review each listing for its stated fabric, work, included pieces, size options, measurements, price, and availability.
-            </p>
+            <h1 className="font-serif text-3xl lg:text-5xl mb-4">{weddingGuestSeo.h1}</h1>
+            <div className="max-w-4xl mx-auto">
+              <CommercialCollectionIntro pathname="/collections/wedding-guest-outfits" />
+            </div>
           </div>
         </div>
 
