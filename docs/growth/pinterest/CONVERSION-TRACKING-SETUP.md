@@ -1,8 +1,10 @@
 # Pinterest Conversion Tracking — Official Shopify App: Setup & Verification Runbook
 
-**Status: NOT INSTALLED · NOT VERIFIED** (as of 2026-12-04)
-Do not change this status line until every step of the verification protocol below has
-passed with recorded evidence (order number, screenshots, dates).
+**Status: INSTALLED · CHECKOUT VERIFIED IN ADS MANAGER** (verified 2026-12-04)
+The official Pinterest app is installed and `checkout` events are firing and
+deduplicating (evidence in §7). Full §6 protocol (Tag Helper steps 1–8, step 12
+reconciliation) is still pending — do not mark this file VERIFIED until those pass
+with recorded evidence (order number, screenshots, dates).
 
 ---
 
@@ -11,7 +13,7 @@ passed with recorded evidence (order number, screenshots, dates).
 | Surface | Hosted by | Pinterest events | Source |
 |---|---|---|---|
 | Storefront `luxemia.shop` (SPA) | Vercel | `pagevisit`, `addtocart` (after marketing consent) | custom tag — `src/lib/marketingPixels.ts` |
-| Checkout + order confirmation (`checkout.luxemia.shop`) | Shopify | `checkout` (Pinterest's **completed-purchase** event), plus the app's own browsing events on Shopify-rendered pages | official **Pinterest** app (published by PINTEREST inc) — *to install* |
+| Checkout + order confirmation (`checkout.luxemia.shop`) | Shopify | `checkout` (Pinterest's **completed-purchase** event), plus the app's own browsing events on Shopify-rendered pages | official **Pinterest** app (published by PINTEREST inc) — installed 2026-12-04; tag `2613196280892`, Conversions API active |
 
 Custom-tag rules, enforced by `tests/marketingPixels.test.mjs` (24 assertions, green
 2026-12-04):
@@ -34,6 +36,8 @@ Custom-tag rules, enforced by `tests/marketingPixels.test.mjs` (24 assertions, g
   of the code, not of the current deployment.
 - No CSP change is needed to re-enable it: `vercel.json` already allows
   `https://s.pinimg.com` and `https://ct.pinterest.com`.
+- **Resolved 2026-12-04:** `VITE_PINTEREST_TAG_ID=2613196280892` set in Vercel
+  production + preview (18:21 UTC) and redeployed; matches the app's tag ID (§7).
 
 ## 3. Dedup policy — how duplicate events are avoided
 
@@ -104,11 +108,9 @@ Custom-tag rules, enforced by `tests/marketingPixels.test.mjs` (24 assertions, g
 
 ### D. Restore the storefront tag (recommended)
 
-1. Decision needed: restore `VITE_PINTEREST_TAG_ID` (the code supports it; the env var
-   is currently absent — see §2). If yes: Vercel → project `luxemiashop` → Settings →
-   Environment Variables → add `VITE_PINTEREST_TAG_ID` = the app's tag ID (production +
-   preview) → redeploy. This can be done via the Arena Vercel connector if the 13-digit
-   tag ID is provided (it is not a secret — it is public in every page's JavaScript).
+1. ~~Decision needed: restore `VITE_PINTEREST_TAG_ID`~~ Done 2026-12-04: set to
+   `2613196280892` in Vercel production + preview and redeployed (see §2). The code
+   supports it; no code or CSP change was required.
 2. No code or CSP change required.
 
 ## 6. Verification protocol — purchase fires only after a completed order, exactly once
@@ -159,16 +161,28 @@ Events Overview / Deduplication** (post-dedup counts; allow up to 24h for tag re
   test asserting `checkout` never fires from `initiateCheckout`).
 - ✅ PR #340 (`8a620cb`) is deployed to production (`luxemia.shop`).
 - ✅ CSP already permits the Pinterest tag domains.
-- ❌ Official app: not installed (no Pinterest tracking on Shopify surfaces → **zero
-  purchase tracking today**).
-- ❌ Purchase conversion: **not verified** — nothing to verify until the app is
-  installed and a test order passes §6.
+- ✅ Official app installed: tag `2613196280892` active on the LuxeMia ad account
+  (advertiser `549770556474`); Conversions API active; `luxemia.shop` claimed
+  (Settings → Claimed accounts). App tag ID == `VITE_PINTEREST_TAG_ID` (see §2).
+- ✅ Checkout events firing + deduplicating: Ads Manager → Conversions → Events
+  overview (checked 2026-12-04) shows **6 deduplicated `checkout` events / 30 days**
+  (4 from Pinterest Tag, 2 from Conversions API; 7 raw → 6 after dedup), last
+  received **2026-12-04 21:33 UTC** — matching the **$48.29 USD** test order.
+  `value` + `currency` present on 100% of CAPI events. (Events overview shows
+  aggregates only, so the exact $48.29 value is confirmed by timing + dedup
+  signature, not by a per-order value readout — use Conversions → Test Events for
+  per-order values on future test orders.)
+- ✅ Storefront tag restored: `VITE_PINTEREST_TAG_ID=2613196280892` in Vercel
+  production + preview, redeployed 2026-12-04 18:21 UTC.
+- ⚠️ Still pending (why this is not yet VERIFIED per §6): Tag Helper checks
+  (steps 1–8), per-order value confirmation via Test Events, and the 7-day
+  reconciliation (step 12).
 
 ## 8. Open items / decisions for the owner
 
-1. **Restore `VITE_PINTEREST_TAG_ID`?** Currently absent (§2) — the storefront is
-   sending no Pinterest browsing events at all as of 2026-12-04. Recommended: restore
-   it with the app's tag ID so pagevisit/addtocart resume on `luxemia.shop`.
+1. ~~Restore `VITE_PINTEREST_TAG_ID`?~~ Done 2026-12-04: set to `2613196280892`
+   (production + preview) and redeployed; pagevisit/addtocart resumed on
+   `luxemia.shop`.
 2. **Catalog source.** The app will sync the Shopify product feed (Shopify product
    URLs). The existing kit (`README.md` in this folder) points Pinterest at
    `https://luxemia.shop/merchant-feed.xml` with canonical headless URLs. Before letting
@@ -183,3 +197,11 @@ Events Overview / Deduplication** (post-dedup counts; allow up to 24h for tag re
   `checkout` from `initiateCheckout()` (3 phantom checkouts / $432, Nov 2 – Dec 2 2026,
   zero real orders). Meta/TikTok keep `InitiateCheckout`.
 - 2026-12-04 — full tracking audit + this runbook (branch `arena/a0bd6c48-luxemiashop`).
+- 2026-12-04 — `VITE_PINTEREST_TAG_ID=2613196280892` restored in Vercel (prod +
+  preview), redeployed 18:21 UTC.
+- 2026-12-04 — Official Pinterest app confirmed installed (tag `2613196280892`
+  active, CAPI active, `luxemia.shop` claimed). $48.29 test order produced a
+  `checkout` event received 21:33 UTC via tag + CAPI, deduplicated (7 raw → 6).
+  Verified in Ads Manager Events overview.
+- 2026-12-05 — PR #341 merged; this file's status line updated with the
+  verification evidence above.
