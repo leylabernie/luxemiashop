@@ -3,7 +3,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
 import { AlertTriangle, FileText, Scale } from 'lucide-react';
-import { CUSTOM_RETURN_EXCLUSION, RETURN_CLAIM_WINDOW, US_RETURN_ELIGIBILITY, US_RETURN_CONDITION, US_RETURN_COST } from '@/lib/returnPolicyCopy';
+import { CUSTOM_RETURN_EXCLUSION, OTHER_RETURN_EXCLUSIONS, RETURN_CLAIM_WINDOW, RETURN_EVIDENCE_REQUIREMENT, US_RETURN_ELIGIBILITY, US_RETURN_CONDITION, US_RETURN_COST } from '@/lib/returnPolicyCopy';
 
 const Terms = () => {
   return (
@@ -227,22 +227,24 @@ const Terms = () => {
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <h3 className="font-semibold text-foreground mb-2">8.1 U.S. Returns and Custom-Item Exceptions</h3>
+                      <h3 className="font-semibold text-foreground mb-2">8.1 U.S. Return Deadlines, Costs and Item Exclusions</h3>
                       <ul className="list-disc pl-6 space-y-2">
                         <li>{US_RETURN_CONDITION}</li>
                         <li>{US_RETURN_COST}</li>
+                        <li>Wait for written authorization and the return address before mailing. Notify us within 48 hours after delivery and hand the approved return to a tracked postal service within 14 calendar days after delivery, not 14 days after approval. Include your order number, item identifiers and return reference. If our authorization delay prevents timely dispatch, we confirm an extended deadline.</li>
+                        <li>{OTHER_RETURN_EXCLUSIONS}</li>
                         <li>{CUSTOM_RETURN_EXCLUSION}</li>
                         <li>The voluntary non-defective return offer applies to U.S. deliveries only. Other destinations retain covered-issue protection and mandatory consumer rights.</li>
-                        <li>Refunds are issued to the original payment method within 15 calendar days of receipt, after inspection; bank posting can take a further 5–10 business days. Original delivery charges actually paid are not refunded for preference returns. Store credit is optional. For another size or color, return an eligible item and place a separate order; direct exchanges are not offered.</li>
+                        <li>Choose a refund to the original payment method or optional store credit. Approved refunds are issued within 15 calendar days of receipt, after inspection; bank posting can take a further 5–10 business days. Preference refunds are based on the returned item’s invoice value after discounts, less a 10% restocking fee, with applicable sales tax adjusted as required. Original delivery, express shipping and completed tailoring charges are not refundable for preference returns. For another size or color, return an eligible item under these terms and place a separate order; direct exchanges are not offered.</li>
                       </ul>
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">8.2 Covered Order Issues</h3>
                       <ul className="list-disc pl-6 space-y-2">
                         <li>For genuine shipping damage or defect, a materially misdescribed or incorrect item, missing pieces, or custom work that differs from confirmed measurements, contact us within {RETURN_CLAIM_WINDOW} after delivery, including for custom items.</li>
-                        <li>Provide 2–3 clear photos showing the outer courier packaging/shipping label, the garment with original tags attached, and the affected area (no unboxing video is required).</li>
-                        <li>For covered order issues, the Returns Policy provides a full refund or replacement, your choice, without return shipping charges. Rights and remedies that cannot legally be excluded remain unaffected.</li>
-                        <li>Keep the item and all packaging until LuxeMia reviews the claim. Do not send an item back unless LuxeMia authorizes it and provides instructions.</li>
+                        <li>Provide {RETURN_EVIDENCE_REQUIREMENT} (no unboxing video is required).</li>
+                        <li>For verified covered order issues, the Returns Policy provides a full refund or replacement, your choice, without a restocking fee, including applicable original shipping and tailoring charges for the affected item. Approved return postage is reimbursed against your receipt. Rights and remedies that cannot legally be excluded remain unaffected.</li>
+                        <li>Keep the item and available packaging until LuxeMia reviews the claim. Do not send an item back unless LuxeMia authorizes it and provides instructions.</li>
                       </ul>
                     </div>
                     <p className="text-sm">

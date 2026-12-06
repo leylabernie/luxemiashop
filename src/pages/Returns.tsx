@@ -19,7 +19,9 @@ import {
   RETURN_POLICY_SECTIONS,
   RETURN_POLICY_SEO_DESCRIPTION,
   RETURN_POLICY_UPDATED,
-  US_RETURN_WINDOW,
+  RETURN_REQUEST_WINDOW,
+  RETURN_SHIP_BACK_WINDOW,
+  US_RETURNS_SHORT_SUMMARY,
 } from '@/lib/returnPolicyCopy';
 
 const Returns = () => {
@@ -48,7 +50,7 @@ const Returns = () => {
                 Returns, Quality Guarantee &amp; Cancellations
               </h1>
               <p className="text-muted-foreground font-light">
-                Shop with <strong className="text-foreground font-medium">14-day free U.S. returns by mail</strong> on eligible non-custom items, whether defective or non-defective. Custom-stitched and personalized items are excluded from change-of-mind returns, but remain protected for covered issues. Every outfit passes our 3-Point Quality Assurance Check, with up to $20 Local Alteration Credit for eligible custom-stitched fit adjustments.
+                {US_RETURNS_SHORT_SUMMARY} Every outfit passes our 3-Point Quality Assurance Check, with up to $20 Local Alteration Credit for eligible custom-stitched fit adjustments.
               </p>
               <p className="mt-3 text-xs text-muted-foreground">Last updated: {RETURN_POLICY_UPDATED}</p>
             </motion.div>
@@ -67,21 +69,21 @@ const Returns = () => {
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
-                <div className="font-medium">U.S. return window</div>
+                <div className="font-medium">Return request &amp; dispatch deadlines</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">{US_RETURN_WINDOW} after delivery</strong> to request a return of an eligible non-custom item, including for fit, preference or a change of mind. Non-defective items must be unworn, unwashed and unaltered, with tags and packaging.
+                  <strong className="text-foreground font-medium">Notify us within {RETURN_REQUEST_WINDOW} after delivery</strong> and dispatch an approved return within <strong className="text-foreground font-medium">{RETURN_SHIP_BACK_WINDOW} after delivery</strong>. The 14 days is not the request window. Eligible non-defective items must be unworn, unwashed, unaltered and complete, with tags and packaging.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">U.S. return method &amp; cost</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  By mail, free — we provide a prepaid return shipping label and authorized address. No handling or restocking fee. Refunds go to your original payment method within 15 calendar days of receipt, after inspection.
+                  By mail after written approval. For preference returns, you pay tracked return postage and a 10% restocking fee on the returned item’s invoice value. Original delivery, express shipping and completed tailoring charges are not refundable. Choose an original-payment refund or store credit, issued within 15 calendar days of receipt after inspection.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Custom items &amp; other destinations</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  Custom-stitched and personalized items are excluded from change-of-mind returns, not from covered-issue protection. The voluntary non-defective return offer applies to U.S. deliveries only. Mandatory consumer rights remain unaffected.
+                  Custom-stitched or personalized items, jewelry, cut-to-specification fabrics, bulk or wholesale purchases, and items explicitly marked final sale before purchase are excluded from preference returns, not from covered-issue protection. The voluntary non-defective return offer applies to U.S. deliveries only. Mandatory consumer rights remain unaffected.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -93,7 +95,7 @@ const Returns = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Damaged, defective, materially misdescribed, wrong, or incomplete item</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">Full refund or replacement, your choice</strong> — report within {RETURN_CLAIM_WINDOW} of delivery with {RETURN_EVIDENCE_REQUIREMENT}. Prepaid return shipping label provided when a return is needed.
+                  <strong className="text-foreground font-medium">Full refund or replacement, your choice</strong> — report within {RETURN_CLAIM_WINDOW} of delivery with {RETURN_EVIDENCE_REQUIREMENT}. No restocking fee; approved return postage is reimbursed against your receipt when a return is needed.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -171,11 +173,11 @@ const Returns = () => {
                     or WhatsApp <a href="https://wa.me/12153419990" className="text-primary underline underline-offset-4" rel="noopener noreferrer">+1-215-341-9990</a> with your order number and a brief note describing the issue.
                   </li>
                   <li>
-                    <strong className="text-foreground font-medium">Attach 2–3 clear photos</strong> showing the outer courier packaging/shipping label, the garment with original tags attached, and a close-up of the damaged, defective, or incorrect area.
+                    <strong className="text-foreground font-medium">Attach 2–3 clear photos</strong> showing the issue, item tags and available outer courier packaging/shipping label.
                   </li>
                 </ol>
                 <p>
-                  Our Philadelphia support team reviews claims within 1 business day. If a physical return is needed for a verified issue, LuxeMia emails a <strong className="text-foreground font-medium">prepaid return shipping label</strong>. Keep the garment and available packaging until your claim is resolved; the non-defective condition rules do not exclude a genuine issue present on delivery.
+                  Our Philadelphia support team reviews claims within 1 business day. If a physical return is needed for a verified issue, wait for written approval and tracked-postage instructions. <strong className="text-foreground font-medium">No restocking fee applies, and we reimburse the approved return postage against your receipt.</strong> Keep the garment and available packaging until your claim is resolved; the non-defective condition rules do not exclude a genuine issue present on delivery.
                 </p>
                 <p className="text-xs border-l-2 border-border pl-3">
                   Minor shade differences caused by screen calibration or studio lighting and slight weave variations inherent to woven or embroidered Indian textiles are normal characteristics and are not defects, unless the item differs materially from the listing description. Nothing in this policy limits any consumer rights or remedies that cannot legally be excluded under applicable law.

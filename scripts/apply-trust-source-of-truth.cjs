@@ -409,7 +409,7 @@ function patchIndex() {
   });
 
   html = html
-    .replace(/All sales are final and exchanges are not accepted\./g, 'Eligible non-custom U.S. items have 14-day returns by mail with a prepaid label and no restocking fee. Custom-item exceptions and mandatory rights apply; see /returns.')
+    .replace(/All sales are final and exchanges are not accepted\./g, 'Eligible non-custom U.S. returns: notify us within 48 hours after delivery, obtain written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Custom items, jewelry and other exclusions apply; covered issues and mandatory rights remain protected. See /returns for full terms.')
     .replace(/Shipping is available to the United States only\./g, `Shipping is available to ${DESTINATION_NAMES}.`);
   write(relative, html);
 }

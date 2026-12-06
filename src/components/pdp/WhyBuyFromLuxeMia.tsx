@@ -36,7 +36,7 @@ export const WhyBuyFromLuxeMia = () => (
       <li className="flex gap-2">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         <span>
-          <strong className="text-foreground">14-day U.S. returns:</strong> {US_RETURNS_SHORT_SUMMARY} No unboxing video required for covered-issue claims.
+          <strong className="text-foreground">Return deadlines &amp; costs:</strong> {US_RETURNS_SHORT_SUMMARY} No unboxing video required for covered-issue claims.
         </span>
       </li>
       <li className="flex gap-2">

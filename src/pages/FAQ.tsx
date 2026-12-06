@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { HelpCircle, Package, Truck, Ruler, Sparkles, CreditCard, RotateCcw, Mail, Search, Phone, MessageCircle, ChevronRight, Home } from 'lucide-react';
 import { DESTINATION_IMPORT_NOTICE, US_IMPORT_COVERAGE_NOTICE, SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
-import { COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_EXCLUSION, INTERNATIONAL_RETURN_NOTICE, RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
+import { COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_EXCLUSION, OTHER_RETURN_EXCLUSIONS, INTERNATIONAL_RETURN_NOTICE, RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
 
 const FAQ = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -97,7 +97,7 @@ const FAQ = () => {
         },
         {
           question: 'Can I return items if they don\'t fit?',
-          answer: 'Yes. Eligible non-custom items delivered in the U.S. may be returned for standard-size fit or preference within 14 calendar days after delivery. Non-defective items must be unworn, unwashed, unaltered and complete, with original tags and packaging. We provide a prepaid return label and charge no restocking fee. Custom-stitched or personalized items are excluded from preference returns; covered issues and mandatory rights remain protected.',
+          answer: RETURN_POLICY_FAQ_ANSWER,
         },
         {
           question: 'Which measurements should I compare?',
@@ -127,7 +127,7 @@ const FAQ = () => {
         },
         {
           question: 'What items cannot be returned?',
-          answer: `${CUSTOM_RETURN_EXCLUSION} ${INTERNATIONAL_RETURN_NOTICE} Non-defective items that have been worn, washed, altered or returned incomplete are not eligible. These conditions do not exclude genuine issues present on delivery.`,
+          answer: `${CUSTOM_RETURN_EXCLUSION} ${OTHER_RETURN_EXCLUSIONS} ${INTERNATIONAL_RETURN_NOTICE} Non-defective items that have been worn, washed, altered or returned incomplete are not eligible. These conditions do not exclude genuine issues present on delivery.`,
         },
         {
           question: 'What if my order arrives damaged, incorrect, or incomplete?',
@@ -135,7 +135,7 @@ const FAQ = () => {
         },
         {
           question: 'Can I exchange for a different size or color?',
-          answer: 'We do not offer direct size or color exchanges. For an eligible non-custom U.S. item, request a return within 14 calendar days after delivery, use our free prepaid label and receive a refund to your original payment method. You can place a separate order for another size or color, subject to availability. Custom-item exclusions and mandatory consumer rights remain unaffected.',
+          answer: 'We do not offer direct size or color exchanges. For an eligible non-custom U.S. item, notify us within 48 hours after delivery, wait for written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Choose an original-payment refund or store credit and place a separate order for another size or color, subject to availability. Item exclusions and mandatory consumer rights remain unaffected.',
         },
       ],
     },

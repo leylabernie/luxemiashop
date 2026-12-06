@@ -90,7 +90,7 @@ function normalizeCustomerShippingCopy(relative) {
     )
     .replace(
       /answer: 'Exchanges are not accepted\. Review the Size Guide and contact LuxeMia before ordering if sizing or color details are unclear\.'/g,
-      "answer: 'We do not offer direct size or color exchanges. Return an eligible non-custom U.S. item within the 14-day request window for a refund, then place a separate order, subject to availability. See /returns for conditions and custom-item exceptions.'",
+      "answer: 'We do not offer direct size or color exchanges. For an eligible non-custom U.S. item, notify us within 48 hours after delivery, wait for written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Choose an original-payment refund or store credit and place a separate order for another size or color, subject to availability. Item exclusions and mandatory consumer rights remain unaffected.'",
     );
   write(relative, source);
 }

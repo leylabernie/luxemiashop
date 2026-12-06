@@ -43,7 +43,7 @@ const FIRST10_CODE = 'FIRST10';
 const FIRST10_PERCENT = 10;
 
 // Mirror of src/lib/returnPolicyCopy.ts.
-const RETURN_CLAIM_WINDOW = '14 calendar days';
+const RETURN_CLAIM_WINDOW = '48 hours';
 const LOCAL_ALTERATION_CREDIT_USD = 20;
 const ALTERATION_CLAIM_DAYS = 14;
 const SEAM_ALLOWANCE_INCHES = 2;
@@ -124,12 +124,15 @@ const WELCOME_EMAIL_BLOCKS = [
       + 'internal seam allowance on both side seams where garment construction permits, plus up to '
       + `$${LOCAL_ALTERATION_CREDIT_USD} USD in Local Alteration Credit when you email your local `
       + `tailor's receipt to ${SUPPORT_EMAIL} within ${ALTERATION_CLAIM_DAYS} days of delivery. `
-      + 'Eligible non-custom U.S. items have 14-day returns by mail with a prepaid label, no '
-      + 'restocking fee and a refund to the original payment method. Custom-stitched and '
-      + 'personalized items are excluded from change-of-mind returns, not from covered-issue '
-      + `protection. If something arrives damaged, defective, materially misdescribed, incorrect `
+      + `Eligible non-custom U.S. returns must be requested within ${RETURN_CLAIM_WINDOW} after `
+      + 'delivery and dispatched within 14 calendar days after delivery, with written approval. '
+      + 'Preference returns require customer-paid tracked postage and a 10% restocking fee. '
+      + 'Choose an original-payment refund or optional store credit. Custom-stitched and '
+      + 'personalized items, jewelry and other excluded items are not eligible for preference '
+      + `returns. If something arrives damaged, defective, materially misdescribed, incorrect `
       + `or incomplete, contact us within ${RETURN_CLAIM_WINDOW} after delivery with photos for a `
-      + 'full refund or replacement. Mandatory consumer rights remain unaffected; see /returns.',
+      + 'full refund or replacement, with no restocking fee and approved return postage '
+      + 'reimbursed against your receipt. Mandatory consumer rights remain unaffected; see /returns.',
   },
   {
     id: 'support',

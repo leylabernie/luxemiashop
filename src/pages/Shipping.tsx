@@ -160,7 +160,7 @@ const Shipping = () => {
                 <a href="/returns" className="text-primary underline underline-offset-4">
                   Returns, Quality Guarantee &amp; Cancellations
                 </a>{' '}
-                for 14-day U.S. returns, custom-item exceptions and covered-order-issue protection.
+                for return deadlines, postage costs, restocking fees, item exclusions and covered-order-issue protection.
               </p>
             </div>
 

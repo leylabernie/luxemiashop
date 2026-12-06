@@ -48,8 +48,8 @@ function requireStandardTiming(text) {
   assert.match(text, /estimates/);
 }
 function requireReturnPolicy(text) {
-  assert.match(text, /14 calendar days/);
-  assert.doesNotMatch(text, /48[- ]hours?|All sales are final/i);
+  assert.match(text, /within 48 hours/);
+  assert.doesNotMatch(text, /14-day free|14-day request window|All sales are final/i);
   assert.match(text, /3-Point Quality Assurance Check/);
   assert.match(text, /2–3 clear photos/);
   assert.doesNotMatch(text, /7 days|7-day|continuous unboxing\/opening video/);
@@ -65,10 +65,10 @@ test('shared shipping estimates and every rate/threshold remain unchanged except
 });
 
 test('shared claim copy retains the photo-verified 3-Point QA evidence definition', () => {
-  assert.equal(returns.RETURN_CLAIM_WINDOW, '14 calendar days');
-  assert.equal(returns.RETURN_CLAIM_WINDOW, returns.US_RETURN_WINDOW);
-  assert.equal(returns.US_RETURN_WINDOW_DAYS, 14);
-  assert.equal(returns.RETURN_EVIDENCE_REQUIREMENT, '2–3 clear photos showing the outer courier packaging/shipping label and the affected area of the garment (including attached tags)');
+  assert.equal(returns.RETURN_CLAIM_WINDOW, '48 hours');
+  assert.equal(returns.RETURN_CLAIM_WINDOW, returns.RETURN_REQUEST_WINDOW);
+  assert.equal(returns.RETURN_SHIP_BACK_WINDOW_DAYS, 14);
+  assert.equal(returns.RETURN_EVIDENCE_REQUIREMENT, '2–3 clear photos showing the issue, item tags and available outer courier packaging/shipping label');
   for (const text of [returns.RETURN_POLICY_SUMMARY, returns.RETURN_POLICY_FAQ_ANSWER, returns.COVERED_ORDER_ISSUE_ANSWER]) requireReturnPolicy(text);
 });
 
@@ -86,8 +86,10 @@ test('Returns page renders the chosen window, required evidence, and preserves u
   assert.match(html, /Full refund or replacement, your choice/);
   assert.match(html, /consumer rights or remedies/);
   assert.doesNotMatch(html, /30[-– ]day returns|no-questions-asked|fake returns policy/i);
-  assert.match(html, /accepts returns of eligible non-custom items, whether defective or non-defective/);
-  assert.match(html, /Eligible U\.S\. returns are by mail and free/);
+  assert.match(html, /accepts authorized returns of eligible non-custom items, whether defective or non-defective/);
+  assert.match(html, /you arrange and pay for tracked return postage/);
+  assert.match(html, /10% restocking fee/);
+  assert.match(html, /within 14 calendar days after delivery/);
   assert.match(html, /Custom items remain covered for damage, defects/);
   assert.match(html, /24 hours/);
   assert.match(html, /Nothing in this policy limits any consumer rights or remedies that cannot legally be excluded under applicable law/);

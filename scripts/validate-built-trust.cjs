@@ -71,7 +71,8 @@ if (allHtmlFiles.length === 0) failures.push('dist contains no HTML files');
 const blocked = [
   /All (?:sales|orders) are final/i,
   /change-of-mind returns (?:are not (?:accepted|possible)|aren[’']t possible)/i,
-  /48-hour photo-verified order protection|within 48 hours (?:of|after) delivery/i,
+  /14[- ]day free (?:U\.S\. )?returns|free U\.S\. returns|14-day request window|Eligible U\.S\. returns are by mail and free/i,
+  /with a prepaid label and no restocking fee/i,
   /MerchantReturnNotPermitted/i,
   /['"]@type['"]\s*:\s*['"]MerchantReturnPolicy['"]/i,
   /Glamour Indian Wear/i,
@@ -115,13 +116,16 @@ inspectJsonLd('shipping', shipping, true);
 
 const returns = readPrerender('/returns');
 requireAll('returns', returns, [
-  'accepts returns of eligible non-custom items, whether defective or non-defective',
-  '14 calendar days after delivery',
-  'Eligible U.S. returns are by mail and free',
-  'prepaid return shipping label',
-  'no return-label, handling or restocking fee',
+  'accepts authorized returns of eligible non-custom items, whether defective or non-defective',
+  'Notify us within 48 hours after delivery and dispatch an approved return within 14 calendar days after delivery',
+  'The 14 days is the send-back deadline, not the time allowed to request a return',
+  'you arrange and pay for tracked return postage',
+  '10% restocking fee',
+  'we reimburse the approved return postage against your shipping receipt',
+  'Jewelry (for hygiene reasons)',
   'Custom items remain covered for damage, defects',
-  '15 calendar days of receipt to your original payment method',
+  '15 calendar days of receipt',
+  'original payment method or LuxeMia store credit',
   'voluntary change-of-mind returns are not offered',
   '24 hours of ordering receive a full refund',
 ]);

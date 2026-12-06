@@ -20,7 +20,7 @@ const values = [
   {
     icon: Award,
     title: 'Published Policies',
-    description: '14-day U.S. return eligibility, custom-item exceptions, cancellation and shipping terms are available before checkout.',
+    description: 'Return eligibility, deadlines, costs, item exclusions, cancellation and shipping terms are available before checkout.',
   },
 ];
 

@@ -76,14 +76,21 @@ requireAll('src/lib/seoMetadata.ts', [
   "import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js'",
 ]);
 requireAll('src/lib/returnPolicyCopy.ts', [
-  'US_RETURN_WINDOW_DAYS = 14',
-  "US_RETURN_WINDOW = '14 calendar days'",
-  'RETURN_CLAIM_WINDOW = US_RETURN_WINDOW',
-  'accepts returns of eligible non-custom items, whether defective or non-defective',
-  'Eligible U.S. returns are by mail and free',
+  'RETURN_REQUEST_WINDOW_HOURS = 48',
+  "RETURN_REQUEST_WINDOW = '48 hours'",
+  'RETURN_SHIP_BACK_WINDOW_DAYS = 14',
+  "RETURN_SHIP_BACK_WINDOW = '14 calendar days'",
+  'RETURN_CLAIM_WINDOW = RETURN_REQUEST_WINDOW',
+  'PREFERENCE_RETURN_RESTOCKING_PERCENT = 10',
+  'accepts authorized returns of eligible non-custom items, whether defective or non-defective',
+  'The 14 days is the send-back deadline, not the time allowed to request a return',
+  'you arrange and pay for tracked return postage',
+  'we reimburse the approved return postage against your shipping receipt',
+  'Jewelry (for hygiene reasons)',
   'Selecting an ordinary stocked or standard-size option does not by itself make an item custom',
   'Custom items remain covered for damage, defects',
-  '15 calendar days of receipt to your original payment method',
+  '15 calendar days of receipt',
+  'original payment method or LuxeMia store credit',
   'mandatory consumer rights',
 ]);
 requireAll('src/components/seo/SEOHead.tsx', [
@@ -151,7 +158,8 @@ requireAll('src/lib/schema.ts', [
 const blockedReturnPolicyPatterns = [
   /All (?:sales|orders) are final/i,
   /change-of-mind returns (?:are not (?:accepted|possible)|aren[’']t possible)/i,
-  /48-hour photo-verified order protection|within 48 hours (?:of|after) delivery/i,
+  /14[- ]day free (?:U\.S\. )?returns|free U\.S\. returns|14-day request window|Eligible U\.S\. returns are by mail and free/i,
+  /with a prepaid label and no restocking fee/i,
 ];
 const blockedRuntimePatterns = [
   ...blockedReturnPolicyPatterns,

@@ -42,51 +42,65 @@ function generator() {
 }
 const template = '<html><head><title>Fixture</title><meta name="description" content="fixture" /></head><body><div id="root"></div></body></html>';
 
-test('the published policy accepts U.S. defective and non-defective returns for 14 calendar days after delivery', () => {
-  assert.equal(policy.US_RETURN_WINDOW_DAYS, 14);
-  assert.equal(policy.RETURN_CLAIM_WINDOW, policy.US_RETURN_WINDOW);
+test('the policy separates the 48-hour notification window from the 14-day dispatch deadline and discloses costs', () => {
+  assert.equal(policy.RETURN_REQUEST_WINDOW_HOURS, 48);
+  assert.equal(policy.RETURN_CLAIM_WINDOW, policy.RETURN_REQUEST_WINDOW);
+  assert.equal(policy.RETURN_SHIP_BACK_WINDOW_DAYS, 14);
+  assert.equal(policy.PREFERENCE_RETURN_RESTOCKING_PERCENT, 10);
   const text = visibleText(shopperHtml);
   assert.match(text, /whether defective or non-defective/);
   assert.match(text, /change of mind, color preference or standard-size fit/);
-  assert.match(text, /within 14 calendar days after delivery/);
-  assert.match(text, /Eligible U\.S\. returns are by mail and free/);
-  assert.match(text, /prepaid return shipping label and the authorized return address/);
-  assert.match(text, /no return-label, handling or restocking fee/);
-  assert.match(text, /do not deduct previously free outbound shipping/);
-  assert.doesNotMatch(text, /48[- ]hour|all sales are final|standard orders are final sale/i);
+  assert.match(text, /Notify us within 48 hours after delivery and dispatch an approved return within 14 calendar days after delivery/);
+  assert.match(text, /The 14 days is the send-back deadline, not the time allowed to request a return/);
+  assert.match(text, /you arrange and pay for tracked return postage; we do not provide a prepaid label/);
+  assert.match(text, /A 10% restocking fee is deducted from the returned item's invoice value after discounts/);
+  assert.doesNotMatch(text, /14[- ]day free|14-day request window|all sales are final|standard orders are final sale/i);
 });
 
 test('condition requirements allow trying on and do not defeat defect remedies or require damage photos for preference returns', () => {
   const text = visibleText(shopperHtml);
   assert.match(text, /unworn, unwashed, unaltered and complete, with original tags attached and original packaging/);
   assert.match(text, /Trying on an item indoors to check its fit is allowed/);
+  assert.match(text, /Do not alter the item before we review your request/);
   assert.match(text, /These condition requirements do not exclude a genuine defect/);
   assert.match(text, /do not need to show a defect or provide damage photos for an eligible change-of-mind return/);
   assert.match(text, /No unboxing video is required/);
 });
 
-test('custom exclusions are customer-specific and preserve all covered errors, while ordinary standard sizes stay returnable', () => {
+test('custom exclusions are customer-specific and preserve covered errors, while ordinary standard sizes stay returnable', () => {
   assert.match(policy.CUSTOM_RETURN_EXCLUSION, /made or altered to your supplied measurements or requested design/);
   assert.match(policy.CUSTOM_RETURN_EXCLUSION, /Selecting an ordinary stocked or standard-size option does not by itself make an item custom/);
   assert.match(policy.CUSTOM_RETURN_EXCLUSION, /damage, defects, materially misdescribed or incorrect items, missing pieces, or a failure to follow your confirmed measurements/);
-  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /including on custom-stitched or personalized items/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /including on custom-stitched or personalized items and other excluded categories/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /full refund or expedited replacement, your choice/);
-  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /prepaid return shipping label/);
-  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /within 14 calendar days after delivery/);
-  assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /non-defective items apply to U\.S\. deliveries only/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /No restocking fee applies/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /we reimburse the approved return postage against your receipt/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /within 48 hours after delivery/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /These reporting steps do not remove rights that cannot legally be excluded/);
+  assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /non-defective return offer applies to U\.S\. deliveries only/);
   assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /covered-order-issue protection and mandatory consumer rights remain unaffected/);
 });
 
-test('mailing, authorization, refunds and bank timing are explicit without fees or compulsory store credit', () => {
+test('other competitor-style exclusions are explicit without treating every discounted or standard-size item as final sale', () => {
+  for (const exclusion of ['Jewelry (for hygiene reasons)', 'fabrics cut to your specifications', 'bulk or wholesale purchases', 'explicitly marked final sale before purchase']) {
+    assert(policy.OTHER_RETURN_EXCLUSIONS.includes(exclusion), exclusion);
+    assert(visibleText(shopperHtml).includes(exclusion), exclusion);
+  }
+  assert.match(policy.OTHER_RETURN_EXCLUSIONS, /A discount alone does not make an item final sale/);
+  assert.match(policy.OTHER_RETURN_EXCLUSIONS, /do not remove remedies for a verified covered issue or mandatory consumer rights/);
+});
+
+test('authorization, tracked dispatch, refund deductions and processing time are explicit, with optional credit only', () => {
   const text = visibleText(shopperHtml);
-  assert.match(text, /within 14 calendar days after the label is issued/);
-  assert.match(text, /our response time does not shorten your request window/);
-  assert.match(text, /authorization confirms eligibility and mailing instructions, not a discretionary refusal/);
-  assert.match(text, /15 calendar days of receipt to your original payment method/);
-  assert.match(text, /further 5–10 business days to post it/);
-  assert.match(text, /Store credit is optional, not required/);
-  assert.match(text, /Original delivery or express charges actually paid are not refundable for preference returns/);
-  assert.match(text, /including applicable original shipping charges for the affected item/);
+  assert.match(text, /Wait for written return authorization, your return reference and the authorized address before mailing/);
+  assert.match(text, /within 14 calendar days after delivery, not 14 days after authorization/);
+  assert.match(text, /deadline is for handing the parcel to the carrier, not its arrival at our warehouse/);
+  assert.match(text, /your eligibility is not lost because of our response time/);
+  assert.match(text, /15 calendar days of receipt/);
+  assert.match(text, /original payment method or LuxeMia store credit; store credit is optional, not required/);
+  assert.match(text, /further 5–10 business days to post a payment-method refund/);
+  assert.match(text, /Original delivery, express shipping and completed tailoring charges are not refundable for preference returns/);
+  assert.match(text, /without a restocking fee, including applicable original shipping and tailoring charges for the affected item/);
   assert.match(text, /do not offer direct size or color exchanges/);
   assert.match(text, /up to \$20 USD in Local Alteration Credit/);
   assert.match(text, /Within 24 hours of ordering: Full refund/);
@@ -105,43 +119,50 @@ test('every operative return paragraph is identical in the React page and actual
     }
     assert(text.includes(policy.RETURN_POLICY_UPDATED));
     assert(text.includes(policy.COVERED_ORDER_ISSUE_ANSWER));
-    assert.doesNotMatch(html, /MerchantReturnNotPermitted|"@type":"MerchantReturnPolicy"|within 48 hours|all sales are final/i);
+    assert.match(text, /within 48 hours after delivery/);
+    assert.match(text, /within 14 calendar days after delivery/);
+    assert.match(text, /10% restocking fee/);
+    assert.doesNotMatch(html, /MerchantReturnNotPermitted|"@type":"MerchantReturnPolicy"|14-day free|14-day request window|all sales are final/i);
   }
   assert.equal(load('src/lib/seoMetadata.ts').STATIC_PAGE_METADATA['/returns'].description, route.description);
 });
 
-test('Terms use the same eligibility, free return cost, and custom exception as the canonical page', () => {
+test('Terms use the same eligibility, return costs, deadlines and item exclusions as the canonical page', () => {
   const text = visibleText(renderPage('src/pages/Terms.tsx'));
-  for (const copy of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_CONDITION, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION]) assert(text.includes(copy));
+  for (const copy of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_CONDITION, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION, policy.OTHER_RETURN_EXCLUSIONS, policy.RETURN_EVIDENCE_REQUIREMENT]) assert(text.includes(copy));
   assert.match(text, /15 calendar days of receipt, after inspection/);
+  assert.match(text, /within 14 calendar days after delivery, not 14 days after approval/);
   assert.match(text, /Cancellations within 24 hours of ordering receive a full refund/);
-  assert.doesNotMatch(text, /all sales are final|within 48 hours|returns and exchanges are not accepted/i);
+  assert.match(text, /Approved return postage is reimbursed against your receipt/);
+  assert.doesNotMatch(text, /all sales are final|14-day free|returns and exchanges are not accepted/i);
 });
 
-test('legacy catalog policy normalization preserves safe markup/product facts and is idempotent', () => {
-  const input = '<p>Fabric: Georgette. Price: $125.00.</p><p>All sales are final except where applicable law provides otherwise.</p><p>Change-of-mind returns are not accepted.</p><p>For damage, contact us within 48 hours of delivery.</p>';
+test('catalog normalization retires both obsolete final-sale and abandoned free-return drafts, preserving facts and the actual 48-hour deadline', () => {
+  const input = '<p>Fabric: Georgette. Price: $125.00.</p><p>All sales are final except where applicable law provides otherwise.</p><p>Change-of-mind returns are not accepted.</p><p>For damage, contact us within 48 hours of delivery.</p><p>Eligible non-custom U.S. items have 14-day free returns by mail with a prepaid label and no restocking fee.</p><p>Request your return within 14 calendar days after delivery.</p>';
   const clean = policy.normalizeLegacyReturnCopy(input);
   assert(clean.includes('<p>Fabric: Georgette. Price: $125.00.</p>'));
   assert(clean.includes(policy.RETURN_POLICY_REFERENCE));
-  assert.match(clean, /within 14 calendar days after delivery/);
-  assert.doesNotMatch(clean, /All sales are final|Change-of-mind returns are not accepted|48 hours/i);
+  assert.match(clean, /within 48 hours of delivery/);
+  assert.doesNotMatch(clean, /All sales are final|Change-of-mind returns are not accepted|14-day free|prepaid label|Request your return within 14/i);
   assert.equal(policy.normalizeLegacyReturnCopy(clean), clean);
-  for (const current of [policy.CUSTOM_RETURN_EXCLUSION, policy.INTERNATIONAL_RETURN_NOTICE, policy.RETURN_POLICY_FAQ_ANSWER]) assert.equal(policy.normalizeLegacyReturnCopy(current), current);
+  for (const current of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION, policy.OTHER_RETURN_EXCLUSIONS, policy.INTERNATIONAL_RETURN_NOTICE, policy.RETURN_POLICY_FAQ_ANSWER]) assert.equal(policy.normalizeLegacyReturnCopy(current), current);
   for (const legacy of [
     'All sales final.', 'Voluntary change-of-mind returns and exchanges are not accepted.',
     'Except where applicable law provides otherwise, LuxeMia does not accept voluntary change-of-mind returns or exchanges.',
+    'Eligible non-custom U.S. orders have 14-day returns by mail with a prepaid label and no restocking fee.',
+    '14-day free U.S. returns by mail on eligible non-custom items.',
   ]) assert.equal(policy.normalizeLegacyReturnCopy(legacy), policy.RETURN_POLICY_REFERENCE);
   const gmc = load('api/gmc-feed.ts');
   const feedText = gmc.sanitizeGmcText(input);
-  assert.doesNotMatch(feedText, /all sales are final|48 hours|<p>/i);
-  assert.match(feedText, /14 calendar days/);
+  assert.doesNotMatch(feedText, /all sales are final|14-day free|<p>/i);
+  assert.match(feedText, /48 hours/);
   const tabs = read('src/components/product/ProductTabs.tsx');
   assert.match(tabs, /normalizeLegacyReturnCopy\(descriptionHtml/);
   assert.match(tabs, /DOMPurify\.sanitize\(descriptionHtmlForDisplay/);
 });
 
-function item({ id = '100', size = 'M', selected = 'Stitching: Standard Stitched', title = 'Blue Georgette Suit' } = {}) {
-  return `<item><g:id>${id}</g:id><g:title>${title}</g:title><g:description>Blue georgette suit. Selected options: ${selected}. Review the product images. Custom-stitched items are excluded from preference returns; see /returns.</g:description><g:link>https://luxemia.shop/product/fixture?variant=${id}</g:link><g:image_link>https://luxemia.shop/images/fixture.jpg</g:image_link><g:price>125.00 USD</g:price><g:availability>in_stock</g:availability><g:brand>LuxeMia</g:brand><g:product_type>Apparel &amp; Accessories &gt; Clothing &gt; Indian Suits</g:product_type>${size ? `<g:size>${size}</g:size>` : ''}<g:item_group_id>fixture</g:item_group_id></item>`;
+function item({ id = '100', size = 'M', selected = 'Stitching: Standard Stitched', title = 'Blue Georgette Suit', type = 'Apparel &amp; Accessories &gt; Clothing &gt; Indian Suits' } = {}) {
+  return `<item><g:id>${id}</g:id><g:title>${title}</g:title><g:description>Blue georgette suit. Selected options: ${selected}. Review the product images. Custom-stitched items are excluded from preference returns; see /returns.</g:description><g:link>https://luxemia.shop/product/fixture?variant=${id}</g:link><g:image_link>https://luxemia.shop/images/fixture.jpg</g:image_link><g:price>125.00 USD</g:price><g:availability>in_stock</g:availability><g:brand>LuxeMia</g:brand><g:product_type>${type}</g:product_type>${size ? `<g:size>${size}</g:size>` : ''}<g:item_group_id>fixture</g:item_group_id></item>`;
 }
 
 test('organic search feed accepts ordinary U.S. returns, distinguishes chosen custom variants, and retains other feed contracts', () => {
@@ -179,6 +200,36 @@ test('custom eligibility detection does not mistake generic customization offers
   }
 });
 
+test('organic-search eligibility respects jewelry, custom-cut fabric and explicit final-sale/bulk exclusions', () => {
+  for (const settings of [
+    { type: 'Apparel &amp; Accessories &gt; Jewelry', title: 'Gold-Tone Necklace Set' },
+    { type: '', title: 'Pearl Earrings' },
+    { type: 'Fabric', title: 'Custom-Cut Georgette Fabric' },
+    { title: 'Blue Suit — Final Sale' }, { title: 'Clearance Blue Suit' },
+    { title: 'Blue Suit — Wholesale' }, { title: 'Blue Suit — Bulk Pack' },
+  ]) assert.equal(convertMerchantXml(`<rss>${item(settings)}</rss>`)[0].accepts_returns, false, JSON.stringify(settings));
+  for (const settings of [
+    { title: 'Blue Saree with Blouse Fabric' },
+    { title: 'Necklace-Print Kurta', type: 'Apparel &amp; Accessories &gt; Clothing' },
+    { title: 'Blue Suit — Sale' },
+    { type: 'Fabric', title: 'Standard Uncut Georgette Fabric' },
+  ]) assert.equal(convertMerchantXml(`<rss>${item(settings)}</rss>`)[0].accepts_returns, true, JSON.stringify(settings));
+  const genericNotice = item().replace('Review the product images.', 'Jewelry, clearance, wholesale and custom-cut fabrics are excluded; no prepaid label is provided for preference returns.');
+  assert.equal(convertMerchantXml(`<rss>${genericNotice}</rss>`)[0].accepts_returns, true);
+});
+
+test('discovery, initial HTML, landing, future catalog sync and build writers disclose the same deadlines and costs', () => {
+  for (const file of ['index.html', 'public/llms-full.txt', 'scripts/generate-llms-full.cjs', 'supabase/functions/sync-to-shopify/index.ts', 'scripts/apply-trust-source-of-truth.cjs']) {
+    assert(read(file).toLowerCase().includes(policy.US_RETURNS_SHORT_SUMMARY.toLowerCase()), file);
+    assert.doesNotMatch(read(file), /14-day free|14-day request window|prepaid label and no restocking fee/i, file);
+  }
+  const landing = JSON.parse(read('src/config/usaLandingPage.json'));
+  assert.equal(landing.buyerDetails[3].copy, policy.US_RETURNS_SHORT_SUMMARY);
+  // Email copy is separately consumed as CJS; its dedicated parity test also
+  // checks that alteration timing remains distinct from return notification.
+  assert.equal(require('../src/lib/welcomeEmailCopy.cjs').RETURN_CLAIM_WINDOW, policy.RETURN_REQUEST_WINDOW);
+});
+
 test('build rewrite sequence cannot restore final-sale copy and remains idempotent after migrating old inputs', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'luxemia-return-build-'));
   const files = ['scripts/apply-trust-source-of-truth.cjs', 'scripts/finalize-approved-seo.cjs', 'scripts/finalize-prerender-routes.cjs', 'scripts/generate-routes.cjs', 'scripts/prerender.js', 'scripts/validate-route-based-shipping.cjs', 'index.html', 'public/llms.txt', 'api/merchant-feed.ts'];
@@ -188,10 +239,14 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
       fs.mkdirSync(path.dirname(path.join(fixture, file)), { recursive: true });
       fs.copyFileSync(path.join(root, file), path.join(fixture, file));
     }
+    const indexPath = path.join(fixture, 'index.html');
+    const migratedIndex = fs.readFileSync(indexPath, 'utf8').replace(policy.US_RETURNS_SHORT_SUMMARY, 'All sales are final and exchanges are not accepted.');
+    assert.notEqual(migratedIndex, fs.readFileSync(indexPath, 'utf8'));
+    fs.writeFileSync(indexPath, migratedIndex);
     const faqPath = path.join(fixture, 'src/pages/FAQ.tsx');
-    fs.writeFileSync(faqPath, fs.readFileSync(faqPath, 'utf8').replace(/answer: 'Yes\. Eligible non-custom[^\n]+/, "answer: 'All sales are final and exchanges are not accepted. Review the exact product measurements and contact LuxeMia before ordering if the listing is unclear.',"));
+    fs.writeFileSync(faqPath, fs.readFileSync(faqPath, 'utf8').replace('answer: RETURN_POLICY_FAQ_ANSWER,', "answer: 'All sales are final and exchanges are not accepted. Review the exact product measurements and contact LuxeMia before ordering if the listing is unclear.',"));
     const metaPath = path.join(fixture, 'src/lib/seoMetadata.ts');
-    fs.writeFileSync(metaPath, fs.readFileSync(metaPath, 'utf8').replace("import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js';", "const RETURN_POLICY_SEO_DESCRIPTION = 'Old 48-hour policy';"));
+    fs.writeFileSync(metaPath, fs.readFileSync(metaPath, 'utf8').replace("import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js';", "const RETURN_POLICY_SEO_DESCRIPTION = 'Abandoned 14-day free return draft';"));
     const run = () => {
       for (const file of files.slice(0, 3)) execFileSync(process.execPath, [path.join(fixture, file)], { cwd: fixture, stdio: 'pipe' });
     };
@@ -201,7 +256,8 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
     run();
     watched.forEach((file, index) => assert.equal(fs.readFileSync(path.join(fixture, file), 'utf8'), once[index], file));
     assert.match(fs.readFileSync(metaPath, 'utf8'), /import \{ RETURN_POLICY_SEO_DESCRIPTION \}/);
-    assert.doesNotMatch(fs.readFileSync(faqPath, 'utf8'), /all sales are final|within 48 hours/i);
+    assert(fs.readFileSync(indexPath, 'utf8').includes(policy.US_RETURNS_SHORT_SUMMARY));
+    assert.doesNotMatch(fs.readFileSync(faqPath, 'utf8'), /all sales are final|14-day free|14-day request window/i);
     transformSync(fs.readFileSync(faqPath, 'utf8'), { loader: 'tsx' });
     assert.equal(fs.readFileSync(path.join(fixture, 'src/lib/returnPolicyCopy.ts'), 'utf8'), read('src/lib/returnPolicyCopy.ts'));
     assert.match(fs.readFileSync(path.join(fixture, 'scripts/prerender.js'), 'utf8'), /RETURN_POLICY_SECTIONS\.map/);

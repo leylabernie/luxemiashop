@@ -129,11 +129,22 @@ function buildVariantDictionary(itemXml) {
 
 /**
  * This snapshot targets the U.S. only. Ordinary stocked/standard selections
- * accept preference returns; explicitly custom selections do not. Inspect the
+ * accept preference returns subject to the published deadlines/costs; custom
+ * selections, jewelry and other explicitly excluded merchandise do not. Inspect the
  * selected values, never generic description text such as a policy exception
  * or a statement that customization is merely available.
  */
 function acceptsUSPreferenceReturns(itemXml) {
+  const title = readTag(itemXml, 'g:title');
+  const types = [readTag(itemXml, 'g:product_type'), readTag(itemXml, 'g:google_product_category'), readTag(itemXml, 'g:custom_label_0')].join(' ');
+  // Use item/category evidence, not generic policy exceptions in descriptions.
+  const jewelry = /\b(?:jewelry|jewellery|necklaces?|chokers?|earrings?|bangles?|bracelets?|maang\s*tikka|anklets?)\b/i;
+  if (jewelry.test(types)) return false;
+  const clothing = /\b(?:clothing|sarees?|saris?|suits?|lehengas?|kurtas?|blouses?|sherwanis?|gowns?)\b/i;
+  if (!clothing.test(types) && jewelry.test(title)) return false;
+  if (/\b(?:final[ -]sale|clearance|wholesale|bulk[ -](?:order|pack|purchase))\b/i.test(`${title} ${types}`)) return false;
+  if (/\b(?:custom[ -]cut|cut[ -]to[ -](?:order|size|specification))\b/i.test(`${title} ${types}`)
+      && /\bfabrics?\b/i.test(`${title} ${types}`)) return false;
   const description = readTag(itemXml, 'g:description');
   const selected = description.match(/\bSelected options:\s*(.*?)(?:\.\s+|$)/i)?.[1] || '';
   const selections = selected.split(/\s*;\s*/).map((option) => {
@@ -149,7 +160,7 @@ function acceptsUSPreferenceReturns(itemXml) {
   // custom stitching. Merely using a normal size is never evidence of custom work.
   const ordinaryChoice = selections.some(({ name, value }) => /size|stitch|tailor|custom/i.test(name)
     && /\b(?:standard|unstitched|semi[ -]stitched|ready[ -]to[ -]wear)\b/i.test(value));
-  if (!ordinaryChoice && customSelection.test(readTag(itemXml, 'g:title'))) return false;
+  if (!ordinaryChoice && customSelection.test(title)) return false;
   return true;
 }
 

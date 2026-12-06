@@ -2,7 +2,7 @@ import DOMPurify from 'dompurify';
 import { renderReviewedProductHtml } from '@/lib/reviewedProductCopy.mjs';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette, PenTool, Truck, Shield, RotateCcw, Gem, Crown, Sparkle, Heart } from 'lucide-react';
-import { COVERED_ORDER_ISSUE_ANSWER, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
+import { COVERED_ORDER_ISSUE_ANSWER, RETURN_CLAIM_WINDOW, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
 
 interface ProductTabsProps {
   description?: string;
@@ -939,7 +939,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                        <span><strong className="text-foreground">Contact us within 14 calendar days</strong> after delivery for a covered issue with 2–3 clear photos (no unboxing video required). Damage photos are not required for eligible non-defective returns.</span>
+                        <span><strong className="text-foreground">Contact us within {RETURN_CLAIM_WINDOW}</strong> after delivery for a covered issue with 2–3 clear photos (no unboxing video required). Damage photos are not required for eligible non-defective returns.</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
