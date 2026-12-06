@@ -1094,6 +1094,13 @@ export function selectLatestHomepageImagery(data, options = {}) {
  *   2. hero['lehengas-suits'] -> Royal Arch & Scalloped Lotus (Marigold Saffron, $436.11)
  *   3. categories.lehengas    -> Mughal Paisley & Geometric (Royal Fuchsia, $356.78)
  *   4. promos['bridal-party'] -> Rajputana Palace & Motifs (Rani Magenta, $415.44)
+ *
+ * These preview-only listings are NEVER rendered directly: they carry local
+ * `/images/bridal-vol3/` photos with no numeric variant IDs, no cart, and no
+ * add-to-bag. They are used only as design-family identifiers for homepage
+ * deduplication, and as the tier-1 lookup key for `applyCuratedBridalVol3Slots`
+ * (Vol-3 design imported into Shopify -> adopt its live CDN media). Until such
+ * an import happens, each slot resolves to HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.
  */
 export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS = {
   heroWeddingEdit: {
@@ -1143,9 +1150,77 @@ export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS = {
 };
 
 /**
- * Overlays the four curated, brand-free Royal Bridal Silk Vol-3 designs onto a
- * selected homepage imagery object while adopting live Shopify CDN media automatically
- * whenever any curated handle has already been imported into Shopify.
+ * Verified, fully purchasable catalog products that replace each preview-only
+ * Vol-3 slot. Verified live on 2026-12-06: HTTP 200, InStock, numeric variant
+ * IDs, and `https://luxemia.shop/cart/<variant>:1` hands off to the Shopify
+ * cart host. Prices are the live minVariantPrice (sale price when present);
+ * the hero lehengas-suits and bridal-party promos list $310.99-$325.99 and
+ * $598.99-$606.99 ranges across size/stitching variants. Four distinct design
+ * families — no product or colorway is duplicated across the homepage.
+ *   1. hero['wedding-edit']   -> Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding ($850.00)
+ *   2. hero['lehengas-suits'] -> Rust Zari Embroidered Georgette Anarkali Gown For Weddings ($310.99-$325.99)
+ *   3. categories.lehengas    -> Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear ($349.00)
+ *   4. promos['bridal-party'] -> Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery ($598.99-$606.99)
+ */
+const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
+  heroWeddingEdit: {
+    handle: 'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
+    title: 'Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding',
+    price: 850,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-satin-silk-floral-embroidered-lehenga-choli-1.jpg?v=1796243253&width=1120',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-satin-silk-floral-embroidered-lehenga-choli-1.jpg?v=1796243253&width=1120&format=webp',
+    alt: 'Model wearing a ruby red zardozi embroidered silk lehenga choli with matching sheer net dupatta and heavy floral work',
+    width: 1194,
+    height: 1600,
+    createdAt: '2026-12-02T20:27:32Z',
+  },
+  heroLehengasSuits: {
+    handle: 'anarkali-rust',
+    title: 'Rust Zari Embroidered Georgette Anarkali Gown For Weddings',
+    price: 310.99,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-rust-01_653cf845-fc48-4be6-b502-db1b3d6c5d2e.jpg?v=1791219995&width=1080',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-rust-01_653cf845-fc48-4be6-b502-db1b3d6c5d2e.jpg?v=1791219995&width=1080&format=webp',
+    alt: 'Rust premium quiet luxury embroidered Anarkali - front view',
+    width: 2000,
+    height: 3000,
+    createdAt: '2026-10-05T17:06:28Z',
+  },
+  categoryLehengas: {
+    handle: 'champagne-gold-zari-embroidered-net-lehenga-choli',
+    title: 'Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear',
+    price: 349,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/champagne-gold-net-sequin-lehenga-choli-1.jpg?v=1796243139&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/champagne-gold-net-sequin-lehenga-choli-1.jpg?v=1796243139&width=900&format=webp',
+    alt: 'Champagne gold net lehenga choli with heavy zari and sequin embroidery paired with matching dupatta',
+    width: 1194,
+    height: 1600,
+    createdAt: '2026-12-02T20:25:38Z',
+  },
+  promoBridalParty: {
+    handle: 'red-bridal-lehenga-with-heavy-embroidery',
+    title: 'Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery',
+    price: 598.99,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960&format=webp',
+    alt: 'Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery',
+    width: 1024,
+    height: 1403,
+    createdAt: '2026-10-05T18:33:12Z',
+  },
+};
+
+/**
+ * Resolves the homepage's four bridal & lehenga feature slots so that every
+ * rendered entry is purchasable. Per slot, in order:
+ *   1. the Royal Bridal Silk Vol-3 design, when it has been imported into
+ *      Shopify (adopt its live CDN media and variant pricing automatically);
+ *   2. otherwise the verified catalog replacement
+ *      (HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS) whenever the slot has any
+ *      incoming content — build-time snapshot, live selection, or a
+ *      preview-only `/images/bridal-vol3/` listing. A preview-only listing is
+ *      never returned, and a live selection never displaces the verified
+ *      product the slot was curated to feature;
+ *   3. otherwise the slot is unfilled: normalize to `null`.
  */
 export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
   if (!imagery) return imagery;
@@ -1171,22 +1246,43 @@ export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
     }
   }
 
-  const resolveCurated = (curated) => liveByHandle.get(curated.handle) || { ...curated };
+  const resolveSlot = (curated, verified, incoming) => {
+    const liveVol3 = liveByHandle.get(curated.handle);
+    if (liveVol3) return liveVol3;
+    if (incoming) return { ...verified };
+    return null;
+  };
 
   return {
     ...imagery,
     hero: {
       ...imagery.hero,
-      'wedding-edit': resolveCurated(CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.heroWeddingEdit),
-      'lehengas-suits': resolveCurated(CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.heroLehengasSuits),
+      'wedding-edit': resolveSlot(
+        CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.heroWeddingEdit,
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.heroWeddingEdit,
+        imagery.hero?.['wedding-edit'],
+      ),
+      'lehengas-suits': resolveSlot(
+        CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.heroLehengasSuits,
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.heroLehengasSuits,
+        imagery.hero?.['lehengas-suits'],
+      ),
     },
     categories: {
       ...imagery.categories,
-      lehengas: resolveCurated(CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.categoryLehengas),
+      lehengas: resolveSlot(
+        CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.categoryLehengas,
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryLehengas,
+        imagery.categories?.lehengas,
+      ),
     },
     promos: {
       ...imagery.promos,
-      'bridal-party': resolveCurated(CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.promoBridalParty),
+      'bridal-party': resolveSlot(
+        CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.promoBridalParty,
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.promoBridalParty,
+        imagery.promos?.['bridal-party'],
+      ),
     },
   };
 }

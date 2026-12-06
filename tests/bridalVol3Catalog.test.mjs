@@ -281,7 +281,8 @@ test('Utsav tailoring helpers, colorway swatches, live-Shopify-first merge, and 
     },
   );
   assert.match(upgraded.hero['wedding-edit'].url, /^https:\/\/cdn\.shopify\.com\//);
-  assert.equal(upgraded.categories.lehengas.url, '/images/bridal-vol3/luxemia-bv3-171-fuchsia-paisley-1.jpg');
+  // An unfilled curated slot resolves to null — never a preview-only local listing
+  assert.equal(upgraded.categories.lehengas, null);
 });
 
 test('ProductInfo renders full Utsav standard (32-46) + Custom Fit tailoring studio and colorway swatches on Vol-3 bridal lehengas', () => {
@@ -354,5 +355,126 @@ test('ProductInfo renders full Utsav standard (32-46) + Custom Fit tailoring stu
   assert.match(customHtml, /Skirt Waist/);
   assert.match(customHtml, /Skirt Len \(w\/ Heels\)/);
   assert.match(customHtml, /Measurements must be confirmed before alterations/);
+});
+
+test('homepage snapshot features the four verified purchasable replacements and never a preview-only Vol-3 listing', () => {
+  const snapshot = JSON.parse(
+    fs.readFileSync(path.join(root, 'src/data/latestHomepageImagery.json'), 'utf8'),
+  );
+
+  // Verified live 6 Dec 2026: HTTP 200, InStock, numeric variant IDs, cart handoff
+  assert.equal(
+    snapshot.hero['wedding-edit'].handle,
+    'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
+  );
+  assert.equal(snapshot.hero['wedding-edit'].price, 850);
+  assert.equal(snapshot.hero['lehengas-suits'].handle, 'anarkali-rust');
+  assert.equal(snapshot.hero['lehengas-suits'].price, 310.99);
+  assert.equal(
+    snapshot.categories.lehengas.handle,
+    'champagne-gold-zari-embroidered-net-lehenga-choli',
+  );
+  assert.equal(snapshot.categories.lehengas.price, 349);
+  assert.equal(
+    snapshot.promos['bridal-party'].handle,
+    'red-bridal-lehenga-with-heavy-embroidery',
+  );
+  assert.equal(snapshot.promos['bridal-party'].price, 598.99);
+
+  // Every slot renders a live Shopify CDN image; no local bridal-vol3 asset remains
+  const entries = [
+    ...Object.entries(snapshot.hero).map(([slot, entry]) => [`hero.${slot}`, entry]),
+    ...Object.entries(snapshot.categories)
+      .filter(([, entry]) => Boolean(entry))
+      .map(([slot, entry]) => [`categories.${slot}`, entry]),
+    ...Object.entries(snapshot.promos).map(([slot, entry]) => [`promos.${slot}`, entry]),
+  ];
+  assert.equal(entries.length, 13);
+  for (const [slot, entry] of entries) {
+    assert.match(
+      entry.url,
+      /^https:\/\/cdn\.shopify\.com\//,
+      `${slot} (${entry.handle}) must use a live Shopify CDN image`,
+    );
+  }
+  assert.doesNotMatch(JSON.stringify(snapshot), /\/images\/bridal-vol3\//);
+
+  // Resolution order: Vol-3 imported into Shopify adopts its live CDN media;
+  // otherwise a filled slot holds the verified catalog replacement; an unfilled
+  // slot is null. Preview-only listings are never returned.
+  const liveVol3Payload = {
+    products: {
+      edges: [
+        {
+          node: {
+            handle: 'sindoori-red-silk-heritage-jharokha-bridal-lehenga-double-dupatta',
+            title: 'Sindoori Red Silk Heritage Jharokha Zardosi Bridal Lehenga Choli with Double Dupatta',
+            availableForSale: true,
+            priceRange: { minVariantPrice: { amount: '443.89' } },
+            images: {
+              edges: [
+                {
+                  node: {
+                    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-bv3-175-sindoori-jharokha-1.jpg?v=1',
+                    altText: 'Sindoori Red Bridal Lehenga',
+                    width: 1280,
+                    height: 1706,
+                  },
+                },
+              ],
+            },
+          },
+        },
+      ],
+    },
+  };
+  const withLiveVol3 = applyCuratedBridalVol3Slots(
+    { hero: {}, categories: {}, promos: {} },
+    liveVol3Payload,
+  );
+  assert.match(withLiveVol3.hero['wedding-edit'].url, /^https:\/\/cdn\.shopify\.com\//);
+  assert.equal(withLiveVol3.categories.lehengas, null);
+
+  const previewIncoming = applyCuratedBridalVol3Slots({
+    hero: {
+      'wedding-edit': {
+        handle: 'sindoori-red-silk-heritage-jharokha-bridal-lehenga-double-dupatta',
+        url: '/images/bridal-vol3/luxemia-bv3-175-sindoori-jharokha-1.jpg',
+      },
+      'lehengas-suits': {
+        handle: 'marigold-saffron-silk-royal-arch-bridal-lehenga-double-dupatta',
+        url: '/images/bridal-vol3/luxemia-bv3-178-marigold-arch-1.jpg',
+      },
+    },
+    categories: {
+      lehengas: {
+        handle: 'royal-fuchsia-silk-mughal-paisley-bridal-lehenga-double-dupatta',
+        url: '/images/bridal-vol3/luxemia-bv3-171-fuchsia-paisley-1.jpg',
+      },
+    },
+    promos: {
+      'bridal-party': {
+        handle: 'rani-magenta-silk-rajputana-palace-bridal-lehenga-double-dupatta',
+        url: '/images/bridal-vol3/luxemia-bv3-172-magenta-palace-1.jpg',
+      },
+    },
+  });
+  assert.equal(
+    previewIncoming.hero['wedding-edit'].handle,
+    'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
+  );
+  assert.equal(
+    previewIncoming.hero['lehengas-suits'].handle,
+    'anarkali-rust',
+  );
+  assert.equal(
+    previewIncoming.categories.lehengas.handle,
+    'champagne-gold-zari-embroidered-net-lehenga-choli',
+  );
+  assert.equal(
+    previewIncoming.promos['bridal-party'].handle,
+    'red-bridal-lehenga-with-heavy-embroidery',
+  );
+  assert.doesNotMatch(JSON.stringify(previewIncoming), /\/images\/bridal-vol3\//);
 });
 

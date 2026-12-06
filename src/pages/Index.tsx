@@ -87,9 +87,9 @@ const PROMO_BANNERS: readonly {
     copy: 'Coordinate bridesmaids, family, and wedding party outfits, or review size and stitching guidance before ordering.',
     href: '/wedding-party-orders',
     cta: 'Plan Group & Fit Orders',
-    fallbackImage: '/images/bridal-vol3/luxemia-bv3-172-magenta-palace-1.webp',
-    fallbackAlt:
-      'Rani Magenta Silk Rajputana Palace Zardosi Bridal Lehenga Choli with Double Dupatta',
+    fallbackImage:
+      'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960',
+    fallbackAlt: 'Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery',
   },
 ];
 

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-18T12:00:00.000Z",
+  "generatedAt": "2026-12-06T12:00:00.000Z",
   "hero": {
     "wedding-edit": {
-      "handle": "sindoori-red-silk-heritage-jharokha-bridal-lehenga-double-dupatta",
-      "title": "Sindoori Red Silk Heritage Jharokha Zardosi Bridal Lehenga Choli with Double Dupatta",
-      "price": 443.89,
-      "url": "/images/bridal-vol3/luxemia-bv3-175-sindoori-jharokha-1.jpg",
-      "webpUrl": "/images/bridal-vol3/luxemia-bv3-175-sindoori-jharokha-1.webp",
-      "alt": "Sindoori Red Silk Heritage Jharokha Zardosi Bridal Lehenga Choli with Double Dupatta — full-length bridal portrait",
-      "width": 1280,
-      "height": 1706,
-      "createdAt": "2026-11-18T12:00:00Z"
+      "handle": "ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding",
+      "title": "Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding",
+      "price": 850,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-satin-silk-floral-embroidered-lehenga-choli-1.jpg?v=1796243253&width=1120",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-satin-silk-floral-embroidered-lehenga-choli-1.jpg?v=1796243253&width=1120&format=webp",
+      "alt": "Model wearing a ruby red zardozi embroidered silk lehenga choli with matching sheer net dupatta and heavy floral work",
+      "width": 1194,
+      "height": 1600,
+      "createdAt": "2026-12-02T20:27:32Z"
     },
     "new-arrivals": {
       "handle": "olive-green-chinon-embroidered-readymade-palazzo-suit",
@@ -35,15 +35,15 @@
       "createdAt": "2026-10-30T00:00:00Z"
     },
     "lehengas-suits": {
-      "handle": "marigold-saffron-silk-royal-arch-bridal-lehenga-double-dupatta",
-      "title": "Marigold Saffron Silk Royal Arch Zardosi Bridal Lehenga Choli with Double Dupatta",
-      "price": 436.11,
-      "url": "/images/bridal-vol3/luxemia-bv3-178-marigold-arch-1.jpg",
-      "webpUrl": "/images/bridal-vol3/luxemia-bv3-178-marigold-arch-1.webp",
-      "alt": "Marigold Saffron Silk Royal Arch Zardosi Bridal Lehenga Choli with Double Dupatta — full-length bridal portrait",
-      "width": 1280,
-      "height": 1706,
-      "createdAt": "2026-11-18T12:00:00Z"
+      "handle": "anarkali-rust",
+      "title": "Rust Zari Embroidered Georgette Anarkali Gown For Weddings",
+      "price": 310.99,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-rust-01_653cf845-fc48-4be6-b502-db1b3d6c5d2e.jpg?v=1791219995&width=1080",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-rust-01_653cf845-fc48-4be6-b502-db1b3d6c5d2e.jpg?v=1791219995&width=1080&format=webp",
+      "alt": "Rust premium quiet luxury embroidered Anarkali - front view",
+      "width": 2000,
+      "height": 3000,
+      "createdAt": "2026-10-05T17:06:28Z"
     },
     "ready-to-ship": {
       "handle": "teal-blue-chanderi-embroidered-readymade-salwar-suit",
@@ -70,15 +70,15 @@
       "createdAt": "2026-10-26T00:00:00Z"
     },
     "lehengas": {
-      "handle": "royal-fuchsia-silk-mughal-paisley-bridal-lehenga-double-dupatta",
-      "title": "Royal Fuchsia Silk Mughal Paisley Zardosi Bridal Lehenga Choli with Double Dupatta",
-      "price": 356.78,
-      "url": "/images/bridal-vol3/luxemia-bv3-171-fuchsia-paisley-1.jpg",
-      "webpUrl": "/images/bridal-vol3/luxemia-bv3-171-fuchsia-paisley-1.webp",
-      "alt": "Royal Fuchsia Silk Mughal Paisley Zardosi Bridal Lehenga Choli with Double Dupatta — full-length bridal view",
-      "width": 1280,
-      "height": 1706,
-      "createdAt": "2026-11-18T12:00:00Z"
+      "handle": "champagne-gold-zari-embroidered-net-lehenga-choli",
+      "title": "Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear",
+      "price": 349,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/champagne-gold-net-sequin-lehenga-choli-1.jpg?v=1796243139&width=900",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/champagne-gold-net-sequin-lehenga-choli-1.jpg?v=1796243139&width=900&format=webp",
+      "alt": "Champagne gold net lehenga choli with heavy zari and sequin embroidery paired with matching dupatta",
+      "width": 1194,
+      "height": 1600,
+      "createdAt": "2026-12-02T20:25:38Z"
     },
     "suits": {
       "handle": "blush-pink-simar-silk-embroidered-palazzo-suit-indian-wedding-outfit-3-piece-set",
@@ -139,15 +139,15 @@
       "createdAt": "2026-10-26T00:00:00Z"
     },
     "bridal-party": {
-      "handle": "rani-magenta-silk-rajputana-palace-bridal-lehenga-double-dupatta",
-      "title": "Rani Magenta Silk Rajputana Palace Zardosi Bridal Lehenga Choli with Double Dupatta",
-      "price": 415.44,
-      "url": "/images/bridal-vol3/luxemia-bv3-172-magenta-palace-1.jpg",
-      "webpUrl": "/images/bridal-vol3/luxemia-bv3-172-magenta-palace-1.webp",
-      "alt": "Rani Magenta Silk Rajputana Palace Zardosi Bridal Lehenga Choli with Double Dupatta — full-length studio portrait",
-      "width": 1280,
-      "height": 1706,
-      "createdAt": "2026-11-18T12:00:00Z"
+      "handle": "red-bridal-lehenga-with-heavy-embroidery",
+      "title": "Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery",
+      "price": 598.99,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960&format=webp",
+      "alt": "Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery",
+      "width": 1024,
+      "height": 1403,
+      "createdAt": "2026-10-05T18:33:12Z"
     }
   }
 }
