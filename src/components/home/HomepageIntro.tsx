@@ -49,16 +49,6 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     theme: 'plum',
   },
   {
-    id: 'sarees-edit',
-    eyebrow: 'Timeless Drapes · Woven & Embroidered',
-    heading: 'Banarasi, Silk & Wedding Sarees',
-    description:
-      'Shop woven Banarasi drapes, embroidered celebration sarees, and pre-draped styles, with optional blouse stitching and saree finishing where shown on the listing.',
-    primaryCta: { label: 'Shop All Sarees', href: '/sarees' },
-    secondaryCta: { label: 'Explore Banarasi Sarees', href: '/collections/banarasi-sarees' },
-    theme: 'ivory',
-  },
-  {
     id: 'lehengas-suits',
     eyebrow: 'Sangeet · Reception · Festive',
     heading: 'Designer Lehengas & Salwar Suits',
