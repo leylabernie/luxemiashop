@@ -75,7 +75,7 @@ const Returns = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">U.S. return method &amp; cost</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  By mail, free — we provide a prepaid return shipping label and authorized address. No handling or restocking fee. Refunds go to your original payment method within 15 calendar days after receipt and inspection.
+                  By mail, free — we provide a prepaid return shipping label and authorized address. No handling or restocking fee. Refunds go to your original payment method within 15 calendar days of receipt, after inspection.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">

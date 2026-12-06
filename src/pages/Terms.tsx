@@ -233,7 +233,7 @@ const Terms = () => {
                         <li>{US_RETURN_COST}</li>
                         <li>{CUSTOM_RETURN_EXCLUSION}</li>
                         <li>The voluntary non-defective return offer applies to U.S. deliveries only. Other destinations retain covered-issue protection and mandatory consumer rights.</li>
-                        <li>Refunds are issued to the original payment method within 15 calendar days of receiving and inspecting a return; bank posting can take a further 5–10 business days. Original delivery charges actually paid are not refunded for preference returns. Store credit is optional. For another size or color, return an eligible item and place a separate order; direct exchanges are not offered.</li>
+                        <li>Refunds are issued to the original payment method within 15 calendar days of receipt, after inspection; bank posting can take a further 5–10 business days. Original delivery charges actually paid are not refunded for preference returns. Store credit is optional. For another size or color, return an eligible item and place a separate order; direct exchanges are not offered.</li>
                       </ul>
                     </div>
                     <div>

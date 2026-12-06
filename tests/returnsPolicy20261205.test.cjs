@@ -113,7 +113,7 @@ test('every operative return paragraph is identical in the React page and actual
 test('Terms use the same eligibility, free return cost, and custom exception as the canonical page', () => {
   const text = visibleText(renderPage('src/pages/Terms.tsx'));
   for (const copy of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_CONDITION, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION]) assert(text.includes(copy));
-  assert.match(text, /15 calendar days of receiving and inspecting a return/);
+  assert.match(text, /15 calendar days of receipt, after inspection/);
   assert.match(text, /Cancellations within 24 hours of ordering receive a full refund/);
   assert.doesNotMatch(text, /all sales are final|within 48 hours|returns and exchanges are not accepted/i);
 });
@@ -212,4 +212,13 @@ test('both policy validation entry points enforce the current policy rather than
   for (const file of ['scripts/validate-trust-source-of-truth.cjs', 'scripts/validate-current-policy-copy.cjs']) {
     execFileSync(process.execPath, [path.join(root, file)], { cwd: root, stdio: 'pipe' });
   }
+});
+
+
+test('modified feed entries typecheck with the deployed NodeNext module format, not just Vite bundler resolution', () => {
+  execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'),
+    '--noEmit', '--module', 'NodeNext', '--moduleResolution', 'NodeNext',
+    '--target', 'ES2022', '--esModuleInterop', '--resolveJsonModule', '--strict',
+    '--noUnusedLocals', '--skipLibCheck', '--allowJs', 'api/gmc-feed.ts', 'api/merchant-feed.ts'],
+  { cwd: root, stdio: 'pipe' });
 });

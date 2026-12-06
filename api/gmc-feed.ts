@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { normalizeLegacyReturnCopy } from '../src/lib/returnPolicyCopy';
-import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl';
-import legacyGoneProductHandles from '../src/data/legacyGoneProductHandles.json';
-import reversiblyArchivedProductHandles from '../src/data/reversiblyArchivedProductHandles.json';
+import { normalizeLegacyReturnCopy } from '../src/lib/returnPolicyCopy.js';
+import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl.js';
+import legacyGoneProductHandles from '../src/data/legacyGoneProductHandles.json' with { type: 'json' };
+import reversiblyArchivedProductHandles from '../src/data/reversiblyArchivedProductHandles.json' with { type: 'json' };
 
 const SITE_URL = 'https://luxemia.shop';
 const SHOPIFY_STORE_DOMAIN = 'lovable-project-zlh0w.myshopify.com';
@@ -540,7 +540,7 @@ export function buildGmcFeedRows(
       .filter(Boolean);
     if (productImages.length === 0) continue;
 
-    const { titleGender, gmcGender, ageGroup } = inferGenderLabel(product);
+    const { gmcGender, ageGroup } = inferGenderLabel(product);
     const { occasionCategory, googleProductCategory, productTypeLabel } =
       inferOccasionAndCategory(product);
     const fabric = inferFabric(product);
