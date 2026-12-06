@@ -28,7 +28,7 @@ function requireAll(relative, snippets) {
 }
 
 function sourceForCopyValidation(relative, rawSource) {
-  if (relative !== 'src/lib/shopify.ts' && relative !== 'scripts/prerender.js') return rawSource;
+  if (!['src/lib/shopify.ts', 'scripts/prerender.js', 'src/lib/returnPolicyCopy.ts'].includes(relative)) return rawSource;
   // These files intentionally contain regex sanitizers that recognize old copy
   // in incoming supplier descriptions. The pattern text is not emitted output.
   return rawSource
@@ -73,6 +73,17 @@ requireAll('src/config/seoArchitecture.json', [HOME_TITLE, HOME_DESCRIPTION]);
 requireAll('src/lib/seoMetadata.ts', [
   SHIPPING_TITLE,
   'seven supported destination countries',
+  "import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js'",
+]);
+requireAll('src/lib/returnPolicyCopy.ts', [
+  'US_RETURN_WINDOW_DAYS = 14',
+  "US_RETURN_WINDOW = '14 calendar days'",
+  'RETURN_CLAIM_WINDOW = US_RETURN_WINDOW',
+  'accepts returns of eligible non-custom items, whether defective or non-defective',
+  'Eligible U.S. returns are by mail and free',
+  'Selecting an ordinary stocked or standard-size option does not by itself make an item custom',
+  'Custom items remain covered for damage, defects',
+  '15 calendar days of receipt to your original payment method',
   'mandatory consumer rights',
 ]);
 requireAll('src/components/seo/SEOHead.tsx', [
@@ -137,7 +148,13 @@ requireAll('src/lib/schema.ts', [
   "createService('mauritius-standard-shipping', 'LuxeMia Mauritius Standard Shipping', 'MU', 59.99)",
 ]);
 
+const blockedReturnPolicyPatterns = [
+  /All (?:sales|orders) are final/i,
+  /change-of-mind returns (?:are not (?:accepted|possible)|aren[’']t possible)/i,
+  /48-hour photo-verified order protection|within 48 hours (?:of|after) delivery/i,
+];
 const blockedRuntimePatterns = [
+  ...blockedReturnPolicyPatterns,
   /MerchantReturnNotPermitted/i,
   /['"]@type['"]\s*:\s*['"]MerchantReturnPolicy['"]/i,
   /Glamour Indian Wear/i,
@@ -166,6 +183,17 @@ for (const relative of [
   'src/pages/ShippingCustoms.tsx',
   'src/pages/ReadyToShip.tsx',
   'src/pages/FAQ.tsx',
+  'src/pages/Returns.tsx',
+  'src/lib/returnPolicyCopy.ts',
+  'src/components/product/ProductInfo.tsx',
+  'src/components/product/ProductTabs.tsx',
+  'src/components/pdp/WhyBuyFromLuxeMia.tsx',
+  'src/middleware/htmlGenerator.ts',
+  'src/middleware/jewelryFallback.ts',
+  'src/lib/welcomeEmailCopy.cjs',
+  'src/config/usaLandingPage.json',
+  'supabase/functions/sync-to-shopify/index.ts',
+  'api/gmc-feed.ts',
   'src/pages/Collections.tsx',
   'src/pages/NewArrivals.tsx',
   'src/lib/shopify.ts',
@@ -175,6 +203,10 @@ for (const relative of [
 ]) {
   block(relative, blockedRuntimePatterns);
 }
+
+// Terms retain their unrelated legal/business information; check the new
+// return commitments without expanding the scope of the older trust migration.
+block('src/pages/Terms.tsx', blockedReturnPolicyPatterns);
 
 block('scripts/prerender.js', [
   /priceValidUntil\s*:/i,

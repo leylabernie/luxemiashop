@@ -426,7 +426,7 @@ export const blogPosts: BlogPost[] = [
       </ol>
 
       <h2>What LuxeMia does and does not promise</h2>
-      <p>Available sizes, stitching status, margins and customization options vary by product. A general guide cannot guarantee fit. Review the exact listing and the <a href="/sizing-measurements-guide">LuxeMia measurement guide</a>; for a final-sale order, ask about any unclear measurement before purchasing. If you are comparing silhouettes while checking measurements, browse <a href="/collections/gharara-suits">Gharara Suits</a>, <a href="/collections/anarkali-suits">Anarkali Suits</a>, and <a href="/collections/sharara-suits">Sharara Suits</a>.</p>
+      <p>Available sizes, stitching status, margins and customization options vary by product. A general guide cannot guarantee fit. Review the exact listing and the <a href="/sizing-measurements-guide">LuxeMia measurement guide</a>; for a custom-stitched order, ask about any unclear measurement before purchasing and review the custom-item return exceptions. If you are comparing silhouettes while checking measurements, browse <a href="/collections/gharara-suits">Gharara Suits</a>, <a href="/collections/anarkali-suits">Anarkali Suits</a>, and <a href="/collections/sharara-suits">Sharara Suits</a>.</p>
 
       <aside class="not-prose my-10 rounded-xl border border-primary/30 bg-primary/10 p-5 sm:p-6" aria-label="Shop by your measurements">
         <h2 class="text-2xl font-serif mb-4">Shop Ready-to-Wear &amp; Custom-Stitched Outfits</h2>
@@ -486,7 +486,7 @@ export const blogPosts: BlogPost[] = [
       <p><a href="/product/rust-orange-art-silk-embroidered-lehenga-choli">View the stitched rust orange lehenga</a>.</p>
       <h2>Check fit and timing before you order</h2>
       <p>Compare your measurements with the exact garment requirements rather than choosing only by a familiar clothing size. Start with the <a href="/blog/how-to-measure-for-a-lehenga-ordered-online">lehenga measurement checklist</a>. Confirm included pieces, lining and any finishing needed; accessories in a photograph may be styling props.</p>
-      <p>For a fixed wedding date, <a href="/contact">contact LuxeMia</a> with the product, size or stitching option, destination and event date. Confirm availability, processing and carrier transit before ordering. Standard and custom stitching require tailoring; there is no universal arrival promise. Review the <a href="/shipping">shipping policy</a> and <a href="/returns">final-sale and issue-reporting policy</a> before checkout.</p>
+      <p>For a fixed wedding date, <a href="/contact">contact LuxeMia</a> with the product, size or stitching option, destination and event date. Confirm availability, processing and carrier transit before ordering. Standard and custom stitching require tailoring; there is no universal arrival promise. Review the <a href="/shipping">shipping policy</a> and <a href="/returns">returns and covered-issue policy</a> before checkout.</p>
       <h2>Ready to shortlist your outfit?</h2>
       <p><a href="/collections/wedding-guest-outfits">Shop the wedding guest collection</a> and save the designs that match your invitation, budget and measurements. If you are comparing unstitched and stitched options, use the price of the finish you will actually wear.</p>
     `,
@@ -774,7 +774,7 @@ export const blogPosts: BlogPost[] = [
       <h2>Practical fit preferences</h2>
       <p>Some wearers prefer a close bodice and others prefer more movement. Sleeve length, neckline, slit height and garment length are similarly personal. Record the preference separately from the body measurement so a seller or tailor does not have to guess.</p>
 
-      <h2>Before a final-sale purchase</h2>
+      <h2>Before an occasionwear purchase</h2>
       <p>Confirm the included pieces, stitching status, measurements and available margin on the exact listing. If any field is unclear, contact LuxeMia before ordering rather than relying on the label alone.</p>
     `,
     author: EDITORIAL_TEAM,

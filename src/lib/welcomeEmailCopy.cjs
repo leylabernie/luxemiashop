@@ -43,7 +43,7 @@ const FIRST10_CODE = 'FIRST10';
 const FIRST10_PERCENT = 10;
 
 // Mirror of src/lib/returnPolicyCopy.ts.
-const RETURN_CLAIM_WINDOW = '48 hours';
+const RETURN_CLAIM_WINDOW = '14 calendar days';
 const LOCAL_ALTERATION_CREDIT_USD = 20;
 const ALTERATION_CLAIM_DAYS = 14;
 const SEAM_ALLOWANCE_INCHES = 2;
@@ -123,10 +123,13 @@ const WELCOME_EMAIL_BLOCKS = [
     body: `Custom-stitched blouses, cholis and suit tops include a ${SEAM_ALLOWANCE_INCHES}-inch `
       + 'internal seam allowance on both side seams where garment construction permits, plus up to '
       + `$${LOCAL_ALTERATION_CREDIT_USD} USD in Local Alteration Credit when you email your local `
-      + `tailor's receipt to ${SUPPORT_EMAIL} within ${ALTERATION_CLAIM_DAYS} days of delivery. All `
-      + 'sales are final except where applicable law provides otherwise; if something arrives '
-      + `damaged, defective, misdescribed or incomplete, contact us within ${RETURN_CLAIM_WINDOW} of `
-      + 'delivery with photos for a full refund or replacement.',
+      + `tailor's receipt to ${SUPPORT_EMAIL} within ${ALTERATION_CLAIM_DAYS} days of delivery. `
+      + 'Eligible non-custom U.S. items have 14-day returns by mail with a prepaid label, no '
+      + 'restocking fee and a refund to the original payment method. Custom-stitched and '
+      + 'personalized items are excluded from change-of-mind returns, not from covered-issue '
+      + `protection. If something arrives damaged, defective, materially misdescribed, incorrect `
+      + `or incomplete, contact us within ${RETURN_CLAIM_WINDOW} after delivery with photos for a `
+      + 'full refund or replacement. Mandatory consumer rights remain unaffected; see /returns.',
   },
   {
     id: 'support',

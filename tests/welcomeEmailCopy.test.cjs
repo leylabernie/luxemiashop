@@ -73,8 +73,11 @@ test('the alteration credit stays a conditional credit, matching returnPolicyCop
   assert.match(fit, /2-inch internal seam allowance on both side seams where garment construction permits/);
   assert.match(fit, /custom-stitched blouses, cholis and suit tops/i);
   assert.match(fit, /hello@luxemia\.shop/);
-  assert.match(fit, /All sales are final except where applicable law provides otherwise/);
-  assert.match(fit, /within 48 hours of delivery/);
+  assert.match(fit, /Eligible non-custom U\.S\. items have 14-day returns by mail with a prepaid label/);
+  assert.match(fit, /Custom-stitched and personalized items are excluded from change-of-mind returns, not from covered-issue protection/);
+  assert.match(fit, /Mandatory consumer rights remain unaffected/);
+  assert.doesNotMatch(fit, /All sales are final|48 hours/i);
+  assert.match(fit, /within 14 calendar days after delivery/);
   assert.match(fit, /full refund or replacement/);
   assert.doesNotMatch(fit, /saree|lehenga/i, 'the credit is not a saree/lehenga alteration service');
 
@@ -82,8 +85,9 @@ test('the alteration credit stays a conditional credit, matching returnPolicyCop
   const policy = read('src/lib/returnPolicyCopy.ts');
   assert.match(policy, /up to \$20 USD in Local Alteration Credit/);
   assert.match(policy, /within 14 days of delivery/);
-  assert.match(policy, /RETURN_CLAIM_WINDOW = '48 hours'/);
-  assert.equal(copy.RETURN_CLAIM_WINDOW, '48 hours');
+  assert.match(policy, /US_RETURN_WINDOW = '14 calendar days'/);
+  assert.match(policy, /RETURN_CLAIM_WINDOW = US_RETURN_WINDOW/);
+  assert.equal(copy.RETURN_CLAIM_WINDOW, '14 calendar days');
 });
 
 test('the discount copy carries every qualifier the storefront requires', () => {

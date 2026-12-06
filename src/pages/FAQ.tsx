@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { HelpCircle, Package, Truck, Ruler, Sparkles, CreditCard, RotateCcw, Mail, Search, Phone, MessageCircle, ChevronRight, Home } from 'lucide-react';
 import { DESTINATION_IMPORT_NOTICE, US_IMPORT_COVERAGE_NOTICE, SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
-import { COVERED_ORDER_ISSUE_ANSWER, RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
+import { COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_EXCLUSION, INTERNATIONAL_RETURN_NOTICE, RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
 
 const FAQ = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -97,7 +97,7 @@ const FAQ = () => {
         },
         {
           question: 'Can I return items if they don\'t fit?',
-          answer: 'Except where applicable law provides otherwise, LuxeMia does not accept voluntary change-of-mind returns or exchanges. Review the exact product measurements and contact LuxeMia before ordering if the listing is unclear.',
+          answer: 'Yes. Eligible non-custom items delivered in the U.S. may be returned for standard-size fit or preference within 14 calendar days after delivery. Non-defective items must be unworn, unwashed, unaltered and complete, with original tags and packaging. We provide a prepaid return label and charge no restocking fee. Custom-stitched or personalized items are excluded from preference returns; covered issues and mandatory rights remain protected.',
         },
         {
           question: 'Which measurements should I compare?',
@@ -118,8 +118,8 @@ const FAQ = () => {
           answer: RETURN_POLICY_FAQ_ANSWER,
         },
         {
-          question: 'How does your 3-Point Quality Assurance Check and 48-hour photo protection work?',
-          answer: 'Every outfit undergoes our 3-Point Quality Assurance Check before international dispatch: fabric and embroidery audit, tape-measurement fit check, and moisture-barrier packaging seal. If an item arrives damaged, defective, materially misdescribed, incorrect, or missing listed pieces, simply send 2–3 clear photos (outer courier label plus the affected garment area with tags attached) to hello@luxemia.shop or WhatsApp +1-215-341-9990 within 48 hours of delivery — no unboxing video is required. Mandatory consumer rights remain unaffected.',
+          question: 'How do your quality checks and covered-order-issue protection work?',
+          answer: COVERED_ORDER_ISSUE_ANSWER,
         },
         {
           question: 'What if my custom-stitched blouse or suit needs a minor fit adjustment?',
@@ -127,7 +127,7 @@ const FAQ = () => {
         },
         {
           question: 'What items cannot be returned?',
-          answer: 'Under LuxeMia’s voluntary policy, change-of-mind, fit and preference returns are not accepted except where applicable law provides otherwise. Genuine damage, defect, materially-misdescribed-item, incorrect-item or missing-item claims should be reported within 48 hours using the covered-order-issue process.',
+          answer: `${CUSTOM_RETURN_EXCLUSION} ${INTERNATIONAL_RETURN_NOTICE} Non-defective items that have been worn, washed, altered or returned incomplete are not eligible. These conditions do not exclude genuine issues present on delivery.`,
         },
         {
           question: 'What if my order arrives damaged, incorrect, or incomplete?',
@@ -135,7 +135,7 @@ const FAQ = () => {
         },
         {
           question: 'Can I exchange for a different size or color?',
-          answer: 'Voluntary size or color exchanges are not accepted except where applicable law provides otherwise. Review the Size Guide and contact LuxeMia before ordering if sizing or color details are unclear.',
+          answer: 'We do not offer direct size or color exchanges. For an eligible non-custom U.S. item, request a return within 14 calendar days after delivery, use our free prepaid label and receive a refund to your original payment method. You can place a separate order for another size or color, subject to availability. Custom-item exclusions and mandatory consumer rights remain unaffected.',
         },
       ],
     },

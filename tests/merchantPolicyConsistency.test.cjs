@@ -48,7 +48,8 @@ function requireStandardTiming(text) {
   assert.match(text, /estimates/);
 }
 function requireReturnPolicy(text) {
-  assert.match(text, /48 hours/);
+  assert.match(text, /14 calendar days/);
+  assert.doesNotMatch(text, /48[- ]hours?|All sales are final/i);
   assert.match(text, /3-Point Quality Assurance Check/);
   assert.match(text, /2–3 clear photos/);
   assert.doesNotMatch(text, /7 days|7-day|continuous unboxing\/opening video/);
@@ -64,7 +65,9 @@ test('shared shipping estimates and every rate/threshold remain unchanged except
 });
 
 test('shared claim copy retains the photo-verified 3-Point QA evidence definition', () => {
-  assert.equal(returns.RETURN_CLAIM_WINDOW, '48 hours');
+  assert.equal(returns.RETURN_CLAIM_WINDOW, '14 calendar days');
+  assert.equal(returns.RETURN_CLAIM_WINDOW, returns.US_RETURN_WINDOW);
+  assert.equal(returns.US_RETURN_WINDOW_DAYS, 14);
   assert.equal(returns.RETURN_EVIDENCE_REQUIREMENT, '2–3 clear photos showing the outer courier packaging/shipping label and the affected area of the garment (including attached tags)');
   for (const text of [returns.RETURN_POLICY_SUMMARY, returns.RETURN_POLICY_FAQ_ANSWER, returns.COVERED_ORDER_ISSUE_ANSWER]) requireReturnPolicy(text);
 });
@@ -83,7 +86,9 @@ test('Returns page renders the chosen window, required evidence, and preserves u
   assert.match(html, /Full refund or replacement, your choice/);
   assert.match(html, /consumer rights or remedies/);
   assert.doesNotMatch(html, /30[-– ]day returns|no-questions-asked|fake returns policy/i);
-  assert.match(html, /Change-of-mind returns are not accepted, except where applicable law provides otherwise/);
+  assert.match(html, /accepts returns of eligible non-custom items, whether defective or non-defective/);
+  assert.match(html, /Eligible U\.S\. returns are by mail and free/);
+  assert.match(html, /Custom items remain covered for damage, defects/);
   assert.match(html, /24 hours/);
   assert.match(html, /Nothing in this policy limits any consumer rights or remedies that cannot legally be excluded under applicable law/);
 });
@@ -431,7 +436,9 @@ test('claim summaries preserve materially misdescribed coverage and statutory ri
   for (const text of [returns.RETURN_POLICY_SUMMARY,returns.RETURN_POLICY_FAQ_ANSWER,returns.COVERED_ORDER_ISSUE_ANSWER,returns.SUPPORT_CLAIM_SUMMARY]) assert.match(text,/materially misdescribed/);
   const terms=read('src/pages/Terms.tsx');
   assert.doesNotMatch(terms,/All sales are final\. Exchanges are not accepted\./);
-  assert.match(terms,/Voluntary change-of-mind returns/);
+  assert.match(terms,/US_RETURN_ELIGIBILITY/);
+  assert.match(terms,/US_RETURN_COST/);
+  assert.match(terms,/CUSTOM_RETURN_EXCLUSION/);
   assert.match(terms,/full refund or replacement, your choice/);
   assert.match(terms,/Rights and remedies that cannot legally be excluded/);
   assert.doesNotMatch(read('src/pages/Returns.tsx'),/FTC Mail Order Rule/);

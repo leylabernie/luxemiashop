@@ -127,6 +127,32 @@ function buildVariantDictionary(itemXml) {
   return Object.fromEntries(entries);
 }
 
+/**
+ * This snapshot targets the U.S. only. Ordinary stocked/standard selections
+ * accept preference returns; explicitly custom selections do not. Inspect the
+ * selected values, never generic description text such as a policy exception
+ * or a statement that customization is merely available.
+ */
+function acceptsUSPreferenceReturns(itemXml) {
+  const description = readTag(itemXml, 'g:description');
+  const selected = description.match(/\bSelected options:\s*(.*?)(?:\.\s+|$)/i)?.[1] || '';
+  const selections = selected.split(/\s*;\s*/).map((option) => {
+    const separator = option.indexOf(':');
+    return { name: separator < 0 ? '' : option.slice(0, separator).trim(), value: (separator < 0 ? option : option.slice(separator + 1)).trim() };
+  }).filter(({ value }) => value && !/^(?:no|none|not|without)\b/i.test(value));
+  const size = readTag(itemXml, 'g:size');
+  const customSelection = /\b(?:custom[\s-]*(?:size|fit|stitch(?:ed|ing)?|tailor(?:ed|ing)?|measurements?)|made[\s-]*to[\s-]*(?:measure|fit)|personali[sz]ed|customi[sz]ed)\b/i;
+  const customField = /^(?:personali[sz]ation|monogram|customi[sz]ation|custom[ -]?(?:size|measurements?|stitching))$/i;
+  if (customSelection.test(size) || selections.some(({ name, value }) =>
+    customSelection.test(value) || (customField.test(name) && !/^(?:standard|default|optional)\b/i.test(value)))) return false;
+  // An explicitly ordinary selection wins over a title advertising optional
+  // custom stitching. Merely using a normal size is never evidence of custom work.
+  const ordinaryChoice = selections.some(({ name, value }) => /size|stitch|tailor|custom/i.test(name)
+    && /\b(?:standard|unstitched|semi[ -]stitched|ready[ -]to[ -]wear)\b/i.test(value));
+  if (!ordinaryChoice && customSelection.test(readTag(itemXml, 'g:title'))) return false;
+  return true;
+}
+
 function merchantItemToOpenAIRecord(itemXml) {
   const itemId = readTag(itemXml, 'g:id');
   const title = readTag(itemXml, 'g:title');
@@ -183,7 +209,7 @@ function merchantItemToOpenAIRecord(itemXml) {
     seller_name: SELLER_NAME,
     seller_url: SELLER_URL,
     is_digital: false,
-    accepts_returns: false,
+    accepts_returns: acceptsUSPreferenceReturns(itemXml),
     accepts_exchanges: false,
     return_policy: `${SELLER_URL}/returns`,
     target_countries: [...OPENAI_SUPPORTED_TARGET_COUNTRIES],
@@ -317,6 +343,7 @@ module.exports = {
   SELLER_URL,
   assertFreshMerchantSource,
   convertMerchantXml,
+  acceptsUSPreferenceReturns,
   generateOpenAISearchFeed,
   merchantItemToOpenAIRecord,
   readMerchantItemBlocks,

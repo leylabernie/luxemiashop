@@ -160,7 +160,7 @@ const Shipping = () => {
                 <a href="/returns" className="text-primary underline underline-offset-4">
                   Returns, Quality Guarantee &amp; Cancellations
                 </a>{' '}
-                for our 48-hour photo-verified order protection.
+                for 14-day U.S. returns, custom-item exceptions and covered-order-issue protection.
               </p>
             </div>
 

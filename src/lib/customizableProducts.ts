@@ -1,4 +1,5 @@
 import { ALTERATION_TIMING_NOTICE } from '../config/shippingPolicy.js';
+import { CUSTOM_RETURN_SUMMARY } from './returnPolicyCopy.js';
 import type { ShopifyProduct } from '@/lib/shopify';
 import { getCustomizableProduct } from './customizableProductStatus.js';
 export {
@@ -10,7 +11,7 @@ export type { CustomizableProductRecord } from './customizableProductStatus.js';
 export const CUSTOM_PRODUCT_TIMING = ALTERATION_TIMING_NOTICE;
 
 export const getCustomProductDescription = (title: string): string =>
-  `${title}. Fit or color changes are requests requiring LuxeMia confirmation; no custom color or new construction is promised. ${CUSTOM_PRODUCT_TIMING} Contact LuxeMia before ordering for a fixed event date. Custom orders are final sale, subject to applicable law.`;
+  `${title}. Fit or color changes are requests requiring LuxeMia confirmation; no custom color or new construction is promised. ${CUSTOM_PRODUCT_TIMING} Contact LuxeMia before ordering for a fixed event date. ${CUSTOM_RETURN_SUMMARY}`;
 
 export const applyCustomizableProductDetails = (
   product: ShopifyProduct['node'],

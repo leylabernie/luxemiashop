@@ -82,15 +82,15 @@ function normalizeCustomerShippingCopy(relative) {
     )
     .replace(
       /answer: 'All sales are final and exchanges are not accepted\. Review the exact product measurements and contact LuxeMia before ordering if the listing is unclear\.'/g,
-      "answer: 'Except where applicable law provides otherwise, LuxeMia does not accept voluntary change-of-mind returns or exchanges. Review the exact product measurements and contact LuxeMia before ordering if the listing is unclear.'",
+      "answer: RETURN_POLICY_FAQ_ANSWER",
     )
     .replace(
       /answer: 'All sales are final\. Genuine shipping damage or defect, an incorrect item, or a missing item must be reported within 48 hours using the covered-order-issue process\.'/g,
-      "answer: 'Under LuxeMia’s voluntary policy, change-of-mind, fit and preference returns are not accepted except where applicable law provides otherwise. Genuine damage, defect, incorrect-item or missing-item claims should be reported within 48 hours using the covered-order-issue process.'",
+      "answer: RETURN_POLICY_FAQ_ANSWER",
     )
     .replace(
       /answer: 'Exchanges are not accepted\. Review the Size Guide and contact LuxeMia before ordering if sizing or color details are unclear\.'/g,
-      "answer: 'Voluntary size or color exchanges are not accepted except where applicable law provides otherwise. Review the Size Guide and contact LuxeMia before ordering if sizing or color details are unclear.'",
+      "answer: 'We do not offer direct size or color exchanges. Return an eligible non-custom U.S. item within the 14-day request window for a refund, then place a separate order, subject to availability. See /returns for conditions and custom-item exceptions.'",
     );
   write(relative, source);
 }

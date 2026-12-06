@@ -1,4 +1,5 @@
 import { ALTERATION_TIMING_NOTICE } from '@/config/shippingPolicy';
+import { CUSTOM_RETURN_EXCLUSION } from '@/lib/returnPolicyCopy';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Send } from 'lucide-react';
@@ -42,7 +43,7 @@ const customizableFaqs = [
   },
   {
     question: 'Can a custom order be returned?',
-    answer: 'Custom orders are final sale, subject to applicable law. For genuine shipping damage, an incorrect item, or a missing item, follow the evidence and reporting requirements on the Returns page.',
+    answer: CUSTOM_RETURN_EXCLUSION,
   },
 ];
 
@@ -264,10 +265,10 @@ const CustomizableOutfits = () => {
 
         <section className="border-t border-border/30 bg-secondary/20 py-12">
           <div className="container mx-auto max-w-4xl px-4 lg:px-8">
-            <h2 className="text-center font-serif text-2xl">Ordering, shipping, and final-sale terms</h2>
+            <h2 className="text-center font-serif text-2xl">Ordering, shipping, and return terms</h2>
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
               <p>LuxeMia checkout currently accepts shipping addresses in seven countries only. U.S. standard shipping is $14.99 below $150 and free at $150 and above.</p>
-              <p>All orders are final sale, subject to applicable law. Review the <Link to="/returns" className="text-primary underline underline-offset-4">Returns Policy</Link> before ordering.</p>
+              <p>{CUSTOM_RETURN_EXCLUSION} Review the <Link to="/returns" className="text-primary underline underline-offset-4">Returns Policy</Link> before ordering.</p>
               <p>Need help before completing the form? Use <Link to="/contact" className="text-primary underline underline-offset-4">LuxeMia contact options</Link> with the exact product link, requested colour, measurements question, event date, and U.S. ZIP code.</p>
             </div>
             <nav aria-label="Related collections" className="mt-8 flex flex-wrap justify-center gap-3">

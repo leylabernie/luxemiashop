@@ -3,6 +3,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
 import { AlertTriangle, FileText, Scale } from 'lucide-react';
+import { CUSTOM_RETURN_EXCLUSION, RETURN_CLAIM_WINDOW, US_RETURN_ELIGIBILITY, US_RETURN_CONDITION, US_RETURN_COST } from '@/lib/returnPolicyCopy';
 
 const Terms = () => {
   return (
@@ -27,7 +28,7 @@ const Terms = () => {
                 <span className="text-sm font-medium">Legal Agreement</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-serif mb-6">Terms of Service</h1>
-              <p className="text-muted-foreground">Last updated: August 11, 2026</p>
+              <p className="text-muted-foreground">Last updated: December 5, 2026</p>
               <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
                 Please read these terms carefully before making a purchase. By using our services, 
                 you agree to be legally bound by these terms.
@@ -44,9 +45,7 @@ const Terms = () => {
               <div>
                 <h3 className="font-semibold text-foreground mb-2">Important Notice</h3>
                 <p className="text-muted-foreground text-sm">
-                  Custom-made and made-to-measure garments are final sale and cannot be returned or exchanged 
-                  due to measurement discrepancies. You are solely responsible for providing accurate measurements. 
-                  Please read our measurement policy carefully before placing an order.
+                  {CUSTOM_RETURN_EXCLUSION}
                 </p>
               </div>
             </div>
@@ -164,8 +163,7 @@ const Terms = () => {
                   <h2 className="text-xl font-serif text-foreground mb-4">5. Custom Orders & Measurements</h2>
                   <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-4 mb-4">
                     <p className="font-semibold text-destructive">
-                      ⚠️ CRITICAL: Please read this section carefully. Measurement errors are NOT covered 
-                      under our return or exchange policy.
+                      Please check measurements carefully. Customer-supplied measurement errors on custom items are excluded from preference returns; LuxeMia errors, defects and mandatory consumer rights remain protected.
                     </p>
                   </div>
                   <div className="space-y-4">
@@ -181,16 +179,16 @@ const Terms = () => {
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">5.2 Measurement Disclaimer</h3>
                       <ul className="list-disc pl-6 space-y-2">
-                        <li><strong>Any fitting issues arising from incorrect measurements submitted by the customer are NOT eligible for return, exchange, or refund.</strong></li>
+                        <li><strong>Custom-item fit issues caused solely by incorrect measurements supplied by the customer are not eligible for voluntary returns, exchanges or refunds. This does not exclude work that differs from confirmed measurements or mandatory rights.</strong></li>
                         <li>We are not responsible for garments that do not fit due to customer-provided measurements.</li>
-                        <li>Alterations required due to measurement errors are the customer's responsibility and expense.</li>
+                        <li>Local alterations are the customer’s responsibility, subject to the up to $20 USD Local Alteration Credit for eligible blouses, cholis and suit tops described in our Alterations Policy.</li>
                         <li>By submitting your measurements, you acknowledge and accept full responsibility for their accuracy.</li>
                       </ul>
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">5.3 Custom Order Terms</h3>
                       <ul className="list-disc pl-6 space-y-2">
-                        <li>Custom and made-to-measure orders are final sale.</li>
+                        <li>{CUSTOM_RETURN_EXCLUSION}</li>
                         <li>Custom sizes and requested alterations or finishing dispatch in 3–5 business days once after complete measurements and service details are confirmed. With 5–7 business days of tracked DHL/FedEx transit after dispatch, allow approximately 8–12 business days total. Standard-size Ready-to-Ship items dispatch in 1–2 business days (6–9 business days total). Listing-specific dispatch estimates take precedence. Arrival dates are estimates, not guarantees.</li>
                         <li>Custom orders require full payment upfront before production begins.</li>
                         <li>Customization requests (color changes, design modifications) must be specified at order placement and may incur additional charges.</li>
@@ -224,21 +222,24 @@ const Terms = () => {
                   <h2 className="text-xl font-serif text-foreground mb-4">8. Returns and Cancellations</h2>
                   <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-4 mb-4">
                     <p className="font-semibold text-destructive">
-                      Voluntary change-of-mind returns and exchanges are not accepted, except where applicable law provides otherwise. Covered order issues remain eligible for the remedies in our Returns Policy.
+                      {US_RETURN_ELIGIBILITY}
                     </p>
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <h3 className="font-semibold text-foreground mb-2">8.1 Final-Sale Policy</h3>
+                      <h3 className="font-semibold text-foreground mb-2">8.1 U.S. Returns and Custom-Item Exceptions</h3>
                       <ul className="list-disc pl-6 space-y-2">
-                        <li><strong>Except where applicable law provides otherwise, LuxeMia does not accept buyer-remorse returns or exchanges for fit, color preference, event changes, or a change of mind.</strong></li>
-                        <li>Please review all product details and sizing information carefully before purchasing.</li>
+                        <li>{US_RETURN_CONDITION}</li>
+                        <li>{US_RETURN_COST}</li>
+                        <li>{CUSTOM_RETURN_EXCLUSION}</li>
+                        <li>The voluntary non-defective return offer applies to U.S. deliveries only. Other destinations retain covered-issue protection and mandatory consumer rights.</li>
+                        <li>Refunds are issued to the original payment method within 15 calendar days of receiving and inspecting a return; bank posting can take a further 5–10 business days. Original delivery charges actually paid are not refunded for preference returns. Store credit is optional. For another size or color, return an eligible item and place a separate order; direct exchanges are not offered.</li>
                       </ul>
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">8.2 Covered Order Issues</h3>
                       <ul className="list-disc pl-6 space-y-2">
-                        <li>For genuine shipping damage or defect, a materially misdescribed or incorrect item, or a missing item, contact us within 48 hours of delivery.</li>
+                        <li>For genuine shipping damage or defect, a materially misdescribed or incorrect item, missing pieces, or custom work that differs from confirmed measurements, contact us within {RETURN_CLAIM_WINDOW} after delivery, including for custom items.</li>
                         <li>Provide 2–3 clear photos showing the outer courier packaging/shipping label, the garment with original tags attached, and the affected area (no unboxing video is required).</li>
                         <li>For covered order issues, the Returns Policy provides a full refund or replacement, your choice, without return shipping charges. Rights and remedies that cannot legally be excluded remain unaffected.</li>
                         <li>Keep the item and all packaging until LuxeMia reviews the claim. Do not send an item back unless LuxeMia authorizes it and provides instructions.</li>

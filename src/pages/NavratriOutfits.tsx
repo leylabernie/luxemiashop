@@ -12,6 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { useShopifyProducts } from '@/hooks/useShopifyProducts';
 import ProductCard from '@/components/ui/ProductCard';
 import { sortProducts } from '@/lib/productFilters';
+import { RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
 import { deduplicateCommercialProducts } from '@/lib/commercialProductRanking';
 
 const sortOptions = [
@@ -52,7 +53,7 @@ const navratriOutfitFaqs = [
   },
   {
     question: 'Can I return a Navratri outfit?',
-    answer: 'Orders ship from India, so change-of-mind returns are not possible. Damage, incorrect-item, or missing-item claims are covered within 48 hours of delivery with the evidence required by the LuxeMia return policy. Message us on WhatsApp for sizing help before ordering.',
+    answer: RETURN_POLICY_FAQ_ANSWER,
   },
 ];
 

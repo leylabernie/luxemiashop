@@ -189,7 +189,7 @@ function generateSEODescription(product: ScrapedProduct): string {
 ${details}
 </ul>
 
-<p>Review the product images, available variants and checkout details before ordering. Shipping rates and delivery estimates are shown at checkout. All sales are final; eligible damage, defect, incorrect-item or missing-item claims must follow the published returns policy.</p>
+<p>Review the product images, available variants and checkout details before ordering. Shipping rates and delivery estimates are shown at checkout. Eligible non-custom U.S. items have 14-day free returns by mail with a prepaid label and no restocking fee. Custom-stitched and personalized items are excluded from change-of-mind returns, not from covered-issue protection. Read the published returns policy for conditions, refunds and other destinations.</p>
 `.trim();
 }
 

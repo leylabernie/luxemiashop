@@ -52,7 +52,10 @@ test('product pages show the trust block under Add to Bag with policy-accurate w
   const { WhyBuyFromLuxeMia } = load('src/components/pdp/WhyBuyFromLuxeMia.tsx');
   const html = renderToStaticMarkup(React.createElement(StaticRouter, { location: '/' }, React.createElement(WhyBuyFromLuxeMia)));
   assert.match(html, /Why Buy From LuxeMia\?/);
-  assert.match(html, /48 hours order protection|48 hours/);
+  assert.match(html, /14-day U\.S\. returns/);
+  assert.match(html, /prepaid label and no restocking fee/);
+  assert.match(html, /excluded from change-of-mind returns, not from covered-issue protection/);
+  assert.doesNotMatch(html, /48 hours|All sales are final/i);
   assert.match(html, /No unboxing video required/);
   assert.match(html, /\+1-215-341-9990/);
   assert.match(html, /Free U\.S\. standard shipping at \$150\+/);

@@ -69,6 +69,9 @@ const allHtmlFiles = walk(DIST);
 if (allHtmlFiles.length === 0) failures.push('dist contains no HTML files');
 
 const blocked = [
+  /All (?:sales|orders) are final/i,
+  /change-of-mind returns (?:are not (?:accepted|possible)|aren[’']t possible)/i,
+  /48-hour photo-verified order protection|within 48 hours (?:of|after) delivery/i,
   /MerchantReturnNotPermitted/i,
   /['"]@type['"]\s*:\s*['"]MerchantReturnPolicy['"]/i,
   /Glamour Indian Wear/i,
@@ -109,6 +112,19 @@ const shipping = readPrerender('/shipping');
 requireTitle('shipping', shipping, SHIPPING_TITLE);
 requireAll('shipping', shipping, ['$14.99', '$150', '$24.99', '$299', '$29.99', '$349', '$49.99', '$59.99', 'Canada', 'United Kingdom', 'South Africa', 'Mauritius']);
 inspectJsonLd('shipping', shipping, true);
+
+const returns = readPrerender('/returns');
+requireAll('returns', returns, [
+  'accepts returns of eligible non-custom items, whether defective or non-defective',
+  '14 calendar days after delivery',
+  'Eligible U.S. returns are by mail and free',
+  'prepaid return shipping label',
+  'no return-label, handling or restocking fee',
+  'Custom items remain covered for damage, defects',
+  '15 calendar days of receipt to your original payment method',
+  'voluntary change-of-mind returns are not offered',
+  '24 hours of ordering receive a full refund',
+]);
 
 const ready = readPrerender('/ready-to-ship');
 requireAll('ready-to-ship', ready, [

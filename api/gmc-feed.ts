@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { normalizeLegacyReturnCopy } from '../src/lib/returnPolicyCopy';
 import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl';
 import legacyGoneProductHandles from '../src/data/legacyGoneProductHandles.json';
 import reversiblyArchivedProductHandles from '../src/data/reversiblyArchivedProductHandles.json';
@@ -168,7 +169,7 @@ const STOREFRONT_CATALOG_QUERY = `
  */
 export function sanitizeGmcText(raw?: string | null): string {
   if (!raw) return '';
-  return raw
+  return normalizeLegacyReturnCopy(raw)
     .replace(/<[^>]+>/g, ' ')
     .replace(/\b100%\s+authentic\b/gi, 'curated')
     .replace(/\bartisan[- ]made\b/gi, 'detailed')
@@ -178,7 +179,7 @@ export function sanitizeGmcText(raw?: string | null): string {
     .replace(/\bpure\s+silk\b/gi, 'silk blend')
     .replace(/\b(?:out\s*luk\s*vol(?:ume)?\s*\d+|wholesalesalwar|keshav\s*fab)\b/gi, '')
     .replace(/\bworldwide\b/gi, 'international')
-    .replace(/\b(?:hassle[- ]free|free|\d+[- ]day)\s+returns?\b/gi, '48-hour photo-verified order protection')
+    .replace(/\b(?:hassle[- ]free|free|\d+[- ]day)\s+returns?\b/gi, 'returns subject to the published U.S. policy and custom-item exceptions')
     .replace(/\bcontinuous\s+unboxing(?:\/opening)?\s+video\b/gi, '2–3 clear photos')
     .replace(/\s+/g, ' ')
     .trim();

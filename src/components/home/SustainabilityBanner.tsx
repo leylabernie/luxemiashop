@@ -46,7 +46,7 @@ const SustainabilityBanner = () => {
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
               LuxeMia is an online Indian ethnic wear store shipping to United States addresses. We publish the available
-              product details, shipping costs, final-sale terms, and damage-claim requirements so
+              product details, shipping costs, return eligibility, and covered-issue requirements so
               customers can review them before ordering.
             </p>
 

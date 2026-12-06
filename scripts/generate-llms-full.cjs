@@ -47,7 +47,7 @@ lines.push('- Ships to: United States, Canada, United Kingdom, Australia, New Ze
 lines.push('- U.S. standard shipping: $14.99 below $150, free at $150+ after discounts');
 lines.push('- Canada & UK: $24.99 below $299, free at $299+. Australia & New Zealand: $29.99 below $349, free at $349+. South Africa: $49.99. Mauritius: $59.99');
 lines.push('- Product pages are the controlling source for price, availability, fabric, sizes, stitching options and included pieces. Variant choices can affect price and availability.');
-lines.push('- Returns, shipping and delivery terms: read the published policies at /returns and /shipping. Do not assume change-of-mind returns are offered; the Returns page states the current conditions.');
+lines.push('- Returns: eligible non-custom U.S. items have 14-day returns by mail with a prepaid label and no restocking fee. Custom-stitched and personalized items are excluded from change-of-mind returns, not from covered-issue protection. Read /returns for conditions, refunds and other destinations, and /shipping for delivery terms.');
 lines.push('');
 lines.push('## Shopping pages');
 lines.push('');

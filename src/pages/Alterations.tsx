@@ -146,7 +146,7 @@ const Alterations = () => {
                 </ol>
                 <p>
                   If a garment ever arrives stitched materially off from the measurements confirmed on your order, that is covered separately under our{' '}
-                  <a href="/returns" className="text-primary underline underline-offset-4">48-hour Photo-Verified Order Protection</a>{' '}
+                  <a href="/returns" className="text-primary underline underline-offset-4">Returns &amp; Covered Order Issues</a>{' '}
                   for a full refund or replacement at no cost to you.
                 </p>
               </div>

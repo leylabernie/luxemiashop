@@ -2,7 +2,7 @@ import DOMPurify from 'dompurify';
 import { renderReviewedProductHtml } from '@/lib/reviewedProductCopy.mjs';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette, PenTool, Truck, Shield, RotateCcw, Gem, Crown, Sparkle, Heart } from 'lucide-react';
-import { COVERED_ORDER_ISSUE_ANSWER, RETURN_POLICY_SUMMARY } from '@/lib/returnPolicyCopy';
+import { COVERED_ORDER_ISSUE_ANSWER, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
 
 interface ProductTabsProps {
   description?: string;
@@ -400,10 +400,11 @@ function getLabel(key: string): string {
 export const ProductTabs = ({ description, descriptionHtml, productType, isStitchable, tags, blouseSizeValues }: ProductTabsProps) => {
   // Shopify is the source of truth for visible listing details. The API client
   // sanitizes the source, and DOMPurify preserves only safe catalog markup.
-  const shopifyDescriptionHtml = descriptionHtml
+  const descriptionHtmlForDisplay = normalizeLegacyReturnCopy(descriptionHtml || '');
+  const shopifyDescriptionHtml = descriptionHtmlForDisplay
     ? (typeof window === 'undefined'
-      ? renderReviewedProductHtml(descriptionHtml)
-      : DOMPurify.sanitize(descriptionHtml, { ALLOWED_TAGS: ['p', 'h2', 'h3', 'strong', 'em', 'b', 'ul', 'ol', 'li', 'br', 'table', 'tbody', 'tr', 'th', 'td', 'a'], ALLOWED_ATTR: ['href'] }))
+      ? renderReviewedProductHtml(descriptionHtmlForDisplay)
+      : DOMPurify.sanitize(descriptionHtmlForDisplay, { ALLOWED_TAGS: ['p', 'h2', 'h3', 'strong', 'em', 'b', 'ul', 'ol', 'li', 'br', 'table', 'tbody', 'tr', 'th', 'td', 'a'], ALLOWED_ATTR: ['href'] }))
     : '';
   const showTailoringTab = isStitchable ?? isStitchableType(productType);
   const category = classifyProduct(productType);
@@ -502,7 +503,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
       <TabsContent value="details" className="pt-6">
         <div className="prose prose-sm max-w-none text-muted-foreground">
           {shopifyDescriptionHtml ? <div dangerouslySetInnerHTML={{ __html: shopifyDescriptionHtml }} /> : <p className="leading-relaxed">
-            {description || (
+            {normalizeLegacyReturnCopy(description || '') || (
               isJewelry
                 ? 'Review the product images and listed details for the exact pieces, finish, colors, measurements, and closure.'
                 : 'Review the product images and listed details for the exact pieces, fabric, color, work, and available sizing.'
@@ -638,7 +639,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
           {/* General tailoring note */}
           <div className="p-4 border border-primary/30 bg-primary/5 rounded-sm">
             <p className="text-sm text-foreground">
-              <strong>Note:</strong> Orders ship from India, so change-of-mind returns aren't possible. Check measurements carefully and contact LuxeMia before ordering if you are unsure which tailoring option to choose — we would rather help you get it right the first time.
+              <strong>Note:</strong> {US_RETURNS_SHORT_SUMMARY} Check measurements carefully and contact LuxeMia before ordering if you are unsure which tailoring option to choose.
             </p>
           </div>
         </div>
@@ -938,7 +939,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                        <span><strong className="text-foreground">Contact us within 48 hours</strong> of delivery with 2–3 clear photos (no unboxing video required)</span>
+                        <span><strong className="text-foreground">Contact us within 14 calendar days</strong> after delivery for a covered issue with 2–3 clear photos (no unboxing video required). Damage photos are not required for eligible non-defective returns.</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
