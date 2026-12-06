@@ -679,6 +679,12 @@ function generateItem(
   if (product.productType) xml += `
     <g:custom_label_0>${escapeXml(product.productType)}</g:custom_label_0>`;
 
+  // $150 U.S. free-shipping price band from the price actually paid (the sale
+  // price when a compare-at discount is active): under_150 below $150,
+  // 150_plus at and above.
+  xml += `
+    <g:custom_label_2>${price >= 150 ? '150_plus' : 'under_150'}</g:custom_label_2>`;
+
   xml += `
   </item>`;
 

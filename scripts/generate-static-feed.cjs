@@ -546,6 +546,16 @@ function readItemTag(itemXml, tagName) {
   return decodeXml(match?.[1] || '').trim();
 }
 
+// $150 U.S. free-shipping price band from the price actually paid (the sale
+// price when present): under_150 below $150, 150_plus at and above.
+function getPriceBandLabelFromItem(itemXml) {
+  const ownXml = String(itemXml).replace(/<g:shipping>[\s\S]*?<\/g:shipping>/gi, '');
+  const paidRaw = readItemTag(ownXml, 'g:sale_price') || readItemTag(ownXml, 'g:price');
+  const paid = Number.parseFloat(paidRaw);
+  if (!Number.isFinite(paid)) return '';
+  return paid >= 150 ? '150_plus' : 'under_150';
+}
+
 function readSizeOptionFromDescription(description) {
   const optionText = String(description || '').match(
     /\bSelected options:\s*(.+?)(?:\.\s+Review the product images\b|$)/i
@@ -672,6 +682,7 @@ function sanitizeExistingFeedXml(xml) {
       .replace(/<g:color>[\s\S]*?<\/g:color>/i, `<g:color>${escapeXml(color)}</g:color>`)
       .replace(/\s*<g:product_highlight>[\s\S]*?<\/g:product_highlight>/gi, '')
       .replace(/\s*<g:custom_label_1>[\s\S]*?<\/g:custom_label_1>/gi, '')
+      .replace(/\s*<g:custom_label_2>[\s\S]*?<\/g:custom_label_2>/gi, '')
       .replace(/\s*<g:sale_price_effective_date>[\s\S]*?<\/g:sale_price_effective_date>/gi, '')
       .replace(/\s*<g:returns>[\s\S]*?<\/g:returns>/gi, '');
 
@@ -695,6 +706,14 @@ function sanitizeExistingFeedXml(xml) {
       item = item.replace(
         /\s*<g:custom_label_0>/i,
         `\n    <g:custom_label_1>${seasonalLabel}</g:custom_label_1>\n    <g:custom_label_0>`
+      );
+    }
+
+    const priceBandLabel = getPriceBandLabelFromItem(item);
+    if (priceBandLabel) {
+      item = item.replace(
+        /\s*<\/item>/i,
+        `\n    <g:custom_label_2>${priceBandLabel}</g:custom_label_2>\n  </item>`
       );
     }
 
@@ -1188,6 +1207,7 @@ function generateProductItemXml(product, variant, titleCounts, weddingPriorityHa
       const seasonalLabel = getSeasonalCustomLabel(product, weddingPriorityHandles);
       return seasonalLabel ? `<g:custom_label_1>${seasonalLabel}</g:custom_label_1>` : '';
     })()}
+    <g:custom_label_2>${price >= 150 ? '150_plus' : 'under_150'}</g:custom_label_2>
   </item>`;
 }
 

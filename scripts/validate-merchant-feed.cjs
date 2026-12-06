@@ -571,6 +571,32 @@ if (identifierFailures.length > 0) {
   throw new Error(`Merchant feed has identifier failures: ${identifierFailures.slice(0, 10).join('; ')}`);
 }
 
+// Every offer must carry its $150 price band so GMC can segment shopping
+// campaigns by the U.S. free-shipping threshold. The band follows the price
+// actually paid (the sale price when present): under_150 below $150,
+// 150_plus at and above.
+const priceBandFailures = [];
+for (const item of itemBlocks) {
+  const id = item.match(/<g:id>([^<]+)<\/g:id>/i)?.[1] || '(unknown id)';
+  const band = item.match(/<g:custom_label_2>([\s\S]*?)<\/g:custom_label_2>/i)?.[1]?.trim() || '';
+  const ownItem = item.replace(/<g:shipping>[\s\S]*?<\/g:shipping>/gi, '');
+  const paidRaw = ownItem.match(/<g:sale_price>([\s\S]*?)<\/g:sale_price>/i)?.[1]
+    || ownItem.match(/<g:price>([\s\S]*?)<\/g:price>/i)?.[1]
+    || '';
+  const paid = Number.parseFloat(decodeXmlEntities(paidRaw).trim());
+  const expectedBand = Number.isFinite(paid) ? (paid >= 150 ? '150_plus' : 'under_150') : '';
+  if (!expectedBand) {
+    priceBandFailures.push(`${id}: cannot derive a price band from price "${paidRaw.trim()}"`);
+  } else if (band !== expectedBand) {
+    priceBandFailures.push(
+      `${id}: custom_label_2 ${band || '(missing)'} does not match the paid price ${paid.toFixed(2)} (expected ${expectedBand})`,
+    );
+  }
+}
+if (priceBandFailures.length > 0) {
+  throw new Error(`Merchant feed has $150 price-band (custom_label_2) failures: ${priceBandFailures.slice(0, 10).join('; ')}`);
+}
+
 // Every offer must use a real product image. Generic storefront campaign or OG
 // images can keep an otherwise incomplete Shopify product in the feed while
 // showing shoppers the wrong item. Fail the deployment instead of publishing

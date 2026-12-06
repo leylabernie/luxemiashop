@@ -81,6 +81,7 @@ export interface GmcFeedRow {
   mpn?: string;
   customLabel0: string;
   customLabel1: string;
+  customLabel2: string;
   shipping: string;
 }
 
@@ -615,6 +616,10 @@ export function buildGmcFeedRows(
       const shippingStr = `US::Standard:${shippingRate} USD`;
       const customLabel0 = isMadeToOrder ? 'Custom-Tailored' : 'Ready-to-Ship';
       const customLabel1 = amount >= 250 ? 'High-Margin-Bridal' : 'Festive-Core';
+      // $150 U.S. free-shipping price band from the price actually paid
+      // (the sale price when a compare-at discount is active), split at the
+      // $150 threshold: under_150 below, 150_plus at and above.
+      const customLabel2 = rawAmount >= 150 ? '150_plus' : 'under_150';
       const gtin = variant.barcode?.trim() || undefined;
       const mpn = !gtin && variant.sku?.trim() ? variant.sku.trim() : undefined;
 
@@ -644,6 +649,7 @@ export function buildGmcFeedRows(
         mpn,
         customLabel0,
         customLabel1,
+        customLabel2,
         shipping: shippingStr,
       });
     }
@@ -700,6 +706,7 @@ export function serializeGmcXml(rows: GmcFeedRow[]): string {
         row.mpn ? `      <g:mpn>${escapeXml(row.mpn)}</g:mpn>` : '',
         `      <g:custom_label_0>${escapeXml(row.customLabel0)}</g:custom_label_0>`,
         `      <g:custom_label_1>${escapeXml(row.customLabel1)}</g:custom_label_1>`,
+        `      <g:custom_label_2>${escapeXml(row.customLabel2)}</g:custom_label_2>`,
         INTERNATIONAL_SHIPPING_XML,
         '    </item>',
       ]
