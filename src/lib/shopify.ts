@@ -6,6 +6,7 @@ import { assertCheckoutCartMatches, assertCheckoutCartPrices, CheckoutCartChange
 
 import { isHiddenBillingProductHandle } from './serviceAddOns';
 import { appendGaLinkerParams } from './gaLinker';
+import { normalizeLegacyReturnCopy } from './returnPolicyCopy';
 
 // Shopify API Configuration
 const SHOPIFY_API_VERSION = '2025-10';
@@ -495,7 +496,7 @@ const COLLECTION_BY_HANDLE_QUERY = `
 `;
 
 function sanitizeShopifyProductCopy(value: string): string {
-  return (value || '')
+  return normalizeLegacyReturnCopy(value)
     .replace(/\s*Shipping:\s*5-day express delivery to USA and Canada[\s\S]*$/gi, '')
     .replace(/\s*FAQQ\s*:[\s\S]*$/gi, '')
     .replace(/(?:U\.S\.\s+)?standard shipping is \$12 below \$150 and free at \$150(?: and above|\+)?/gi, 'U.S. standard shipping is $14.99 below $150 and free at $150 and above')

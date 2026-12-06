@@ -20,7 +20,7 @@ const values = [
   {
     icon: Award,
     title: 'Published Policies',
-    description: 'Final-sale, cancellation, and shipping-damage terms are available before checkout.',
+    description: 'Return eligibility, deadlines, costs, item exclusions, cancellation and shipping terms are available before checkout.',
   },
 ];
 

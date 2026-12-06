@@ -24,6 +24,7 @@ function toHandle(name: string): string {
 
 // Import and build handle map at module load time
 import { jewelryProducts } from '../data/jewelryProducts.js';
+import { RETURN_POLICY_FAQ_ANSWER } from '../lib/returnPolicyCopy.js';
 import {
   generateBreadcrumbSchema,
   generateOrganizationSchema,
@@ -50,6 +51,11 @@ export function getJewelryProductByHandle(handle: string): JewelryProductMinimal
 }
 
 const SITE_URL = 'https://luxemia.shop';
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
 export function generateJewelryProductHtml(product: JewelryProductMinimal, canonicalUrl: string): string {
   const title = `${product.name} | ${product.category} | LuxeMia`;
@@ -177,7 +183,7 @@ export function generateJewelryProductHtml(product: JewelryProductMinimal, canon
         </dl>
         <div class="shipping-info">
           <strong>Shipping:</strong> Ready-to-Ship orders deliver in 6–9 business days to US/UK/CA via DHL/FedEx. Free U.S. standard shipping at $150 and above ($14.99 below $150).<br>
-          <strong>Returns:</strong> Every order passes our 3-Point Quality Assurance Check before dispatch. Change-of-mind returns are not accepted except where applicable law provides otherwise; damaged, incorrect, or missing-item claims are covered within 48 hours of delivery with 2–3 clear photos.<br>
+          <strong>Returns:</strong> ${escapeHtml(RETURN_POLICY_FAQ_ANSWER)}<br>
           <strong>Contact:</strong> hello@luxemia.shop | +1-215-341-9990 (Philadelphia, PA)
         </div>
       </div>

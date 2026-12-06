@@ -94,7 +94,7 @@ const HIDDEN_BILLING_PRODUCT_HANDLES = new Set([
 ]);
 
 function getCustomProductDescription(title) {
-  return `${title}. Fit or color changes are requests requiring LuxeMia confirmation; no custom color or new construction is promised. ${ALTERATION_TIMING_NOTICE} Contact LuxeMia before ordering for a fixed event date. Custom orders are final sale, subject to applicable law.`;
+  return `${title}. Fit or color changes are requests requiring LuxeMia confirmation; no custom color or new construction is promised. ${ALTERATION_TIMING_NOTICE} Contact LuxeMia before ordering for a fixed event date. ${CUSTOM_RETURN_SUMMARY}`;
 }
 
 function applyCustomizableProductDetails(product) {
@@ -158,7 +158,7 @@ const { getCanonicalUrl } = await loadTsModule('src/lib/canonicalUrl.ts');
 const { default: CommercialCollectionIntro } = await loadTsModule('src/components/collections/CommercialCollectionIntro.tsx', true);
 const { generateOfferShippingReferences } = await loadTsModule('src/lib/schema.ts');
 const { US_IMPORT_COVERAGE_NOTICE, DESTINATION_IMPORT_NOTICE, SHIPPING_ORIGIN_NOTICE, SHIPPING_TIMING_NOTICE, SHIPPING_PROCESSING_NOTICE, ALTERATION_TIMING_NOTICE, productShippingTimingNotice, alterationShippingTimingNotice } = await loadTsModule('src/config/shippingPolicy.ts');
-const { RETURN_POLICY_FAQ_ANSWER, RETURN_POLICY_SUMMARY, SUPPORT_CLAIM_SUMMARY } = await loadTsModule('src/lib/returnPolicyCopy.ts');
+const { RETURN_POLICY_FAQ_ANSWER, RETURN_POLICY_SECTIONS, RETURN_POLICY_SEO_DESCRIPTION, RETURN_POLICY_UPDATED, QUALITY_ASSURANCE_SUMMARY, ALTERATION_CREDIT_SUMMARY, COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY, SUPPORT_CLAIM_SUMMARY, normalizeLegacyReturnCopy } = await loadTsModule('src/lib/returnPolicyCopy.ts');
 const { HOMEPAGE_HEADLINE, HOMEPAGE_VALUE_PROPOSITION, HOMEPAGE_TRUST_ITEMS, HOMEPAGE_WEDDING_COPY, HOMEPAGE_WEDDING_LINK } = await loadTsModule('src/lib/homepageValueProposition.ts');
 const { hasNativeFullStitchingOptions } = await loadTsModule('src/lib/serviceAddOns.ts');
 const { getActualProductSizeValues, NO_FINISHED_GARMENT_SIZE_NOTICE, SIZING_GUIDANCE_LABEL } = await loadTsModule('src/lib/productOptionNames.ts');
@@ -172,7 +172,7 @@ function normalizeWhitespace(value) {
 }
 
 function sanitizeProductCopy(value) {
-  return (value || '')
+  return normalizeLegacyReturnCopy(value)
     // Remove obsolete supplier boilerplate before it can leak into product
     // facts, structured data, or customer-facing copy.
     .replace(/\s*Shipping:\s*5-day express delivery to USA and Canada[\s\S]*$/gi, '')
@@ -2064,7 +2064,7 @@ const routes = [
         <li>LuxeMia confirms fabric availability, timing, and the measurements required for that design.</li>
         <li>${escapeHtml(ALTERATION_TIMING_NOTICE)}</li>
       </ol>
-      <p>Other design changes are not included unless LuxeMia confirms them in writing. Rush delivery is not guaranteed. Custom orders are final sale, subject to applicable law.</p>
+      <p>Other design changes are not included unless LuxeMia confirms them in writing. Rush delivery is not guaranteed. ${CUSTOM_RETURN_SUMMARY}</p>
       <h2>Current shipping availability</h2>
       <p>Checkout accepts addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Applicable taxes are calculated at checkout.</p>
       <p><a href="/contact">Contact LuxeMia</a> | <a href="/sizing-measurements-guide">Measurement guide</a> | <a href="/returns">Returns policy</a></p>
@@ -2214,10 +2214,10 @@ const routes = [
   {
     path: '/faq',
     title: 'Frequently Asked Questions | LuxeMia',
-    description: 'Find answers to common questions about LuxeMia shipping, final-sale terms, covered order issues, cancellations, sizing, product details and payment.',
+    description: 'Find answers to common questions about LuxeMia shipping, U.S. return deadlines and costs, covered order issues, cancellations, sizing, product details and payment.',
     h1: 'Frequently Asked Questions',
     schemas: [FAQ_PAGE_SCHEMA],
-    content: `<p>Find answers to common questions about LuxeMia orders, shipping, final-sale terms, covered order issues, sizing, product details and payment.</p>
+    content: `<p>Find answers to common questions about LuxeMia orders, shipping, U.S. return deadlines and costs, covered order issues, sizing, product details and payment.</p>
       <h2>Where does LuxeMia ship?</h2>
       <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.</p>
       <h2>How long does LuxeMia shipping take?</h2>
@@ -2294,9 +2294,15 @@ const routes = [
   {
     path: '/returns',
     title: 'Returns, Quality Guarantee & Cancellations | LuxeMia',
-    description: 'LuxeMia’s 3-Point Quality Assurance Check, 48-hour photo-verified order protection, $20 Local Alteration Credit, and 24-hour cancellation terms.',
+    description: RETURN_POLICY_SEO_DESCRIPTION,
     h1: 'Returns, Quality Guarantee & Cancellations',
-    content: `<p>${escapeHtml(RETURN_POLICY_SUMMARY)}</p><h2>Our 3-Point Quality Assurance Check</h2><p>Every LuxeMia garment undergoes three checkpoints before international dispatch: (1) fabric and embroidery audit, (2) tape-measurement fit check against published or confirmed custom dimensions, and (3) moisture-barrier packaging seal.</p><h2>Order cancellations</h2><p>Email hello@luxemia.shop with your order number as soon as possible. Cancellations within 24 hours of ordering receive a full refund. After 24 hours, requests are considered case by case and cancellation may not be possible. If cancellation is possible, the refund is reduced only by non-recoverable supplier costs, which will be disclosed before proceeding. This policy does not limit rights or remedies that cannot legally be excluded.</p>`,
+    content: `<p>Last updated: ${escapeHtml(RETURN_POLICY_UPDATED)}</p>
+      <p>Orders ship from India after our 3-Point Quality Assurance Check. ${escapeHtml(US_RETURNS_SHORT_SUMMARY)}</p>
+      ${RETURN_POLICY_SECTIONS.map(({ heading, paragraphs }) => `<h2>${escapeHtml(heading)}</h2>${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}`).join('')}
+      <h2>Our 3-Point Quality Assurance Check</h2><p>${escapeHtml(QUALITY_ASSURANCE_SUMMARY)}</p>
+      <h2>Covered Order Issues, Including Custom Items</h2><p>${escapeHtml(COVERED_ORDER_ISSUE_ANSWER)}</p>
+      <h2>Fit Adjustments &amp; $20 Local Alteration Credit</h2><p>${escapeHtml(ALTERATION_CREDIT_SUMMARY)}</p>
+      <h2>Order cancellations</h2><p>Email hello@luxemia.shop with your order number as soon as possible. Cancellations within 24 hours of ordering receive a full refund. After 24 hours, requests are considered case by case and cancellation may not be possible. If cancellation is possible, the refund is reduced only by non-recoverable supplier costs, which will be disclosed before proceeding. This policy does not limit rights or remedies that cannot legally be excluded.</p>`,
   },
   {
     path: '/alterations',
@@ -2537,7 +2543,7 @@ const routes = [
     title: 'Terms of Service | LuxeMia',
     description: 'LuxeMia terms of service. Our policies for orders, shipping, returns, and use of the LuxeMia website.',
     h1: 'Terms of Service',
-    content: '<p>Read our terms of service for information about orders, shipping, returns, and use of the LuxeMia website.</p>' + '<h2>Returns and covered order issues</h2><p>' + escapeHtml(RETURN_POLICY_FAQ_ANSWER) + '</p><p>For covered order issues, the Returns Policy provides a full refund or replacement, your choice, without return shipping charges. Rights and remedies that cannot legally be excluded remain unaffected. <a href="/returns">Read the complete Returns Policy</a>.</p><h2>Order cancellations</h2><p>Email hello@luxemia.shop with your order number as soon as possible. Cancellations within 24 hours of ordering receive a full refund. After 24 hours, requests are considered case by case and cancellation may not be possible. If cancellation is possible, the refund is reduced only by non-recoverable supplier costs, which will be disclosed before proceeding. This policy does not limit rights or remedies that cannot legally be excluded.</p>',
+    content: '<p>Read our terms of service for information about orders, shipping, returns, and use of the LuxeMia website.</p>' + '<h2>Returns and covered order issues</h2><p>' + escapeHtml(RETURN_POLICY_FAQ_ANSWER) + '</p><p>For verified covered order issues, the Returns Policy provides a full refund or replacement, your choice, without a restocking fee. Approved return postage is reimbursed against your receipt. Rights and remedies that cannot legally be excluded remain unaffected. <a href="/returns">Read the complete Returns Policy</a>.</p><h2>Order cancellations</h2><p>Email hello@luxemia.shop with your order number as soon as possible. Cancellations within 24 hours of ordering receive a full refund. After 24 hours, requests are considered case by case and cancellation may not be possible. If cancellation is possible, the refund is reduced only by non-recoverable supplier costs, which will be disclosed before proceeding. This policy does not limit rights or remedies that cannot legally be excluded.</p>',
   },
   {
     path: '/press',

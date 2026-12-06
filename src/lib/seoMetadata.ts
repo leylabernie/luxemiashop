@@ -19,7 +19,7 @@ import { sizeGuideTitle, sizeGuideDescription, measurementTitle, measurementDesc
 const homepageSeo = getIndexableRouteSeo('/');
 export const DEFAULT_TITLE = homepageSeo.title;
 export const DEFAULT_DESCRIPTION = homepageSeo.description;
-const RETURN_POLICY_SEO_DESCRIPTION = 'Read LuxeMia’s change-of-mind rules, mandatory consumer rights, cancellation terms and 48-hour process for reporting genuine damage, defects, incorrect items or missing items.';
+import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js';
 
 export interface PageMetadata {
   title: string;

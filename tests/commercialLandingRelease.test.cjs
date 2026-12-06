@@ -47,7 +47,11 @@ test('USA buyer terms share one source across browser and prerender', () => {
   assert.equal(usa.buyerDetails.length, 4);
   assert.match(usa.buyerDetails[1].copy, /6–9 business days.*via DHL\/FedEx/);
   assert.match(usa.buyerDetails[1].copy, /8–12 business days total/);
-  assert.match(usa.buyerDetails[3].copy, /48 hours/);
+  assert.match(usa.buyerDetails[3].copy, /notify us within 48 hours after delivery/);
+  assert.match(usa.buyerDetails[3].copy, /dispatch within 14 calendar days after delivery/);
+  assert.match(usa.buyerDetails[3].copy, /customer-paid tracked postage and a 10% restocking fee/);
+  assert.match(usa.buyerDetails[3].copy, /Custom items, jewelry and other exclusions apply; covered issues and mandatory rights remain protected/);
+  assert.doesNotMatch(usa.buyerDetails[3].copy, /14-day free|14-day request window|all sales are final/i);
   for (const source of ['src/pages/nri/USA.tsx', 'src/pages/nri/NRILandingPage.tsx', 'src/lib/seoMetadata.ts', 'scripts/prerender.js']) {
     assert.ok(read(source).includes('usaLandingPage.json'), source);
   }

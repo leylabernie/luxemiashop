@@ -184,8 +184,8 @@ function validateRecord(record, index) {
   if (record.is_digital !== false) {
     throw new Error(`Record ${record.item_id} must identify the apparel item as is_digital=false`);
   }
-  if (record.accepts_returns !== false || record.accepts_exchanges !== false) {
-    throw new Error(`Record ${record.item_id} must match LuxeMia's current final-sale policy`);
+  if (typeof record.accepts_returns !== 'boolean' || record.accepts_exchanges !== false) {
+    throw new Error(`Record ${record.item_id} must declare per-item U.S. return eligibility and no direct exchanges`);
   }
   assertHttpsUrl(record.return_policy, 'return_policy', record.item_id);
 }

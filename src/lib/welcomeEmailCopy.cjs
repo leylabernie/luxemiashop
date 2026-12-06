@@ -123,10 +123,16 @@ const WELCOME_EMAIL_BLOCKS = [
     body: `Custom-stitched blouses, cholis and suit tops include a ${SEAM_ALLOWANCE_INCHES}-inch `
       + 'internal seam allowance on both side seams where garment construction permits, plus up to '
       + `$${LOCAL_ALTERATION_CREDIT_USD} USD in Local Alteration Credit when you email your local `
-      + `tailor's receipt to ${SUPPORT_EMAIL} within ${ALTERATION_CLAIM_DAYS} days of delivery. All `
-      + 'sales are final except where applicable law provides otherwise; if something arrives '
-      + `damaged, defective, misdescribed or incomplete, contact us within ${RETURN_CLAIM_WINDOW} of `
-      + 'delivery with photos for a full refund or replacement.',
+      + `tailor's receipt to ${SUPPORT_EMAIL} within ${ALTERATION_CLAIM_DAYS} days of delivery. `
+      + `Eligible non-custom U.S. returns must be requested within ${RETURN_CLAIM_WINDOW} after `
+      + 'delivery and dispatched within 14 calendar days after delivery, with written approval. '
+      + 'Preference returns require customer-paid tracked postage and a 10% restocking fee. '
+      + 'Choose an original-payment refund or optional store credit. Custom-stitched and '
+      + 'personalized items, jewelry and other excluded items are not eligible for preference '
+      + `returns. If something arrives damaged, defective, materially misdescribed, incorrect `
+      + `or incomplete, contact us within ${RETURN_CLAIM_WINDOW} after delivery with photos for a `
+      + 'full refund or replacement, with no restocking fee and approved return postage '
+      + 'reimbursed against your receipt. Mandatory consumer rights remain unaffected; see /returns.',
   },
   {
     id: 'support',

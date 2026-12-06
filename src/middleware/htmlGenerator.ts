@@ -8,7 +8,7 @@ import { renderReviewedFitCopy } from '../lib/reviewedFitCopy.mjs';
  */
 
 import { productShippingTimingNotice } from '../config/shippingPolicy.js';
-import { RETURN_POLICY_FAQ_ANSWER } from '../lib/returnPolicyCopy.js';
+import { RETURN_POLICY_FAQ_ANSWER, normalizeLegacyReturnCopy } from '../lib/returnPolicyCopy.js';
 import { hasNativeFullStitchingOptions, mayRequireAlterationProcessing } from '../lib/serviceAddOns.js';
 import { getCatalogMaterial } from '../lib/catalogMaterial.js';
 import type { ShopifyProduct } from './shopifyProxy.js';
@@ -182,7 +182,7 @@ function getListedProductAttributes(product: ShopifyProduct) {
 
 function buildVerifiedProductDescription(product: ShopifyProduct): string {
   if (product.tags?.includes('facts:source-verified') && product.description.length >= 80) {
-    return product.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    return normalizeLegacyReturnCopy(product.description).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   }
   const title = sanitizeProductTitle(product.title || 'Indian ethnic wear');
   const attributes = getListedProductAttributes(product);
@@ -626,7 +626,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
         <div class="shipping-info">
           <strong>Shipping:</strong> Ready-to-Ship orders deliver in 6–9 business days to US/UK/CA via DHL/FedEx; Custom Tailored orders deliver in 8–12 business days total. Standard U.S. shipping is free at $150 and above ($14.99 below $150).<br>
           <strong>Fit &amp; Alterations:</strong> Custom-stitched blouses and suits include a 2-inch internal seam allowance where construction permits + up to $20 USD Local Alteration Credit.<br>
-          <strong>Returns &amp; 3-Point QA:</strong> Every order passes our 3-Point Quality Assurance Check before dispatch. Change-of-mind returns are not accepted except where applicable law provides otherwise; damaged, defective, materially misdescribed, or missing-item claims are covered within 48 hours of delivery with 2–3 clear photos.<br>
+          <strong>Returns &amp; 3-Point QA:</strong> ${escapeHtml(RETURN_POLICY_FAQ_ANSWER)}<br>
           <strong>Contact:</strong> hello@luxemia.shop | +1-215-341-9990 (Philadelphia, PA)
         </div>
       </div>

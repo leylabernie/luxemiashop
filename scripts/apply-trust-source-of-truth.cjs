@@ -232,7 +232,7 @@ function patchSeoMetadata() {
   source = source
     .replace(
       /const RETURN_POLICY_SEO_DESCRIPTION = '[^']*';/,
-      "const RETURN_POLICY_SEO_DESCRIPTION = 'Read LuxeMia’s change-of-mind rules, mandatory consumer rights, cancellation terms and 48-hour process for reporting genuine damage, defects, incorrect items or missing items.';",
+      "import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js';",
     )
     .replace("title: 'U.S. Shipping Policy | LuxeMia'", `title: '${SHIPPING_TITLE}'`)
     .replace("title: 'Shipping Policy & Rates | LuxeMia'", `title: '${SHIPPING_TITLE}'`)
@@ -409,7 +409,7 @@ function patchIndex() {
   });
 
   html = html
-    .replace(/All sales are final and exchanges are not accepted\./g, 'Except where applicable law provides otherwise, LuxeMia does not accept voluntary change-of-mind returns or exchanges.')
+    .replace(/All sales are final and exchanges are not accepted\./g, 'Eligible non-custom U.S. returns: notify us within 48 hours after delivery, obtain written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Custom items, jewelry and other exclusions apply; covered issues and mandatory rights remain protected. See /returns for full terms.')
     .replace(/Shipping is available to the United States only\./g, `Shipping is available to ${DESTINATION_NAMES}.`);
   write(relative, html);
 }

@@ -3,7 +3,6 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
 import {
-  AlertCircle,
   Camera,
   CheckCircle2,
   Clock,
@@ -13,7 +12,17 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { RETURN_CLAIM_WINDOW, RETURN_EVIDENCE_REQUIREMENT, RETURN_POLICY_SEO_DESCRIPTION } from '@/lib/returnPolicyCopy';
+import {
+  COVERED_ORDER_ISSUE_ANSWER,
+  RETURN_CLAIM_WINDOW,
+  RETURN_EVIDENCE_REQUIREMENT,
+  RETURN_POLICY_SECTIONS,
+  RETURN_POLICY_SEO_DESCRIPTION,
+  RETURN_POLICY_UPDATED,
+  RETURN_REQUEST_WINDOW,
+  RETURN_SHIP_BACK_WINDOW,
+  US_RETURNS_SHORT_SUMMARY,
+} from '@/lib/returnPolicyCopy';
 
 const Returns = () => {
   return (
@@ -41,8 +50,9 @@ const Returns = () => {
                 Returns, Quality Guarantee &amp; Cancellations
               </h1>
               <p className="text-muted-foreground font-light">
-                Every LuxeMia outfit undergoes our <strong className="text-foreground font-medium">3-Point Quality Assurance Check</strong> before international dispatch. All sales are final except where applicable law provides otherwise — with fast 48-hour photo-verified protection (no unboxing video required) for any damaged, defective, materially misdescribed, or incomplete order, plus our <strong className="text-foreground font-medium">$20 Local Alteration Credit</strong> for custom-stitched fit adjustments.
+                {US_RETURNS_SHORT_SUMMARY} Every outfit passes our 3-Point Quality Assurance Check, with up to $20 Local Alteration Credit for eligible custom-stitched fit adjustments.
               </p>
+              <p className="mt-3 text-xs text-muted-foreground">Last updated: {RETURN_POLICY_UPDATED}</p>
             </motion.div>
           </div>
         </section>
@@ -59,9 +69,21 @@ const Returns = () => {
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
-                <div className="font-medium">Standard orders</div>
+                <div className="font-medium">Return request &amp; dispatch deadlines</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">Final sale</strong> — change-of-mind and buyer’s-remorse returns are not accepted, except where applicable law provides otherwise.
+                  <strong className="text-foreground font-medium">Notify us within {RETURN_REQUEST_WINDOW} after delivery</strong> and dispatch an approved return within <strong className="text-foreground font-medium">{RETURN_SHIP_BACK_WINDOW} after delivery</strong>. The 14 days is not the request window. Eligible non-defective items must be unworn, unwashed, unaltered and complete, with tags and packaging.
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
+                <div className="font-medium">U.S. return method &amp; cost</div>
+                <div className="sm:col-span-2 text-muted-foreground">
+                  By mail after written approval. For preference returns, you pay tracked return postage and a 10% restocking fee on the returned item’s invoice value. Original delivery, express shipping and completed tailoring charges are not refundable. Choose an original-payment refund or store credit, issued within 15 calendar days of receipt after inspection.
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
+                <div className="font-medium">Custom items &amp; other destinations</div>
+                <div className="sm:col-span-2 text-muted-foreground">
+                  Custom-stitched or personalized items, jewelry, cut-to-specification fabrics, bulk or wholesale purchases, and items explicitly marked final sale before purchase are excluded from preference returns, not from covered-issue protection. The voluntary non-defective return offer applies to U.S. deliveries only. Mandatory consumer rights remain unaffected.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -73,7 +95,7 @@ const Returns = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Damaged, defective, materially misdescribed, wrong, or incomplete item</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">Full refund or replacement, your choice</strong> — report within {RETURN_CLAIM_WINDOW} of delivery with {RETURN_EVIDENCE_REQUIREMENT}. Prepaid return shipping label provided when a return is needed.
+                  <strong className="text-foreground font-medium">Full refund or replacement, your choice</strong> — report within {RETURN_CLAIM_WINDOW} of delivery with {RETURN_EVIDENCE_REQUIREMENT}. No restocking fee; approved return postage is reimbursed against your receipt when a return is needed.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -97,7 +119,16 @@ const Returns = () => {
         <section className="py-12 lg:py-16">
           <div className="container mx-auto px-4 max-w-3xl space-y-12">
 
-            {/* 1. 3-Point Quality Assurance Check */}
+            {RETURN_POLICY_SECTIONS.map(({ heading, paragraphs }) => (
+              <section key={heading}>
+                <h2 className="font-serif text-2xl mb-3">{heading}</h2>
+                <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                  {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </section>
+            ))}
+
+            {/* Quality assurance and existing covered-issue remedies */}
             <div>
               <div className="flex items-center gap-2.5 mb-3">
                 <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
@@ -124,33 +155,15 @@ const Returns = () => {
               </div>
             </div>
 
-            {/* 2. Why all sales are final */}
-            <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <AlertCircle className="h-5 w-5 text-primary shrink-0" />
-                <h2 className="font-serif text-2xl">Why standard orders are final sale</h2>
-              </div>
-              <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                <p>
-                  LuxeMia garments are sourced and dispatched directly from India, and many pieces are finished or tailored to your selected option. Two-way international air return shipping and re-import customs fees make routine change-of-mind returns impractical without inflating prices across the catalog.
-                </p>
-                <p>
-                  Before ordering, please check the <a href="/size-guide" className="text-primary underline underline-offset-4">Size Guide</a> and product description carefully. Change-of-mind returns are not accepted, except where applicable law provides otherwise. If you are between sizes or ordering for a fixed event date, reach our Philadelphia support desk at{' '}
-                  <a href="mailto:hello@luxemia.shop" className="text-primary underline underline-offset-4">hello@luxemia.shop</a>{' '}
-                  or <a href="tel:+12153419990" className="text-primary underline underline-offset-4">+1-215-341-9990</a> before placing your order.
-                </p>
-              </div>
-            </div>
-
             {/* 3. Covered Order Issues — Simple 2-Step Photo Verification */}
             <div>
               <div className="flex items-center gap-2.5 mb-3">
                 <Camera className="h-5 w-5 text-primary shrink-0" />
-                <h2 className="font-serif text-2xl">48-Hour Photo-Verified Order Protection (No Video Required)</h2>
+                <h2 className="font-serif text-2xl">Covered Order Issues, Including Custom Items (No Video Required)</h2>
               </div>
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <p>
-                  If an item arrives <strong className="text-foreground font-medium">damaged in transit, has a manufacturing defect, is materially misdescribed or not the item or variant you ordered, or is missing listed pieces</strong>, we make it right with a <strong className="text-foreground font-medium">full refund to your original payment method or an expedited replacement</strong> — your choice — at zero return shipping cost to you.
+                  {COVERED_ORDER_ISSUE_ANSWER}
                 </p>
                 <p className="text-foreground font-medium pt-1">Simple 2-step claim process (no unboxing video required):</p>
                 <ol className="list-decimal pl-5 space-y-2">
@@ -160,11 +173,11 @@ const Returns = () => {
                     or WhatsApp <a href="https://wa.me/12153419990" className="text-primary underline underline-offset-4" rel="noopener noreferrer">+1-215-341-9990</a> with your order number and a brief note describing the issue.
                   </li>
                   <li>
-                    <strong className="text-foreground font-medium">Attach 2–3 clear photos</strong> showing the outer courier packaging/shipping label, the garment with original tags attached, and a close-up of the damaged, defective, or incorrect area.
+                    <strong className="text-foreground font-medium">Attach 2–3 clear photos</strong> showing the issue, item tags and available outer courier packaging/shipping label.
                   </li>
                 </ol>
                 <p>
-                  Our Philadelphia support team reviews claims within 1 business day. If a physical return is needed for a verified issue, LuxeMia emails a <strong className="text-foreground font-medium">prepaid return shipping label</strong>. Keep the garment unworn with tags attached until your claim is resolved.
+                  Our Philadelphia support team reviews claims within 1 business day. If a physical return is needed for a verified issue, wait for written approval and tracked-postage instructions. <strong className="text-foreground font-medium">No restocking fee applies, and we reimburse the approved return postage against your receipt.</strong> Keep the garment and available packaging until your claim is resolved; the non-defective condition rules do not exclude a genuine issue present on delivery.
                 </p>
                 <p className="text-xs border-l-2 border-border pl-3">
                   Minor shade differences caused by screen calibration or studio lighting and slight weave variations inherent to woven or embroidered Indian textiles are normal characteristics and are not defects, unless the item differs materially from the listing description. Nothing in this policy limits any consumer rights or remedies that cannot legally be excluded under applicable law.
@@ -211,7 +224,7 @@ const Returns = () => {
                   </li>
                 </ul>
                 <p>
-                  Approved refunds are submitted immediately; banks and card issuers typically post the credit within 5–10 business days.
+                  Approved cancellation refunds are submitted immediately; banks and card issuers typically post the credit within 5–10 business days.
                 </p>
               </div>
             </div>

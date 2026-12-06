@@ -6,7 +6,7 @@ import { ALTERATION_CREDIT_SUMMARY } from '../lib/returnPolicyCopy.js';
  * Every claim is taken from the existing shipping / returns policy copy:
  * Ready-to-Ship timing is an estimate, the alteration credit and seam allowance
  * apply only to eligible custom-stitched blouses, cholis and suit tops, and the
- * 48-hour window is the damage / defect reporting window.
+ * 48-hour notification window covers return requests and damage / defect reports without excluding mandatory rights.
  */
 export const SIZING_CALLOUT_TOP = {
   text: 'Found your measurements? Shop authentic Ready-to-Ship sarees, lehengas and suits. Orders ship from India via tracked DHL/FedEx and typically arrive in 6–9 business days to the U.S. (an estimate, not a guaranteed date). U.S. standard shipping is free at $150+.',

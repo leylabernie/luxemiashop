@@ -121,7 +121,7 @@ updateFile(PRERENDER, (source) => {
     )
     .replace(
       "text: 'All sales are final and exchanges are not accepted, subject to applicable law. Report shipping damage, a defective or incorrect item, or a missing item within 48 hours of delivery with clear photos and a continuous unboxing video.'",
-      "text: 'Except where applicable law provides otherwise, LuxeMia does not accept voluntary change-of-mind returns or exchanges. Genuine damage, defect, incorrect-item or missing-item claims should be reported within 48 hours with supporting evidence.'",
+      "text: RETURN_POLICY_FAQ_ANSWER",
     );
 
   return output;

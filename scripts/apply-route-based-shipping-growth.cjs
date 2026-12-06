@@ -210,7 +210,7 @@ function patchHomepageJsonLd() {
   store.hasShippingService = organization.hasShippingService;
   // Older source snapshots contained one global MerchantReturnPolicy. The
   // final trust normalizer intentionally removes it because country-specific
-  // mandatory rights and the voluntary final-sale rule cannot be represented
+  // mandatory rights and country/custom-item exceptions cannot be represented
   // accurately by one machine-readable category. Keep this migration
   // idempotent when that optional legacy node is already absent.
   if (returnPolicy) {

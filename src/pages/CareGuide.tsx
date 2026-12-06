@@ -4,7 +4,7 @@ import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
 import { AlertTriangle, ArrowRight, CheckCircle2, PackageOpen, Sparkles, Tag } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { RETURN_POLICY_SUMMARY } from '@/lib/returnPolicyCopy';
+import { COVERED_ORDER_ISSUE_ANSWER, RETURN_POLICY_SUMMARY } from '@/lib/returnPolicyCopy';
 
 const faqs = [
   {
@@ -105,7 +105,7 @@ const CareGuide = () => (
             <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
               <PackageOpen className="h-9 w-9 text-primary" />
               <h2 className="mt-4 font-display text-3xl text-foreground">When your order arrives</h2>
-              <p className="mt-4 text-muted-foreground">Every order passes our 3-Point Quality Assurance Check before dispatch. If you need to report genuine shipping damage, an incorrect item, or a missing item, take 2–3 clear photos of the outer courier label and the affected garment area with tags attached and contact LuxeMia within 48 hours of delivery (no unboxing video required).</p>
+              <p className="mt-4 text-muted-foreground">{COVERED_ORDER_ISSUE_ANSWER}</p>
               <p className="mt-3 text-muted-foreground">{RETURN_POLICY_SUMMARY}</p>
               <Link to="/returns" className="mt-6 inline-flex items-center gap-2 font-medium text-primary hover:underline">Read returns and damage policy <ArrowRight className="h-4 w-4" /></Link>
             </div>

@@ -1,7 +1,7 @@
 import { Truck, ShieldCheck, Scissors, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
-  RETURN_CLAIM_WINDOW,
+  US_RETURNS_SHORT_SUMMARY,
 } from '@/lib/returnPolicyCopy';
 import { US_FREE_SHIPPING_THRESHOLD } from '@/config/shippingPolicy';
 import {
@@ -36,8 +36,7 @@ export const WhyBuyFromLuxeMia = () => (
       <li className="flex gap-2">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         <span>
-          <strong className="text-foreground">{RETURN_CLAIM_WINDOW} order protection:</strong> report damage or a defect
-          within {RETURN_CLAIM_WINDOW} of delivery with 2–3 photos for a full refund or replacement. No unboxing video required.
+          <strong className="text-foreground">Return deadlines &amp; costs:</strong> {US_RETURNS_SHORT_SUMMARY} No unboxing video required for covered-issue claims.
         </span>
       </li>
       <li className="flex gap-2">

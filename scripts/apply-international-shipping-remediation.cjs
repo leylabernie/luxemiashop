@@ -9,7 +9,7 @@
  * - United States: $12 below $150; free at $150+
  * - Canada, United Kingdom, Australia, New Zealand, South Africa, Mauritius:
  *   $14.99 below $300; free at $300+
- * - Final-sale / covered-order-issue policy remains unchanged.
+ * - Return terms are maintained separately in src/lib/returnPolicyCopy.ts.
  *
  * This script is intentionally idempotent. It also repairs generated source
  * surfaces that previously reintroduced a U.S.-only claim during releases.
@@ -103,7 +103,7 @@ function applyTextReplacements(input) {
     ['Current LuxeMia product listings with delivery to United States addresses only.', `Current LuxeMia product listings with delivery to ${DESTINATIONS}.`],
     ['Current LuxeMia product listings for delivery to United States addresses.', `Current LuxeMia product listings with delivery to ${DESTINATIONS}.`],
     ['Premium Indian Ethnic Wear with Tracked U.S. Shipping', 'Indian Ethnic Wear with Tracked Shipping to Seven Countries'],
-    ['U.S. Shipping and Final-Sale Policy', 'Shipping and Final-Sale Policy'],
+    ['U.S. Shipping and Final-Sale Policy', 'Shipping and Returns'],
     ['U.S. Shipping & Taxes', 'International Shipping, Duties & Taxes'],
     ['U.S. Shipping Policy', 'Shipping Policy'],
     ['U.S. Only', '7 Countries'],

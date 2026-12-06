@@ -15,7 +15,7 @@ const reasons = [
   {
     icon: RefreshCcw,
     title: 'Published Policies',
-    description: 'Shipping, cancellation, final-sale, and damage-claim terms are available before checkout.',
+    description: 'Shipping, cancellation, return deadlines, costs and item exclusions are available before checkout.',
   },
   {
     icon: Headphones,

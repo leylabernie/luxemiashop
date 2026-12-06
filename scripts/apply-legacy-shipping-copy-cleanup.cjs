@@ -36,7 +36,7 @@ const replacements = [
   ['Current LuxeMia product listings with delivery to United States addresses only.', `Current LuxeMia product listings with delivery to ${DESTINATIONS}.`],
   ['Current LuxeMia product listings for delivery to United States addresses.', `Current LuxeMia product listings with delivery to ${DESTINATIONS}.`],
   ['Premium Indian Ethnic Wear with Tracked U.S. Shipping', 'Indian Ethnic Wear with Tracked Shipping to Seven Countries'],
-  ['U.S. Shipping and Final-Sale Policy', 'Shipping and Final-Sale Policy'],
+  ['U.S. Shipping and Final-Sale Policy', 'Shipping and Returns'],
   ['U.S. Shipping & Taxes', 'International Shipping, Duties & Taxes'],
   ['U.S. Shipping Policy', 'Shipping Policy'],
   ['United States shipping addresses', 'shipping addresses in seven countries'],

@@ -189,7 +189,7 @@ function generateSEODescription(product: ScrapedProduct): string {
 ${details}
 </ul>
 
-<p>Review the product images, available variants and checkout details before ordering. Shipping rates and delivery estimates are shown at checkout. All sales are final; eligible damage, defect, incorrect-item or missing-item claims must follow the published returns policy.</p>
+<p>Review the product images, available variants and checkout details before ordering. Shipping rates and delivery estimates are shown at checkout. Eligible non-custom U.S. returns: notify us within 48 hours after delivery, obtain written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Custom items, jewelry and other exclusions apply; covered issues and mandatory rights remain protected. See /returns for full terms. No restocking fee applies to verified defects or LuxeMia errors, and approved return postage is reimbursed against your receipt.</p>
 `.trim();
 }
 

@@ -689,7 +689,7 @@ const MeasurementForm = () => {
                           I understand that garments cannot be returned or exchanged due to incorrect measurements I have provided. <span className="text-destructive">*</span>
                         </FormLabel>
                         <FormDescription>
-                          Custom orders are final sale. Fitting issues from measurement errors are not covered.
+                          Custom items are excluded from change-of-mind returns and fit issues caused by customer-supplied measurement errors. Defects, order errors and work that differs from confirmed measurements remain covered. Mandatory consumer rights are unaffected.
                         </FormDescription>
                       </div>
                       <FormMessage />

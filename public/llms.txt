@@ -34,5 +34,5 @@ Product pages use https://luxemia.shop/product/{handle}. The compatibility route
 - [Alterations & local credit](https://luxemia.shop/alterations)
 - [FAQ](https://luxemia.shop/faq)
 - [Shipping](https://luxemia.shop/shipping)
-- [Returns & 48-hour order protection](https://luxemia.shop/returns)
+- [Return deadlines, costs & item exclusions](https://luxemia.shop/returns)
 - [Contact](https://luxemia.shop/contact)

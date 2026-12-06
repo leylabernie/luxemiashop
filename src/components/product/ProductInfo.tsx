@@ -7,6 +7,7 @@ import {
   usDeliveryWindowNotice,
 } from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
+import { CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
 import { getCatalogMaterial } from '@/lib/catalogMaterial';
 import { occasionFromTags, resolvePinFulfillment } from '@/lib/pinterestPin';
 import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
@@ -1413,7 +1414,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               <li>{alterationShippingTimingNotice(shipsWithinDays)}</li>
               <li>Other design changes are not included unless LuxeMia confirms them in writing.</li>
               <li>For deliveries outside the United States, import-charge treatment must be confirmed in writing before the order is accepted; do not assume duty-free delivery.</li>
-              <li>Custom orders are final sale, subject to applicable law.</li>
+              <li>{CUSTOM_RETURN_SUMMARY}</li>
             </ul>
             <p className="text-xs sm:text-sm text-foreground">
               Before ordering for a fixed event date, send the product link, requested color, event date, and country to LuxeMia for confirmation.
@@ -1984,7 +1985,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         <div>
           <p className="text-sm font-medium">Order with sizing confidence</p>
           <p className="text-xs text-muted-foreground">
-            Message Mini on WhatsApp for personal sizing help before you order — garments ship from India, so change-of-mind returns aren't possible. If anything arrives damaged, incorrect, or incomplete, the covered-order-issue process has you covered.{' '}
+            Message Mini on WhatsApp for personal sizing help before you order. {US_RETURNS_SHORT_SUMMARY}{' '}
             <Link to="/returns" className="font-medium text-link hover:text-link/80 underline underline-offset-4">
               Review the return policy and reporting steps
             </Link>
