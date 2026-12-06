@@ -60,6 +60,23 @@ Allow: /*.png
 Allow: /*.gif
 Allow: /*.webp
 
+# ─── Storebot-Google ────────────────────────────────────────────────────────
+# Google's Storebot shopping crawler may crawl /cart so it can read cart
+# pages it is explicitly pointed at. Every other private path stays
+# disallowed — the same set as the default group, minus /cart. All other
+# crawlers keep the default group's blanket /cart disallow.
+User-agent: Storebot-Google
+Allow: /
+Allow: /cart
+Disallow: /admin
+Disallow: /account
+Disallow: /auth
+Disallow: /wishlist
+Disallow: /checkout
+Disallow: /api/
+Disallow: /order-confirmation
+Disallow: /_prerender/
+
 # ─── Bingbot ─────────────────────────────────────────────────────────────────
 User-agent: Bingbot
 Allow: /
