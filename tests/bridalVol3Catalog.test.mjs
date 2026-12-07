@@ -283,6 +283,9 @@ test('Utsav tailoring helpers, colorway swatches, live-Shopify-first merge, and 
   assert.match(upgraded.hero['wedding-edit'].url, /^https:\/\/cdn\.shopify\.com\//);
   // An unfilled curated slot resolves to null — never a preview-only local listing
   assert.equal(upgraded.categories.lehengas, null);
+  for (const slot of ['sarees', 'suits', 'indowestern', 'menswear', 'kids', 'jewelry']) {
+    assert.equal(upgraded.categories[slot], null, `categories.${slot} must stay null`);
+  }
 });
 
 test('ProductInfo renders full Utsav standard (32-46) + Custom Fit tailoring studio and colorway swatches on Vol-3 bridal lehengas', () => {
@@ -381,6 +384,24 @@ test('homepage snapshot features the four verified purchasable replacements and 
   );
   assert.equal(snapshot.promos['bridal-party'].price, 598.99);
 
+  // Shop by Category tiles are pinned to verified purchasable picks (re-verified live 2026-12-06)
+  const expectedCategoryPins = {
+    sarees: ['maroon-banarasi-silk-saree-with-ornate-pallu', 101.25],
+    lehengas: ['champagne-gold-zari-embroidered-net-lehenga-choli', 349],
+    suits: ['anarkali-cream-lucknowi', 141.99],
+    indowestern: [
+      'black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women',
+      138,
+    ],
+    menswear: ['maroon-embroidered-silk-kurta-pajama-with-jacket', 55.77],
+    kids: ['kids-kurta-set-yellow', 66.99],
+    jewelry: ['green-scalloped-floral-statement-jewelry', 88.33],
+  };
+  for (const [slot, [handle, price]] of Object.entries(expectedCategoryPins)) {
+    assert.equal(snapshot.categories[slot].handle, handle, `categories.${slot}`);
+    assert.equal(snapshot.categories[slot].price, price, `categories.${slot} price`);
+  }
+
   // Every slot renders a live Shopify CDN image; no local bridal-vol3 asset remains
   const entries = [
     ...Object.entries(snapshot.hero).map(([slot, entry]) => [`hero.${slot}`, entry]),
@@ -389,7 +410,7 @@ test('homepage snapshot features the four verified purchasable replacements and 
       .map(([slot, entry]) => [`categories.${slot}`, entry]),
     ...Object.entries(snapshot.promos).map(([slot, entry]) => [`promos.${slot}`, entry]),
   ];
-  assert.equal(entries.length, 13);
+  assert.equal(entries.length, 14);
   for (const [slot, entry] of entries) {
     assert.match(
       entry.url,
@@ -434,6 +455,9 @@ test('homepage snapshot features the four verified purchasable replacements and 
   );
   assert.match(withLiveVol3.hero['wedding-edit'].url, /^https:\/\/cdn\.shopify\.com\//);
   assert.equal(withLiveVol3.categories.lehengas, null);
+  for (const slot of ['sarees', 'suits', 'indowestern', 'menswear', 'kids', 'jewelry']) {
+    assert.equal(withLiveVol3.categories[slot], null, `categories.${slot} must stay null`);
+  }
 
   const previewIncoming = applyCuratedBridalVol3Slots({
     hero: {
@@ -471,6 +495,37 @@ test('homepage snapshot features the four verified purchasable replacements and 
     previewIncoming.categories.lehengas.handle,
     'champagne-gold-zari-embroidered-net-lehenga-choli',
   );
+  // Filled Shop by Category slots are likewise pinned to their verified
+  // purchasable replacements regardless of what the live pipeline selected.
+  const junkFilled = applyCuratedBridalVol3Slots({
+    hero: {},
+    categories: {
+      sarees: { handle: 'newest-satin-ready-to-wear-saree', url: 'https://cdn.shopify.com/s/files/1/shop/newest-satin.jpg' },
+      suits: { handle: 'newest-blush-palazzo-suit', url: 'https://cdn.shopify.com/s/files/1/shop/newest-blush.jpg' },
+      indowestern: { handle: 'newest-fuchsia-jacket-set', url: 'https://cdn.shopify.com/s/files/1/shop/newest-fuchsia.jpg' },
+      menswear: { handle: 'newest-linen-kurta-set', url: 'https://cdn.shopify.com/s/files/1/shop/newest-linen.jpg' },
+      kids: { handle: 'newest-cotton-kids-set', url: 'https://cdn.shopify.com/s/files/1/shop/newest-kids.jpg' },
+      jewelry: { handle: 'newest-kundan-set', url: 'https://cdn.shopify.com/s/files/1/shop/newest-kundan.jpg' },
+    },
+    promos: {},
+  });
+  const expectedCategoryPinHandles = {
+    sarees: 'maroon-banarasi-silk-saree-with-ornate-pallu',
+    suits: 'anarkali-cream-lucknowi',
+    indowestern:
+      'black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women',
+    menswear: 'maroon-embroidered-silk-kurta-pajama-with-jacket',
+    kids: 'kids-kurta-set-yellow',
+    jewelry: 'green-scalloped-floral-statement-jewelry',
+  };
+  for (const [slot, handle] of Object.entries(expectedCategoryPinHandles)) {
+    assert.equal(junkFilled.categories[slot].handle, handle, `categories.${slot}`);
+    assert.match(
+      junkFilled.categories[slot].url,
+      /^https:\/\/cdn\.shopify\.com\//,
+      `categories.${slot} must use a live Shopify CDN image`,
+    );
+  }
   assert.equal(
     previewIncoming.promos['bridal-party'].handle,
     'red-bridal-lehenga-with-heavy-embroidery',

@@ -637,6 +637,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
     </section>
     <footer>
       <p>&copy; 2026 LuxeMia. All rights reserved. | Online Indian ethnic wear | Philadelphia, PA | +1-215-341-9990 | hello@luxemia.shop</p>
+      <p>LuxeMia is operated by Glamour Retail &amp; Events.</p>
       <p><a href="${SITE_URL}/shipping">Shipping Policy</a> | <a href="${SITE_URL}/returns">Returns &amp; Quality Guarantee</a> | <a href="${SITE_URL}/alterations">Alterations &amp; $20 Fit Credit</a> | <a href="${SITE_URL}/privacy">Privacy</a> | <a href="${SITE_URL}/terms">Terms</a> | <a href="${SITE_URL}/contact">Contact</a></p>
     </footer>
   </div>

@@ -360,6 +360,7 @@ const Footer = forwardRef<HTMLElement>((_props, ref) => {
           <div className="text-center text-xs text-foreground/50 space-y-1">
             <p>© 2026 LuxeMia. All rights reserved.</p>
             <p>LuxeMia &middot; Online Indian ethnic wear &middot; Philadelphia, PA &middot; +1-215-341-9990 &middot; hello@luxemia.shop</p>
+            <p>LuxeMia is operated by Glamour Retail & Events.</p>
           </div>
         </div>
       </div>

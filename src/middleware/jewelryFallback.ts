@@ -188,7 +188,7 @@ export function generateJewelryProductHtml(product: JewelryProductMinimal, canon
         </div>
       </div>
     </div>
-    <footer><p>&copy; 2026 LuxeMia. All rights reserved.</p></footer>
+    <footer><p>&copy; 2026 LuxeMia. All rights reserved.</p><p>LuxeMia is operated by Glamour Retail &amp; Events.</p></footer>
   </div>
 </body>
 </html>`;

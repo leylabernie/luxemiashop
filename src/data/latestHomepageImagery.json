@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:00:00.000Z",
+  "generatedAt": "2026-12-07T00:08:09.000Z",
   "hero": {
     "wedding-edit": {
       "handle": "ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding",
@@ -59,15 +59,13 @@
   },
   "categories": {
     "sarees": {
-      "handle": "pista-green-banarasi-silk-saree-with-botanical-motifs",
-      "title": "Pista Green Banarasi Silk Handwork Saree – Wedding",
-      "price": 102.08,
-      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/pista-green-banarasi-silk-saree-with-botanical-motifs-original-1.jpg?v=1793034576&width=900",
-      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/pista-green-banarasi-silk-saree-with-botanical-motifs-original-1.jpg?v=1793034576&width=900&format=webp",
-      "alt": "Pista Green Banarasi Silk Handwork Saree with Botanical Motifs",
-      "width": 800,
-      "height": 1067,
-      "createdAt": "2026-10-26T00:00:00Z"
+      "handle": "maroon-banarasi-silk-saree-with-ornate-pallu",
+      "title": "Maroon Woven Banarasi Silk Saree For Traditional Indian Wedding",
+      "price": 101.25,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/maroon-banarasi-silk-saree-with-ornate-pallu-original-1.jpg?v=1793034566&width=900",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/maroon-banarasi-silk-saree-with-ornate-pallu-original-1.jpg?v=1793034566&width=900&format=webp",
+      "alt": "Maroon Banarasi silk saree with ornate pallu shown on model, full-length view",
+      "createdAt": null
     },
     "lehengas": {
       "handle": "champagne-gold-zari-embroidered-net-lehenga-choli",
@@ -81,50 +79,50 @@
       "createdAt": "2026-12-02T20:25:38Z"
     },
     "suits": {
-      "handle": "blush-pink-simar-silk-embroidered-palazzo-suit-indian-wedding-outfit-3-piece-set",
-      "title": "Blush Pink Simar Silk Embroidered Palazzo Suit",
-      "price": 154.99,
-      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4584171319-1.jpg?v=1791590961&width=900",
-      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4584171319-1.jpg?v=1791590961&width=900&format=webp",
-      "alt": "Blush Pink Simar Silk Embroidered Three-Piece Palazzo Suit",
-      "width": 800,
-      "height": 1067,
-      "createdAt": "2026-10-10T00:00:00Z"
+      "handle": "anarkali-cream-lucknowi",
+      "title": "Cream Chikankari Georgette Anarkali Gown For Indian Wedding",
+      "price": 141.99,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-cream-lucknowi-01_09cf3f1e-7262-4a48-95b8-28b229c71b7a.jpg?v=1791219912&width=900",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-cream-lucknowi-01_09cf3f1e-7262-4a48-95b8-28b229c71b7a.jpg?v=1791219912&width=900&format=webp",
+      "alt": "Cream Lucknowi chikankari hand-embroidered Anarkali gown, front view",
+      "createdAt": null
     },
     "indowestern": {
-      "handle": "fuchsia-pink-embroidered-chinon-three-piece-jacket-set-indian-wedding-outfit",
-      "title": "Fuchsia Pink Embroidered Chinon Three-Piece Jacket Set",
-      "price": 154.99,
-      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4584835784-1.jpg?v=1791589636&width=900",
-      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4584835784-1.jpg?v=1791589636&width=900&format=webp",
-      "alt": "Fuchsia Pink Embroidered Chinon Three-Piece Indo-Western Jacket Set",
-      "width": 800,
-      "height": 1067,
-      "createdAt": "2026-10-09T00:00:00Z"
+      "handle": "black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women",
+      "title": "Indo-Western Gown Set in Black Georgette for Wedding Reception",
+      "price": 138.0,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4585627021-1.jpg?v=1791589451&width=900",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4585627021-1.jpg?v=1791589451&width=900&format=webp",
+      "alt": "Indo-western gown set in black embroidered Georgette with designer jacket, wedding reception wear",
+      "createdAt": null
     },
     "menswear": {
-      "handle": "allover-floral-embroidered-linen-kurta-pajama-set",
-      "title": "Allover Floral Embroidered Linen Kurta Pajama Set",
-      "price": 72.19,
-      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-allover-floral-embroidered-linen-kurta-pajama-set-black-1.jpg?v=1793034341&width=900",
-      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-allover-floral-embroidered-linen-kurta-pajama-set-black-1.jpg?v=1793034341&width=900&format=webp",
-      "alt": "Allover Floral Embroidered Linen Kurta Pajama Set",
-      "width": 800,
-      "height": 1067,
-      "createdAt": "2026-10-26T00:00:00Z"
+      "handle": "maroon-embroidered-silk-kurta-pajama-with-jacket",
+      "title": "Maroon Embroidered Silk Kurta Pajama With Jacket For Wedding Guest",
+      "price": 55.77,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-maroon-embroidered-silk-kurta-pajama-with-jacket-maroon-1.jpg?v=1793034293&width=900",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-maroon-embroidered-silk-kurta-pajama-with-jacket-maroon-1.jpg?v=1793034293&width=900&format=webp",
+      "alt": "Maroon silk kurta pajama with jacket, full-length model view",
+      "createdAt": null
     },
     "kids": {
       "handle": "kids-kurta-set-yellow",
-      "title": "Yellow Malai Satin Kids Boy Kurta Pajama with Koti Jacket",
+      "title": "Yellow Malai Satin Embellished Kurta Pajama with Koti Jacket for Boys",
       "price": 66.99,
       "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/kids-kurta-yellow-img-01_2adc8a34-d7f6-4977-b7c7-1e04a2776edc.jpg?v=1791220369&width=900",
       "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/kids-kurta-yellow-img-01_2adc8a34-d7f6-4977-b7c7-1e04a2776edc.jpg?v=1791220369&width=900&format=webp",
-      "alt": "Yellow Malai Satin Kids Boy Kurta Pajama with Koti Jacket",
-      "width": 800,
-      "height": 1067,
-      "createdAt": "2026-10-05T00:00:00Z"
+      "alt": "Boy wearing yellow Malai satin embellished kurta pajama with koti jacket, front view",
+      "createdAt": null
     },
-    "jewelry": null
+    "jewelry": {
+      "handle": "green-scalloped-floral-statement-jewelry",
+      "title": "Green Floral Scalloped Statement Jewelry Set For Indian Weddings",
+      "price": 88.33,
+      "url": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900",
+      "webpUrl": "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900&format=webp",
+      "alt": "Green and clear scalloped floral statement jewelry set displayed together",
+      "createdAt": null
+    }
   },
   "promos": {
     "ready-to-ship": {

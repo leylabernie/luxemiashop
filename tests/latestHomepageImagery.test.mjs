@@ -473,7 +473,9 @@ test('committed latestHomepageImagery snapshot contains zero archived handles an
       .map(([k, v]) => [`categories.${k}`, v]),
     ...Object.entries(snapshot.promos).map(([k, v]) => [`promos.${k}`, v]),
   ];
-  assert.equal(entries.length, 13);
+  // Committed snapshot is fully curated since 2026-12-06: every hero, category
+  // tile (including jewelry) and promo resolves to a verified purchasable pick.
+  assert.equal(entries.length, 14);
 
   for (const [, entry] of entries) {
     assert.equal(archived.has(entry.handle), false, `archived handle in snapshot: ${entry.handle}`);
