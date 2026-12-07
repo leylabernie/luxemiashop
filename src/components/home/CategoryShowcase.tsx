@@ -109,7 +109,7 @@ const CategoryShowcase = () => {
         </div>
 
         {/* Single-appearance category row: swipeable strip on mobile, single row on desktop */}
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6 lg:gap-5">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-7 lg:gap-5">
           {categories.map((category) => {
             const live = latestImagery.categories[category.slot];
             const imageSrc = live?.url || category.fallbackImage;
