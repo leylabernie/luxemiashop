@@ -37,6 +37,7 @@ const restoredRoutes = [
   '/collections/eid-outfits',
   '/collections/haldi-outfits',
   '/collections/silk-sarees',
+  '/jewelry',
 ];
 const intentionallyEmptyRoutes = [
   '/collections/customizable-indian-outfits',
@@ -45,7 +46,6 @@ const intentionallyEmptyRoutes = [
   '/collections/bridal-party-outfits',
   '/collections/gharara-suits',
   '/collections/kanchipuram-sarees',
-  '/jewelry',
 ];
 
 const render = component => renderToStaticMarkup(

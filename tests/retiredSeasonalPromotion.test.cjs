@@ -96,10 +96,9 @@ test('homepage hero renders both CTAs, three trust columns and the verified sour
   const catMod = { exports: {} };
   new Function('require', 'module', 'exports', catBuilt.outputFiles[0].text)(require, catMod, catMod.exports);
   const catHtml = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(catMod.exports.default)));
-  for (const route of ['/sarees', '/lehengas', '/suits', '/indowestern', '/menswear', '/kids']) {
+  for (const route of ['/sarees', '/lehengas', '/suits', '/indowestern', '/menswear', '/kids', '/jewelry']) {
     assert.equal((catHtml.match(new RegExp(`href="${route}"`, 'g')) || []).length, 1, `expected single category card for ${route}`);
   }
-  assert.doesNotMatch(catHtml, /href="\/jewelry"/);
 
   const occBuilt = await esbuild.build({ entryPoints: [path.join(root, 'src/components/home/ShopByOccasion.tsx')], bundle: true, write: false, format: 'cjs', platform: 'node', packages: 'external', jsx: 'automatic', alias: { '@': path.join(root, 'src') } });
   const occMod = { exports: {} };
