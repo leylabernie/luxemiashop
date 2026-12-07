@@ -155,6 +155,7 @@ const Terms = () => {
                         <li>Payment information is handled by the checkout and payment providers identified during checkout.</li>
                         <li>Orders will not be processed until payment is successfully completed.</li>
                       </ul>
+                      <p className="mt-3">LuxeMia (luxemia.shop) is operated by Glamour Retail & Events. PayPal and card statements may appear under Glamour Retail & Events.</p>
                     </div>
                   </div>
                 </section>
