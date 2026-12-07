@@ -134,6 +134,23 @@ function returnShopifyUnavailable(): Response {
   });
 }
 
+function returnCartEntry(): Response {
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">` +
+    `<meta name="viewport" content="width=device-width,initial-scale=1">` +
+    `<meta name="robots" content="noindex,nofollow">` +
+    `<title>Your shopping bag — LuxeMia</title></head><body>` +
+    `<main><h1>Your shopping bag</h1><p>Add an item to your bag to continue to checkout.</p>` +
+    `<p><a href="/collections">Continue shopping</a></p></main></body></html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
+}
+
 function withResponseHeader(response: Response, key: string, value: string): Response {
   const headers = new Headers(response.headers);
   headers.set(key, value);
@@ -346,6 +363,10 @@ async function routeRequest(request: Request): Promise<Response> {
   // Shopify's hosted checkout. Only forward known attribution parameters; never
   // pass user-controlled return URLs or arbitrary redirect targets to Shopify.
   // Feed IDs may be numeric or composite; pass only their trailing variant ID to Shopify.
+  if (pathname === '/cart' && (request.method === 'GET' || request.method === 'HEAD')) {
+    return returnCartEntry();
+  }
+
   const merchantCartMatch = pathname.match(/^\/cart\/(?:[a-z0-9][a-z0-9-]*-(?:v)?)?(\d+):1$/i);
   if (merchantCartMatch && (request.method === 'GET' || request.method === 'HEAD')) {
     const variantId = merchantCartMatch[1];

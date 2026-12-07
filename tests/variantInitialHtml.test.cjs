@@ -358,6 +358,19 @@ test('middleware returns a transient no-store failure instead of a successful wr
   }
 });
 
+test('bare Merchant cart entry returns a noindex 200 for GET and HEAD', async () => {
+  const run = await middleware();
+  for (const method of ['GET', 'HEAD']) {
+    const response = await run(new Request('https://luxemia.shop/cart?utm_source=merchant', { method }));
+    assert.equal(response.status, 200, method);
+    assert.equal(response.headers.get('Location'), null, method);
+    assert.match(response.headers.get('Content-Type') || '', /text\/html/);
+    assert.match(response.headers.get('X-Robots-Tag') || '', /noindex/);
+    assert.match(response.headers.get('Cache-Control') || '', /no-store/);
+    if (method === 'GET') assert.match(await response.text(), /Your shopping bag/);
+  }
+});
+
 test('Merchant cart checkout redirect extracts numeric variants from bare and composite IDs', async () => {
   const run = await middleware();
   const response = await run(new Request(
