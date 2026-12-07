@@ -372,7 +372,7 @@ async function routeRequest(request: Request): Promise<Response> {
     const variantId = merchantCartMatch[1];
     const checkout = copyAllowedAttributionParams(
       url.searchParams,
-      new URL(`https://lovable-project-zlh0w.myshopify.com/cart/${variantId}:1`),
+      new URL(`https://checkout.luxemia.shop/cart/${variantId}:1`),
     );
     return new Response(null, {
       status: 302,

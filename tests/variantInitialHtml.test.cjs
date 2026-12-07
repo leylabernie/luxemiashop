@@ -379,7 +379,7 @@ test('Merchant cart checkout redirect extracts numeric variants from bare and co
   assert.equal(response.status, 302);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   const checkout = new URL(response.headers.get('Location'));
-  assert.equal(checkout.origin, 'https://lovable-project-zlh0w.myshopify.com');
+  assert.equal(checkout.origin, 'https://checkout.luxemia.shop');
   assert.equal(checkout.pathname, '/cart/987654321:1');
   assert.equal(checkout.searchParams.has('checkout'), false);
   assert.equal(checkout.searchParams.get('gclid'), 'google-click');
