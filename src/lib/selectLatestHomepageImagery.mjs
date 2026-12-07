@@ -1155,12 +1155,30 @@ export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS = {
  * IDs, and `https://luxemia.shop/cart/<variant>:1` hands off to the Shopify
  * cart host. Prices are the live minVariantPrice (sale price when present);
  * the hero lehengas-suits and bridal-party promos list $310.99-$325.99 and
- * $598.99-$606.99 ranges across size/stitching variants. Four distinct design
+ * $598.99-$606.99 ranges across size/stitching variants. Distinct design
  * families — no product or colorway is duplicated across the homepage.
  *   1. hero['wedding-edit']   -> Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding ($850.00)
  *   2. hero['lehengas-suits'] -> Rust Zari Embroidered Georgette Anarkali Gown For Weddings ($310.99-$325.99)
  *   3. categories.lehengas    -> Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear ($349.00)
  *   4. promos['bridal-party'] -> Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery ($598.99-$606.99)
+ *
+ * Re-verified 2026-12-06 against live product pages (HTTP 200, Add to Bag
+ * enabled on every PDP) before pinning the Shop by Category tiles:
+ *   5. categories.sarees      -> Maroon Woven Banarasi Silk Saree For Traditional Indian Wedding ($101.25)
+ *   6. categories.suits       -> Cream Chikankari Georgette Anarkali Gown For Indian Wedding ($141.99)
+ *   7. categories.indowestern -> Indo-Western Gown Set in Black Georgette for Wedding Reception ($138.00 sale; list $275.99)
+ *   8. categories.menswear    -> Maroon Embroidered Silk Kurta Pajama With Jacket For Wedding Guest ($55.77)
+ *   9. categories.kids        -> Yellow Malai Satin Embellished Kurta Pajama with Koti Jacket for Boys ($66.99)
+ *  10. categories.jewelry     -> Green Floral Scalloped Statement Jewelry Set For Indian Weddings ($88.33)
+ *      (the previous Majestic Magenta Kundan fallback pointed at a gone handle;
+ *      no jewelry SKU exists in the public merchant feed, so the jewelry tile
+ *      was pinned to a live PDP verified on 2026-12-06 instead.)
+ *
+ * Intrinsic image dimensions are intentionally omitted on slots 5-10: the
+ * picks were verified via the live product pages rather than a Storefront API
+ * image query, and no homepage consumer renders entry dimensions (tiles paint
+ * at fixed 360x480, `width`/`height` are carried purely as metadata). Do not
+ * guess them — populate from live Shopify data on the next catalog sync.
  */
 const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
   heroWeddingEdit: {
@@ -1207,11 +1225,66 @@ const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
     height: 1403,
     createdAt: '2026-10-05T18:33:12Z',
   },
+  categorySarees: {
+    handle: 'maroon-banarasi-silk-saree-with-ornate-pallu',
+    title: 'Maroon Woven Banarasi Silk Saree For Traditional Indian Wedding',
+    price: 101.25,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/maroon-banarasi-silk-saree-with-ornate-pallu-original-1.jpg?v=1793034566&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/maroon-banarasi-silk-saree-with-ornate-pallu-original-1.jpg?v=1793034566&width=900&format=webp',
+    alt: 'Maroon Banarasi silk saree with ornate pallu shown on model, full-length view',
+    createdAt: null,
+  },
+  categorySuits: {
+    handle: 'anarkali-cream-lucknowi',
+    title: 'Cream Chikankari Georgette Anarkali Gown For Indian Wedding',
+    price: 141.99,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-cream-lucknowi-01_09cf3f1e-7262-4a48-95b8-28b229c71b7a.jpg?v=1791219912&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-cream-lucknowi-01_09cf3f1e-7262-4a48-95b8-28b229c71b7a.jpg?v=1791219912&width=900&format=webp',
+    alt: 'Cream Lucknowi chikankari hand-embroidered Anarkali gown, front view',
+    createdAt: null,
+  },
+  categoryIndowestern: {
+    handle: 'black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women',
+    title: 'Indo-Western Gown Set in Black Georgette for Wedding Reception',
+    price: 138,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4585627021-1.jpg?v=1791589451&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4585627021-1.jpg?v=1791589451&width=900&format=webp',
+    alt: 'Indo-western gown set in black embroidered Georgette with designer jacket, wedding reception wear',
+    createdAt: null,
+  },
+  categoryMenswear: {
+    handle: 'maroon-embroidered-silk-kurta-pajama-with-jacket',
+    title: 'Maroon Embroidered Silk Kurta Pajama With Jacket For Wedding Guest',
+    price: 55.77,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-maroon-embroidered-silk-kurta-pajama-with-jacket-maroon-1.jpg?v=1793034293&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-maroon-embroidered-silk-kurta-pajama-with-jacket-maroon-1.jpg?v=1793034293&width=900&format=webp',
+    alt: 'Maroon silk kurta pajama with jacket, full-length model view',
+    createdAt: null,
+  },
+  categoryKids: {
+    handle: 'kids-kurta-set-yellow',
+    title: 'Yellow Malai Satin Embellished Kurta Pajama with Koti Jacket for Boys',
+    price: 66.99,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/kids-kurta-yellow-img-01_2adc8a34-d7f6-4977-b7c7-1e04a2776edc.jpg?v=1791220369&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/kids-kurta-yellow-img-01_2adc8a34-d7f6-4977-b7c7-1e04a2776edc.jpg?v=1791220369&width=900&format=webp',
+    alt: 'Boy wearing yellow Malai satin embellished kurta pajama with koti jacket, front view',
+    createdAt: null,
+  },
+  categoryJewelry: {
+    handle: 'green-scalloped-floral-statement-jewelry',
+    title: 'Green Floral Scalloped Statement Jewelry Set For Indian Weddings',
+    price: 88.33,
+    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900',
+    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900&format=webp',
+    alt: 'Green and clear scalloped floral statement jewelry set displayed together',
+    createdAt: null,
+  },
 };
 
 /**
- * Resolves the homepage's four bridal & lehenga feature slots so that every
- * rendered entry is purchasable. Per slot, in order:
+ * Resolves the homepage's four bridal & lehenga feature slots and its Shop by
+ * Category tiles so that every rendered entry is purchasable. Per bridal slot,
+ * in order:
  *   1. the Royal Bridal Silk Vol-3 design, when it has been imported into
  *      Shopify (adopt its live CDN media and variant pricing automatically);
  *   2. otherwise the verified catalog replacement
@@ -1221,6 +1294,10 @@ const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
  *      never returned, and a live selection never displaces the verified
  *      product the slot was curated to feature;
  *   3. otherwise the slot is unfilled: normalize to `null`.
+ * Category tiles carry no curated Vol-3 design, so they follow the same
+ * contract via `pinSlot`: the incoming slot (live pick or committed snapshot)
+ * is replaced with its verified purchasable pick, or normalized to `null`
+ * when unfilled.
  */
 export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
   if (!imagery) return imagery;
@@ -1253,6 +1330,11 @@ export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
     return null;
   };
 
+  // Category tiles have no curated Vol-3 design: whenever the slot carries any
+  // incoming content (live pick or committed snapshot), pin the verified
+  // purchasable catalog product instead of the auto-selected newest listing.
+  const pinSlot = (verified, incoming) => (incoming ? { ...verified } : null);
+
   return {
     ...imagery,
     hero: {
@@ -1274,6 +1356,30 @@ export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
         CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.categoryLehengas,
         HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryLehengas,
         imagery.categories?.lehengas,
+      ),
+      sarees: pinSlot(
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categorySarees,
+        imagery.categories?.sarees,
+      ),
+      suits: pinSlot(
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categorySuits,
+        imagery.categories?.suits,
+      ),
+      indowestern: pinSlot(
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryIndowestern,
+        imagery.categories?.indowestern,
+      ),
+      menswear: pinSlot(
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryMenswear,
+        imagery.categories?.menswear,
+      ),
+      kids: pinSlot(
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryKids,
+        imagery.categories?.kids,
+      ),
+      jewelry: pinSlot(
+        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryJewelry,
+        imagery.categories?.jewelry,
       ),
     },
     promos: {

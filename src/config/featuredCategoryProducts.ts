@@ -1,7 +1,12 @@
 /**
- * Category banner products refreshed against the latest active Shopify catalog
- * (2026-11-18). Replaces previously retired 2026-08 handles with current
- * published, in-stock listings in each storefront department.
+ * Category banner products pinned to verified, purchasable catalog listings
+ * (re-verified live on 2026-12-06: every PDP renders HTTP 200 with Add to Bag
+ * enabled). The Shop by Category tiles no longer auto-display whatever the
+ * build-time "newest" refresh selects: `applyCuratedBridalVol3Slots` swaps each
+ * incoming slot for its pinned pick in this file's source of truth
+ * (`latestHomepageImagery.json`), and the tiles never duplicate a hero slot.
+ * The previous jewelry fallback pointed at a gone handle and unverifiable
+ * local asset; it is replaced by a live-verified wedding jewelry set.
  */
 
 import latestHomepageImagery from '@/data/latestHomepageImagery.json';
@@ -90,13 +95,13 @@ export const FEATURED_CATEGORY_PRODUCTS = {
   },
   jewelry: {
     category: 'Jewelry',
-    title: latestJewelry?.title || 'Majestic Magenta Kundan Layered Bridal Necklace Set',
-    handle: latestJewelry?.handle || 'majestic-magenta-kundan-layered-bridal-necklace-set',
-    price: latestJewelry?.price || 200,
+    title: latestJewelry?.title || 'Green Floral Scalloped Statement Jewelry Set For Indian Weddings',
+    handle: latestJewelry?.handle || 'green-scalloped-floral-statement-jewelry',
+    price: latestJewelry?.price || 88.33,
     href: '/jewelry',
-    image: latestJewelry?.url || '/images/categories/highest-price-jewelry-2026.jpg',
-    imageWebp: latestJewelry?.webpUrl || '/images/categories/highest-price-jewelry-2026.webp',
-    alt: latestJewelry?.alt || 'Magenta-accent Kundan-style layered bridal necklace set on a display stand',
+    image: latestJewelry?.url || 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900',
+    imageWebp: latestJewelry?.webpUrl || 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900&format=webp',
+    alt: latestJewelry?.alt || 'Green and clear scalloped floral statement jewelry set displayed together',
   },
 } as const satisfies Record<string, FeaturedCategoryProduct>;
 
