@@ -7,8 +7,8 @@ const { buildSync } = require('esbuild');
 const root = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const {
-  STANDARD_TRANSIT_MIN_DAYS,
-  STANDARD_TRANSIT_MAX_DAYS,
+  USPS_STANDARD_TRANSIT_MIN_DAYS,
+  USPS_STANDARD_TRANSIT_MAX_DAYS,
 } = require('../src/config/shippingTiming.cjs');
 
 function loadSchema() {
@@ -34,10 +34,10 @@ function shippingServicesFrom(html) {
 
 const sortById = list => [...list].sort((a, b) => String(a['@id']).localeCompare(String(b['@id'])));
 
-test('published transit window is emitted only for the destinations the site states', () => {
+test('published USPS transit window is emitted only for the U.S. Standard service', () => {
   const { generateUsShippingServiceSchema, PUBLISHED_TRANSIT_COUNTRIES } = loadSchema();
   const services = generateUsShippingServiceSchema();
-  assert.deepEqual(PUBLISHED_TRANSIT_COUNTRIES, ['US', 'CA', 'GB']);
+  assert.deepEqual(PUBLISHED_TRANSIT_COUNTRIES, ['US']);
 
   const withTransit = [];
   for (const service of services) {
@@ -50,8 +50,8 @@ test('published transit window is emitted only for the destinations the site sta
           '@type': 'ServicePeriod',
           duration: {
             '@type': 'QuantitativeValue',
-            minValue: STANDARD_TRANSIT_MIN_DAYS,
-            maxValue: STANDARD_TRANSIT_MAX_DAYS,
+            minValue: USPS_STANDARD_TRANSIT_MIN_DAYS,
+            maxValue: USPS_STANDARD_TRANSIT_MAX_DAYS,
             unitCode: 'DAY',
           },
         });
@@ -62,14 +62,14 @@ test('published transit window is emitted only for the destinations the site sta
       for (const transit of expectations) assert.equal(transit, undefined);
     }
   }
-  assert.deepEqual(withTransit.sort(), ['canada-uk-standard-shipping', 'us-standard-shipping']);
+  assert.deepEqual(withTransit.sort(), ['us-standard-shipping']);
 });
 
 test('transit estimates restate the single timing source instead of a literal', () => {
   const schema = read('src/lib/schema.ts');
   assert.match(schema, /from '\.\.\/config\/shippingTiming\.cjs'/);
-  assert.match(schema, /minValue: STANDARD_TRANSIT_MIN_DAYS/);
-  assert.match(schema, /maxValue: STANDARD_TRANSIT_MAX_DAYS/);
+  assert.match(schema, /minValue: USPS_STANDARD_TRANSIT_MIN_DAYS/);
+  assert.match(schema, /maxValue: USPS_STANDARD_TRANSIT_MAX_DAYS/);
   assert.doesNotMatch(schema, /minValue: 5|maxValue: 7/);
 
   const script = read('scripts/apply-route-based-shipping-growth.cjs');

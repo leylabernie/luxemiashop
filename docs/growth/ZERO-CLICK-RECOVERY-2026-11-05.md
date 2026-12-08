@@ -4,6 +4,8 @@
 **Trigger:** owner reports **no orders and no clicks**
 **Branch:** `arena/6f9bdcc8-luxemiashop`
 
+> **Shipping-copy update (2026-12-08):** This November report is a historical snapshot. Do not reuse its former blended delivery windows or change Merchant Center dates to a fabricated median. Current U.S. copy separates Ready-to-Ship QA dispatch (no fixed numeric handling promise), USPS Standard transit up to 14 days after dispatch, DHL Express transit 5–6 days after dispatch (rate quoted at checkout), and requested Custom Fit/finishing handling up to 3 business days after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees; see `src/config/shippingTiming.cjs` and `/shipping`.
+
 ---
 
 ## 0. First: three corrections to my own report
@@ -16,7 +18,17 @@ Before the new plan, three claims in `SEO-AEO-GEO-REVIEW-2026-11-05.md` were wro
 | "`/jewelry` is in the sitemap at priority 0.9" | **False.** `/jewelry` is listed in `scripts/generate-sitemap.cjs` but is filtered out at build time by `emptyCatalogRoutes.json`. It is **not** in the live sitemap, and `SEOHead` correctly emits `noindex, follow` for it. | I read the source list, not the built output. |
 | "The merchant feed's dead URLs mean a large share of feed items may not resolve" | **Overstated.** The feed is 4,208 variant-level offers across **739 unique products**. Exactly **3 items** point at handles that now return 410. That's 0.07%, not a large share. | I generalised from a grep count instead of counting. |
 
-What still stands from the original review (re-verified this session): `/jewelry` renders **"Showing 0 products"** and is linked from the homepage and `SEOFooterContent.tsx`; `/collections/kanchipuram-sarees` renders 0 products and leaks the string *"The live collection could not be refreshed"*; `/returns` refuses both change-of-mind returns and any fit credit and requires a continuous unboxing video; the Diwali hero is still live with a 12–18 business-day promise; `llms.txt` and `llms-full.txt` are byte-identical; brand casing breaks to "Luxemia" on at least one PDP.
+The following were November-only observations, not current facts. A repository-only check on 2026-12-08 is recorded below; it does not replace a production-rendered check.
+
+### 0.1 December 8 source check (repository only; production not queried)
+
+- **`/collections/kanchipuram-sarees`:** Still listed in `src/config/emptyCatalogRoutes.json` and absent from `scripts/approved-sitemap-inventory.json`. The current build configuration treats it as an empty route; do not promote it until a fresh catalog and indexability check pass. The November live error message was not rechecked.
+- **`/jewelry`:** Current source has conflicting signals: SEO and sitemap configuration include the route, it is not in `emptyCatalogRoutes.json`, and category/homepage configuration references it; however, the approved sitemap inventory omits it and the checked-in merchant-feed snapshot has no jewelry offers. That feed is stale, so neither zero offers nor live page status can be inferred. Reconcile against a fresh Shopify catalog and production HTML before promotion.
+- **`/returns`:** `src/lib/returnPolicyCopy.ts` is marked updated December 5, 2026 and currently describes eligible U.S. preference returns under stated conditions, including change-of-mind returns. The November claim that the page refuses change-of-mind returns is superseded in source; the production-rendered page was not checked.
+- **Homepage event hero:** `src/pages/Index.tsx` currently renders `HomepageIntro` and does not import `DussehraEditorial`; the old standalone Dussehra component is not evidence that a Diwali/Dussehra hero is currently displayed. Verify the deployed homepage before relying on the November observation.
+- **`llms.txt` / `llms-full.txt`:** Their November byte-identical state is historical; `llms-full.txt` has since been regenerated from its dedicated source.
+
+The November brand-casing observation (“Luxemia” on at least one PDP) also remains historical pending a fresh rendered-page check.
 
 ---
 
@@ -80,7 +92,7 @@ Compounding problems in the same area:
 | GA4 `purchase` is unreliable | Your own audit: *"GA4 missed the Shopify paid order in the broader 28-day period; it is not a reliable sales source until purchase tracking is repaired"* | You cannot measure a sale even when one happens |
 | Checkout leaves your domain | Checkout runs on `lovable-project-zlh0w.myshopify.com` | Cross-domain session break; GA4 `linked_domains` lists only `luxemia.shop` |
 | No email platform | Only `abandoned-cart-reminder` + Resend edge function, **no scheduler configured** | No abandoned-cart recovery, no welcome flow, no list building |
-| Google Merchant Center under-used | Docs confirm: free listings only, **product sync OFF**, 18-day delivery estimate, GCR onboarding never verified | Your single best zero-cost click source is running at partial strength |
+| Google Merchant Center under-used | November notes recorded free listings only, **product sync OFF**, and unverified GCR onboarding; re-check current account and shipping-service settings in Merchant Center | Your single best zero-cost click source may be running at partial strength |
 
 **Sequencing conclusion:** the pixel + CSP fix is a **Day 1 prerequisite**, not an optimisation. Without it, every dollar you spend on ads is unmeasurable and unoptimisable, and you will burn your budget learning nothing.
 
@@ -88,14 +100,14 @@ Compounding problems in the same area:
 
 ## 3. What actually generates clicks in 72 hours, ranked by expected yield
 
-For a store with 383 in-stock SKUs, priced $30–$300, shipping from India with 12–18 day delivery, in the US NRI wedding market:
+For a U.S. store shipping from India, published timing separates Ready-to-Ship QA dispatch from carrier transit and requested Custom Fit/finishing handling; do not combine these into a single order-to-door promise:
 
 ### Tier 1 — do today, highest probability of clicks AND an order
 
 **A. Google Merchant Center free listings — repair, don't rebuild**
 You already have feed + merchant ID 5773333098 + seven shipping services configured. Free listings put product images in front of people *actively searching to buy*, at zero cost per click. Fix in this order:
 1. Merchant Center → Growth → Programs → **"Surfaces across Google / free listings"** — confirm status. If "Not approved", open Diagnostics and fix the attribute errors (they are almost always GTIN/brand/condition, not account-level).
-2. **Cut the 18-day delivery estimate.** Ads and listings showing 18-day delivery are suppressed in ranking versus a competitor promising 5 days. You cannot beat them on speed — but you also don't need to *advertise* the worst case. Set the estimate to the real median (you dispatch in 3–4 business days; standard transit is 9–14), and use your existing $150 free-shipping threshold as the merchandising hook instead.
+2. **Audit Merchant Center shipping services against the current policy.** Do not replace an aggregate estimate with a guessed median. For U.S. orders, Ready-to-Ship dispatch follows QA with no fixed numeric handling promise; USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch and is quoted at checkout. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Keep handling and transit separate and label all timing as estimates, not guarantees. U.S. USPS Standard is $14.99 below $150; orders at $150+ may be free after discounts, subject to checkout eligibility.
 3. **Turn on Microsoft/Bing Merchant Center.** Your own `docs/growth/FREE_LISTINGS_WHATSAPP_CHECKLIST.md` says it best: a fraction of Google's traffic and almost no Indian-ethnic-wear competitors bidding there. 10 minutes of setup. This is the single best clicks-per-minute action available to you today.
 4. Fix the 3 dead feed URLs so you don't accumulate disapprovals.
 
@@ -111,7 +123,7 @@ Occasionwear is one of Pinterest's strongest verticals, and "Indian wedding gues
 
 ### Tier 2 — this week, but demand you already own
 
-**D. The people who already know you.** Your phone number is on every page. Your business came from friends-of-friends. **This is where your first order almost certainly comes from.** A personal, non-blast WhatsApp to every past contact and every person who has ever asked Mini for help: *"I have 12 pieces ready to ship this week for December weddings. Send me your measurements and I'll check them against the actual garment before you pay."* This converts at a rate no ad will match for you right now, because it carries the trust you have not yet built on the website.
+**D. The people who already know you.** Your phone number is on every page. Your business came from friends-of-friends. A personal, non-blast WhatsApp to past contacts who have consented to hear from you could say: *"Tell me the outfit, size and event date you have in mind. I can help check current listing details and, for U.S. orders, explain the USPS Standard or DHL Express transit options. Orders ship from India; estimates aren't guarantees, and requested Custom Fit/finishing may add up to 3 business days of handling before dispatch once complete details are confirmed."* Keep product availability and consent current; do not promise an event-date arrival.
 
 **E. Google Business Profile.** You link a `placeid` review URL from the footer, so the profile exists — but third-party directories still show 0 reviews. Ask every past customer this week. GBP feeds Maps, local packs, and AI Overviews, and it's the only place you can appear with a rating today.
 
@@ -134,7 +146,7 @@ Answer-intent pages and the GEO fact blocks from §4 of the main review. Do thes
 
 That is the honest number. One to two orders. If someone promises you ten, ask them what their cost per acquisition was.
 
-**The strategic point:** your problem is not that you cannot get clicks. It is that 135 sessions in a week produced 3 checkouts and 0 purchases. Even at zero traffic, that funnel is the thing to fix — because the moment you *do* buy clicks, a funnel that loses every checkout wastes all of them. §2 of the main review (returns policy, reviews, the fit guarantee, the dead Diwali hero) is therefore not a "later" item. It is the multiplier on every dollar and every click described above.
+**The strategic point:** your problem is not that you cannot get clicks. It is that 135 sessions in a week produced 3 checkouts and 0 purchases. Even at zero traffic, that funnel is the thing to fix — because the moment you *do* buy clicks, a funnel that loses every checkout wastes all of them. §2 of the main review (returns policy, reviews, the then-described fit offer, the dead Diwali hero) is therefore not a "later" item. It is the multiplier on every dollar and every click described above.
 
 ---
 
@@ -147,7 +159,7 @@ Four decisions, then I can execute on this branch:
 3. **Can Mini record three 20-second phone videos this week?** Without original creative, Meta will not deliver cheaply in a visual category.
 4. **Restock Kanjivaram + jewelry, or retire both categories?** Two sitemap-priority pages render zero products and are linked from your homepage. Right now they cost you trust on every visit.
 
-Say the word and I will implement, on this branch, tested where the repo allows: the Meta/TikTok/Pinterest pixel with a corrected CSP, `content_id` mapping to the existing catalogue CSV, the missing `purchase` verification path, removal of the 3 dead feed URLs from the generator, removal of the `$30 Fit Guarantee`-less return copy, the homepage FAQ answers in prerendered HTML, and the Organization schema address/founder/GBP fields.
+Say the word and I will implement, on this branch, tested where the repo allows: the Meta/TikTok/Pinterest pixel with a corrected CSP, `content_id` mapping to the existing catalogue CSV, the missing `purchase` verification path, removal of the 3 dead feed URLs from the generator, replacement of the retired `$30 Fit Guarantee` claim with the current eligible `$20 Local Alteration Credit` terms, the homepage FAQ answers in prerendered HTML, and the Organization schema address/founder/GBP fields.
 
 ---
 

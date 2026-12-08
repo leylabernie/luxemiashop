@@ -8,6 +8,7 @@
  */
 
 import type { ShopifyProduct } from "./shopifyProxy.js";
+import { SHIPPING_TIMING_NOTICE } from "../config/shippingPolicy.js";
 
 interface CompactVol3Product {
   readonly handle: string;
@@ -57,7 +58,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -110,7 +110,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -163,7 +162,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -216,7 +214,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -269,7 +266,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -322,7 +318,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -376,7 +371,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -429,7 +423,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -484,7 +477,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -537,7 +529,6 @@ const ACTIVE_VOL3_PRODUCTS: readonly CompactVol3Product[] = [
       "style:traditional",
       "role:bride",
       "availability:ready-to-ship",
-      "ships-within:2 business days",
       "new-arrival"
     ],
     "images": [
@@ -593,7 +584,7 @@ export function getBridalVol3ProductByHandle(handle: string): ShopifyProduct | n
     };
   });
 
-  const fullDescription = `${entry.description} Includes bridal lehenga skirt, matching choli blouse, and coordinated dupatta. Dispatches from India in 1–2 business days in standard sizes (3–5 business days when custom sizing or alterations are selected), with 5–7 business days of tracked DHL/FedEx delivery after dispatch and free U.S. standard shipping at $150+.`;
+  const fullDescription = `${entry.description} Includes bridal lehenga skirt, matching choli blouse, and coordinated dupatta. ${SHIPPING_TIMING_NOTICE} U.S. Standard shipping is free at $150 and above after discounts, and $14.99 below the threshold.`;
 
   return {
     id: `gid://luxemia-preview/Product/${entry.sku}`,

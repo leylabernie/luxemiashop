@@ -24,30 +24,24 @@ const ALL_COPY = [email.subject, email.preheader, ...email.blocks.map((block) =>
 const withoutAllowedDenial = ALL_COPY.split(copy.DELIVERY_NOT_GUARANTEED_SENTENCE).join('');
 
 test('the delivery numbers are read from shippingTiming.cjs, not retyped', () => {
-  assert.equal(
-    copy.READY_TO_SHIP_WINDOW,
-    `${timing.READY_TO_SHIP_TOTAL_MIN_DAYS}–${timing.READY_TO_SHIP_TOTAL_MAX_DAYS}`,
-  );
-  assert.equal(
-    copy.DISPATCH_WINDOW,
-    `${timing.DEFAULT_READY_DISPATCH_MIN_DAYS}–${timing.DEFAULT_READY_DISPATCH_MAX_DAYS}`,
-  );
-  assert.equal(copy.TRANSIT_WINDOW, `${timing.STANDARD_TRANSIT_MIN_DAYS}–${timing.STANDARD_TRANSIT_MAX_DAYS}`);
-  assert.equal(
-    copy.CUSTOM_TAILORED_WINDOW,
-    `${timing.CUSTOM_TAILORED_TOTAL_MIN_DAYS}–${timing.CUSTOM_TAILORED_TOTAL_MAX_DAYS}`,
-  );
-  assert.equal(copy.READY_TO_SHIP_WINDOW, '6–9');
-  assert.equal(copy.CUSTOM_TAILORED_WINDOW, '8–12');
+  assert.equal(copy.READY_TO_SHIP_WINDOW, timing.READY_TO_SHIP_DISPATCH_NOTICE);
+  assert.equal(copy.DISPATCH_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`);
+  assert.equal(copy.TRANSIT_WINDOW, `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`);
+  assert.equal(copy.CUSTOM_TAILORED_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`);
+  assert.match(copy.EXPRESS_WINDOW, new RegExp(`${timing.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${timing.DHL_EXPRESS_TRANSIT_MAX_DAYS}`));
 });
 
-test('the email states BOTH fulfillment windows, so made-to-measure is not promised the fast one', () => {
+test('the email distinguishes prompt dispatch, USPS Standard transit, DHL Express and customization handling', () => {
   const delivery = email.blocks.find((block) => block.id === 'delivery').body;
-  assert.match(delivery, /Ready-to-Ship pieces dispatch in 1–2 business days and arrive in 6–9 business days to the US, UK and Canada/);
-  assert.match(delivery, /Custom Tailored outfits take 8–12 business days total once your measurements are confirmed/);
+  assert.match(delivery, /Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly/);
+  assert.match(delivery, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(delivery, /DHL Express takes 5–6 days after dispatch and its rate is quoted at checkout/);
+  assert.match(delivery, /Semi-stitched selections and requested Custom Fit, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit/);
+  assert.match(delivery, /up to 17 days from order via USPS Standard/);
+  assert.match(delivery, /about 8–9 days total via DHL Express/);
   assert.match(delivery, /Orders ship from India/);
   assert.match(delivery, /3-Point Quality Assurance Check/);
-  assert.match(delivery, /tracking after dispatch/);
+  assert.match(delivery, /tracking is sent after dispatch/);
 });
 
 test('no delivery or shipping guarantee is offered anywhere in the email', () => {

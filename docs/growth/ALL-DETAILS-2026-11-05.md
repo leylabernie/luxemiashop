@@ -4,6 +4,8 @@
 **Status of code:** 14 files modified + 1 new file, **uncommitted in this workspace — not yet on GitHub, not deployed.** Say "commit and push" to publish.
 **Full reports:** `docs/audits/SEO-AEO-GEO-REVIEW-2026-11-05.md` · `docs/growth/ZERO-CLICK-RECOVERY-2026-11-05.md` · `docs/growth/TWO-DOLLAR-A-DAY-ADDENDUM-2026-11-05.md` · `docs/growth/FREE-TRAFFIC-KIT-2026-11-05.md`
 
+> **Shipping-copy refresh (2026-12-08):** This is a historical November report. Its prior combined delivery windows are superseded. Current U.S. timing is route-based: Ready-to-Ship means stocked and ready-made sizes dispatch after QA with no fixed numeric handling promise; USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch and is quoted at checkout; requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. With full handling, allow up to 17 days from order by USPS or about 8–9 days by DHL. Estimates are not guarantees; do not infer transit estimates for other countries from this U.S. guidance.
+
 ---
 
 ## PART 1 — THE DIAGNOSIS (why no clicks, no orders)
@@ -18,7 +20,7 @@
 | Retired products returning 410 | **1,543 handles** (`src/data/legacyGoneProductHandles.json`) | repo |
 | Live catalogue | ~383 products in `/collections`; `/sarees` ~91; designer sarees **4**; jewelry **0**; Kanchipuram **0**; gharara **0** | live crawl |
 | Google reviews on directories | **0** (fyple, merchantcircle) | web check |
-| Merchant Center | ID 5773333098, free listings only, product sync Off, 18-day delivery estimate | repo audit |
+| Merchant Center | ID 5773333098; November report noted free listings only, product sync Off, and an 18-day delivery estimate — re-verify live settings before making changes | historical repo audit |
 
 **Verdict: Google is not suppressing you. You are out-inventoried (4-product categories cannot rank against Utsav/Cbazaar/Kalki), you have zero authority (no reviews/links), and the visitors you do get hit a funnel that has never converted (3 checkouts → 0 purchases). Traffic is not the first bottleneck — trust and the funnel are.**
 
@@ -66,11 +68,11 @@ Self-referential canonicals · per-bot layered `robots.txt` (Googlebot, Bingbot,
 - **Brand:** LuxeMia · **Site:** luxemia.shop · **Shopify:** lovable-project-zlh0w.myshopify.com (Storefront API 2025-10)
 - **Legal entity (per /terms):** Glamour Indian Wear, Philadelphia, PA — phone **+1-215-341-9990**, WhatsApp **https://wa.me/12153419990**, email **hello@luxemia.shop**
 - **Founder:** Mini — Surat textile family, 30 yrs in the U.S., answers personally in **English, Hindi, Gujarati**
-- **Shipping (published):** US $14.99, free $150+ · CA/UK $24.99, free $299+ · AU/NZ $29.99, free $349+ · ZA $49.99 · MU $59.99 · dispatch 3–4 business days, transit 9–14 → **12–18 business days total** (15–21 with alterations)
+- **Shipping (published; U.S. timing refreshed 2026-12-08):** U.S. Standard $14.99 below $150 and free at $150+ after discounts · CA/UK $24.99 below $299 and free at $299+ · AU/NZ $29.99 below $349 and free at $349+ · ZA $49.99 · MU $59.99. Orders ship from India. Ready-to-Ship means stocked; ready-made sizes dispatch after QA with no fixed numeric handling promise. U.S. USPS Standard can take up to 14 days after dispatch; U.S. DHL Express takes 5–6 days after dispatch, rate quoted at checkout. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. With full handling, allow up to 17 days via USPS or about 8–9 days via DHL; estimates are not guarantees. No non-U.S. transit estimate is stated here.
 - **Returns (published):** change-of-mind returns not accepted; damage/defect claims within **48 hours** with photos + continuous unboxing video; "orders ship from India" framing in `returnPolicyCopy.ts`
 - **Welcome code in code:** `FIRST10` (10%) — referenced in header, popup, Navratri page, blog. **Unverified in Shopify Admin — see Step 1 below**
 - **Prices reality check:** merchant-feed median $115.99; 74.5% of offers under the $150 free-shipping threshold
-- **Diwali 2026 = 8 Nov 2026** — the homepage Diwali hero is now a dead campaign against a 12–18-day delivery promise. Swap it (Step 5)
+- **Diwali 2026 = 8 Nov 2026** — the homepage Diwali hero is now a dead campaign. Swap it (Step 5); do not replace it with another fixed event-date delivery promise.
 
 ---
 
@@ -95,7 +97,7 @@ Done. The code loads them only on luxemia.shop, sends PageView + product ViewCon
 - **Pinterest catalogue:** connect `https://luxemia.shop/feeds/meta-catalog.csv` (155 products, already built, currently unused). Create boards: "Indian Wedding Guest Outfits USA", "Ready to Ship Sarees USA", "Lehenga Choli for Reception", "Mother of the Bride Indian Outfits", "Plus Size Indian Ethnic Wear USA".
 
 ### Step 5 — Fix the two conversion killers (1 hour)
-- **Homepage hero:** replace Diwali creative with "Order by 20 Nov for December wedding delivery" (honest against 12–18 business days). Assets pattern: `public/images/campaigns/`.
+- **Homepage hero:** replace the expired Diwali creative with current seasonal/product imagery. Do not say "order by" a date for guaranteed event delivery; if timing is mentioned, distinguish U.S. Ready-to-Ship dispatch, USPS/DHL transit, and requested Custom Fit/finishing handling, with an estimate disclaimer. Assets pattern: `public/images/campaigns/`.
 - **GBP:** post weekly, and send the review ask (Part 5) to every past real customer. Review link: https://search.google.com/local/writereview?placeid=ChIJw2TQgyx3_WgRbxjTw6E4KhY
 
 ### Step 6 — WhatsApp your existing contacts (Part 5 scripts)

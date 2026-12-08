@@ -20,11 +20,12 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const changed = [];
+const { SHIPPING_TIMING_NOTICE } = require('../src/config/shippingTiming.cjs');
 
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
-const PRODUCT_SHIPPING_ANSWER = `LuxeMia ships to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is emailed after dispatch.`;
-const PRODUCT_READY_DELIVERY_ANSWER = 'Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately. Without alterations, Ready-to-Ship orders deliver in 6–9 business days to the US, UK & Canada via DHL/FedEx (1–2 business days dispatch plus 5–7 business days transit). Custom Tailored selections and requested alterations or finishing take 8–12 business days total (counted once per outfit after complete measurements are confirmed). These are estimates, not guaranteed arrival dates.';
-const READY_PAGE_DESCRIPTION = 'Shop stocked ready-to-ship Indian sarees, lehengas, suits & menswear (6–9 business days to US/UK/CA via DHL/FedEx). Free U.S. shipping $150+.';
+const PRODUCT_SHIPPING_ANSWER = `LuxeMia ships to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150 and free at $150 and above after discounts; checkout confirms eligibility. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.`;
+const PRODUCT_READY_DELIVERY_ANSWER = `Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. ${SHIPPING_TIMING_NOTICE} Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately.`;
+const READY_PAGE_DESCRIPTION = 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS transit can take up to 14 days after dispatch; DHL Express takes 5–6 days, rate quoted at checkout.';
 const READY_ROUTE_CONTENT = `  {
     path: '/ready-to-ship',
     category: 'ready-to-ship',
@@ -32,7 +33,7 @@ const READY_ROUTE_CONTENT = `  {
     description: '${READY_PAGE_DESCRIPTION}',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: \`
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately. Without alterations, Ready-to-Ship orders deliver in 6–9 business days to the US, UK &amp; Canada via DHL/FedEx (1–2 business days dispatch plus 5–7 business days transit). Custom Tailored selections and requested alterations or finishing take 8–12 business days total (counted once per outfit after complete measurements are confirmed). These are estimates, not guaranteed arrival dates.</p>
+      <p>${PRODUCT_READY_DELIVERY_ANSWER}</p>
       <h2>Stocked selections and custom selections</h2>
       <p>Some stocked products also offer a Custom Size, Custom Stitching or Made-to-Measure selection. Requested fit changes require additional processing and use the timing stated on the product page; no new garment production is promised.</p>
       <h2>Processing and carrier transit are separate</h2>
@@ -101,8 +102,8 @@ function patchReadyToShipPage() {
     )
     .replace(/Verified shorter processing/g, 'Stocked catalog styles')
     .replace(
-      /These products have a verified semi-stitched processing window of up to five business days\.[\s\S]*?Review the exact product option and contact LuxeMia before ordering for a fixed event date\./,
-      'Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately. Without alterations, Ready-to-Ship orders deliver in 6–9 business days to the US, UK & Canada via DHL/FedEx (1–2 business days dispatch plus 5–7 business days transit). Custom Tailored selections and requested alterations or finishing take 8–12 business days total (counted once per outfit after complete measurements are confirmed). These are estimates, not guaranteed arrival dates.',
+      /Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit\.[\s\S]*?These are estimates, not guaranteed arrival dates\./,
+      APPROVED_READY_COPY,
     )
     .replace(/styles with verified shorter processing/g, 'ready-to-ship styles')
     .replace(
@@ -218,7 +219,7 @@ function patchProductInfo() {
       customAttributes.push(
         { key: 'Fit Request', value: 'Confirmation required' },
         { key: 'Measurements', value: 'Required after order' },
-        { key: 'Timing Estimate', value: alterationShippingTimingNotice(shipsWithinDays) },
+        { key: 'Timing Estimate', value: alterationShippingTimingNotice() },
       );
     }
     if (isCustomSizeSelected) {
@@ -233,7 +234,7 @@ function patchProductInfo() {
       `    if (isCustomSizeSelected && !madeToOrderProduct) {
       customAttributes.push({
         key: 'Timing Estimate',
-        value: alterationShippingTimingNotice(shipsWithinDays),
+        value: alterationShippingTimingNotice(),
       });
     }
     if (isStitchable && selectedStitchingType) {
@@ -562,8 +563,8 @@ function patchTrustSourceValidator() {
     `requireAll('src/pages/ReadyToShip.tsx', [
   'isMadeToOrderProduct(product.node.handle, product.node.tags)',
   'Ready to Ship means the style is stocked',
-  '6–9 business days',
-  '8–12 business days total',
+  "import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy'",
+  '{SHIPPING_TIMING_NOTICE}',
   'View route-based rates',
 ]);`,
   );

@@ -1,5 +1,7 @@
 # LuxeMia End-to-End Audit & Execution Overhaul Report
 
+> **Historical snapshot (2026-09-18):** Shipping prices, delivery windows, fit-credit offers, and other operational claims below describe the policy at the time of this audit. They are not current customer-facing copy. Check `src/config/shippingTiming.cjs`, the current shipping/alterations pages, and active campaign copy before reusing any recommendation.
+
 **Property**: [www.luxemia.shop](https://www.luxemia.shop)
 **Repository**: [leylabernie/luxemiashop](https://github.com/leylabernie/luxemiashop)
 **Date**: 2026-09-18

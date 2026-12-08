@@ -293,21 +293,6 @@ function patchApp() {
 function patchShopifyRuntime() {
   const relative = 'src/lib/shopify.ts';
   let source = applySafeTextReplacements(read(relative));
-  if (!source.includes('shipsWithinDays?: number | null;')) {
-    source = source.replace('    shipsWithin?: number | null;', '    shipsWithin?: number | null;\n    shipsWithinDays?: number | null;');
-  }
-  if (!source.includes('function parseShipsWithinDays')) {
-    source = source.replace(
-      'function sanitizeProductNode<T extends ShopifyProduct[\'node\']>(node: T): T {',
-      `function parseShipsWithinDays(value?: string | null): number | null {\n  const match = (value || '').match(/\\d+/);\n  if (!match) return null;\n  const days = Number.parseInt(match[0], 10);\n  return Number.isFinite(days) && days > 0 ? days : null;\n}\n\nfunction sanitizeProductNode<T extends ShopifyProduct['node']>(node: T): T {`,
-    );
-  }
-  if (!source.includes('shipsWithinDays: parseShipsWithinDays(node.shipsWithinMetafield?.value)')) {
-    source = source.replace(
-      '    metadata,\n    description:',
-      '    metadata,\n    shipsWithinDays: parseShipsWithinDays(node.shipsWithinMetafield?.value),\n    shipsWithin: parseShipsWithinDays(node.shipsWithinMetafield?.value),\n    description:',
-    );
-  }
   source = source
     .replace(/\n\s*\.replace\(\/ready\[- \]to\[- \]ship\/gi, 'available online'\)/g, '')
     .replace(/\.replace\(\/USA, Canada, and Australia\/gi, 'the United States'\)/g, `.replace(/USA, Canada, and Australia/gi, '${DESTINATION_NAMES}')`)
@@ -488,7 +473,6 @@ const required = {
   'src/config/seoArchitecture.json': [HOME_TITLE, HOME_DESCRIPTION],
   'src/lib/seoMetadata.ts': [SHIPPING_TITLE, SHIPPING_DESCRIPTION, FAQ_DESCRIPTION],
   'src/App.tsx': ['const ReadyToShip = lazy', '<ReadyToShip />', '/collections/earrings'],
-  'src/lib/shopify.ts': ['shipsWithinDays?: number | null;', 'shipsWithinDays: parseShipsWithinDays(node.shipsWithinMetafield?.value)'],
   'index.html': [HOME_TITLE, '"ClothingStore"', CURRENCY_TEXT],
 };
 for (const [relative, snippets] of Object.entries(required)) {

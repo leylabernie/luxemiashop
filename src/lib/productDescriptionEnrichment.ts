@@ -153,8 +153,8 @@ export function generateMetaDescription(
   const shippingOptions = [
     'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts. No U.S. doorstep import fees.',
     'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts.',
-    'Tracked delivery from India. Free U.S. shipping at $150+.',
-    'Free U.S. shipping at $150+.',
+    'Tracked delivery from India. Free U.S. standard shipping at $150+.',
+    'Free U.S. standard shipping at $150+.',
   ];
   let result = lead;
   if (result.length > max) {

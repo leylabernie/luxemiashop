@@ -1,4 +1,4 @@
-import { ALTERATION_TIMING_NOTICE, alterationShippingTimingNotice } from '../config/shippingPolicy';
+import { ALTERATION_TIMING_NOTICE } from '../config/shippingPolicy';
 
 interface FulfillmentAttribute {
   key: string;
@@ -16,14 +16,11 @@ const LEGACY_FULFILLMENT_COPY = [
   { key: 'Timing Estimate', value: 'Approximately 4–5 weeks total for the custom selection; production and transit confirmed separately', replacement: { key: 'Timing Estimate', value: ALTERATION_TIMING_NOTICE } },
 ] as const;
 
-export function normalizeFulfillmentAttributes<T extends FulfillmentAttribute>(attributes?: readonly T[], shipsWithinDays?: number | null): T[] | undefined {
+export function normalizeFulfillmentAttributes<T extends FulfillmentAttribute>(attributes?: readonly T[]): T[] | undefined {
   return attributes?.map(attribute => {
     const legacy = LEGACY_FULFILLMENT_COPY.find(candidate => (
       candidate.key === attribute.key && candidate.value === attribute.value
     ));
-    if (!legacy) return attribute;
-    const replacement = legacy.replacement;
-    return { ...attribute, ...replacement, ...(replacement.value === ALTERATION_TIMING_NOTICE
-      ? { value: alterationShippingTimingNotice(shipsWithinDays) } : {}) };
+    return legacy ? { ...attribute, ...legacy.replacement } : attribute;
   });
 }

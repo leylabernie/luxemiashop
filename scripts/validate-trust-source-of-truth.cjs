@@ -110,9 +110,19 @@ requireAll('src/App.tsx', [
 requireAll('src/pages/ReadyToShip.tsx', [
   'isMadeToOrderProduct(product.node.handle, product.node.tags)',
   'Ready to Ship means the style is stocked',
-  '6–9 business days',
-  '8–12 business days total',
+  "import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy'",
+  '{SHIPPING_TIMING_NOTICE}',
   'View route-based rates',
+]);
+requireAll('src/config/shippingTiming.cjs', [
+  'ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check',
+  'USPS Standard transit can take up to 14 days after dispatch',
+  'DHL Express transit is 5–6 days after dispatch',
+  'add up to 3 business days of handling before dispatch',
+  'count this handling once per outfit, not once per service',
+  'allow up to 17 days from order',
+  'about 8–9 days total',
+  'Timing is an estimate, not a guarantee',
 ]);
 requireAll('src/lib/productFilters.ts', [
   'isMadeToOrderProduct(p.node.handle, p.node.tags)',
@@ -122,11 +132,7 @@ requireAll('src/hooks/useShopifyProducts.ts', [
   'isMadeToOrderProduct(product.node.handle, product.node.tags)',
   "const CACHE_VERSION = 'v13'",
 ]);
-requireAll('src/lib/shopify.ts', [
-  'shipsWithinDays?: number | null;',
-  'function parseShipsWithinDays',
-  'shipsWithinDays: parseShipsWithinDays(node.shipsWithinMetafield?.value)',
-]);
+block('src/lib/shopify.ts', [/\bshipsWithin(?:Days|Metafield)?\b/]);
 requireAll('src/lib/schema.ts', [
   'export function generateReturnPolicySchema()',
   'return null;',

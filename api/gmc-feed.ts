@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { normalizeLegacyReturnCopy } from '../src/lib/returnPolicyCopy.js';
 import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl.js';
+import { SHIPPING_TIMING_NOTICE } from '../src/config/shippingTiming.cjs';
 import legacyGoneProductHandles from '../src/data/legacyGoneProductHandles.json' with { type: 'json' };
 import reversiblyArchivedProductHandles from '../src/data/reversiblyArchivedProductHandles.json' with { type: 'json' };
 
@@ -182,6 +183,7 @@ export function sanitizeGmcText(raw?: string | null): string {
     .replace(/\bworldwide\b/gi, 'international')
     .replace(/\b(?:hassle[- ]free|free|\d+[- ]day)\s+returns?\b/gi, 'returns subject to the published U.S. policy and custom-item exceptions')
     .replace(/\bcontinuous\s+unboxing(?:\/opening)?\s+video\b/gi, '2–3 clear photos')
+    .replace(/[^.!?]*\b(?:shipping|delivery|dispatch|transit|arrival|arrive|ships?)\b[^.!?]*(?:1[–-]2|2[–-]4|3[–-]5|5[–-]7|6[–-]9|8[–-]12)\s*(?:business\s*)?days?[^.!?]*[.!?]?/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -555,10 +557,8 @@ export function buildGmcFeedRows(
 
     const baseDescription = sanitizeGmcText(product.description);
     const shippingSupportNote =
-      "Verified with LuxeMia's 3-Point Quality Assurance Check prior to dispatch. " +
-      'Free U.S. shipping on orders $150+ ($14.99 flat rate below $150). ' +
-      'Ready-to-Ship items deliver in 6-9 business days from India via DHL/FedEx; ' +
-      'custom blouse/garment stitching adds 2-4 business days. ' +
+      `${SHIPPING_TIMING_NOTICE} ` +
+      'U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; checkout confirms eligibility. ' +
       'U.S. support: +1-215-341-9990 or hello@luxemia.shop.';
     const enrichedDescription = (
       baseDescription

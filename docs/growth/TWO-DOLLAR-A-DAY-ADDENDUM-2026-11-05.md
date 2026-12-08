@@ -4,6 +4,10 @@
 **Supersedes:** the $40–60/day paid test proposed in `ZERO-CLICK-RECOVERY-2026-11-05.md` §3 Tier 1B and the §5 budget decision.
 **Companion:** `docs/audits/SEO-AEO-GEO-REVIEW-2026-11-05.md`
 
+> **Shipping-copy update (2026-12-08):** The November delivery windows in this archived addendum are superseded. For current U.S. copy, use `src/config/shippingTiming.cjs`: Ready-to-Ship means stocked and dispatch follows QA with no fixed numeric handling promise; USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout; requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete details are confirmed, once per outfit. Estimates are not guarantees.
+>
+> **Shipping-rate and data caveat (2026-12-08):** U.S. USPS Standard is $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, with eligibility confirmed at checkout. The $115.99 median, 74.5% under-threshold share, and 12–18 business-day wait cited below are from the November 5 feed snapshot and retired timing copy; they are not current verified figures. Do not reuse them as live facts or treat the suggested first-orders subsidy as an active promotion.
+
 ---
 
 ## 1. The maths, so you can check me
@@ -31,7 +35,7 @@ Do not let the dashboard's green numbers talk you into thinking it is working.
 - ❌ **Do not run an always-on cold traffic or sales campaign at $2/day.** This is the default Meta will steer you into ("Boost post"). It is lighting $60/month on fire slowly enough that you won't notice.
 - ❌ **Do not split it** ($1 Meta + $1 TikTok, etc.). Fragmenting a tiny budget guarantees no platform learns anything.
 - ❌ **Do not run Google Search ads.** US CPCs for "saree online USA", "lehenga online" etc. run $0.80–$2.50+ against Utsav, Cbazaar, Kalki and Pernia's Pop-Up Shop with 100× your catalogue and thousands of reviews. One click can eat the whole day's budget.
-- ❌ **Do not boost the Diwali hero.** Diwali 2026 is 8 Nov. The campaign is over and delivery is 12–18 business days.
+- ❌ **Do not boost the expired Diwali hero.** For any new event campaign, do not promise an arrival date; use current U.S. route timing and state that estimates are not guarantees.
 
 ## 3. The one way $2/day works: retargeting ONLY
 
@@ -80,9 +84,9 @@ If after 30 days the pixel pool is still under ~300 people (i.e. free traffic is
 
 Consider this before any of the above: **$60/month is a first-orders subsidy fund.**
 
-Your merchant feed median price is $115.99 and 74.5% of offers are under your $150 free-shipping threshold, so most single-item buyers pay $14.99 shipping on top of a 12–18 business day wait, from a store with no reviews, whose returns page refuses change-of-mind returns. That is the exact moment you lose them.
+The November 5 feed snapshot reported a $115.99 median offer and 74.5% of offers below $150, but that catalog snapshot is stale and those percentages need a fresh feed before they inform a current decision. The verified U.S. USPS Standard rule is $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, with checkout determining eligibility. The former 12–18 business-day wait and claim that the Returns page refuses change-of-mind returns are superseded; use the current timing note above and verify the latest Returns policy.
 
-$60 covers free shipping (your $14.99 cost) on the **first 4 orders**. "First 5 customers: free US shipping, personally checked by Mini before dispatch" — announced on WhatsApp and the homepage — converts better than $60 of cold impressions, and each of those orders becomes a review, a photo, and a pixel purchase event. That is how a $0-authority store bootstraps: buy the first proof, not the first impressions.
+At the published $14.99 U.S. Standard rate, a $60 budget could waive four customer shipping charges of that amount, but $14.99 is not a verified carrier cost. Treat any first-orders subsidy as a proposed, merchant-funded promotion—not an active offer. Do not announce “First 5 customers: free U.S. shipping” unless the offer is configured, funded and eligibility is confirmed in checkout. A correctly scoped incentive could support early reviews and purchase proof, but its actual cost and eligibility must be checked before launch.
 
 ## 5. Revised 7-day expectation at $2/day
 
@@ -101,6 +105,6 @@ One decision replaces the previous budget question:
 
 > **Bank it (recommended)** — pixel first, $2/day switches on at 500 product viewers.
 > **Burst it** — save 30 days, run $20/day × 3 days hyper-local Click-to-WhatsApp.
-> **Subsidise it** — $60/month funds free shipping on the first 4 orders instead of media.
+> **Subsidise it** — pilot a merchant-funded first-orders shipping offer only after actual carrier costs and checkout eligibility are defined.
 
 All three beat spending $2/day starting tomorrow. Pick one and the code work (pixel + CSP) can be done on this branch regardless — it costs nothing and every option needs it.

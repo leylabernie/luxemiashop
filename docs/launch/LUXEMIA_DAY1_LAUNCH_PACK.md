@@ -1,6 +1,8 @@
 # LuxeMia Day-1 Operational Launch Pack
 
-This operational pack translates your Phase 1 & Phase 2 launch checklist into **copy-paste-ready assets** aligned 100% with the live storefront (`luxemia.shop`), checkout (`checkout.luxemia.shop`), verified policy terms, and CPC model (`$0.85–$1.24/click` on `$30–$50/day`).
+> **Repository source check (2026-12-08):** The checkout host `checkout.luxemia.shop` matches `api/meta-checkout.ts`, and the final landing routes `/sarees`, `/suits`, `/lehengas`, and `/menswear` are in `scripts/approved-sitemap-inventory.json`. No hotel URLs were found. This document does not verify active campaign settings, CPCs, pixels, Shopify checkout events, or live account status; confirm those in the relevant platforms before use.
+
+This operational pack is a planning draft for Phase 1 & Phase 2 launch work—not confirmation that the campaigns or tracking below are live. Recheck policy copy and external platform settings before publishing.
 
 ---
 
@@ -21,7 +23,7 @@ To ensure `purchase` on `checkout.luxemia.shop` stitches back to the exact same 
 
 ```javascript
 // Shopify Customer Events Custom Pixel (use ONLY if not using the native Google & YouTube app)
-const GA4_MEASUREMENT_ID = 'G-SZ4GD2L1F7'; // Replace if using a different production GA4 ID
+const GA4_MEASUREMENT_ID = 'G-D1NN0TC3Y0'; // Matches the current storefront code; verify Shopify checkout settings before use.
 const GOOGLE_ADS_ID = ''; // Optional: e.g. 'AW-123456789'
 const GOOGLE_ADS_PURCHASE_LABEL = ''; // Optional: e.g. 'AbCdEfGhIjKlMnOp'
 
@@ -100,7 +102,7 @@ analytics.subscribe('checkout_completed', (event) => {
 ### Campaign Settings
 - **Campaign Name**: `LuxeMia | Search | NRI High-Intent Bottom-Funnel`
 - **Networks**: Google Search **only** (*Uncheck* "Include Google Search Partners" and *Uncheck* "Include Google Display Network")
-- **Locations**: United States, United Kingdom, Canada, Australia — set Location Option to **Presence: People in or regularly in your included locations** (critical so India-based browsing traffic does not consume NRI ad spend)
+- **Locations**: United States only — the policy-verified ad copy below contains U.S.-specific USPS Standard and DHL Express transit estimates. Do not reuse this RSA for the U.K., Canada, Australia, or other markets without separately verified route timing. Set Location Option to **Presence: People in or regularly in your included locations**.
 - **Daily Budget**: `$35.00–$50.00 USD/day`
 - **Bidding**: Manual CPC (Enhanced CPC off initially) or Maximize Clicks with **Max CPC bid limit** set per ad group below (`$0.85–$1.24`)
 
@@ -108,30 +110,30 @@ analytics.subscribe('checkout_completed', (event) => {
 
 | Ad Group | Max CPC Cap | Final URL | Exact & Phrase Keywords |
 | --- | --- | --- | --- |
-| **AG1 — Ready-to-Wear Sarees** | **$0.95** | `https://luxemia.shop/sarees` | `[buy ready to wear saree usa]`, `[readymade saree with stitched blouse usa]`, `[pre draped saree express shipping]`, `[ready to wear saree uk]`, `"ready to wear saree wedding guest"`, `"1 minute saree buy online usa"`, `"pre stitched saree usa"` |
-| **AG2 — Sharara & Palazzo Suits** | **$0.85** | `https://luxemia.shop/suits` | `[buy sharara suit online usa]`, `[readymade sharara suit for sangeet]`, `[express delivery salwar suit uk]`, `[readymade palazzo suit usa]`, `"embroidered palazzo suit wedding guest"`, `"chinon sharara suit ready to ship"`, `"anarkali suit express delivery usa"` |
-| **AG3 — Wedding & Sangeet Lehengas** | **$1.24** | `https://luxemia.shop/lehengas` | `[buy bridal lehenga online usa]`, `[express delivery lehenga uk]`, `[sangeet lehenga usa]`, `[readymade lehenga choli usa]`, `"wedding guest lehenga express shipping"`, `"custom stitched lehenga choli usa"`, `"bridesmaid lehenga online usa"` |
+| **AG1 — Ready-to-Wear Sarees** | **$0.95** | `https://luxemia.shop/sarees` | `[buy ready to wear saree usa]`, `[readymade saree with stitched blouse usa]`, `[pre draped saree express shipping]`, `"ready to wear saree wedding guest"`, `"1 minute saree buy online usa"`, `"pre stitched saree usa"` |
+| **AG2 — Sharara & Palazzo Suits** | **$0.85** | `https://luxemia.shop/suits` | `[buy sharara suit online usa]`, `[readymade sharara suit for sangeet]`, `[readymade palazzo suit usa]`, `"embroidered palazzo suit wedding guest"`, `"chinon sharara suit ready to ship"`, `"anarkali suit express delivery usa"` |
+| **AG3 — Wedding & Sangeet Lehengas** | **$1.24** | `https://luxemia.shop/lehengas` | `[buy bridal lehenga online usa]`, `[sangeet lehenga usa]`, `[readymade lehenga choli usa]`, `"wedding guest lehenga express shipping"`, `"custom stitched lehenga choli usa"`, `"bridesmaid lehenga online usa"` |
 | **AG4 — Groom & Menswear Sherwanis** | **$0.92** | `https://luxemia.shop/menswear` | `[buy sherwani online usa]`, `[mens indian wedding outfit usa]`, `[readymade groom sherwani uk]`, `"silk kurta pajama with jacket usa"`, `"indo western sherwani online usa"` |
 
 ### Policy-Verified Responsive Search Ad (RSA) Copy
 - **Headlines (30 chars max each)**:
   1. `LuxeMia Indian Wedding Wear`
-  2. `6–9 Day US/UK/CA Delivery`
+  2. `U.S. Shipping Options`
   3. `Ready-to-Wear Sarees & Suits`
-  4. `Free US Shipping Over $150`
-  5. `2" Seam Allowance Guarantee`
-  6. `$20 Local Alteration Credit`
+  4. `U.S. Shipping May Be Free`
+  5. `Custom Fit & Stitching Options`
+  6. `Up to $20 Alteration Credit`
   7. `3-Point Quality Checked`
   8. `Philadelphia, PA Support`
-  9. `No US Doorstep Import Fees`
+  9. `No U.S. Doorstep Import Fees`
   10. `Sangeet & Reception Lehengas`
   11. `First Order? Code FIRST10`
-  12. `Tracked DHL & FedEx Transit`
+  12. `USPS & DHL Express Options`
 - **Descriptions (90 chars max each)**:
-  1. `Ready-to-Ship sarees, lehengas & suits deliver in 6–9 business days to US, UK & Canada.`
-  2. `Custom-stitched tops include 2" internal seam margins + up to $20 Local Alteration Credit.`
-  3. `Every garment passes our 3-Point Quality Check before dispatch. Free US shipping $150+.`
-  4. `U.S. support desk in Philadelphia (+1-215-341-9990). Use FIRST10 for 10% off 1st order.`
+  1. `Ready-to-Ship: stocked; dispatch follows QA. USPS transit: up to 14 days after dispatch.`
+  2. `Custom Fit: up to 3 business days' handling pre-dispatch after full details; per outfit.`
+  3. `U.S. DHL Express takes 5–6 days after dispatch; rate quoted at checkout.`
+  4. `USPS $14.99 below $150; $150+ may be free after discounts; checkout sets eligibility.`
 
 ---
 
@@ -327,7 +329,7 @@ Configure an **Abandoned Checkout / Added to Bag** flow with Smart Sending ON an
 
 ### Email 1 — Send `+1 Hour` After Abandonment (Sizing & Custom Fit Reassurance)
 - **Subject Line**: `Questions on sizing or fit? Your LuxeMia selection is saved`
-- **Preview Text**: `2-inch internal seam margins + live sizing help from our Philadelphia concierge.`
+- **Preview Text**: `Custom Fit options, conditional seam allowance and Philadelphia-based sizing help.`
 - **Body Copy**:
   > Hi `{{ first_name|default:'there' }}`,
   >
@@ -337,8 +339,8 @@ Configure an **Abandoned Checkout / Added to Bag** flow with Smart Sending ON an
   >
   > **Shopping for Indian ethnic wear online should feel effortless:**
   > - **2-Inch Internal Seam Allowance:** Custom-stitched blouses, cholis, and suit tops include 2 inches (5 cm) of hidden let-out margin on both side seams where garment construction permits.
-  > - **$20 Local Alteration Credit:** Need a minor local tailor tweak after delivery? Email your receipt within 14 days for up to $20 USD in store credit (`https://luxemia.shop/alterations`).
-  > - **1-on-1 Sizing & Event-Date Check:** Reply directly to this email or message our Philadelphia concierge on WhatsApp at **https://wa.me/12153419990** with your bust, waist, hip, and event date — we’ll confirm your best fit option right away.
+  > - **Up to $20 USD Local Alteration Credit:** Eligible custom-stitched blouses, cholis and suit tops may qualify when you email your local tailor's receipt within 14 days (`https://luxemia.shop/alterations`).
+  > - **Sizing & Timing Questions:** Reply directly to this email or message our Philadelphia support desk on WhatsApp at **https://wa.me/12153419990** with your measurements and event date. We can help review fit options and published route estimates; delivery dates are not guaranteed.
   >
   > [**Return to Your Saved Bag →**]({{ event.extra.checkout_url }})
   >
@@ -348,26 +350,24 @@ Configure an **Abandoned Checkout / Added to Bag** flow with Smart Sending ON an
 
 ---
 
-### Email 2 — Send `+20 Hours` After Abandonment (Delivery Timeline & 3-Point QA Trust)
-- **Subject Line**: `Planning for an upcoming wedding date? Here is your delivery window`
-- **Preview Text**: `5–7 business day US/UK/CA DHL/FedEx transit after dispatch via DHL/FedEx + 3-Point Quality Check.`
+### Email 2 — Send `+20 Hours` After Abandonment (Shipping Options & 3-Point QA Trust)
+- **Subject Line**: `Planning for an upcoming wedding date? Review our U.S. shipping options`
+- **Preview Text**: `For U.S. orders: USPS Standard up to 14 days; DHL Express 5–6 days after dispatch.`
 - **Body Copy**:
   > Hi `{{ first_name|default:'there' }}`,
   >
-  > Still deciding on your outfit? When you’re dressing for a wedding, sangeet, reception, or family celebration, predictable timing and fabric quality matter most.
+  > Still deciding on your outfit? When you’re dressing for a wedding, sangeet, reception, or family celebration, published route timing and fabric quality matter.
   >
-  > **How LuxeMia protects your order before it leaves our studio:**
+  > Orders ship from India. Here is how LuxeMia checks your order before dispatch:
   > 1. **3-Point Quality Assurance Check:** Every outfit passes (1) a fabric & embroidery inspection, (2) a physical tape-measurement check against your ordered size, and (3) moisture-barrier protective packaging.
-  > 2. **Clear DHL / FedEx Delivery Windows:**
-  >    - **Ready-to-Ship selections:** Arrive in **6–9 business days** to the US, UK & Canada (`$14.99` US standard shipping, **FREE at $150+**; no US doorstep import fees).
-  >    - **Custom Tailored & alteration selections:** Arrive in **8–12 business days total** after measurements are confirmed.
+  > 2. **U.S. shipping options:** Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. USPS Standard transit can take up to 14 days after dispatch. DHL Express transit is 5–6 days after dispatch; its rate is quoted at checkout. Requested Custom Fit, stitching, pico & fall, or other finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count handling once per outfit. With the full handling window, allow up to 17 days from order via USPS Standard or about 8–9 days total via DHL Express. These are estimates, not guarantees. U.S. USPS Standard is $14.99 below $150 and may be free at $150+ after discounts; checkout confirms eligibility. No U.S. doorstep import fees are collected.
   > 3. **48-Hour Photo-Verified Order Protection:** In the rare event an item arrives damaged, defective, or materially off from published specs, simply email 2–3 clear photos within 48 hours of delivery — no unboxing video required (`https://luxemia.shop/returns`).
   >
   > `[Insert Dynamic Cart Block -> Checkout URL]`
   >
   > [**Complete Your Order Securely →**]({{ event.extra.checkout_url }})
   >
-  > Need us to verify arrival before a specific event weekend? Message us on WhatsApp: **https://wa.me/12153419990**
+  > Need help reviewing the current estimate for your event? Message us on WhatsApp: **https://wa.me/12153419990**. Arrival dates are not guaranteed.
 
 ---
 
@@ -379,8 +379,8 @@ Configure an **Abandoned Checkout / Added to Bag** flow with Smart Sending ON an
   >
   > Many of our embroidered sarees, lehengas, and sharara sets are stocked in small size runs. Before we release reserved inventory, if this is your **first LuxeMia order**, you can enter code **`FIRST10`** at checkout for **10% off**:
   >
-  > - **Welcome Code:** `FIRST10` *(one use per customer, entered at checkout; U.S. free standard shipping at $150+ applies after discounts)*
-  > - **Backed by:** 3-Point Pre-Dispatch QA · 2" Custom Seam Allowance · Up to $20 Local Alteration Credit
+  > - **Welcome Code:** `FIRST10` *(one use per customer, entered at checkout; U.S. USPS Standard is $14.99 below $150 and may be free at $150+ after discounts, subject to checkout eligibility)*
+  > - **Policy notes:** 3-Point Pre-Dispatch QA · Conditional 2-Inch Seam Allowance on custom-stitched blouses, cholis and suit tops · Up to $20 USD Local Alteration Credit under published terms
   >
   > `[Insert Dynamic Cart Block -> Checkout URL]`
   >

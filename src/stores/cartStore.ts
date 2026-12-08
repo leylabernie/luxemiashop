@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct, createStorefrontCheckout } from '@/lib/shopify';
 import { CheckoutCartChangedError, CheckoutUrlError } from '@/lib/checkoutCartIntegrity';
-import { getProductShipsWithin } from '@/lib/shipBy';
 import { hasUnconfirmedTargetTailoring, isEnquiryOnlyVariant, requiresTailoringEnquiry, TAILORING_ENQUIRY_NOTICE } from '@/lib/tailoringEnquiry';
 import { normalizeFulfillmentAttributes } from '@/lib/fulfillmentAttributes';
 import { redactMeasurementAttributes, hasPendingMeasurementAttributes } from '@/lib/measurementRequest';
@@ -64,8 +63,8 @@ interface CartStore {
   trackCheckoutClick: (event?: { currentTarget?: { href?: string } | null }) => void;
 }
 
-const sameAttributes = (left?: CartAttribute[], right?: CartAttribute[], days?: number | null) => (
-  JSON.stringify(normalizeFulfillmentAttributes(left, days) || []) === JSON.stringify(normalizeFulfillmentAttributes(right, days) || [])
+const sameAttributes = (left?: CartAttribute[], right?: CartAttribute[]) => (
+  JSON.stringify(normalizeFulfillmentAttributes(left) || []) === JSON.stringify(normalizeFulfillmentAttributes(right) || [])
 );
 
 // Multiple tabs can leave old and current automatic-copy versions in storage.
@@ -74,9 +73,9 @@ const sameAttributes = (left?: CartAttribute[], right?: CartAttribute[], days?: 
 const normalizeCartItems = (items: CartItem[]): CartItem[] => {
   const normalized: CartItem[] = [];
   for (const item of items) {
-    const candidate = { ...item, customAttributes: normalizeFulfillmentAttributes(item.customAttributes, getProductShipsWithin(item.product.node)) };
+    const candidate = { ...item, customAttributes: normalizeFulfillmentAttributes(item.customAttributes) };
     const existing = normalized.find(current => current.variantId === candidate.variantId
-      && sameAttributes(current.customAttributes, candidate.customAttributes, getProductShipsWithin(candidate.product.node)));
+      && sameAttributes(current.customAttributes, candidate.customAttributes));
     if (existing) existing.quantity += candidate.quantity;
     else normalized.push(candidate);
   }
@@ -91,7 +90,6 @@ function checkoutRequestSignature(items: CartItem[]): string {
     price: item.price,
     customAttributes: normalizeFulfillmentAttributes(
       item.customAttributes,
-      getProductShipsWithin(item.product.node),
     ) || [],
   })));
 }
@@ -179,10 +177,10 @@ export const useCartStore = create<CartStore>()(
           return;
         }
         const items = normalizeCartItems(get().items);
-        const normalizedItem = { ...item, customAttributes: normalizeFulfillmentAttributes(item.customAttributes, getProductShipsWithin(item.product.node)) };
+        const normalizedItem = { ...item, customAttributes: normalizeFulfillmentAttributes(item.customAttributes) };
         const existingItem = items.find((current) => (
           current.variantId === item.variantId
-          && sameAttributes(current.customAttributes, item.customAttributes, getProductShipsWithin(item.product.node))
+          && sameAttributes(current.customAttributes, item.customAttributes)
         ));
 
         // Fire only after a valid cart action. Variant ID, selected variant, and
@@ -198,8 +196,8 @@ export const useCartStore = create<CartStore>()(
             cartId: null,
             items: items.map((current) => (
               current.variantId === item.variantId
-              && sameAttributes(current.customAttributes, item.customAttributes, getProductShipsWithin(item.product.node))
-                ? { ...current, quantity: current.quantity + item.quantity, customAttributes: normalizeFulfillmentAttributes(current.customAttributes, getProductShipsWithin(current.product.node)) }
+              && sameAttributes(current.customAttributes, item.customAttributes)
+                ? { ...current, quantity: current.quantity + item.quantity, customAttributes: normalizeFulfillmentAttributes(current.customAttributes) }
                 : current
             )),
           });
@@ -211,7 +209,7 @@ export const useCartStore = create<CartStore>()(
       updateQuantity: (variantId, quantity, customAttributes) => {
         const current = get().items.find((item) => (
           item.variantId === variantId
-          && sameAttributes(item.customAttributes, customAttributes, getProductShipsWithin(item.product.node))
+          && sameAttributes(item.customAttributes, customAttributes)
         ));
         if (!current) return;
 
@@ -237,12 +235,12 @@ export const useCartStore = create<CartStore>()(
           cartId: null,
           items: get().items.map((item) => {
             const isCurrentLine = item.variantId === variantId
-              && sameAttributes(item.customAttributes, customAttributes, getProductShipsWithin(item.product.node));
+              && sameAttributes(item.customAttributes, customAttributes);
             const isDependentService = shouldSyncServiceQuantities
               && isDependentServiceFor(item, current);
 
             return isCurrentLine || isDependentService
-              ? { ...item, quantity, customAttributes: normalizeFulfillmentAttributes(item.customAttributes, getProductShipsWithin(item.product.node)) }
+              ? { ...item, quantity, customAttributes: normalizeFulfillmentAttributes(item.customAttributes) }
               : item;
           }),
         });
@@ -251,14 +249,14 @@ export const useCartStore = create<CartStore>()(
       removeItem: (variantId, customAttributes) => {
         const itemToRemove = get().items.find((item) => (
           item.variantId === variantId
-          && sameAttributes(item.customAttributes, customAttributes, getProductShipsWithin(item.product.node))
+          && sameAttributes(item.customAttributes, customAttributes)
         ));
         if (!itemToRemove) return;
 
         const removeDependentServices = !isServiceLine(itemToRemove);
         const linesToRemove = get().items.filter((item) => {
           const isCurrentLine = item.variantId === variantId
-            && sameAttributes(item.customAttributes, customAttributes, getProductShipsWithin(item.product.node));
+            && sameAttributes(item.customAttributes, customAttributes);
           const isDependentService = removeDependentServices
             && isDependentServiceFor(item, itemToRemove);
           return isCurrentLine || isDependentService;
@@ -371,7 +369,7 @@ export const useCartStore = create<CartStore>()(
               variantId: item.variantId,
               quantity: item.quantity,
               handle: item.product.node.handle,
-              customAttributes: normalizeFulfillmentAttributes(item.customAttributes, getProductShipsWithin(item.product.node)),
+              customAttributes: normalizeFulfillmentAttributes(item.customAttributes),
             })),
             undefined,
             expectedPrices,
@@ -469,7 +467,7 @@ export const useCartStore = create<CartStore>()(
               if (attribute.key === 'Related Product Handle') return requiresTailoringEnquiry(attribute.value);
               if (!isServiceLine(item) && attribute.key === 'Selected Paid Services') return false;
               return true;
-            }), getProductShipsWithin(item.product.node)),
+            })),
           })));
         }
       },

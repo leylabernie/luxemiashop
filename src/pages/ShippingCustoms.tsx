@@ -93,7 +93,7 @@ const ShippingCustoms = () => {
 
             <div>
               <h2 className="font-serif text-2xl mb-4">Processing is not carrier transit</h2>
-              <p className="text-base text-foreground/90 leading-relaxed">{SHIPPING_TIMING_NOTICE} Multi-item orders normally ship together after the last item is ready. A separately quoted split shipment or express upgrade must be arranged before ordering.</p>
+              <p className="text-base text-foreground/90 leading-relaxed">{SHIPPING_TIMING_NOTICE} Multi-item orders normally ship together after the last item is ready. DHL Express is shown at checkout where available; its rate is quoted at checkout. Contact LuxeMia before ordering for a separately quoted split shipment.</p>
             </div>
 
             <div>

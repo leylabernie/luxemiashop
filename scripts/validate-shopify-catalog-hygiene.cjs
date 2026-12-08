@@ -52,7 +52,6 @@ const ALL_PRODUCTS_QUERY = `
           tags
           availableForSale
           seo { title description }
-          shipsWithin: metafield(namespace: "custom", key: "ships_within") { value }
           fabric: metafield(namespace: "custom", key: "fabric") { value }
           material: metafield(namespace: "custom", key: "material") { value }
           occasion: metafield(namespace: "custom", key: "occasion") { value }
@@ -118,9 +117,10 @@ const STALE_COPY_PATTERNS = [
     pattern: /5[- ]day\s+express\s+delivery\s+to\s+usa\s+and\s+canada/i,
   },
   {
-    // 5-7 business days is the approved carrier-transit window after dispatch
-    // (src/config/shippingTiming.cjs), so it is no longer an unverified claim.
-    // Any other fixed window (7-10, 10-15) still fails the build.
+    // U.S. carrier transit is published only after dispatch: USPS Standard up
+    // to 14 days, DHL Express 5–6 days. Ready-to-Ship has no numeric handling
+    // promise; custom finishing can add up to 3 business days. Reject unrelated
+    // legacy fixed delivery windows such as 7–10 or 10–15 business days.
     label: 'unverified fixed delivery-window claim',
     pattern: /(?:standard\s+delivery|express\s+shipping|delivery\s+(?:takes|within|in))[^.!?\n]{0,80}(?:7[–-]10|10[–-]15)\s+business\s+days/i,
   },
@@ -327,7 +327,6 @@ function buildCompletenessReport(products) {
     missingConstruction: 0,
     missingWork: 0,
     missingSizeChoice: 0,
-    verifiedProcessingEstimate: 0,
   };
 
   for (const product of products) {
@@ -350,7 +349,6 @@ function buildCompletenessReport(products) {
     if (!hasStructuredConstruction(product)) counters.missingConstruction += 1;
     if (!hasStructuredWork(product)) counters.missingWork += 1;
     if (!hasSizeChoice(product)) counters.missingSizeChoice += 1;
-    if (Number.parseInt(product.shipsWithin?.value || '', 10) > 0) counters.verifiedProcessingEstimate += 1;
   }
 
   return counters;
@@ -482,7 +480,7 @@ async function main() {
     `[shopify-catalog] Completeness warnings — missing description ${completeness.missingDescription}; thin description ${completeness.thinDescription}; missing product type ${completeness.missingProductType}; missing image ${completeness.missingImage}; image-alt gaps ${completeness.missingImageAltText}; missing variant ${completeness.missingVariant}; SKU gaps ${completeness.missingSku}; SEO-title gaps ${completeness.missingSeoTitle}; SEO-description gaps ${completeness.missingSeoDescription}.`,
   );
   console.log(
-    `[shopify-catalog] Structured merchandising coverage — material gaps ${completeness.missingMaterial}; included-piece gaps ${completeness.missingIncludedComponents}; occasion gaps ${completeness.missingOccasion}; construction gaps ${completeness.missingConstruction}; work gaps ${completeness.missingWork}; size-choice gaps ${completeness.missingSizeChoice}; verified processing estimates ${completeness.verifiedProcessingEstimate}.`,
+    `[shopify-catalog] Structured merchandising coverage — material gaps ${completeness.missingMaterial}; included-piece gaps ${completeness.missingIncludedComponents}; occasion gaps ${completeness.missingOccasion}; construction gaps ${completeness.missingConstruction}; work gaps ${completeness.missingWork}; size-choice gaps ${completeness.missingSizeChoice}.`,
   );
 }
 

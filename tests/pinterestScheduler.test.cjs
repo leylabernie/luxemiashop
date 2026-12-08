@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const pinCopy = require('../src/lib/pinterestPinCopy.cjs');
+const scheduler = require('../scripts/generate-pinterest-scheduler.cjs');
 
 const SCHEDULER_CSV = 'docs/growth/pinterest/luxemia-pinterest-scheduler-corrected.csv';
 const BOARDS_CSV = 'docs/growth/pinterest/luxemia-pinterest-boards-corrected.csv';
@@ -54,7 +55,7 @@ const FORBIDDEN = [
   [/handcraft/i, 'handcrafted'],
   [/guarantee/i, 'fit guarantee'],
   [/on all stitched outfits/i, 'margins on every outfit'],
-  [/dispatch(?:es|ing)?\\s+(?:in|within)\\s+5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
+  [/dispatch(?:es|ing)?\s+(?:in|within)\s+5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
   [/luxemia\.shop\/products\//i, 'non-canonical /products/ path'],
 ];
 
@@ -75,6 +76,14 @@ test('the corrected scheduler exists and fills every board’s weekly pin goal',
   Object.entries(goals).forEach(([board, goal]) => {
     assert.equal(scheduled[board], goal, `${board}: scheduled ${scheduled[board]} of ${goal}`);
   });
+});
+
+test('scheduled dates match the refreshed start-date anchor and contain no earlier pins', () => {
+  assert.ok(pins.length > 0, 'scheduler CSV is empty');
+  const dates = pins.map((pin) => pin['Scheduled Date']);
+  assert.equal(dates[0], scheduler.SCHEDULE_START_DATE);
+  dates.forEach((date) => assert.match(date, /^\d{4}-\d{2}-\d{2}$/));
+  assert.ok(dates.every((date) => date >= scheduler.SCHEDULE_START_DATE), 'a pin precedes the refreshed schedule start date');
 });
 
 test('every scheduled destination is a canonical, live, indexable product URL', () => {
@@ -106,10 +115,20 @@ test('pin copy stays inside Pinterest limits and keeps the delivery truth', () =
     assert.ok(title.length > 0 && title.length <= pinCopy.PIN_TITLE_MAX_LENGTH, `${pin['Pin ID']}: title ${title.length} chars`);
     assert.ok(description.length <= pinCopy.PIN_DESCRIPTION_MAX_LENGTH, `${pin['Pin ID']}: description ${description.length} chars`);
     assert.ok(description.includes(pin['Destination URL']), `${pin['Pin ID']}: description lost the destination URL`);
-    // The scheduled pin cannot know the shopper's PDP selection, so it must
-    // state both published windows instead of promising the fast one.
-    assert.match(description, /6–9 business days/, `${pin['Pin ID']}: missing Ready-to-Ship window`);
-    assert.match(description, /8–12 business days total/, `${pin['Pin ID']}: missing Custom Tailored window`);
+    // The scheduled pin cannot know the shopper's PDP selection, so it uses
+    // shared QA, route-based transit and confirmed-handling facts without a
+    // listing-level dispatch or delivery promise.
+    assert.match(description, /Ready-to-Ship means stocked; dispatch follows the 3-Point QA Check/,
+      `${pin['Pin ID']}: missing stocked/QA qualification`);
+    assert.match(description, /U.S. USPS Standard: up to 14 days after dispatch/,
+      `${pin['Pin ID']}: missing standard-transit route`);
+    assert.match(description, /Requested finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit/,
+      `${pin['Pin ID']}: missing confirmed-handling qualification`);
+    assert.match(description, /For U.S. orders, DHL Express: 5–6 days after dispatch, rate at checkout/,
+      `${pin['Pin ID']}: missing quoted express route`);
+    assert.match(description, /Estimates only/, `${pin['Pin ID']}: missing estimate qualification`);
+    assert.doesNotMatch(description, /6–9 business days|8–12 business days total|1–2 business days/,
+      `${pin['Pin ID']}: contains a retired fixed window`);
     assert.match(title, /\|\s*LuxeMia$/, `${pin['Pin ID']}: title is not branded`);
   });
 });
@@ -129,6 +148,10 @@ test('board descriptions are inside Pinterest’s 500-character limit and truthf
   boards.forEach((board) => {
     const description = board['Board Description Template'];
     assert.ok(description.length <= pinCopy.PIN_DESCRIPTION_MAX_LENGTH, `${board['Board Name']}: ${description.length} chars`);
+    assert.ok(description.includes(pinCopy.DELIVERY_SENTENCES.both),
+      `${board['Board Name']}: board copy is not using the shared timing sentence`);
+    assert.match(description, /Estimates only/);
+    assert.doesNotMatch(description, /1–2 business days|6–9 business days|8–12 business days total/);
     FORBIDDEN.forEach(([pattern, label]) => {
       assert.doesNotMatch(description, pattern, `${board['Board Name']} description contains "${label}"`);
     });
@@ -139,6 +162,8 @@ test('board descriptions are inside Pinterest’s 500-character limit and truthf
 test('the generator is repeatable and stays wired to the shared copy module', () => {
   const source = read('scripts/generate-pinterest-scheduler.cjs');
   assert.match(source, /require\('\.\.\/src\/lib\/pinterestPinCopy\.cjs'\)/);
+  assert.match(source, /DELIVERY_SENTENCES\[DELIVERY_COPY_MODE\]/);
+  assert.match(source, /board\.description\.length > pinCopy\.PIN_DESCRIPTION_MAX_LENGTH/);
   assert.match(source, /approved-sitemap-inventory\.json/);
   assert.match(source, /goneRoutes\.ts/);
   assert.match(source, /imageCount < 2/);

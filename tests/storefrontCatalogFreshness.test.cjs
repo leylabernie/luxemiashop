@@ -87,6 +87,22 @@ test('explicit snapshot normalization cannot re-date stale catalog data as fresh
   assert.doesNotMatch(sanitizer, /last_build_date.*new Date/, 'Copy cleanup must preserve the original catalog date');
 });
 
+test('live feed metadata serializes an actual generation time deterministically', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../scripts/generate-static-feed.cjs'), 'utf8');
+  const start = source.indexOf('function formatFeedBuildTimestamp(');
+  const end = source.indexOf('function getFeedSnapshotStats(');
+  assert.ok(start >= 0 && end > start, 'feed timestamp formatter is missing');
+  const context = vm.createContext({});
+  vm.runInContext(source.slice(start, end), context);
+  assert.equal(
+    vm.runInContext("formatFeedBuildTimestamp(new Date('2026-12-08T12:34:56.789Z'))", context),
+    '2026-12-08T12:34:56.789Z',
+  );
+  assert.throws(() => vm.runInContext("formatFeedBuildTimestamp('not-a-date')", context), /valid date/);
+  assert.match(source, /<last_build_date>\$\{formatFeedBuildTimestamp\(\)\}<\/last_build_date>/,
+    'the live feed must stamp its actual generation time');
+});
+
 for (const handle of archivedHandles) {
   test(`confirmed archive is absent from checked-in catalog artifacts: ${handle}`, () => {
     for (const filename of ['public/feeds/meta-catalog.csv', 'src/lib/prerenderManifest.ts', 'scripts/approved-sitemap-inventory.json']) {

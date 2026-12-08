@@ -20,7 +20,6 @@ const result = await build({
       else if(a.path === 'lucide-react') contents=`export const X=()=>null,Minus=X,Plus=X,Trash2=X,Loader2=X,ArrowRight=X,ShieldCheck=X,Award=X,Truck=X,Copy=X;`;
       else if(a.path.includes('cartStore')) contents=`export const useCartStore=()=>globalThis.fixtureStore;`;
       else if(a.path.includes('serviceAddOns')) contents=`export const isGarmentAlterationCartLine=()=>false; export const isHiddenBillingProductHandle=()=>false;`;
-      else if(a.path.includes('shipBy')) contents=`export const getProductShipsWithin=p=>Number(p.shipsWithinMetafield?.value || p.shipsWithin) || null;`;
       else if(a.path.includes('imageUtils')) contents=`export const getOptimizedImage=x=>x;`;
       else if(a.path.includes('/button')) contents=`import React from 'react'; export const Button=({children,asChild,variant,size,...props})=>asChild?React.cloneElement(React.Children.only(children),props):React.createElement('button',props,children);`;
       else if(a.path.includes('welcomeOffer')) contents=`export const WELCOME_OFFER={code:'FIRST10',discountPercent:10,oneUsePerCustomer:true,appliesAtCheckout:true,usFreeShippingAfterDiscounts:true,enabled:true};`;
@@ -53,15 +52,23 @@ test('no subtotal or date resurrects the retired campaign',()=>{
   }
  }
 });
-test('quantity changes update the actual subtotal and shipping progress',()=>{
- assert.ok(render(79.99,1).includes('Add $70.01 more for free U.S. standard shipping after discounts'));
- assert.ok(render(79.99,2).includes('$159.98'));
- assert.ok(render(79.99,3).includes('$239.97'));
+test('quantity changes update the actual subtotal without estimating shipping eligibility',()=>{
+ const one=render(79.99,1), two=render(79.99,2), three=render(79.99,3);
+ assert.ok(one.includes('$79.99'));
+ assert.ok(two.includes('$159.98'));
+ assert.ok(three.includes('$239.97'));
+ for(const html of [one,two,three]) {
+  assert.ok(html.includes('Checkout confirms eligibility.'));
+  assert.doesNotMatch(html,/Add \$[0-9.]+ more for free|current subtotal meets the free/i);
+ }
 });
-test('free-shipping progress uses the $150 undiscounted boundary and qualifies the estimate',()=>{
- assert.ok(render(149.99).includes('Add $0.01 more for free U.S. standard shipping after discounts'));
- assert.ok(render(150).includes('after discounts'));
- assert.ok(render(150).includes('Discounts are applied before shipping eligibility.'));
+test('free-shipping notice preserves the $150 after-discount rule and defers eligibility to checkout',()=>{
+ for(const amount of [149.99,150,150.01]) {
+  const html=render(amount);
+  assert.ok(html.includes('U.S. Standard shipping is $14.99 below $150; free at $150+ after discounts.'));
+  assert.ok(html.includes('Checkout confirms eligibility.'));
+  assert.doesNotMatch(html,/Add \$[0-9.]+ more for free|current subtotal meets the free/i);
+ }
 });
 
 test('prepared Shopify checkout uses a native anchor for the Google linker click',()=>{

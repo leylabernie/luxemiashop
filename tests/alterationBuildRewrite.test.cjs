@@ -25,13 +25,15 @@ test('merchandising build rewrite preserves approved alteration copy and is idem
       for (const relative of ['src/pages/ReadyToShip.tsx', 'scripts/prerender.js']) {
         const source = read(relative);
         assert.match(source, /Ready to Ship means the style is stocked/);
-        assert.match(source, /6–9 business days/);
-        assert.match(source, /8–12 business days total/);
-        assert.doesNotMatch(source, /Every purchasable LuxeMia catalog item is Ready to Ship|Fully custom products are shown separately as Made to Order/);
+        assert.match(source, /SHIPPING_TIMING_NOTICE/);
+        assert.doesNotMatch(source, /6–9 business days|8–12 business days total|shipsWithin|Every purchasable LuxeMia catalog item is Ready to Ship|Fully custom products are shown separately as Made to Order/);
       }
-      assert.match(read('src/components/product/ProductInfo.tsx'), /alterationShippingTimingNotice\(shipsWithinDays\)/);
-      assert.match(read('src/components/product/DeliveryEstimate.tsx'), /alterationShippingTimingNotice\(shipsWithinDays\)/);
-      assert.match(read('src/pages/ProductDetail.tsx'), /productShippingTimingNotice\(productShipsWithinDays\)/);
+      assert.match(read('src/components/product/ProductInfo.tsx'), /alterationShippingTimingNotice\(\)/);
+      assert.doesNotMatch(read('src/components/product/ProductInfo.tsx'), /shipsWithin|getProductShipsWithin/);
+      assert.match(read('src/components/product/DeliveryEstimate.tsx'), /alterationShippingTimingNotice\(\)/);
+      assert.doesNotMatch(read('src/components/product/DeliveryEstimate.tsx'), /shipsWithin/);
+      assert.match(read('src/pages/ProductDetail.tsx'), /productShippingTimingNotice\(\)/);
+      assert.doesNotMatch(read('src/pages/ProductDetail.tsx'), /shipsWithin|getProductShipsWithin/);
       assert.match(read('src/components/ui/ProductCard.tsx'), /Fit confirmation required' : 'Available to order'/);
       for (const relative of ['scripts/validate-trust-source-of-truth.cjs', 'scripts/validate-built-trust.cjs']) {
         assert.match(read(relative), /Ready to Ship means the style is stocked/);

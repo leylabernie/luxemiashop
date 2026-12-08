@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { fetchCompleteStorefrontCatalog } = require('./storefront-catalog.cjs');
+const { SHIPPING_TIMING_NOTICE } = require('../src/config/shippingTiming.cjs');
 const esbuild = require('esbuild');
 const {
   containsExactPhrase,
@@ -62,8 +63,9 @@ const SITE_URL = 'https://luxemia.shop';
 const GONE_PRODUCT_HANDLES = new Set(
   [...JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/legacyGoneProductHandles.json'), 'utf8')), ...require('../src/data/reversiblyArchivedProductHandles.json')],
 );
-// U.S. shipping is account-managed: $14.99 below $150, free at $150 and above.
-// Do not emit a U.S. price override: it suppresses the account's order-total
+// U.S. shipping is account-managed: $14.99 below $150; $150+ may qualify for
+// free shipping after discounts, subject to checkout eligibility. Do not emit
+// a U.S. price override: it suppresses the account's order-total
 // threshold (including multi-item carts) and delivery settings. Keep the other
 // six destination overrides unchanged until their account policies are verified.
 // https://support.google.com/merchants/answer/6324484
@@ -96,7 +98,7 @@ const MAX_LOCAL_SNAPSHOT_AGE_DAYS = 7;
 // (e.g. "Luxemia" vs "LuxeMia") which trips Google Merchant Center
 // brand-consistency checks. Always emit this exact string.
 const BRAND_NAME = 'LuxeMia';
-const CURRENT_SHIPPING_SUMMARY = 'Tracked shipping is available to seven countries. Current destination-based rates and thresholds are shown on the LuxeMia Shipping page and at checkout. Tracking is provided after dispatch.';
+const CURRENT_SHIPPING_SUMMARY = `Tracked shipping is available to seven countries. ${SHIPPING_TIMING_NOTICE} U.S. USPS Standard is $14.99 below $150 and may be free at $150+ after discounts; checkout confirms eligibility. Other destination rates are shown at checkout. Tracking is sent after dispatch.`;
 const HIDDEN_BILLING_PRODUCT_HANDLES = new Set([
   'luxemia-tailoring-saree-finishing-add-ons',
 ]);
@@ -497,6 +499,7 @@ function sanitizeShippingAndBoilerplate(text) {
     .replace(/Shipping:\s*Free U\.S\. shipping over \$150;\s*delivered in 7-10 business days via DHL\/USPS\/UPS to the United States/gi, CURRENT_SHIPPING_SUMMARY)
     .replace(/delivered in 7-10 business days via DHL\/USPS\/UPS to the United States/gi, 'tracking is provided after dispatch to supported destinations')
     .replace(/7-10 business days to the seven supported destination countries/gi, 'tracking is provided after dispatch to supported destinations')
+    .replace(/[^.!?]*\b(?:shipping|delivery|dispatch|transit|arrival|arrive|ships?)\b[^.!?]*(?:1[–-]2|2[–-]4|3[–-]5|5[–-]7|6[–-]9|8[–-]12)\s*(?:business\s*)?days?[^.!?]*[.!?]?/gi, ' ')
     .replace(/the seven supported destination countries/gi, 'supported destinations')
     .replace(/worldwide shipping/gi, 'tracked shipping to supported destinations')
     .replace(/perfect blend of tradition and modernit[y]/gi, 'clear balance of traditional craft and ready-to-wear ease')
@@ -757,6 +760,13 @@ function sanitizeExistingFeedXml(xml) {
     );
 
   return normalizeFeedWhitespace(normalizeFeedDeliveryCopy(sanitized));
+}
+
+/** Serialize the actual live-feed generation instant; snapshot fallbacks keep their source timestamp. */
+function formatFeedBuildTimestamp(generatedAt = new Date()) {
+  const date = generatedAt instanceof Date ? generatedAt : new Date(generatedAt);
+  if (!Number.isFinite(date.getTime())) throw new Error('Merchant feed build timestamp must be a valid date');
+  return date.toISOString();
 }
 
 function getFeedSnapshotStats(xml) {
@@ -1271,7 +1281,7 @@ async function main() {
   <title>LuxeMia - Indian Ethnic Wear</title>
   <link>${SITE_URL}</link>
   <description>Shop Indian ethnic wear online at LuxeMia with tracked shipping to seven supported countries.</description>
-  <last_build_date>${new Date().toISOString()}</last_build_date>
+  <last_build_date>${formatFeedBuildTimestamp()}</last_build_date>
 ${itemsXml}
 </channel>
 </rss>`;

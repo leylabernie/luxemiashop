@@ -52,8 +52,10 @@ test('Task 1: /alterations page, policy redirects, and Footer policy/contact lin
 
   assert.match(html, /2-inch.*internal seam allowance|2-Inch Internal Seam Allowance/i);
   assert.match(html, /\$20.*Local Alteration Credit/i);
-  assert.match(html, /6–9 business days/);
-  assert.match(html, /8–12 business days/);
+  assert.match(html, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(html, /DHL Express takes 5–6 days after dispatch/);
+  assert.match(html, /up to 3 business days of handling before dispatch/);
+  assert.doesNotMatch(html, /1–2 business days|6–9 business days|8–12 business days/);
   assert.match(html, /3-Point Quality Assurance Check/);
   assert.match(html, /hello@luxemia\.shop/);
   assert.match(html, /\+1-215-341-9990/);
@@ -90,44 +92,35 @@ test('Task 1: /alterations page, policy redirects, and Footer policy/contact lin
   assert.match(footerHtml, /Philadelphia, PA/);
 });
 
-test('Task 2: EstimatedDeliveryBadge computes US business-day ranges and SizingAlterationCallout guards jewelry', () => {
+test('Task 2: EstimatedDeliveryBadge uses approved route-based timing without inferred dates and SizingAlterationCallout guards jewelry', () => {
   const {
     EstimatedDeliveryBadge,
     buildEstimatedDeliveryBadgeModel,
   } = loadTsModule('src/components/pdp/EstimatedDeliveryBadge.tsx');
   const { SizingAlterationCallout } = loadTsModule('src/components/pdp/SizingAlterationCallout.tsx');
 
-  // Fixed Friday reference date (2026-10-16T15:00:00Z):
-  // +6 US business days -> Mon Oct 26; +9 US business days -> Thu Oct 29
-  // +8 US business days -> Wed Oct 28; +12 US business days -> Tue Nov 3
-  const refDate = new Date('2026-10-16T15:00:00Z');
-  const readyModel = buildEstimatedDeliveryBadgeModel({
-    shipsWithinDays: null,
-    isCustomTailored: false,
-    referenceDate: refDate,
-  });
-  assert.equal(readyModel.minDays, 6);
-  assert.equal(readyModel.maxDays, 9);
-  assert.equal(readyModel.dateRangeLabel, 'Oct 26 – Oct 29');
-  assert.match(readyModel.headline, /Order today for delivery to US by Oct 26 – Oct 29/);
-  assert.match(readyModel.subline, /Ready-to-Ship \(6–9 business days to US\/UK\/CA via DHL\/FedEx\)/);
+  const readyModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: false });
+  assert.equal(readyModel.headline, 'Ready-to-Ship ready-made sizes dispatch promptly');
+  assert.match(readyModel.subline, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(readyModel.subline, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(readyModel.subline, /rate is quoted at checkout/);
+  assert.doesNotMatch(readyModel.subline, /1–2 business days|6–9 business days|8–12 business days/);
 
-  const customModel = buildEstimatedDeliveryBadgeModel({
-    shipsWithinDays: null,
-    isCustomTailored: true,
-    referenceDate: refDate,
-  });
-  assert.equal(customModel.minDays, 8);
-  assert.equal(customModel.maxDays, 12);
-  assert.equal(customModel.dateRangeLabel, 'Oct 28 – Nov 3');
-  assert.match(customModel.headline, /Order today for custom-tailored delivery to US by Oct 28 – Nov 3/);
-  assert.match(customModel.subline, /Custom Tailored \(8–12 business days total via DHL\/FedEx\)/);
+  const customModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: true });
+  assert.equal(customModel.headline, 'Custom or finishing requests add handling before dispatch');
+  assert.match(customModel.subline, /up to 3 business days of handling before dispatch/);
+  assert.match(customModel.subline, /up to 17 days from order via USPS Standard/);
+  assert.match(customModel.subline, /about 8–9 days total with the full handling window/);
+  assert.match(customModel.subline, /Dates are estimates, not guarantees/);
+  assert.doesNotMatch(customModel.subline, /6–9 business days|8–12 business days total/);
 
   const badgeHtml = renderToStaticMarkup(
-    React.createElement(EstimatedDeliveryBadge, { referenceDate: refDate, isCustomTailored: false }),
+    React.createElement(EstimatedDeliveryBadge, { isCustomTailored: false }),
   );
   assert.match(badgeHtml, /data-testid="estimated-delivery-badge"/);
-  assert.match(badgeHtml, /Oct 26 – Oct 29/);
+  assert.match(badgeHtml, /Ready-to-Ship ready-made sizes dispatch promptly/);
+  assert.match(badgeHtml, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.doesNotMatch(badgeHtml, /Oct 26|Oct 29|Nov 3|6–9 business days/);
 
   // Verify EstimatedDeliveryBadge sits directly inside #product-add-to-bag in ProductInfo.tsx
   const productInfoSource = read('src/components/product/ProductInfo.tsx');
@@ -586,8 +579,6 @@ test('Phase 2 Check: CartDrawer activates WhatsApp Sizing & Stitching Concierge 
               contents = `export const useCartStore = () => globalThis.__conciergeCartFixture;`;
             } else if (a.path.includes('serviceAddOns')) {
               contents = `export const isGarmentAlterationCartLine = () => false; export const isHiddenBillingProductHandle = () => false;`;
-            } else if (a.path.includes('shipBy')) {
-              contents = `export const getProductShipsWithin = () => null;`;
             } else if (a.path.includes('imageUtils')) {
               contents = `export const getOptimizedImage = (x) => x;`;
             } else if (a.path.includes('/button')) {

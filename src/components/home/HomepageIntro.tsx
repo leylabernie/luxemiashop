@@ -5,6 +5,7 @@ import {
   useLatestHomepageImagery,
   type HeroSlideId,
 } from '@/hooks/useLatestHomepageImagery';
+import { BASE_SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
 import {
   HOMEPAGE_HEADLINE,
   HOMEPAGE_TRUST_ITEMS,
@@ -60,10 +61,9 @@ const HERO_SLIDES: readonly HeroSlide[] = [
   },
   {
     id: 'ready-to-ship',
-    eyebrow: 'Need It Sooner · Tracked Dispatch',
+    eyebrow: 'Stocked Styles · QA Before Dispatch',
     heading: 'Ready-to-Ship Ethnic Wear',
-    description:
-      'Ready-to-Ship styles in standard sizes dispatch in 1–2 business days with tracked delivery from India to seven supported countries. Custom sizes and alterations dispatch in 3–5 business days.',
+    description: BASE_SHIPPING_TIMING_NOTICE,
     primaryCta: { label: 'Shop Ready to Ship', href: '/ready-to-ship' },
     secondaryCta: { label: 'View Shipping Rates', href: '/shipping' },
     theme: 'ivory',

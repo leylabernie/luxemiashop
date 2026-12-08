@@ -45,8 +45,15 @@ test('commercial titles retain target phrases without truncation', () => {
 
 test('USA buyer terms share one source across browser and prerender', () => {
   assert.equal(usa.buyerDetails.length, 4);
-  assert.match(usa.buyerDetails[1].copy, /6–9 business days.*via DHL\/FedEx/);
-  assert.match(usa.buyerDetails[1].copy, /8–12 business days total/);
+  assert.match(usa.buyerDetails[1].copy, /ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check/);
+  assert.match(usa.buyerDetails[1].copy, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(usa.buyerDetails[1].copy, /DHL Express takes 5–6 days after dispatch/);
+  assert.match(usa.buyerDetails[1].copy, /up to 3 business days of handling before dispatch/);
+  assert.match(usa.buyerDetails[1].copy, /count handling once per outfit/);
+  assert.match(usa.buyerDetails[1].copy, /up to 17 days from order via USPS Standard/);
+  assert.match(usa.buyerDetails[1].copy, /about 8–9 days total via DHL Express/);
+  assert.match(usa.buyerDetails[1].copy, /Estimates are not guarantees/);
+  assert.doesNotMatch(usa.buyerDetails[1].copy, /6–9 business days|8–12 business days total|1–2 business days/);
   assert.match(usa.buyerDetails[3].copy, /notify us within 48 hours after delivery/);
   assert.match(usa.buyerDetails[3].copy, /dispatch within 14 calendar days after delivery/);
   assert.match(usa.buyerDetails[3].copy, /customer-paid tracked postage and a 10% restocking fee/);

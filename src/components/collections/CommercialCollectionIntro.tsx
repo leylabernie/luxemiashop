@@ -1,4 +1,5 @@
 import collectionIntros from '@/config/commercialCollectionIntros.json';
+import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
 
 type CollectionIntro = {
   intro: string;
@@ -27,10 +28,8 @@ export default function CommercialCollectionIntro({
         ))}
       </nav>
       <p>
-        <strong className="text-foreground">Free U.S. shipping over $150.</strong>{' '}
-        Stitching turnaround: 2–4 business days where offered, after measurements are confirmed.{' '}
-        Ready-to-Ship standard sizes: estimated 6–9 business day U.S. delivery; custom orders take longer.{' '}
-        Confirm the listing’s timing before ordering for an event.
+        <strong className="text-foreground">U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts.</strong>{' '}
+        {SHIPPING_TIMING_NOTICE} For event dates, check the DHL Express option and the selected listing before ordering.
       </p>
       <p>
         U.S. sizing support: <a href="tel:+12153419990" className="underline underline-offset-4">+1-215-341-9990</a>{' '}

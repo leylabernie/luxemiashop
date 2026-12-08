@@ -94,15 +94,6 @@ function hasFulfilmentClassification(tags: string[]): boolean {
   );
 }
 
-function hasVerifiedTiming(product: ProductNode): boolean {
-  if (typeof product.shipsWithin === 'number' && Number.isFinite(product.shipsWithin) && product.shipsWithin > 0) {
-    return true;
-  }
-
-  const value = Number(product.shipsWithinMetafield?.value);
-  return Number.isFinite(value) && value > 0;
-}
-
 function getAvailableVariants(product: ProductNode) {
   return (product.variants?.edges ?? [])
     .map((edge) => edge.node)
@@ -176,7 +167,6 @@ export function getCommercialProductQualityScore(
   if (hasConstruction(node, tags)) score += 28;
   if (hasColor(node, tags)) score += 10;
   if (hasFulfilmentClassification(tags)) score += 18;
-  if (hasVerifiedTiming(node)) score += 18;
   if (hasText(node.productType)) score += 10;
   if (hasText(node.seo?.title)) score += 8;
   if (hasText(node.seo?.description)) score += 8;

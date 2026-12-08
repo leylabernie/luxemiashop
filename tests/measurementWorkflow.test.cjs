@@ -74,7 +74,7 @@ test('actual handler NOW native request preserves variant price and one timing a
   assert(!attrs(line).some(a => ['Measurements', 'Measurement Handoff'].includes(a.key)));
   const notices = attrs(line).filter(a => /^Timing /.test(a.key));
   assert.equal(notices.length, 1);
-  assert.match(notices[0].value, /8–12 business days total.*counted once per outfit/);
+  assert.match(notices[0].value, /up to 3 business days of handling before dispatch.*counted once per outfit/);
 });
 
 test('actual handler LATER retains explicit after-order handoff and never hidden personal rows', async () => {
@@ -99,7 +99,7 @@ test('optional-service measurements stay on the applicable service, not garment 
     assert.equal(Number(line.price.amount), services.SERVICE_ADD_ONS[line.serviceAddOnCode].price);
     const notices = attrs(line).filter(a => /^Timing /.test(a.key));
     assert.equal(notices.length, line.serviceAddOnCode === 'matching-petticoat' ? 0 : 1);
-    if (notices.length) assert.match(notices[0].value, /8–12 business days total.*counted once per outfit/);
+    if (notices.length) assert.match(notices[0].value, /up to 3 business days of handling before dispatch.*counted once per outfit/);
   }
 });
 
@@ -140,7 +140,8 @@ test('different customer requests remain distinct cart identity and checkout pre
   const { normalizeFulfillmentAttributes } = load('src/lib/fulfillmentAttributes.ts');
   assert.deepEqual(normalizeFulfillmentAttributes(attrs(first.added[0])), attrs(first.added[0]));
   const cart = read('src/stores/cartStore.ts');
-  assert.match(cart, /customAttributes: normalizeFulfillmentAttributes\(item.customAttributes, getProductShipsWithin\(item.product.node\)\)/);
+  assert.match(cart, /customAttributes: normalizeFulfillmentAttributes\(item.customAttributes\)/);
+  assert.doesNotMatch(cart, /getProductShipsWithin|shipsWithin/);
   const analytics = cart.slice(cart.indexOf('const toAnalyticsItem'), cart.indexOf('export const useCartStore'));
   assert.doesNotMatch(analytics, /Provided measurement|Measurement notes|\.customAttributes/);
 });
