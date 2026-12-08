@@ -60,7 +60,7 @@ What AI **cannot** do for free: be your customer, leave you a real review, film 
 
 ### 2.1 WhatsApp broadcast — to EXISTING contacts only (not purchased lists)
 
-> Namaste, this is Mini from LuxeMia in Philadelphia 🙏 I personally check every outfit before it ships. This week I'm helping families find [wedding guest / reception] outfits — if you have an event coming up, reply with your date, size and favourite colour and I'll send you 3 options that are actually in stock. You can talk to me in English, Hindi or Gujarati. Browse here: https://luxemia.shop/ready-to-ship — U.S. shipping is $14.99, free over $150.
+> Namaste, this is Mini from LuxeMia in Philadelphia 🙏 Orders ship from India after our 3-Point Quality Assurance Check. If you have an event coming up, reply with your date, size and favourite colour and I can help you check current in-stock options. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout. Requested Custom Fit/finishing may add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees. You can talk to me in English, Hindi or Gujarati. Browse here: https://luxemia.shop/ready-to-ship — U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts.
 
 Hinglish version:
 
@@ -76,7 +76,7 @@ Never incentivise, script the wording of the review itself, or ask anyone who di
 
 ### 2.3 Google Business Profile post (weekly, free)
 
-> Looking for a wedding guest outfit that ships from support right here in Philadelphia? Browse ready-to-ship sarees, lehengas and suits, then call Mini at +1-215-341-9990 in English, Hindi or Gujarati for honest fit help before you order. [link to /ready-to-ship or the week's category]
+> Looking for a wedding guest outfit with Philadelphia-based support? Orders ship from India. Browse Ready-to-Ship sarees, lehengas and suits, then call Mini at +1-215-341-9990 in English, Hindi or Gujarati for fit help and current U.S. carrier options before ordering. [link to /ready-to-ship or the week's category]
 
 ### 2.4 Pinterest (free catalogue + boards)
 
@@ -84,7 +84,7 @@ Boards to create (names = search phrases): "Indian Wedding Guest Outfits USA", "
 
 Pin description template (fill from the actual product page — do not embellish):
 
-> [Product title] — [fabric as listed], sizes [as listed]. From LuxeMia, Philadelphia-based Indian ethnic wear with phone support in English, Hindi & Gujarati. U.S. shipping $14.99, free $150+. See listed stitching/included pieces: [product URL]
+> [Product title] — [fabric as listed], sizes [as listed]. From LuxeMia, Philadelphia-based support for Indian ethnic wear; orders ship from India. U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts, subject to checkout eligibility. See listed stitching/included pieces: [product URL]
 
 ### 2.5 Answer-thread reply template (Reddit r/DesiWeddings, Quora, Facebook groups — help first)
 

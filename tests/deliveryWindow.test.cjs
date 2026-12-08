@@ -1,10 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const { readFileSync } = require('node:fs');
 
 const root = path.resolve(__dirname, '..');
 
-test('shipping source of truth: seven countries and U.S. $14.99 below $150 / free at $150+', async () => {
+test('shipping source of truth keeps destination rates separate from timing', async () => {
   const { SHIPPING_COUNTRIES, US_STANDARD_SHIPPING_RATE, US_FREE_SHIPPING_THRESHOLD } =
     await import(path.join(root, 'src/config/shippingPolicy.ts'));
 
@@ -13,61 +14,64 @@ test('shipping source of truth: seven countries and U.S. $14.99 below $150 / fre
   assert.equal(US_FREE_SHIPPING_THRESHOLD, 150);
 });
 
-test('U.S. delivery window notice is policy-compliant', async () => {
+test('U.S. handling and method-specific transit notices follow the approved model', async () => {
   const {
     usDeliveryWindowNotice,
+    US_HANDLING_MIN_DAYS,
+    US_HANDLING_MAX_DAYS,
+    US_READY_STOCK_DISPATCH_MIN_DAYS,
+    US_READY_STOCK_DISPATCH_MAX_DAYS,
     US_STANDARD_TRANSIT_MIN_DAYS,
     US_STANDARD_TRANSIT_MAX_DAYS,
-    READY_TO_SHIP_TOTAL_MIN_DAYS,
-    READY_TO_SHIP_TOTAL_MAX_DAYS,
-    CUSTOM_TAILORED_TOTAL_MIN_DAYS,
-    CUSTOM_TAILORED_TOTAL_MAX_DAYS,
+    US_EXPRESS_TRANSIT_MIN_DAYS,
+    US_EXPRESS_TRANSIT_MAX_DAYS,
+    READY_TO_SHIP_DISPATCH_NOTICE,
+    SHIPPING_TIMING_NOTICE,
+    alterationShippingTimingNotice,
   } = await import(path.join(root, 'src/config/shippingPolicy.ts'));
 
-  assert.equal(US_STANDARD_TRANSIT_MIN_DAYS, 5);
-  assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 7);
-  assert.equal(READY_TO_SHIP_TOTAL_MIN_DAYS, 6);
-  assert.equal(READY_TO_SHIP_TOTAL_MAX_DAYS, 9);
-  assert.equal(CUSTOM_TAILORED_TOTAL_MIN_DAYS, 8);
-  assert.equal(CUSTOM_TAILORED_TOTAL_MAX_DAYS, 12);
+  assert.equal(US_HANDLING_MIN_DAYS, 0);
+  assert.equal(US_HANDLING_MAX_DAYS, 3);
+  assert.equal(US_READY_STOCK_DISPATCH_MIN_DAYS, 0);
+  assert.equal(US_READY_STOCK_DISPATCH_MAX_DAYS, 0);
+  assert.equal(US_STANDARD_TRANSIT_MIN_DAYS, 0);
+  assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 14);
+  assert.equal(US_EXPRESS_TRANSIT_MIN_DAYS, 5);
+  assert.equal(US_EXPRESS_TRANSIT_MAX_DAYS, 6);
 
-  // Listing with a dispatch estimate: 3 business days dispatch + 5–7 transit via DHL/FedEx.
-  const notice3 = usDeliveryWindowNotice({ shipsWithinDays: 3 });
-  assert.match(notice3, /Estimated dispatch in 3 business days/);
-  assert.match(notice3, /DHL\/FedEx/);
-  assert.match(notice3, /8–10 business days total/);
-  assert.match(notice3, /Dates are estimates, not guaranteed/);
+  assert.match(READY_TO_SHIP_DISPATCH_NOTICE, /stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
+  assert.doesNotMatch(READY_TO_SHIP_DISPATCH_NOTICE, /\d+\s+(?:business\s+)?days?/i);
+  assert.match(SHIPPING_TIMING_NOTICE, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(SHIPPING_TIMING_NOTICE, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
+  assert.match(SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
+  assert.match(SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
+  assert.match(SHIPPING_TIMING_NOTICE, /about 8–9 days total/);
+  assert.match(SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 
-  // Listing with a 4-day dispatch estimate yields 9–11 business days total.
-  const notice4 = usDeliveryWindowNotice({ shipsWithinDays: 4 });
-  assert.match(notice4, /9–11 business days total/);
+  // Listing-level ships-within metadata is deliberately not published as a
+  // dispatch or arrival promise unless the owner confirms that commitment.
+  const withLegacyMetadata = usDeliveryWindowNotice({ shipsWithinDays: 3 });
+  const withoutMetadata = usDeliveryWindowNotice();
+  assert.equal(withLegacyMetadata, withoutMetadata);
+  assert.match(withLegacyMetadata, /dispatch promptly after our 3-Point Quality Assurance Check/);
+  assert.match(withLegacyMetadata, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(withLegacyMetadata, /DHL Express transit is 5–6 days after dispatch/);
+  assert.doesNotMatch(withLegacyMetadata, /6–9 business days|8–12 business days|DHL\/FedEx/);
 
-  // Custom Tailored / alterations use the 8–12 business day window (or explicit override).
-  const withAlterations = usDeliveryWindowNotice({ shipsWithinDays: null, hasAlterations: true });
-  assert.match(withAlterations, /Custom sizes \/ alterations/);
-  assert.match(withAlterations, /8–12 business days total/);
+  const custom = alterationShippingTimingNotice();
+  assert.match(custom, /up to 3 business days of handling before dispatch/);
+  assert.match(custom, /counted once per outfit, not per service/);
+  assert.match(custom, /up to 17 days from order/);
+  assert.match(custom, /about 8–9 days total/);
+  assert.match(custom, /Dates are estimates, not guarantees/);
 
-  // No listing dispatch estimate falls back to the 6–9 business day Ready-to-Ship policy.
-  const fallback = usDeliveryWindowNotice({ shipsWithinDays: null });
-  assert.match(fallback, /1–2 business days/);
-  assert.match(fallback, /6–9 business days/);
-
-  // Made-to-order / confirm-availability listings ask the shopper to confirm first.
-  assert.match(usDeliveryWindowNotice({ shipsWithinDays: 3, isMadeToOrder: true }), /Confirm size and availability before ordering/);
-  assert.match(usDeliveryWindowNotice({ shipsWithinDays: 3, confirmAvailability: true }), /Confirm size and availability before ordering/);
+  const confirmFirst = usDeliveryWindowNotice({ confirmAvailability: true });
+  assert.match(confirmFirst, /Confirm size and availability before ordering/);
+  assert.match(usDeliveryWindowNotice({ isMadeToOrder: true }), /up to 3 business days of handling/);
 });
 
-test('shipBy estimated U.S. delivery range computes dispatch plus transit', async () => {
-  const { getEstimatedUsDeliveryRange } = await import(path.join(root, 'src/lib/shipBy.ts'));
-
-  assert.equal(getEstimatedUsDeliveryRange(null), null);
-
-  const range = getEstimatedUsDeliveryRange(3);
-  assert.ok(range.dispatchBy);
-  assert.ok(range.deliveryFrom);
-  assert.ok(range.deliveryTo);
-  // Transit window is 5–7 business days after dispatch; business-day aware
-  // dates differ but stay within a month.
-  assert.notEqual(range.deliveryFrom, range.deliveryTo);
-  assert.notEqual(range.deliveryTo, range.dispatchBy);
+test('product cards do not expose listing-level dispatch promises from legacy metadata', () => {
+  const source = readFileSync(path.join(root, 'src/components/ui/ProductCard.tsx'), 'utf8');
+  assert.doesNotMatch(source, /shipBy|getProductShipsWithin|shipsWithin/);
 });

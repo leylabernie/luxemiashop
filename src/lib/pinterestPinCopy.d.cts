@@ -30,9 +30,10 @@ export interface PinCopyInput {
 }
 
 export interface PinFulfillmentContext {
-  shipsWithinDays?: number | null;
+  isReadyToShip?: boolean;
   isUnstitched?: boolean;
   isCustomTailored?: boolean;
+  shipsWithinDays?: number | null;
   confirmAvailability?: boolean;
 }
 
@@ -52,6 +53,7 @@ export declare const DISPATCH_WINDOW: string;
 export declare const TRANSIT_WINDOW: string;
 
 export declare const DELIVERY_SENTENCES: Record<PinCopyFulfillment, string>;
+export declare const COMPACT_DELIVERY_SENTENCES: Record<PinCopyFulfillment, string>;
 export declare const LINING_SENTENCE: string;
 export declare const MARGIN_SENTENCE: string;
 export declare const SUPPORT_SENTENCE: string;

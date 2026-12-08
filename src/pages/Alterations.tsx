@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SHIPPING_TIMING_NOTICE, alterationShippingTimingNotice } from '@/config/shippingPolicy';
 
 export const ALTERATIONS_FAQS = [
   {
@@ -27,8 +28,7 @@ export const ALTERATIONS_FAQS = [
   },
   {
     question: 'How long do Custom Tailored outfits take to arrive compared with Ready-to-Ship?',
-    answer:
-      'Ready-to-Ship selections deliver in 6–9 business days to the United States, United Kingdom, and Canada via DHL/FedEx, while Custom Tailored outfits and alteration selections deliver in 8–12 business days total after complete measurements are confirmed.',
+    answer: SHIPPING_TIMING_NOTICE,
   },
 ] as const;
 
@@ -37,7 +37,7 @@ const Alterations = () => {
     <div className="min-h-screen flex flex-col">
       <SEOHead
         title="Alterations, Fit Guarantee & $20 Credit | LuxeMia"
-        description="LuxeMia’s 2-inch internal seam allowance guarantee, $20 USD Local Alteration Credit for custom-stitched blouses and suits, and 8–12 business day custom-size timeline."
+        description="Learn about LuxeMia’s 2-inch internal seam allowance, $20 USD Local Alteration Credit, and up-to-3-business-day handling for requested fit and finishing."
         canonical="https://luxemia.shop/alterations"
         // SEOHead builds the FAQPage JSON-LD from these answers. Passing a hand-built
         // schema as `jsonLd` was silently dropped after hydration, which removed the
@@ -88,7 +88,7 @@ const Alterations = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Custom Tailored timeline</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">8–12 business days total</strong> (3–5 business days dispatch + 5–7 business days tracked DHL/FedEx transit), compared with <strong className="text-foreground font-medium">6–9 business days</strong> for Ready-to-Ship selections to the US, UK &amp; Canada.
+                  {alterationShippingTimingNotice()}
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -159,16 +159,10 @@ const Alterations = () => {
                 <h2 className="font-serif text-2xl">Tailoring &amp; Delivery Windows</h2>
               </div>
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>
-                    <strong className="text-foreground font-medium">Ready-to-Ship (6–9 business days to US/UK/CA via DHL/FedEx):</strong>{' '}
-                    Stocked standard sizes and unstitched sets without custom stitching or alterations dispatch in 1–2 business days and arrive in 6–9 business days total to the United States, United Kingdom, and Canada.
-                  </li>
-                  <li>
-                    <strong className="text-foreground font-medium">Custom Tailored &amp; Alterations (8–12 business days total):</strong>{' '}
-                    Orders with custom blouse stitching, custom suit stitching, fall/edging + blouse tailoring, or made-to-measure fit requests take 8–12 business days total including quality inspection, 3–5 business days to dispatch and 5–7 business days of tracked DHL/FedEx transit, after complete measurements are confirmed.
-                  </li>
-                </ul>
+                <p>{SHIPPING_TIMING_NOTICE}</p>
+                <p>
+                  For an event date, compare DHL Express at checkout: transit is 5–6 days after dispatch and the rate is quoted there. Confirm the selected option and product timing before ordering.
+                </p>
                 <p>
                   Review route-based shipping rates and free-shipping thresholds on our{' '}
                   <a href="/shipping" className="text-primary underline underline-offset-4">Shipping Policy</a>, and check measurement tips in our{' '}
@@ -185,7 +179,7 @@ const Alterations = () => {
               </div>
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <p>
-                  Before your parcel is handed to DHL or FedEx, our team completes a <strong className="text-foreground font-medium">3-Point Quality Assurance Check</strong>: (1) fabric and embroidery alignment audit, (2) tape-measurement verification against your selected chart size or custom body measurements (confirming the 2-inch internal seam allowance where applicable), and (3) moisture-barrier protective packaging.
+                  Before your parcel is dispatched, our team completes a <strong className="text-foreground font-medium">3-Point Quality Assurance Check</strong>: (1) fabric and embroidery alignment audit, (2) tape-measurement verification against your selected chart size or custom body measurements (confirming the 2-inch internal seam allowance where applicable), and (3) moisture-barrier protective packaging.
                 </p>
               </div>
             </div>

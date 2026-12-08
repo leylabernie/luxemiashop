@@ -1,84 +1,50 @@
 import { Truck } from 'lucide-react';
-import { addUsBusinessDays } from '../../lib/shipBy';
 import {
+  DHL_EXPRESS_TRANSIT_MIN_DAYS,
+  DHL_EXPRESS_TRANSIT_MAX_DAYS,
   US_FREE_SHIPPING_THRESHOLD,
-  formatBusinessDayRange,
-  getEstimatedTotalDeliveryBusinessDayRange,
+  US_STANDARD_SHIPPING_RATE,
+  alterationShippingTimingNotice,
+  productShippingTimingNotice,
 } from '../../config/shippingPolicy';
 
 export interface EstimatedDeliveryBadgeProps {
-  shipsWithinDays?: number | null;
   isCustomTailored?: boolean;
   confirmAvailability?: boolean;
   isUnstitched?: boolean;
+  /** Retained for callers; dates are intentionally not inferred from transit maxima. */
   referenceDate?: Date;
   className?: string;
 }
 
-function formatShortMonthDay(date: Date): string {
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'America/New_York',
-  });
-}
-
 export function buildEstimatedDeliveryBadgeModel({
-  shipsWithinDays,
   isCustomTailored = false,
   confirmAvailability = false,
   isUnstitched = false,
-  referenceDate = new Date(),
-}: Omit<EstimatedDeliveryBadgeProps, 'className'>) {
-  const range = getEstimatedTotalDeliveryBusinessDayRange({
-    shipsWithinDays,
-    hasAlterations: isCustomTailored,
-  });
-  const minDate = addUsBusinessDays(referenceDate, range.min);
-  const maxDate = addUsBusinessDays(referenceDate, range.max);
-  const minDateLabel = formatShortMonthDay(minDate);
-  const maxDateLabel = formatShortMonthDay(maxDate);
-  const dateRangeLabel = minDateLabel === maxDateLabel
-    ? minDateLabel
-    : `${minDateLabel} – ${maxDateLabel}`;
-  const businessDayWindowLabel = formatBusinessDayRange(range.min, range.max);
-
+}: Omit<EstimatedDeliveryBadgeProps, 'className' | 'referenceDate'>) {
   const headline = confirmAvailability
-    ? `Estimated delivery to US by ${dateRangeLabel} once availability is confirmed`
+    ? 'Confirm size and availability before ordering'
     : isCustomTailored
-      ? `Order today for custom-tailored delivery to US by ${dateRangeLabel}`
-      : `Order today for delivery to US by ${dateRangeLabel}`;
+      ? 'Custom or finishing requests add handling before dispatch'
+      : 'Ready-to-Ship ready-made sizes dispatch promptly';
+  const timing = isCustomTailored
+    ? alterationShippingTimingNotice()
+    : productShippingTimingNotice();
+  const subline = `${timing}${isUnstitched ? ' Listed unstitched pieces are not finished garments.' : ''} U.S. Standard: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; free at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts. DHL Express: ${DHL_EXPRESS_TRANSIT_MIN_DAYS}–${DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch; rate quoted at checkout.`;
 
-  const subline = isCustomTailored
-    ? `Custom Tailored (${businessDayWindowLabel} total via DHL/FedEx) • Free US shipping $${US_FREE_SHIPPING_THRESHOLD}+`
-    : `Ready-to-Ship (${businessDayWindowLabel} to US/UK/CA via DHL/FedEx) • Free US shipping $${US_FREE_SHIPPING_THRESHOLD}+${isUnstitched ? ' • Supplied unstitched' : ''}`;
-
-  return {
-    minDays: range.min,
-    maxDays: range.max,
-    minDateLabel,
-    maxDateLabel,
-    dateRangeLabel,
-    businessDayWindowLabel,
-    headline,
-    subline,
-  };
+  return { headline, subline };
 }
 
 export const EstimatedDeliveryBadge = ({
-  shipsWithinDays,
   isCustomTailored = false,
   confirmAvailability = false,
   isUnstitched = false,
-  referenceDate,
   className = '',
 }: EstimatedDeliveryBadgeProps) => {
   const model = buildEstimatedDeliveryBadgeModel({
-    shipsWithinDays,
     isCustomTailored,
     confirmAvailability,
     isUnstitched,
-    referenceDate,
   });
 
   return (

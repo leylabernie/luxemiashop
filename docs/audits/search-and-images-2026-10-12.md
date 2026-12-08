@@ -1,5 +1,7 @@
 # Search and product image follow-up — 12 October 2026
 
+> **Historical snapshot:** Merchant Center shipping-service values below were observed on 2026-10-12 and must be re-verified before changing the live account. The U.S. storefront timing was corrected on 2026-12-08: Ready-to-Ship dispatch follows QA with no fixed numeric handling promise; U.S. USPS Standard can take up to 14 days after dispatch; U.S. DHL Express takes 5–6 days after dispatch, rate quoted at checkout; requested Custom Fit/finishing adds up to 3 business days before dispatch after complete details are confirmed, once per outfit. Estimates are not guarantees. Do not infer non-U.S. transit times.
+
 ## Missing URLs
 
 All 495 examples exported from the Search Console 404 report were checked against the live site: 369 returned 410, 117 returned 404, and 9 returned 200. No example returned a current server error.

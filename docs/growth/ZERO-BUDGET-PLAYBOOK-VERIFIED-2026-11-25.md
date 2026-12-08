@@ -4,6 +4,8 @@
 **Inputs audited**: `luxemia-zero-budget-playbook.md` (attached) and `luxemia-pinterest-scheduler.xlsx`
 (Drive ID `1xRG1Gu3MTqPMnBl5b7KmWYGjIfQ0954w`, sheets *Pin Scheduler* + *Board Architecture*).
 
+> **Superseded for shipping copy on 2026-12-08.** This historical audit predates the owner-approved timing correction. Do not reuse the old delivery claims or templates below. The current model is in `src/config/shippingTiming.cjs` and `/shipping`: Ready-to-Ship means stocked and dispatch follows the 3-Point Quality Assurance Check (no fixed handling duration); U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch and is quoted at checkout. Requested finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. With full handling, allow up to 17 days via USPS Standard or about 8–9 days via DHL Express. Estimates are not guarantees.
+
 **Verdict in one line**: the playbook's *channels* are right and mostly already built in this repo, but its
 *copy* repeats five claims luxemia.shop does not publish, and 4 of the 5 scheduled pins point at product
 handles that do not exist. Both are fixed below — use the corrected templates and the generated scheduler
@@ -11,14 +13,14 @@ instead of the originals.
 
 ---
 
-## 1. The only claims anyone may publish (source-of-truth table)
+## 1. Claim inventory from the original audit (shipping rows superseded)
 
-Every outreach reply, pin, DM and creator brief must stay inside this table. Each row is verified in code.
+The table records the 2026-11-25 audit; its shipping rows below are superseded by the 2026-12-08 owner correction in the notice above. For current copy, use `src/config/shippingTiming.cjs`. Other product, price, fit and support facts remain subject to their cited sources.
 
 | Claim | Exact published wording | Source of truth |
 |---|---|---|
-| Ready-to-Ship delivery | **6–9 business days** to US, UK & Canada via DHL/FedEx = **1–2 business days** dispatch after the 3-Point QA Check + **5–7 business days** transit | `src/config/shippingTiming.cjs`, `src/config/shippingPolicy.ts` (`DELIVERY_WINDOW_TIERS`), `/shipping` |
-| Custom Tailored delivery | **8–12 business days total** (3–5 business days dispatch, then 5–7 business days transit), counted once per outfit after complete measurements are confirmed | same as above |
+| Ready-to-Ship timing (updated 2026-12-08) | Stocked, ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check; no fixed handling duration is promised. U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout. | `src/config/shippingTiming.cjs`, `src/config/shippingPolicy.ts` (`DELIVERY_WINDOW_TIERS`), `/shipping` |
+| Custom Fit / finishing timing (updated 2026-12-08) | Up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; once per outfit. With full handling, allow up to 17 days via USPS Standard or about 8–9 days via DHL Express. Estimates are not guarantees. | same as above |
 | Ship-from | "Orders ship from India." (`SHIPPING_ORIGIN_NOTICE`) | `src/config/shippingPolicy.ts:189` |
 | U.S. shipping cost | **$14.99**, free at **$150+** (`US_STANDARD_SHIPPING_RATE`, `US_FREE_SHIPPING_THRESHOLD`) | `src/config/shippingPolicy.ts` |
 | Lining | "breathable soft **cotton or crepe** inner lining **where applicable**" | `src/pages/ProductDetail.tsx` FAQ |
@@ -35,7 +37,7 @@ Every outreach reply, pin, DM and creator brief must stay inside this table. Eac
 |---|---|---|
 | "100% breathable cotton lining" | playbook Scenario B, pin PIN-001/002 copy, boards 1/2/4 | The FAQ promises cotton **or crepe** lining **where applicable** — not every style, not always cotton. `src/lib/productDescriptionEnrichment.ts` deliberately strips unverified fabric claims. |
 | "Includes 2-inch alteration margins" on a ready-to-wear saree; "on all stitched outfits" (board 4) | playbook Scenarios A/C, pins PIN-001/002/004, board 4 | Margins apply to **custom-stitched** blouses/cholis/suit tops **where construction permits**. A readymade saree has none. |
-| "Dispatches via DHL Express in 5-7 days" / "Fast 5-day shipping" | pins PIN-001, board 4 | 6–9 business days is **delivery**, not dispatch. Dispatch is 1–2 business days. Also "Express" is a separately quoted option, not the default. |
+| "Dispatches via DHL Express in 5–7 days" / fixed Ready-to-Ship arrival window | pins PIN-001, board 4 | No numeric Ready-to-Ship handling duration is promised. U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express is 5–6 days after dispatch and separately quoted at checkout. |
 | "100% insured DHL Express international shipping" | pin PIN-005 | Shipment insurance is **not published anywhere** in the storefront, policies or feed (`grep -ri insur src/ public/` → 0 hits). |
 | "Handcrafted in India with luxury detailing" | pin PIN-005, board 3 | `productDescriptionEnrichment.ts:65-66` **strips** `handcrafted` from catalog copy as unverified craftsmanship. |
 | "$20 alteration credit **guarantee**" / "$30 fit guarantee" | pin PIN-002, older growth kits | It is **up to** $20 store credit with a receipt photo inside 14 days. The $30 figure is retired (see §7). |
@@ -92,8 +94,8 @@ Guarantees enforced by `tests/pinterestScheduler.test.cjs` (fails the build if v
   in `approved-sitemap-inventory.json`, **not** in `goneRoutes.ts`, `in_stock`, ≥2 catalog images;
 - no product scheduled twice; each board filled to its weekly goal;
 - pin titles ≤100 chars, descriptions ≤500 chars and always containing the destination URL;
-- every description states **both** delivery windows (a scheduled pin cannot know the shopper's PDP
-  stitching selection, so it must not promise 5–7 days outright);
+- every description uses the shared QA, U.S. route-transit and confirmed-handling facts (a scheduled pin
+  cannot know the shopper's PDP selection, and must not promise a listing-specific dispatch date);
 - none of the banned claims in §1 appear in any pin or board field.
 
 ### 2.3 Pin copy formula (as generated)
@@ -102,10 +104,10 @@ Title: `[Color] [Fabric] [Category] for [Occasion] | LuxeMia` — occasion comes
 `occasion:` tag, or the board's target event; never invented from the title.
 
 > **Onion Pink Silk Saree for Wedding Guest | LuxeMia**
-> Onion Pink Silk Saree for Wedding Guest. Tracked DHL/FedEx from India: Ready-to-Ship 6–9 business days to
-> US/UK/CA, Custom Tailored 8–12 business days total. Lined pieces use a breathable soft cotton or crepe
-> inner lining where applicable — the listing states this style's construction. U.S. shipping $14.99, free at
-> $150+. Philadelphia support: +1-215-341-9990. Shop at LuxeMia: https://luxemia.shop/product/onion-pink-floral-embroidered-silk-saree-with-cutwork-border
+> Ready-to-Ship means stocked; dispatch follows the 3-Point QA Check. U.S. USPS Standard: up to 14 days
+> after dispatch. Requested finishing adds up to 3 business days of handling before dispatch after complete
+> measurement/service details are confirmed; count once per outfit. For U.S. orders, DHL Express: 5–6 days
+> after dispatch, rate at checkout. Estimates only. Shop at LuxeMia: https://luxemia.shop/product/onion-pink-floral-embroidered-silk-saree-with-cutwork-border
 
 Sentences are dropped whole (never truncated mid-claim) in each board's priority order until the 500-char
 budget is met — bridal boards keep the seam-allowance + $20 credit proof, saree boards keep the lining proof.
@@ -116,19 +118,20 @@ budget is met — bridal boards keep the seam-allowance + $20 credit proof, sare
 
 The channel plan is sound and this repo already ships a better version:
 `docs/growth/ANSWER_THREAD_OUTREACH_KIT_2026-09.md` has verified live threads plus F5Bot keyword alerts.
-Only the **numbers inside the templates** were wrong. Use these instead:
+The original templates used unverified timing. Use these updated versions:
 
 **Scenario A — event in under two weeks**
 
-> Founder here, so weigh my bias accordingly. If the event is under two weeks away, filter for
-> **Ready-to-Ship** only — at LuxeMia those dispatch in 1–2 business days after a 3-Point QA check and
-> arrive in **6–9 business days** to the US, UK and Canada via DHL/FedEx. Anything custom-stitched is a
-> different clock: **8–12 business days total** after measurements are confirmed. Whichever store you use,
-> get the handling time in writing before you pay — "ships from India" plus unstitched fabric plus a
-> tailor is where two-week deadlines die.
-> Custom-stitched blouses/cholis carry a **2-inch (5 cm) internal seam allowance** where construction
-> permits, and we issue **up to $20 USD** Local Alteration Credit against a local tailor's receipt photo
-> within 14 days of delivery. Philadelphia support desk: +1-215-341-9990.
+> Founder here, so weigh my bias accordingly. If your event is within two weeks, please contact us before
+> ordering; we cannot guarantee arrival by an event date. Ready-to-Ship means stocked, and ready-made sizes
+> dispatch promptly after the 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit can
+> take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch and is quoted at checkout.
+> Custom Fit, semi-stitched selections and requested finishing add up to 3 business days of handling before
+> dispatch after complete measurements and service details are confirmed; count once per outfit. With the
+> full handling window, allow up to 17 days via USPS Standard or about 8–9 days via DHL Express. Estimates,
+> not guarantees. Custom-stitched blouses/cholis carry a 2-inch (5 cm) internal seam allowance where
+> construction permits, and eligible orders may receive up to $20 USD Local Alteration Credit. Philadelphia
+> support desk: +1-215-341-9990.
 
 **Scenario B — scratchy fabric / lining anxiety**
 
@@ -141,10 +144,12 @@ Only the **numbers inside the templates** were wrong. Use these instead:
 
 **Scenario C — comparing stores**
 
-> Quick policy comparison for US/UK buyers, with our own numbers stated plainly:
-> **LuxeMia** — Ready-to-Ship 6–9 business days, Custom Tailored 8–12 business days total, ships from India
-> via DHL/FedEx. U.S. shipping $14.99, **free at $150+**. Up to $20 USD Local Alteration Credit within 14
-> days. Most styles $55–$220; median $121.99.
+> Quick policy comparison for U.S. buyers, with our shipping routes stated plainly:
+> **LuxeMia** — Ready-to-Ship means stocked; dispatch follows QA with no fixed handling duration promised.
+> USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch,
+> with rate quoted at checkout. Requested finishing adds up to 3 business days of handling before dispatch
+> after complete details are confirmed, once per outfit. Estimates, not guarantees. For shipping charges and
+> other terms, see the current checkout and policy pages. Up to $20 USD Local Alteration Credit within 14 days.
 > For the other stores, check their published handling time and returns window on the day you order — those
 > policies change often and I'd rather you read theirs than trust my summary.
 > Disclosure: it's my store. If my catalog isn't right for you, the checklist above still applies.
@@ -252,19 +257,18 @@ confirm-first state. A custom-tailored selection can never inherit the 5–7 day
 
 ---
 
-## 7. Stale internal docs that contradict published policy
+## 7. Shipping-copy audit trail and active-document updates
 
-These will re-infect outreach copy if left as-is. They predate the current policy values.
+The table preserves several claims found during the November audit. Current instructions are in `src/config/shippingTiming.cjs` and the live `/shipping` page; do not reuse a former combined delivery window or retired price/fit wording.
 
-| Doc | Stale claim | Current truth |
+| Doc | Historical issue | Current status |
 |---|---|---|
-| `docs/growth/ANSWER_THREAD_OUTREACH_KIT_2026-09.md` | "free over $199", "$30 tailoring credit", "$30 fit guarantee", "most items ship in days" | free at **$150+**; **up to $20** Local Alteration Credit within 14 days; Ready-to-Ship **6–9 business days** |
-| `docs/growth/FREE_LISTINGS_WHATSAPP_CHECKLIST.md` | GMC/Bing shipping "free at $199+", "/fit ($30 fit guarantee)" | free at **$150+**; **$20** credit |
-| `docs/audits/LUXEMIA_FULL_AUDIT_2026-09-18.md`, `docs/audits/META_COPY_OPTIMIZATION_2026-09-18.csv`, `docs/audits/SEO-AEO-GEO-REVIEW-2026-11-05.md`, `docs/growth/ZERO-CLICK-RECOVERY-2026-11-05.md`, `docs/launch/LUXEMIA_DAY1_LAUNCH_PACK.md`, `docs/growth/module-1-keyword-map-2026-09-14.md`, `docs/catalog-fulfillment-rule.md`, `docs/utsav-comparison-2026-10-08.md` | various `$199` / `$30` references | same as above |
+| `docs/growth/ANSWER_THREAD_OUTREACH_KIT_2026-09.md` | U.S.-stock shipping, $199 threshold, $30 fit-credit claims | Updated 2026-12-08 with India-origin fulfillment, Philadelphia support, route-specific U.S. estimates, confirmed Custom Fit/finishing handling, and no-arrival-guarantee language. |
+| `docs/growth/FREE_LISTINGS_WHATSAPP_CHECKLIST.md` | GMC/Bing shipping "free at $199+", "/fit ($30 fit guarantee)" | Updated 2026-12-08 with the $150 U.S. threshold, U.S.-only transit, handling, estimate qualifiers and eligible alteration-credit terms. |
+| `docs/growth/email/FIRST10-WELCOME-FLOW.md`, `docs/launch/LUXEMIA_DAY1_LAUNCH_PACK.md`, `docs/growth/FREE-TRAFFIC-KIT-2026-11-05.md`, `docs/growth/ALL-DETAILS-2026-11-05.md`, `docs/growth/ZERO-CLICK-RECOVERY-2026-11-05.md`, `docs/growth/TWO-DOLLAR-A-DAY-ADDENDUM-2026-11-05.md`, `docs/growth/module-1-keyword-map-2026-09-14.md`, `docs/catalog-fulfillment-rule.md`, `docs/utsav-comparison-2026-10-08.md` | Retired timing, shipping origin or threshold copy | Active templates corrected; historical reports carry a supersession notice where their old observations remain. The catalog rule now points to the current source. |
+| `docs/audits/LUXEMIA_FULL_AUDIT_2026-09-18.md`, `docs/audits/META_COPY_OPTIMIZATION_2026-09-18.csv` | Point-in-time `$199` / `$30` recommendations | Historical records only; not approved current copy. Verify current policies before reusing any copy. |
 
-Historical audits are records of a point in time and were left untouched; the two **growth kits in
-`docs/growth/` are live playbooks people copy from**, so they should be updated or get a header warning
-pointing here. Not done in this pass — it rewrites copy outside the Pinterest scope of the request.
+Live campaign/growth copy and the current merchandising instructions were refreshed in this pass. Historical audits preserve their original dated observations, with notices added where old shipping numbers could be mistaken for current guidance. The code source and live policy page remain authoritative.
 
 ---
 

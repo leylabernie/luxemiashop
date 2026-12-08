@@ -14,13 +14,12 @@
  * ── Two claims from the original brief are deliberately NOT here ─────────────
  *
  * 1. "Delivery Guarantee: 5–7 Day Expedited International Shipping via DHL".
- *    `shippingTiming.cjs` states verbatim: "Delivery dates are estimates and are
- *    not guaranteed." And 6–9 business days is the **Ready-to-Ship** window to
- *    the US, UK and Canada only (1–2 business days dispatch after the 3-Point
- *    Quality Assurance Check + 5–7 business days DHL/FedEx transit). Custom
- *    Tailored outfits are 8–12 business days total. Quoting one number for both
- *    would promise the fast window on made-to-measure orders, which is exactly
- *    the error corrected across the Pinterest copy.
+ *    The approved model separates handling from transit: Ready-to-Ship means
+ *    stocked, ready-made sizes dispatch promptly after the 3-Point Quality
+ *    Assurance Check; U.S. USPS Standard can take up to 14 days after dispatch,
+ *    while DHL Express takes 5–6 days after dispatch. Custom Fit and requested
+ *    finishing can add up to 3 business days of handling after complete details
+ *    are confirmed. All dates are estimates, not guarantees.
  *
  * 2. "$20 Saree/Lehenga Custom Alteration Credit Guarantee". The published
  *    policy (`returnPolicyCopy.ALTERATION_CREDIT_SUMMARY`) is **up to** $20 USD
@@ -51,22 +50,11 @@ const SUPPORT_EMAIL = 'hello@luxemia.shop';
 const SUPPORT_PHONE = '+1-215-341-9990';
 const STORE_ORIGIN = 'https://luxemia.shop';
 
-/** @param {number} min @param {number} max */
-const range = (min, max) => `${min}–${max}`;
-
-const READY_TO_SHIP_WINDOW = range(
-  timing.READY_TO_SHIP_TOTAL_MIN_DAYS,
-  timing.READY_TO_SHIP_TOTAL_MAX_DAYS,
-);
-const DISPATCH_WINDOW = range(
-  timing.DEFAULT_READY_DISPATCH_MIN_DAYS,
-  timing.DEFAULT_READY_DISPATCH_MAX_DAYS,
-);
-const TRANSIT_WINDOW = range(timing.STANDARD_TRANSIT_MIN_DAYS, timing.STANDARD_TRANSIT_MAX_DAYS);
-const CUSTOM_TAILORED_WINDOW = range(
-  timing.CUSTOM_TAILORED_TOTAL_MIN_DAYS,
-  timing.CUSTOM_TAILORED_TOTAL_MAX_DAYS,
-);
+const READY_TO_SHIP_WINDOW = timing.READY_TO_SHIP_DISPATCH_NOTICE;
+const DISPATCH_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`;
+const TRANSIT_WINDOW = `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`;
+const EXPRESS_WINDOW = `${timing.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${timing.DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch`;
+const CUSTOM_TAILORED_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`;
 
 /** The one sentence in which the word "guaranteed" may appear. */
 const DELIVERY_NOT_GUARANTEED_SENTENCE = 'Delivery dates are estimates and are not guaranteed.';
@@ -110,12 +98,14 @@ const WELCOME_EMAIL_BLOCKS = [
   {
     id: 'delivery',
     heading: 'When it arrives',
-    body: `Orders ship from India after our 3-Point Quality Assurance Check. Ready-to-Ship pieces `
-      + `dispatch in ${DISPATCH_WINDOW} business days and arrive in ${READY_TO_SHIP_WINDOW} business `
-      + `days to the US, UK and Canada via tracked DHL/FedEx (${TRANSIT_WINDOW} business days in `
-      + `transit). Custom Tailored outfits take ${CUSTOM_TAILORED_WINDOW} business days total once `
-      + 'your measurements are confirmed. Every listing states which one you are ordering, and you '
-      + `get tracking after dispatch. ${DELIVERY_NOT_GUARANTEED_SENTENCE}`,
+    body: `Orders ship from India. ${READY_TO_SHIP_WINDOW} `
+      + `For U.S. orders, USPS Standard transit can take ${TRANSIT_WINDOW}; DHL Express takes ${EXPRESS_WINDOW} `
+      + `and its rate is quoted at checkout. Semi-stitched selections and requested Custom Fit, blouse stitching, `
+      + `pico & fall, or other finishing add ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements `
+      + `and service details are confirmed; count this handling once per outfit. With the full handling window, `
+      + `allow up to 17 days from order via USPS Standard or about 8–9 days total via DHL Express. Every listing `
+      + 'states the supplied construction and the selected option; tracking is sent after dispatch. '
+      + `${DELIVERY_NOT_GUARANTEED_SENTENCE}`,
   },
   {
     id: 'fit',
@@ -205,6 +195,7 @@ module.exports = {
   READY_TO_SHIP_WINDOW,
   DISPATCH_WINDOW,
   TRANSIT_WINDOW,
+  EXPRESS_WINDOW,
   CUSTOM_TAILORED_WINDOW,
   DELIVERY_NOT_GUARANTEED_SENTENCE,
   POSTAL_ADDRESS_PLACEHOLDER,

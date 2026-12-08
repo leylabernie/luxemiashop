@@ -20,7 +20,9 @@ const { StaticRouter } = require('react-router-dom');
 test('sizing callouts only make claims backed by the published policies', () => {
   const copy = load('src/data/sizingCalloutCopy.ts');
   const all = [copy.SIZING_CALLOUT_TOP, copy.SIZING_CALLOUT_FIT, copy.SIZING_CALLOUT_END].map(c => c.text).join(' ');
-  assert.match(copy.SIZING_CALLOUT_TOP.text, /6–9 business days.*not a guaranteed date/);
+  assert.match(copy.SIZING_CALLOUT_TOP.text, /Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly/);
+  assert.match(copy.SIZING_CALLOUT_TOP.text, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(copy.SIZING_CALLOUT_TOP.text, /DHL Express transit is 5–6 days after dispatch/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /Custom-stitched blouses, cholis, and suit tops/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /up to \$20 USD in Local Alteration Credit/);
   assert.match(copy.SIZING_CALLOUT_END.text, /no tariffs or import fees are collected at your doorstep/);
@@ -60,7 +62,7 @@ test('product pages show the trust block under Add to Bag with policy-accurate w
   assert.doesNotMatch(html, /14-day free|14-day request window|All sales are final/i);
   assert.match(html, /No unboxing video required/);
   assert.match(html, /\+1-215-341-9990/);
-  assert.match(html, /Free U\.S\. standard shipping at \$150\+/);
+  assert.match(html, /free at \$150\+ after discounts/);
   assert.doesNotMatch(html, /guaranteed fit/i);
   const info = fs.readFileSync(path.join(root, 'src/components/product/ProductInfo.tsx'), 'utf8');
   assert.ok(info.indexOf('<WhyBuyFromLuxeMia />') > info.indexOf('id="product-add-to-bag"'));

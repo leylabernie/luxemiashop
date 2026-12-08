@@ -2,6 +2,7 @@ import { recoveredBlogPosts } from './recoveredBlogPosts.js';
 import { seoGrowthBlogPosts } from './seoGrowthBlogPosts.js';
 import { semanticCommerceGuides } from './semanticCommerceGuides.js';
 import { sizingFitCalloutHtml, sizingEndCalloutHtml } from './sizingCalloutCopy.js';
+import { SHIPPING_TIMING_NOTICE } from '../config/shippingPolicy.js';
 
 export interface BlogSource {
   title: string;
@@ -276,7 +277,7 @@ export const blogPosts: BlogPost[] = [
       <p>The current <a href="/shipping">LuxeMia shipping policy</a> lists U.S. standard shipping at $14.99 below $150, with free standard shipping at $150 and above after discounts. A discount or a different combination of items can change the qualifying subtotal, so recheck the shipping line at checkout. Do not add an unwanted item merely to reach a threshold without comparing the overall amount.</p>
       <p>These are U.S. examples only. Other supported destinations have their own shipping rates and thresholds, and may involve duties, import taxes, brokerage or carrier fees unless checkout states otherwise. Checkout controls the final available service, currency conversion and applicable tax.</p>
       <h2>Can tailoring affect the event timeline?</h2>
-      <p>Yes. Ready-to-Ship items dispatch in 1–2 business days and are estimated to arrive in 6–9 business days to the US, UK and Canada. Custom Tailored outfits and requested alterations are estimated at 8–12 business days total after measurements and service details are confirmed. These are estimates, not a guarantee that an outfit will arrive before a particular celebration.</p>
+      <p>${SHIPPING_TIMING_NOTICE}</p>
       <p>Before ordering for a fixed date, contact LuxeMia with the product link, selected services, destination and event date. Allow time to inspect and try the complete outfit. For a winter celebration, the <a href="/blog/winter-indian-wedding-guest-outfits-layering-guide">winter wedding guest and layering guide</a> can help you plan an outer layer and shoes without assuming those pieces come with the saree.</p>
       <h2>What should you check before paying?</h2>
       <ol>
@@ -438,7 +439,7 @@ export const blogPosts: BlogPost[] = [
           <li><a class="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline hover:opacity-90" href="/collections/wedding-guest-outfits">Shop wedding guest outfits</a></li>
           <li><a class="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary no-underline hover:opacity-90" href="/sizing-measurements-guide">Use the measurement guide</a></li>
         </ul>
-        <p><strong>Free U.S. shipping over $150.</strong> Where offered, allow a <strong>2–4 business day stitching turnaround</strong> after measurements are confirmed. Ready-to-Ship standard sizes have estimated <strong>6–9 business day U.S. delivery</strong>; custom sizes and alterations take longer. Confirm the selected listing and <a href="/shipping">shipping information</a> before ordering for a fixed event date.</p>
+        <p><strong>U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts.</strong> Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, with its rate quoted at checkout. Custom Fit, blouse stitching, pico &amp; fall, and other finishing add up to 3 business days of handling before dispatch after complete details are confirmed; count handling once per outfit. With full custom handling, allow up to 17 days from order via USPS Standard or about 8–9 days via DHL Express. These are estimates, not guarantees. Confirm the selected listing and <a href="/shipping">shipping information</a> before ordering for a fixed event date.</p>
         <p class="mt-3">For sizing help before you order, contact U.S. support at <a href="tel:+12153419990">+1-215-341-9990</a> or <a href="mailto:hello@luxemia.shop">hello@luxemia.shop</a>.</p>
       </aside>
       ${sizingEndCalloutHtml}

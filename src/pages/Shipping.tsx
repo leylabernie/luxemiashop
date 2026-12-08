@@ -18,8 +18,8 @@ const Shipping = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEOHead
-        title="Shipping Rates, DHL/FedEx Delivery Windows & Policy | LuxeMia"
-        description="Ready-to-Ship delivery in 6–9 business days to US/UK/CA via DHL/FedEx, Custom Tailored delivery in 8–12 business days total, and route-based rates."
+        title="U.S. Shipping Rates & Delivery Policy | LuxeMia"
+        description="U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Requested finishing may add up to 3 business days of handling."
         canonical="https://luxemia.shop/shipping"
       />
       <Header />
@@ -34,7 +34,7 @@ const Shipping = () => {
               Shipping Rates, Delivery Windows &amp; Policy
             </h1>
             <p className="text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              LuxeMia ships tracked orders from India via <strong className="text-foreground font-medium">DHL / FedEx</strong> and partner international couriers to {SUPPORTED_DESTINATION_LIST}. <strong className="text-foreground font-medium">Ready-to-Ship</strong> selections arrive in <strong className="text-foreground font-medium">6–9 business days</strong> to the US, UK &amp; Canada, while <strong className="text-foreground font-medium">Custom Tailored</strong> outfits arrive in <strong className="text-foreground font-medium">8–12 business days total</strong>.
+              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. For U.S. orders, <strong className="text-foreground font-medium">USPS Standard transit can take up to 14 days after dispatch</strong>. <strong className="text-foreground font-medium">DHL Express takes 5–6 days after dispatch</strong>; its rate is quoted at checkout. Ready-to-Ship ready-made sizes dispatch promptly; customization or finishing can add up to 3 business days before dispatch.
             </p>
           </div>
         </section>
@@ -42,9 +42,15 @@ const Shipping = () => {
         {/* Explicit Delivery Windows Matrix */}
         <section className="py-10 lg:py-12 border-b border-border">
           <div className="container mx-auto px-4 max-w-4xl">
-            <h2 className="font-serif text-2xl mb-2">Explicit Delivery Windows (US, UK &amp; Canada via DHL / FedEx)</h2>
+            <div className="mb-6 rounded-sm border border-primary/30 bg-primary/5 p-5" aria-label="DHL Express event-date option">
+              <h2 className="font-serif text-xl text-foreground">Shopping for an event date? Compare DHL Express at checkout.</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                DHL Express transit is 5–6 days after dispatch. Its rate is quoted at checkout and the option may depend on destination and order. Ready-to-Ship ready-made sizes dispatch promptly; semi-stitched, Custom Fit, blouse-stitching, pico &amp; fall, or other finishing can add up to 3 business days before dispatch. USPS Standard transit can take up to 14 days after dispatch.
+              </p>
+            </div>
+            <h2 className="font-serif text-2xl mb-2">U.S. delivery timing by shipping method</h2>
             <p className="text-sm text-muted-foreground mb-5">
-              Processing and carrier transit are stated separately so you can plan confidently around wedding, sangeet, reception, and festival dates.
+              Handling happens before dispatch; carrier transit starts after dispatch. The windows below are estimates, not guaranteed arrival dates.
             </p>
             <div className="overflow-x-auto border border-border rounded-sm">
               <table className="w-full text-sm text-left">
@@ -114,7 +120,7 @@ const Shipping = () => {
               <p>{SHIPPING_PROCESSING_NOTICE}</p>
               <p className="mt-3">{SHIPPING_TIMING_NOTICE}</p>
               <p className="mt-3">
-                Processing and carrier transit are stated separately: Ready-to-Ship items complete our 3-Point Quality Assurance Check and dispatch in 1–2 business days (delivering in 6–9 business days to the US, UK &amp; Canada via DHL/FedEx), whereas Custom Tailored outfits and alteration requests deliver in 8–12 business days total once measurements are confirmed. Browse{' '}
+                Browse{' '}
                 <a href="/ready-to-ship" className="text-primary underline underline-offset-4">
                   Ready-to-Ship styles
                 </a>{' '}
@@ -131,7 +137,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-2xl">Carriers and Tracking</h2>
               </div>
               <p>
-                Parcels to the United States, United Kingdom, and Canada ship with tracked air courier service via DHL Express, FedEx, and qualified international logistics partners based on destination, parcel dimensions, and customs clearance routing. Express service is never assumed unless shown on the checkout shipping method. Tracking details are emailed automatically once the airway bill is generated.
+                For U.S. orders, USPS Standard transit can take up to 14 days after dispatch. DHL Express takes 5–6 days after dispatch; its rate is quoted at checkout and the option is confirmed only when it appears for your order. Other destinations use tracked route-based services selected for destination and parcel details. Tracking is emailed after dispatch.
               </p>
             </div>
 
@@ -170,7 +176,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-xl">Planning for a wedding or event deadline?</h2>
               </div>
               <p className="mb-4">
-                Reach our Philadelphia, PA support desk with your style link, size, and event date before checkout so we can verify dispatch timing for you.
+                For a fixed event date, select DHL Express at checkout if it is offered for your order (5–6 days after dispatch; rate quoted there). Add up to 3 business days before dispatch for requested Custom Fit, blouse stitching, pico &amp; fall, semi-stitched finishing, or other alterations; allow up to 17 days from order for USPS Standard on a customized outfit. Confirm the selected product and details before ordering.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild variant="luxury" size="sm">

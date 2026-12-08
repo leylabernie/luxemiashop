@@ -111,12 +111,6 @@ function buildProductPayload(item) {
       type: 'single_line_text_field',
       value: item.specs.includedPieces,
     },
-    {
-      namespace: 'custom',
-      key: 'ships_within',
-      type: 'single_line_text_field',
-      value: item.specs.shipsWithin,
-    },
   ];
 
   return {

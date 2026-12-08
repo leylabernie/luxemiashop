@@ -168,9 +168,9 @@ requireText(schema, "BRAND_LOGO_URL = `${SITE_URL}/og-image.jpg`", 'shared exist
 forbidText(schema, "logo: `${SITE_URL}/favicon.ico`", 'Lovable favicon as Organization logo');
 forbidText(schema, 'merchantReturnLink:', 'misplaced return link on Offer');
 requireText(schema, 'shippingDetails: generateOfferShippingReferences()', 'shared product shipping policy references');
-// Transit is published for three destinations only (5–7 business days after
-// dispatch). The window must come from src/config/shippingTiming.cjs rather than
-// a literal typed into the schema module.
+// Transit is published only for U.S. USPS Standard (up to 14 days after
+// dispatch). No DHL or non-U.S. delivery estimate is represented in schema.
+// The window must come from src/config/shippingTiming.cjs, not a local literal.
 requireText(schema, "from '../config/shippingTiming.cjs'", 'published transit window source');
 forbidText(schema, 'minValue: 5', 'hardcoded transit day count');
 forbidText(schema, 'maxValue: 7', 'hardcoded transit day count');
@@ -212,10 +212,10 @@ const transitServiceIds = services
   .filter(service => service.shippingConditions.some(condition => condition.transitTime))
   .map(service => service['@id'].split('#').pop())
   .sort();
-const expectedTransitServiceIds = ['canada-uk-standard-shipping', 'us-standard-shipping'];
+const expectedTransitServiceIds = ['us-standard-shipping'];
 if (JSON.stringify(transitServiceIds) !== JSON.stringify(expectedTransitServiceIds)) {
   failures.push(
-    `Transit estimates must stay limited to the published US/Canada/UK window: found ${transitServiceIds.join(', ') || 'none'}`,
+    `Transit estimates must stay limited to the published U.S. USPS window: found ${transitServiceIds.join(', ') || 'none'}`,
   );
 }
 for (const service of services) {

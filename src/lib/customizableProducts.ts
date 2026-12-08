@@ -31,8 +31,6 @@ export const applyCustomizableProductDetails = (
     description,
     descriptionHtml: `<p>${description}</p>`,
     tags: [...safeTags, 'customizable', 'custom requests require confirmation'],
-    shipsWithin: null,
-    shipsWithinMetafield: null,
     seo: {
       title: `${matched.title} | LuxeMia`,
       description,

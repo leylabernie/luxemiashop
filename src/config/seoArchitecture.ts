@@ -11,22 +11,22 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/lehengas": {
       "title": "Bridal & Party Lehengas Online USA | LuxeMia",
-      "description": "Shop bridal, sangeet & reception lehengas with custom blouse stitching in 2–4 business days. Free U.S. shipping over $150 & 6–9 day delivery.",
+      "description": "Bridal, sangeet & reception lehengas. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Estimates only.",
       "h1": "Wedding & Festive Lehenga Choli Online in the USA"
     },
     "/sarees": {
       "title": "Indian Wedding & Festive Sarees Online USA | LuxeMia",
-      "description": "Shop Indian wedding, reception & festive sarees online. Free U.S. shipping over $150, 2–4 day blouse stitching, and 6–9 day U.S. delivery.",
+      "description": "Indian wedding sarees; compare blouse options & included pieces. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
       "h1": "Indian Wedding Sarees Online in the USA"
     },
     "/suits": {
       "title": "Salwar Kameez & Suits Online | Anarkali, Sharara | LuxeMia",
-      "description": "Shop Anarkali, sharara & ready-to-wear palazzo suits for Indian weddings and festivals. Clear sizing & free U.S. standard shipping on orders $150+.",
+      "description": "Shop Anarkali, sharara and ready-to-wear palazzo suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Salwar Kameez & Indian Suits Online in the USA"
     },
     "/menswear": {
       "title": "Buy Sherwanis Online USA | Groom & Wedding | LuxeMia",
-      "description": "Shop Indian groom sherwanis, embroidered kurta pajama & jacket sets for weddings and receptions. Tracked delivery & free U.S. standard shipping $150+.",
+      "description": "Shop groom sherwanis, kurta pajama & jacket sets for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Indian Wedding Menswear & Sherwanis Online in the USA"
     },
     "/jewelry": {
@@ -36,62 +36,62 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/indowestern": {
       "title": "Indo-Western Dresses & Fusion Wear Online USA | LuxeMia",
-      "description": "Shop Indo-Western dresses and fusion outfits for sangeet, reception and festive parties. Compare fabrics, included pieces and free U.S. shipping at $150+.",
+      "description": "Shop Indo-Western outfits for weddings and receptions. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Indo-Western Dresses & Fusion Outfits Online in the USA"
     },
     "/collections/bridal-lehengas": {
       "title": "Bridal Lehenga Online USA | Silk & Embroidered | LuxeMia",
-      "description": "Shop silk bridal lehengas online in the USA: red, rani pink & saffron with embroidered choli & dupatta. Free U.S. standard shipping at $150+.",
+      "description": "Silk bridal lehengas in red, rani pink & saffron. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Bridal Lehengas Online in the USA"
     },
     "/collections/party-wear-lehengas": {
       "title": "Party Wear Lehengas Online USA | Wedding Guest | LuxeMia",
-      "description": "Shop party wear lehengas for wedding guests, sangeet & receptions. Silk, organza & georgette styles; free U.S. standard shipping at $150+.",
+      "description": "Party-wear lehengas for weddings, sangeet & receptions. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
       "h1": "Party-Wear Lehengas Online in the USA"
     },
     "/collections/wedding-sarees": {
       "title": "Wedding Guest Sarees & Reception Sarees USA | LuxeMia",
-      "description": "Shop wedding guest sarees & reception sarees in Banarasi, silk, satin and georgette. Blouse stitching options & free U.S. standard shipping at $150+.",
+      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
       "h1": "Indian Wedding Guest & Reception Sarees in the USA"
     },
     "/collections/designer-sarees": {
       "title": "Designer Wedding & Party Sarees Online USA | LuxeMia",
-      "description": "Shop designer sarees for weddings, receptions & parties. Free U.S. shipping over $150, optional blouse stitching & 6–9 day U.S. delivery.",
+      "description": "Designer wedding sarees. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Estimates only.",
       "h1": "Designer & Party-Wear Sarees Online in the USA"
     },
     "/collections/sharara-suits": {
       "title": "Sharara Suits & Festive Sets Online USA | LuxeMia",
-      "description": "Shop wedding-ready sharara suits and palazzo sets in the USA. Free shipping over $150, custom sizing, and 6–9 business day U.S. delivery.",
+      "description": "Sharara & palazzo sets. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Finishing adds up to 3 business days.",
       "h1": "Sharara Suits Online in the USA"
     },
     "/collections/gharara-suits": {
       "title": "Gharara Suit Sets Online USA | Wedding Wear | LuxeMia",
-      "description": "Shop gharara suits online for weddings, incl. georgette embroidered sets. Compare colors, sizes & included pieces. Free U.S. standard shipping $150+.",
+      "description": "Embroidered gharara suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Gharara Suit Sets Online in the USA"
     },
     "/collections/anarkali-suits": {
       "title": "Anarkali Suits Online USA | Wedding & Party Wear | LuxeMia",
-      "description": "Shop designer Anarkali suits & gowns for weddings, sangeet & receptions in silk, chinon and georgette. Free U.S. standard shipping at $150+.",
+      "description": "Anarkali suits & gowns for weddings, sangeet & receptions. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Anarkali Suits Online in the USA"
     },
     "/collections/navratri-outfits": {
       "title": "Navratri Chaniya Choli for Garba USA | LuxeMia",
-      "description": "Shop Navratri chaniya choli & mirror-work Garba outfits in the USA. Colorful festive styles, clear sizing & free U.S. standard shipping at $150+.",
+      "description": "Shop Navratri chaniya choli & Garba outfits in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Navratri Chaniya Choli for Garba in the USA"
     },
     "/collections/wedding-guest-outfits": {
       "title": "Indian Wedding Guest Outfits Online USA | LuxeMia",
-      "description": "Find sarees, lehengas, and sharara sets for Indian weddings in the USA. Free shipping over $150 and fast 6–9 business day delivery.",
+      "description": "Wedding guest outfits. Requested finishing: up to 3 business days. U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
       "h1": "Indian Wedding Guest Outfits Online in the USA"
     },
     "/kids": {
       "title": "Kids Indian Ethnic Wear Online USA | LuxeMia",
-      "description": "Shop boys' kurta pajama & girls' Indian wedding and festive outfits online. Clear age sizing, tracked delivery & free U.S. standard shipping $150+.",
+      "description": "Boys' kurta pajama & girls' festive outfits; clear age sizing. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Kids Indian Ethnic Wear for Boys & Girls"
     },
     "/videos": {
       "title": "Shop by Video | Lehenga, Saree & Suit Videos | LuxeMia",
-      "description": "Watch real drape & embroidery videos of LuxeMia lehengas, sarees and wedding suits, then shop each style with free U.S. standard shipping at $150+.",
+      "description": "Watch LuxeMia drape & embroidery videos. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Shop LuxeMia by Video"
     }
   },

@@ -63,8 +63,11 @@ test('prerender uses the shared route producer without duplicate literal routes'
 test('legacy fit guidance preserves approved timing and does not promise garment manufacture', () => {
   const page = definitions['/shop-by-fulfillment/made-to-order'];
   assert.match(page.answer, /not new garment production/);
-  assert.match(page.answer, /8–12 business days total.*once after complete details/);
-  assert.match(page.answer, /delivery dates are estimates, not guaranteed/);
+  assert.match(page.answer, /up to 3 business days of handling before dispatch after complete measurements and service details are confirmed/);
+  assert.match(page.answer, /count handling once per outfit, not once per service/);
+  assert.match(page.answer, /up to 17 days from order/);
+  assert.match(page.answer, /about 8–9 days total/);
+  assert.match(page.answer, /estimates, not guarantees/);
 });
 
 test('real HTML generator retains full guidance, indexability and self-canonicals', async () => {

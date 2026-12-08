@@ -5,15 +5,18 @@ import { toast } from 'sonner';
 import { X, Minus, Plus, Trash2, Loader2, ArrowRight, ShieldCheck, Award, Truck, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCartStore } from '@/stores/cartStore';
-import { getProductShipsWithin } from '@/lib/shipBy';
 import { normalizeFulfillmentAttributes } from '../../lib/fulfillmentAttributes';
 import ProductPlaceholder from '@/components/ui/ProductPlaceholder';
 import { getOptimizedImage } from '@/lib/imageUtils';
 import { isGarmentAlterationCartLine, isHiddenBillingProductHandle } from '@/lib/serviceAddOns';
-import { DESTINATION_IMPORT_NOTICE, SHIPPING_POLICY_SUMMARY, US_FREE_SHIPPING_THRESHOLD } from '@/config/shippingPolicy';
+import {
+  CUSTOM_HANDLING_NOTICE,
+  DESTINATION_IMPORT_NOTICE,
+  EXPRESS_TRANSIT_NOTICE,
+  SHIPPING_POLICY_SUMMARY,
+} from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
 import { appendGaLinkerParams } from '../../lib/gaLinker';
-const FREE_SHIPPING_THRESHOLD = US_FREE_SHIPPING_THRESHOLD;
 const SHIPPING_PROMISE = SHIPPING_POLICY_SUMMARY;
 
 interface CartDrawerProps {
@@ -185,7 +188,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                   const reference = item.customAttributes?.find(attribute => attribute.key === 'Configuration reference')?.value;
                   const measurementGarment = isService ? items.find(candidate => !isHiddenBillingProductHandle(candidate.product.node.handle)
                     && Boolean(reference) && candidate.customAttributes?.some(attribute => attribute.key === 'Configuration reference' && attribute.value === reference)) : item;
-                  const visibleAttributes = normalizeFulfillmentAttributes(item.customAttributes, getProductShipsWithin(item.product.node));
+                  const visibleAttributes = normalizeFulfillmentAttributes(item.customAttributes);
                   
                   return (
                     <motion.div
@@ -285,32 +288,15 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
             {/* Footer — keeps Subtotal & Checkout immediately visible; detailed policies collapse */}
             {items.length > 0 && (
               <div className="shrink-0 border-t border-border bg-card safe-area-bottom">
-                {/* Free Shipping Progress */}
-                <div className="px-4 pt-3 pb-2 sm:px-6 sm:pt-3.5">
-                  {subtotal >= FREE_SHIPPING_THRESHOLD ? (
-                    <div className="flex items-center gap-1.5 text-xs text-green-700 dark:text-green-400 font-medium">
-                      <Truck className="w-3.5 h-3.5 shrink-0" />
-                      <span>Your current subtotal meets the free U.S. shipping threshold after discounts</span>
-                    </div>
-                  ) : (
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-foreground/75 mb-1">
-                        <span className="flex items-center gap-1.5">
-                          <Truck className="w-3.5 h-3.5 shrink-0" />
-                          <span>Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal, currencyCode)} more for free U.S. standard shipping after discounts</span>
-                        </span>
-                        <span className="shrink-0 font-medium">${FREE_SHIPPING_THRESHOLD}</span>
-                      </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-foreground/10">
-                        <motion.div
-                          className="h-full bg-foreground rounded-full"
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%` }}
-                          transition={{ duration: 0.5, ease: 'easeOut' }}
-                        />
-                      </div>
-                    </div>
-                  )}
+                {/* Shipping eligibility depends on the post-discount checkout total; the local cart only knows the undiscounted subtotal. */}
+                <div className="space-y-1 px-4 pt-3 pb-2 text-xs text-muted-foreground sm:px-6 sm:pt-3.5">
+                  <p className="flex items-start gap-1.5">
+                    <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span>U.S. Standard shipping is $14.99 below $150; free at $150+ after discounts. Checkout confirms eligibility.</span>
+                  </p>
+                  <p className="pl-5 font-medium text-foreground/80">
+                    Need it for an event? {EXPRESS_TRANSIT_NOTICE} {CUSTOM_HANDLING_NOTICE}
+                  </p>
                 </div>
 
                 <div className="space-y-2.5 px-4 pb-3 sm:px-6 sm:pb-4">
@@ -349,7 +335,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                       </p>
                     </>
                   )}
-               <p className="text-[11px] text-center text-muted-foreground">Order Ready-to-Ship styles by Dec 12 for estimated U.S. arrival before Dec 25</p>   
+                  <p className="text-[11px] text-center text-muted-foreground">Check the selected shipping method and product handling at checkout when ordering for a fixed event date; delivery estimates are not guarantees.</p>
                   {checkoutUrl && unavailableItems.length === 0 ? (
                     <Button
                       asChild

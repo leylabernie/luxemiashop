@@ -8,8 +8,8 @@ const source = readFileSync(new URL('../src/pages/ProductDetail.tsx', import.met
 // Evaluate the real expressions with their real shared timing dependencies.
 const deliveryExpression = source.match(/question: `What is the delivery time[^\n]+\n\s*answer: ([\s\S]+?)\n    \},/)[1];
 const careExpression = source.match(/question: `How should I care[^\n]+\n\s*answer: ([\s\S]+?)\n    \}/)[1];
-const evaluateDelivery = new Function('product', 'productShipsWithinDays', 'productShippingTimingNotice', `return ${deliveryExpression};`);
-const delivery = (product, days = null) => evaluateDelivery(product, days, productShippingTimingNotice);
+const evaluateDelivery = new Function('product', 'productShippingTimingNotice', `return ${deliveryExpression};`);
+const delivery = product => evaluateDelivery(product, productShippingTimingNotice);
 const care = new Function('product', 'productCare', 'hasNativeFullStitchingOptions', 'isJewelryProduct', `return ${careExpression};`);
 const productFor = sizes => ({
   title: 'Net Lehenga Choli', productType: 'Lehenga Choli', description: '', tags: [],
@@ -32,11 +32,13 @@ test('native FAQs use shared timing and construction cautions for 32–42, 32–
     for (const tags of [[], ['construction:Unstitched'], ['availability:Confirm before ordering']]) {
       product.tags = tags;
       const answer = delivery(product);
-      assert.ok(answer.startsWith(productShippingTimingNotice(null)));
+      assert.ok(answer.startsWith(productShippingTimingNotice()));
       assert.match(answer, /explicit fabric-only or unstitched pieces are not ready-to-wear garments/);
-      assert.match(answer, /6–9 business days total/);
-      assert.match(answer, /Delivery dates are estimates and are not guaranteed/);
-      assert.doesNotMatch(answer, /3–4 business|4–5 week/);
+      assert.match(answer, /up to 3 business days of handling before dispatch/);
+      assert.match(answer, /USPS Standard transit can take up to 14 days after dispatch/);
+      assert.match(answer, /DHL Express transit is 5–6 days after dispatch/);
+      assert.match(answer, /estimate, not a guarantee/);
+      assert.doesNotMatch(answer, /1–2 business|6–9 business|8–12 business|3–4 business|4–5 week/);
     }
     assert.doesNotMatch(care(product, null, hasNativeFullStitchingOptions, false), /dry clean|hand wash|iron/i);
     assert.match(care(product, null, hasNativeFullStitchingOptions, false), /not specified.*care label.*contact LuxeMia/);
@@ -44,10 +46,11 @@ test('native FAQs use shared timing and construction cautions for 32–42, 32–
   }
 });
 
-test('non-native delivery uses the same approved timing helper and care remains product-specific', () => {
+test('product FAQ ignores legacy listing metadata and care remains product-specific', () => {
   const product = { title: 'Ready-made suit', description: '', tags: [] };
-  assert.ok(delivery(product).startsWith(productShippingTimingNotice(null)));
-  assert.ok(delivery(product, 4).startsWith(productShippingTimingNotice(4)));
+  assert.ok(delivery(product).startsWith(productShippingTimingNotice()));
+  assert.equal(delivery({ ...product, shipsWithinDays: 4 }), delivery(product));
+  assert.doesNotMatch(delivery(product), /1–2 business|6–9 business|8–12 business/);
   product.tags = ['construction:Unstitched'];
   assert.match(delivery(product), /unstitched pieces are not ready-to-wear garments/);
   assert.match(care(product, null, hasNativeFullStitchingOptions, false), /Dry cleaning is recommended/);
@@ -70,7 +73,7 @@ test('catalog-only variant data gets neutral stitching copy without weakening bi
   const card = readFileSync(new URL('../src/components/ui/ProductCard.tsx', import.meta.url), 'utf8');
   assert.match(card, /const hasStitchingChoices = hasNativeStitchingChoices\(product.node\)/);
   assert.match(card, /hasStitchingChoices \? 'Stitching options available'/);
-  assert.match(card, /const shipByLabel = hasStitchingChoices \? null : getShipByLabel\(product.node\)/);
+  assert.doesNotMatch(card, /getShipByLabel|shipsWithin/);
   for (const path of ['../src/components/home/NewArrivals.tsx', '../src/components/collections/CategoryListing.tsx', '../src/components/collections/ProductGrid.tsx']) {
     assert.match(readFileSync(new URL(path, import.meta.url), 'utf8'), /<ProductCard/);
   }
@@ -82,7 +85,7 @@ test('crawler delivery and FAQ JSON-LD retain shared timing plus native construc
   assert.match(prerender, /const nativeStitching = hasNativeFullStitchingOptions\(p\)/);
   const evalStatic = (name, p, nativeStitching) => {
     const scope = {
-      p, nativeStitching, isCustomizable: false, productAttributes: { jewelry: false, shipsWithinDays: null },
+      p, nativeStitching, isCustomizable: false, productAttributes: { jewelry: false },
       isMadeToOrderProduct: () => false, productShippingTimingNotice, alterationShippingTimingNotice,
     };
     const evaluate = key => {
@@ -94,11 +97,13 @@ test('crawler delivery and FAQ JSON-LD retain shared timing plus native construc
   };
   const product = productFor(['32', '34', '36', '38', '40', '42']);
   const serverDelivery = evalStatic('deliveryAnswer', product, true);
-  assert.ok(serverDelivery.startsWith(productShippingTimingNotice(null)));
-  assert.ok(delivery(product).startsWith(productShippingTimingNotice(null)));
+  assert.ok(serverDelivery.startsWith(alterationShippingTimingNotice()));
+  assert.ok(delivery(product).startsWith(productShippingTimingNotice()));
   assert.equal(serverDelivery, evalStatic('shippingEstimate', product, true));
   assert.match(serverDelivery, /requires finishing before wearing/);
-  assert.match(serverDelivery, /Standard Stitched and Custom Stitched fitting selections take 8–12 business days total/);
+  assert.match(serverDelivery, /up to 3 business days of handling before dispatch/);
+  assert.match(serverDelivery, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.doesNotMatch(serverDelivery, /6–9 business days|8–12 business days total/);
   assert.equal(evalStatic('careAnswer', product, true), care(product, null, hasNativeFullStitchingOptions, false));
   product.careInstructionsMetafield = { value: 'Verified care.' };
   assert.equal(evalStatic('careAnswer', product, true), 'Verified care.');

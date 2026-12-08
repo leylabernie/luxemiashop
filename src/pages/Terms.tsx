@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
 import { AlertTriangle, FileText, Scale } from 'lucide-react';
 import { CUSTOM_RETURN_EXCLUSION, OTHER_RETURN_EXCLUSIONS, RETURN_CLAIM_WINDOW, RETURN_EVIDENCE_REQUIREMENT, US_RETURN_ELIGIBILITY, US_RETURN_CONDITION, US_RETURN_COST } from '@/lib/returnPolicyCopy';
+import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
 
 const Terms = () => {
   return (
@@ -190,7 +191,7 @@ const Terms = () => {
                       <h3 className="font-semibold text-foreground mb-2">5.3 Custom Order Terms</h3>
                       <ul className="list-disc pl-6 space-y-2">
                         <li>{CUSTOM_RETURN_EXCLUSION}</li>
-                        <li>Custom sizes and requested alterations or finishing dispatch in 3–5 business days once after complete measurements and service details are confirmed. With 5–7 business days of tracked DHL/FedEx transit after dispatch, allow approximately 8–12 business days total. Standard-size Ready-to-Ship items dispatch in 1–2 business days (6–9 business days total). Listing-specific dispatch estimates take precedence. Arrival dates are estimates, not guarantees.</li>
+                        <li>{SHIPPING_TIMING_NOTICE}</li>
                         <li>Custom orders require full payment upfront before production begins.</li>
                         <li>Customization requests (color changes, design modifications) must be specified at order placement and may incur additional charges.</li>
                       </ul>

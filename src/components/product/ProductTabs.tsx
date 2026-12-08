@@ -3,6 +3,7 @@ import { renderReviewedProductHtml } from '@/lib/reviewedProductCopy.mjs';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette, PenTool, Truck, Shield, RotateCcw, Gem, Crown, Sparkle, Heart } from 'lucide-react';
 import { COVERED_ORDER_ISSUE_ANSWER, RETURN_CLAIM_WINDOW, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
+import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
 
 interface ProductTabsProps {
   description?: string;
@@ -863,15 +864,19 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
               <ul className="text-sm text-muted-foreground space-y-1.5">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span>Free U.S. standard shipping at $150 and above</span>
+                  <span>U.S. Standard shipping is free at $150+ after discounts; checkout confirms eligibility</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span>$14.99 below $150</span>
+                  <span>$14.99 for U.S. Standard shipping below $150</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span>Tracking provided after dispatch</span>
+                  <span>{SHIPPING_TIMING_NOTICE}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span>Tracking is sent after dispatch; carrier transit starts at dispatch</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />

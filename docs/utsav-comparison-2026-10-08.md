@@ -1,5 +1,7 @@
 # Utsav comparison — 8 October 2026
 
+> **Shipping-policy update (2026-12-08):** The competitor observations and product prices below are historical. Current LuxeMia copy must use U.S.-specific route timing from `src/config/shippingTiming.cjs`; do not reuse the old express-rate note or any fixed handling/arrival window.
+
 ## Verified pictured designs
 
 Live Utsav product pages and the active Shopify catalog were inspected on 8 October 2026. Matching model, photoshoot, neckline, embroidery and garment silhouette establish the same pictured designs. Different retailer SKUs do not establish identical manufacture, measurements, fabric grade or fulfilled quality.
@@ -22,11 +24,11 @@ Utsav describes all three as readymade faux georgette outfits with matching dupa
 
 Prices above are displayed garment prices, not completed checkout totals. Utsav currently advertises “up to 20% off” and free shipping on carts US$100+, with duty-free USA delivery. The exact discount for these products was not verified at checkout. A hypothetical 20% discount on $133 gives $106.40, so it would be misleading to advertise a guaranteed 24.82% delivered saving.
 
-LuxeMia's confirmed U.S. standard shipping is $14.99 below $150; a single $99.99 item therefore totals $114.98 before discounts and taxes. At two $99.99 items, the $199.98 subtotal qualifies for free U.S. standard shipping. LuxeMia's actual express checkout rate remains unresolved; do not copy Utsav's shipping or promise its arrival date.
+LuxeMia's U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; a single $99.99 item therefore totals $114.98 before discounts and taxes. A two-item $199.98 subtotal is above the free-shipping threshold. DHL Express is quoted at checkout. For U.S. orders, USPS Standard can take up to 14 days after dispatch and DHL Express takes 5–6 days after dispatch; requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete details are confirmed, once per outfit. Dates are estimates, not guarantees. Do not copy Utsav's shipping or promise event-date arrival.
 
 ## Implemented storefront adaptation
 
-Prominent desktop catalog search, one category navigation row, category discovery earlier on the homepage, product-sourced fabric/set contents/work highlights near price, source-backed dispatch estimates and suppression of standard dispatch dates for custom selections. Keyboard users can open and dismiss category dropdowns; closed dropdown links are hidden from tab order. LuxeMia retains its own design and confirmed terms.
+Prominent desktop catalog search, one category navigation row, category discovery earlier on the homepage, product-sourced fabric/set contents/work highlights near price, shared QA-based Ready-to-Ship dispatch copy and U.S. route-specific transit estimates separated from requested Custom Fit/finishing handling. No fixed Ready-to-Ship dispatch duration or event-date promise. Keyboard users can open and dismiss category dropdowns; closed dropdown links are hidden from tab order. LuxeMia retains its own design and confirmed terms.
 
 ## Validation
 

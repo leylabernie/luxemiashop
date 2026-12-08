@@ -44,7 +44,6 @@ import {
   type UtsavBridalTailoringState,
 } from '@/lib/bridalVol3Products';
 import type { ShopifyProduct } from '@/lib/shopify';
-import { getShipByLabel, getProductShipsWithin } from '@/lib/shipBy';
 import { getCustomizableProduct, isMadeToOrderProduct } from '@/lib/customizableProducts';
 import {
   getProductOptionDisplayGroups,
@@ -641,16 +640,15 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   const hasSelectedAlterations = requiresNativeTimingConfirmation
     || selectedServicesRequireProcessing(selectedAvailableServiceAddOnCodes)
     || currentSelectionIsMadeToOrder || selectedStitchingType === 'made-to-measure';
-  const shipsWithinDays = getProductShipsWithin(product);
-  const shipByLabel = hasSelectedAlterations ? null : getShipByLabel(product);
-
   // Shared social copy (Pinterest pins, WhatsApp, Facebook) may only repeat
   // fulfillment facts the storefront already shows for this exact selection.
   const pinFulfillment = resolvePinFulfillment({
-    shipsWithinDays,
+    isReadyToShip: !isUnstitchedDelivery
+      && !hasSelectedAlterations
+      && !currentSelectionIsMadeToOrder
+      && !product.tags?.includes('availability:Confirm before ordering'),
     isUnstitched: isUnstitchedDelivery,
     isCustomTailored: requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder,
-    confirmAvailability: product.tags?.includes('availability:Confirm before ordering'),
   });
   const pinOccasion = occasionFromTags(product.tags);
 
@@ -896,7 +894,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     if (requiresNativeTimingConfirmation) {
       customAttributes.push(
         { key: 'Tailoring', value: 'Alterations / finishing requested' },
-        { key: 'Timing Confirmation', value: alterationShippingTimingNotice(shipsWithinDays) },
+        { key: 'Timing Confirmation', value: alterationShippingTimingNotice() },
       );
     }
     if (customizableProduct) {
@@ -904,14 +902,14 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         { key: 'Fit Request', value: 'Confirmation required' },
         { key: 'Requested Custom Color', value: `${requestedCustomColor.trim()} — pending LuxeMia confirmation` },
         { key: 'Measurements', value: 'Required after order' },
-        ...(requiresNativeTimingConfirmation ? [] : [{ key: 'Timing Estimate', value: alterationShippingTimingNotice(shipsWithinDays) }]),
+        ...(requiresNativeTimingConfirmation ? [] : [{ key: 'Timing Estimate', value: alterationShippingTimingNotice() }]),
       );
     }
     if (madeToOrderProduct && !customizableProduct) {
       customAttributes.push(
         { key: 'Fit Request', value: 'Confirmation required' },
         { key: 'Measurements', value: 'Required after order' },
-        ...(requiresNativeTimingConfirmation ? [] : [{ key: 'Timing Estimate', value: alterationShippingTimingNotice(shipsWithinDays) }]),
+        ...(requiresNativeTimingConfirmation ? [] : [{ key: 'Timing Estimate', value: alterationShippingTimingNotice() }]),
       );
     }
     if (isCustomSizeSelected) {
@@ -923,7 +921,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     if (isCustomSizeSelected && !madeToOrderProduct && !requiresNativeTimingConfirmation) {
       customAttributes.push({
         key: 'Timing Estimate',
-        value: alterationShippingTimingNotice(shipsWithinDays),
+        value: alterationShippingTimingNotice(),
       });
     }
     if (isStitchable && selectedStitchingType) {
@@ -988,7 +986,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             ...(configurationReference ? [{ key: 'Configuration reference', value: configurationReference }] : []),
             ...(measurementServiceCodes.includes(code) ? measurementAttributes(measurementDraft) : []),
             ...(selectedServicesRequireProcessing([code])
-              ? [{ key: 'Timing Estimate', value: alterationShippingTimingNotice(shipsWithinDays) }]
+              ? [{ key: 'Timing Estimate', value: alterationShippingTimingNotice() }]
               : []),
             { key: 'Selected Service', value: SERVICE_ADD_ONS[code].label },
             ...(code === 'blouse-stitching' ? blouseConfirmationAttributes : []),
@@ -1174,10 +1172,12 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         ))}
         <p>
           <strong>Dispatch &amp; shipping:</strong>{' '}
-          {shipsWithinDays && !hasSelectedAlterations && !product.tags?.includes('availability:Confirm before ordering')
-            ? `Estimated dispatch within ${shipsWithinDays} business days; transit is additional. `
-            : 'Confirm the selected option and dispatch timing before ordering. '}
-          Free U.S. standard shipping at $150+ after discounts; $14.99 below.{' '}
+          {product.tags?.includes('availability:Confirm before ordering')
+            ? `Confirm size and availability before ordering. ${productShippingTimingNotice()}`
+            : hasSelectedAlterations
+              ? alterationShippingTimingNotice()
+              : productShippingTimingNotice()}{' '}
+          U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; checkout confirms eligibility.{' '}
           <a href="sms:+12153419990" className="text-link underline">Text +1-215-341-9990</a> to confirm event dates.
         </p>
         <p>Inspected before dispatch · Coverage for shipping damage or defects · Up to $20 local alteration credit for eligible custom-stitched blouses and suit tops · U.S. support in Philadelphia. <Link to="/returns" className="text-link underline">See terms</Link>.</p>
@@ -1411,7 +1411,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
               <li>Request a color only if LuxeMia confirms availability in writing; a custom color is not guaranteed.</li>
               <li>The listed semi-stitched or ready-stitched item may be altered to confirmed measurements; the supplied construction remains as described.</li>
-              <li>{alterationShippingTimingNotice(shipsWithinDays)}</li>
+              <li>{alterationShippingTimingNotice()}</li>
               <li>Other design changes are not included unless LuxeMia confirms them in writing.</li>
               <li>For deliveries outside the United States, import-charge treatment must be confirmed in writing before the order is accepted; do not assume duty-free delivery.</li>
               <li>{CUSTOM_RETURN_SUMMARY}</li>
@@ -1736,7 +1736,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
           {/* Dynamic Estimated Delivery Badge directly under Add to Cart */}
           <EstimatedDeliveryBadge
-            shipsWithinDays={shipsWithinDays}
             isCustomTailored={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
             confirmAvailability={product.tags?.includes('availability:Confirm before ordering')}
             isUnstitched={isUnstitchedDelivery}
@@ -1752,7 +1751,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
           {/* Dispatch + U.S. standard delivery window above the fold, next to Add to Bag */}
           <p className="text-[11px] text-muted-foreground">
             {usDeliveryWindowNotice({
-              shipsWithinDays,
               hasAlterations: requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder,
               isMadeToOrder: currentSelectionIsMadeToOrder,
               confirmAvailability: product.tags?.includes('availability:Confirm before ordering'),
@@ -1822,7 +1820,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       />
 
       <ProductDeliverySummary
-        shipsWithinDays={shipsWithinDays}
         hasAlterations={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
         confirmAvailability={product.tags?.includes('availability:Confirm before ordering')}
         isUnstitched={isUnstitchedDelivery}
@@ -1830,14 +1827,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         <p className="text-xs text-muted-foreground">{DESTINATION_IMPORT_NOTICE}</p>
 
         {/* Shipping terms — timing is confirmed from the selected product and service */}
-        <DeliveryEstimate shipsWithinDays={shipsWithinDays} hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
-        {shipByLabel && !currentSelectionIsMadeToOrder && (
-          <p className="flex items-start gap-2 text-sm text-muted-foreground" role="status">
-            <Truck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>{shipByLabel}. This is the estimated dispatch date; carrier transit time is separate.</span>
-          </p>
-        )}
-
+        <DeliveryEstimate hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
       </ProductDeliverySummary>
 
       {/* ─── Utsav-style "Customize" Section ─── */}
@@ -1924,10 +1914,10 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
           <dt className="font-medium text-foreground">Shipping Estimate</dt>
           <dd className="text-muted-foreground">
             {hasSelectedAlterations
-              ? alterationShippingTimingNotice(shipsWithinDays)
-              : shipByLabel
-              ? `${shipByLabel} without alterations. ${productShippingTimingNotice(shipsWithinDays)}`
-              : BASE_SHIPPING_TIMING_NOTICE}
+              ? alterationShippingTimingNotice()
+              : product.tags?.includes('availability:Confirm before ordering')
+                ? `Confirm size and availability before ordering. ${productShippingTimingNotice()}`
+                : BASE_SHIPPING_TIMING_NOTICE}
           </dd>
 
           {productSpecs.color && (

@@ -1,5 +1,8 @@
 import { getMerchantGoogleProductCategory } from './merchantTaxonomy.js';
-import { STANDARD_TRANSIT_MIN_DAYS, STANDARD_TRANSIT_MAX_DAYS } from '../config/shippingTiming.cjs';
+import {
+  USPS_STANDARD_TRANSIT_MIN_DAYS,
+  USPS_STANDARD_TRANSIT_MAX_DAYS,
+} from '../config/shippingTiming.cjs';
 
 /**
  * Shared Schema.org Module — Single source of truth for structured data generation.
@@ -76,12 +79,12 @@ export function generateReturnPolicySchema() {
 // Shipping terms are defined once at the Organization level.
 // Offers reference these policies rather than copying rates or delivery estimates.
 //
-// Published transit window: 5–7 business days of tracked DHL/FedEx transit after
-// dispatch. Source: src/config/shippingTiming.cjs (owner-approved 2026-11-27),
-// which states that window for the US, UK and Canada only. Australia, New
-// Zealand, South Africa and Mauritius have no published transit window, so no
-// delivery estimate is emitted for them instead of inventing one.
-export const PUBLISHED_TRANSIT_COUNTRIES = ['US', 'CA', 'GB'];
+// The published U.S. Standard method is USPS: up to 14 days in transit after
+// dispatch. Ready-to-Ship has no fixed numeric handling promise; custom handling
+// is option-dependent and described on-page. DHL Express is 5–6 days after
+// dispatch but has no verified rate, so it is customer-facing only, not a schema offer.
+// Other destinations have no verified delivery window here.
+export const PUBLISHED_TRANSIT_COUNTRIES = ['US'];
 
 export function hasPublishedTransitWindow(countries: string | string[]) {
   return (Array.isArray(countries) ? countries : [countries])
@@ -93,8 +96,8 @@ export function generatePublishedTransitTime() {
     '@type': 'ServicePeriod',
     duration: {
       '@type': 'QuantitativeValue',
-      minValue: STANDARD_TRANSIT_MIN_DAYS,
-      maxValue: STANDARD_TRANSIT_MAX_DAYS,
+      minValue: USPS_STANDARD_TRANSIT_MIN_DAYS,
+      maxValue: USPS_STANDARD_TRANSIT_MAX_DAYS,
       unitCode: 'DAY',
     },
   };
@@ -137,9 +140,12 @@ export function generateUsShippingServiceSchema() {
   ];
 }
 
-// Google documents this reference-only form for linking an Offer to global policies:
-// https://developers.google.com/search/docs/appearance/structured-data/merchant-listing#shipping-details
-// Keep cart-value conditions on ShippingService; do not infer delivery times from handling.
+// Offers link to Organization-level shipping policies. Publish only the U.S.
+// USPS transit window here: Ready-to-Ship dispatch has no fixed numeric promise,
+// while custom handling depends on the selected option and confirmed details.
+// Keep order-value rates on ShippingService: a direct OfferShippingDetails rate
+// would misstate the post-discount $150 threshold. DHL Express is omitted until
+// its checkout rate is known.
 export function generateOfferShippingReferences() {
   return generateUsShippingServiceSchema().map(service => ({
     '@type': 'OfferShippingDetails',
@@ -196,9 +202,7 @@ export interface ProductSchemaInput {
   compareAtPrice?: string | null;
   currency: string;
   availability: 'InStock' | 'OutOfStock';
-  /** Source-backed custom.ships_within handling window; carrier transit is intentionally not inferred. */
-  shipsWithinDays?: number | null;
-  /** Suppress a base-only handling window when alterations or services can change dispatch. */
+  /** Retained for caller compatibility; offers reference only global shipping policies. */
   omitShippingTiming?: boolean;
   aggregateRating?: AggregateRatingInput | null;
 }
@@ -239,7 +243,6 @@ function getGtinSchemaProperty(value?: string | null): Record<string, string> {
 
 function generateOfferSchema(
   input: Pick<ProductVariantSchemaInput, 'url' | 'price' | 'currency' | 'availability'> & {
-    shipsWithinDays?: number | null;
     omitShippingTiming?: boolean;
   },
 ) {
@@ -272,9 +275,7 @@ export function generateProductGroupSchema(input: {
   productGroupId: string;
   variesBy: string[];
   variants: ProductVariantSchemaInput[];
-  /** Source-backed custom.ships_within handling window; carrier transit is intentionally not inferred. */
-  shipsWithinDays?: number | null;
-  /** Suppress a base-only handling window when alterations or services can change dispatch. */
+  /** Retained for caller compatibility; offers reference only global shipping policies. */
   omitShippingTiming?: boolean;
   aggregateRating?: AggregateRatingInput | null;
 }) {
@@ -338,7 +339,7 @@ export function generateProductGroupSchema(input: {
       }),
       ...(variant.size && { size: variant.size }),
       ...(buildAggregateRating(variant.aggregateRating) && { aggregateRating: buildAggregateRating(variant.aggregateRating) }),
-      offers: generateOfferSchema({ ...variant, shipsWithinDays: input.shipsWithinDays, omitShippingTiming: input.omitShippingTiming }),
+      offers: generateOfferSchema({ ...variant, omitShippingTiming: input.omitShippingTiming }),
     })),
   };
 }
@@ -382,7 +383,6 @@ export function generateProductSchema(input: ProductSchemaInput) {
       price: schemaPrice,
       currency: input.currency,
       availability: input.availability,
-      shipsWithinDays: input.shipsWithinDays,
       omitShippingTiming: input.omitShippingTiming,
     }),
   };

@@ -1,26 +1,44 @@
 {
   "heading": "How to Choose an Indo-Western Outfit for a U.S. Wedding",
-  "intro": "Indo-Western outfits sit between traditional Indian wear and contemporary occasion dressing, so the exact construction matters more than the label. A cape set, a jacket-style anarkali, a dhoti with a crop top and a pre-draped saree gown can suit the same wedding, yet each is cut, lined and finished differently.",
+  "intro": "Indo-Western wedding wear blends traditional Indian details with contemporary silhouettes. A cape set, jacket-style anarkali, dhoti set or pre-draped saree gown can suit different events, but each has distinct construction and fit.",
   "sections": [
     {
       "heading": "Silhouettes and Included Pieces",
-      "body": "Start with your role and the ceremony: a sangeet calls for movement, while a reception usually suits a cleaner line. Confirm on the listing whether the set includes the cape, jacket, dupatta, belt or inner top, because package contents differ by design."
+      "body": "Match the outfit to the ceremony and your role. Check the listing for its included cape, jacket, dupatta, belt or inner top; designs vary."
     },
     {
       "heading": "Fabric, Work and Drape",
-      "body": "Georgette, chinon, satin, crepe and net all appear here, often with sequin, resham, mirror or zari detailing. Weight changes how a piece drapes and feels over a long event, so compare the stated composition rather than the photographs."
+      "body": "Georgette, chinon, satin, crepe and net may feature sequin, resham, mirror or zari work. Compare listed fabric and embroidery weight instead of judging from photos."
     },
     {
       "heading": "Sizing, Tailoring and U.S. Delivery",
-      "body": "Check the size selector and measurements before ordering. Ready-to-Ship pieces in standard sizes dispatch in 1–2 business days (6–9 business days total); custom sizes and requested alterations dispatch in 3–5 business days (8–12 total) via tracked DHL/FedEx. U.S. standard shipping is $14.99 below $150 and free at $150 and above; delivery dates are estimates, not guarantees."
+      "body": "Check the size selector and measurements. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate at checkout. Custom Fit and requested alterations add up to 3 business days of handling before dispatch after complete details are confirmed; count handling once per outfit. With the full handling window, allow up to 17 days from order via USPS Standard or about 8–9 days total via DHL Express. U.S. Standard: $14.99 below $150; $150+ may qualify for free shipping after discounts, subject to checkout eligibility. Estimates are not guarantees."
     }
   ],
   "links": [
-    { "label": "Indian wedding guest outfits", "href": "/collections/wedding-guest-outfits" },
-    { "label": "Lehengas", "href": "/lehengas" },
-    { "label": "Sarees", "href": "/sarees" },
-    { "label": "Sharara suits", "href": "/collections/sharara-suits" },
-    { "label": "Size guide", "href": "/size-guide" },
-    { "label": "Shipping rates and timing", "href": "/shipping" }
+    {
+      "label": "Indian wedding guest outfits",
+      "href": "/collections/wedding-guest-outfits"
+    },
+    {
+      "label": "Lehengas",
+      "href": "/lehengas"
+    },
+    {
+      "label": "Sarees",
+      "href": "/sarees"
+    },
+    {
+      "label": "Sharara suits",
+      "href": "/collections/sharara-suits"
+    },
+    {
+      "label": "Size guide",
+      "href": "/size-guide"
+    },
+    {
+      "label": "Shipping rates and timing",
+      "href": "/shipping"
+    }
   ]
 }

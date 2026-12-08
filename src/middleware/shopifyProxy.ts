@@ -15,7 +15,6 @@ export interface ShopifyProduct {
   id: string; title: string; description: string; handle: string;
   vendor?: string; productType?: string; tags?: string[];
   availableForSale?: boolean;
-  shipsWithinMetafield?: { value: string | null } | null;
   fabricMetafield?: { value: string | null } | null;
   materialMetafield?: { value: string | null } | null;
   blouseFabricMetafield?: { value: string | null } | null;
@@ -67,7 +66,6 @@ const PRODUCT_BY_HANDLE_QUERY = `
   query GetProductByHandle($handle: String!) {
     product(handle: $handle) {
       id title description handle vendor productType tags availableForSale
-      shipsWithinMetafield: metafield(namespace: "custom", key: "ships_within") { value }
       fabricMetafield: metafield(namespace: "custom", key: "fabric") { value }
       materialMetafield: metafield(namespace: "custom", key: "material") { value }
       blouseFabricMetafield: metafield(namespace: "custom", key: "blouse_fabric") { value }

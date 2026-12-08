@@ -1,22 +1,15 @@
 import { Truck, ShieldCheck, Scissors, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
 import {
-  US_RETURNS_SHORT_SUMMARY,
-} from '@/lib/returnPolicyCopy';
-import { US_FREE_SHIPPING_THRESHOLD } from '@/config/shippingPolicy';
-import {
-  READY_TO_SHIP_TOTAL_MAX_DAYS,
-  READY_TO_SHIP_TOTAL_MIN_DAYS,
-} from '@/config/shippingTiming.cjs';
+  US_FREE_SHIPPING_THRESHOLD,
+  US_STANDARD_SHIPPING_RATE,
+  US_STANDARD_TRANSIT_MAX_DAYS,
+  US_EXPRESS_TRANSIT_MIN_DAYS,
+  US_EXPRESS_TRANSIT_MAX_DAYS,
+} from '@/config/shippingPolicy';
 
-const READY_TOTAL_LABEL = `${READY_TO_SHIP_TOTAL_MIN_DAYS}–${READY_TO_SHIP_TOTAL_MAX_DAYS}`;
-
-/**
- * Trust & guarantee highlights shown under Add to Bag on every product page.
- * All statements mirror the published shipping, returns and alteration policies;
- * delivery windows are estimates and the credit applies to eligible custom-stitched
- * blouses, cholis and suit tops only.
- */
+/** Trust highlights mirror published delivery, returns and alteration policies. */
 export const WhyBuyFromLuxeMia = () => (
   <section
     className="space-y-2 rounded-sm border border-border/50 bg-card/50 p-4 text-xs"
@@ -29,8 +22,7 @@ export const WhyBuyFromLuxeMia = () => (
       <li className="flex gap-2">
         <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         <span>
-          <strong className="text-foreground">Tracked delivery:</strong> Ready-to-Ship items dispatch in 1–2
-          business days and arrive in {READY_TOTAL_LABEL} business days total to the U.S. via DHL/FedEx (estimate, not guaranteed). Free U.S. standard shipping at ${US_FREE_SHIPPING_THRESHOLD}+.
+          <strong className="text-foreground">Tracked delivery:</strong> Ready-to-Ship ready-made sizes dispatch promptly. U.S. USPS Standard transit can take up to {US_STANDARD_TRANSIT_MAX_DAYS} days after dispatch; DHL Express takes {US_EXPRESS_TRANSIT_MIN_DAYS}–{US_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch, with its rate quoted at checkout. U.S. Standard shipping is ${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $150 and free at ${US_FREE_SHIPPING_THRESHOLD}+ after discounts.
         </span>
       </li>
       <li className="flex gap-2">

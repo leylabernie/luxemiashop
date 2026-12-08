@@ -33,7 +33,7 @@ const CATALOG_CATEGORY_META: Record<'blouses' | 'couple-outfits', CatalogCategor
     eyebrow: 'Ready-to-Style Separates',
     title: 'Saree & Lehenga Blouses Online USA | LuxeMia',
     description:
-      'Shop embroidered saree and lehenga blouses in art silk with mirror & bead work. Multiple size options & free U.S. standard shipping on orders $150+.',
+      'Embroidered art-silk saree and lehenga blouses with mirror and bead work. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
     intro:
       'Pair your favorite saree or lehenga skirt with richly embroidered blouses featuring mirror work, bead detailing, and festive borders. Review each listing for its stated fabric, size range, closure details, and current availability.',
     relatedLinks: [
@@ -56,7 +56,7 @@ const CATALOG_CATEGORY_META: Record<'blouses' | 'couple-outfits', CatalogCategor
       {
         question: 'What are the U.S. shipping rates for blouses?',
         answer:
-          'U.S. standard shipping is $14.99 for orders below $150 and free at $150 and above, with tracking emailed after dispatch.',
+          'U.S. Standard is $14.99 below $150; orders at $150+ may qualify for free Standard after discounts, with eligibility confirmed at checkout. Tracking is emailed after dispatch.',
       },
     ],
   },
@@ -66,7 +66,7 @@ const CATALOG_CATEGORY_META: Record<'blouses' | 'couple-outfits', CatalogCategor
     eyebrow: 'Coordinated Wedding & Reception Wear',
     title: 'Indian Couple Outfits USA | Wedding Sets | LuxeMia',
     description:
-      'Shop matching Indian couple outfits with saree and kurta pajama sets for weddings, receptions & festivals. Free U.S. standard shipping at $150+.',
+      'Matching saree and kurta pajama couple sets for weddings, receptions & festivals. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
     intro:
       'Explore coordinated Indian couple sets pairing a woven or embroidered saree with a matching men’s kurta pajama for wedding receptions, engagements, pujas, and festive celebrations. Open each listing to confirm exact included pieces, blouse fabric, and men’s size options.',
     relatedLinks: [
@@ -84,7 +84,7 @@ const CATALOG_CATEGORY_META: Record<'blouses' | 'couple-outfits', CatalogCategor
       {
         question: 'Do couple outfit sets qualify for free U.S. standard shipping?',
         answer:
-          'Orders of $150 and above qualify for free U.S. standard shipping ($14.99 below $150). International rates for Canada, the UK, Australia, New Zealand, South Africa, and Mauritius are shown on the Shipping page and at checkout.',
+          'Orders at $150+ may qualify for free U.S. Standard shipping after discounts; checkout confirms eligibility. The rate is $14.99 below $150. International rates for Canada, the UK, Australia, New Zealand, South Africa, and Mauritius are shown on the Shipping page and at checkout.',
       },
       {
         question: 'How do I pick sizes for a couple set?',

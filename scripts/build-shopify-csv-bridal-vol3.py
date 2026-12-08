@@ -20,6 +20,7 @@ Pricing formula (strict):
 from __future__ import annotations
 
 import csv
+import html
 import json
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -30,6 +31,12 @@ CSV_OUT = ROOT / "catalog-imports" / "luxemia-royal-bridal-silk-vol3-shopify.csv
 IMAGE_DIR = ROOT / "public" / "images" / "bridal-vol3"
 SITE_URL = "https://luxemia.shop"
 COLLECTION_NAME = "Royal Bridal Silk Edit"
+SHIPPING_TIMING_NOTICE = (
+    "Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. "
+    "For U.S. orders, USPS Standard transit can take up to 14 days after dispatch; DHL Express transit is 5–6 days after dispatch and its rate is quoted at checkout. "
+    "Custom Fit, semi-stitched selections, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. "
+    "With the full custom-handling window, allow up to 17 days from order via USPS Standard or about 8–9 days total via DHL Express. Timing is an estimate, not a guarantee."
+)
 PUBLISHED_AT = "2026-11-18T12:00:00Z"
 
 SHOPIFY_COLUMNS = [
@@ -105,7 +112,7 @@ SIZE_CHART = [
         "inventoryQty": 3,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Tailored down cleanly from the 38 in readymade base before dispatch (3–5 business days to dispatch).",
+        "fitNote": "Tailored down cleanly from the 38 in readymade base using the stated internal seam allowance.",
     },
     {
         "size": "34",
@@ -123,7 +130,7 @@ SIZE_CHART = [
         "inventoryQty": 4,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Tailored down cleanly from the 38 in readymade base before dispatch (3–5 business days to dispatch).",
+        "fitNote": "Tailored down cleanly from the 38 in readymade base using the stated internal seam allowance.",
     },
     {
         "size": "36",
@@ -141,7 +148,7 @@ SIZE_CHART = [
         "inventoryQty": 5,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Tailored cleanly from the 38 in readymade base before dispatch (3–5 business days to dispatch).",
+        "fitNote": "Tailored cleanly from the 38 in readymade base using the stated internal seam allowance.",
     },
     {
         "size": "38",
@@ -159,7 +166,7 @@ SIZE_CHART = [
         "inventoryQty": 6,
         "available": True,
         "fitType": "readymade-base",
-        "fitNote": "Supplied readymade standard fit (38 in bust & waist with inner margin up to 42 in; ships in 1-2 business days).",
+        "fitNote": "Supplied ready-made standard fit (38 in bust & waist with inner margin up to 42 in); dispatch follows the 3-Point Quality Assurance Check.",
     },
     {
         "size": "40",
@@ -177,7 +184,7 @@ SIZE_CHART = [
         "inventoryQty": 5,
         "available": True,
         "fitType": "altered-standard",
-        "fitNote": "Let out cleanly using the built-in 42 in seam allowance before dispatch (3–5 business days to dispatch).",
+        "fitNote": "Let out cleanly using the built-in 42 in seam allowance where construction permits.",
     },
     {
         "size": "42",
@@ -195,7 +202,7 @@ SIZE_CHART = [
         "inventoryQty": 4,
         "available": True,
         "fitType": "max-allowance",
-        "fitNote": "Maximum verified readymade seam capacity (42 in bust & 42 in lehenga waist; 3–5 business days to dispatch).",
+        "fitNote": "Maximum verified ready-made seam capacity (42 in bust & 42 in lehenga waist).",
     },
     {
         "size": "44",
@@ -249,7 +256,7 @@ SIZE_CHART = [
         "inventoryQty": 5,
         "available": True,
         "fitType": "custom-tailored",
-        "fitNote": "Tailored to your exact bust (28-42 in), underbust, choli waist, lehenga waist (25-42 in), and skirt length (36-43 in) with customizable finishing preferences (3–5 business days to dispatch after measurements are confirmed).",
+        "fitNote": "Tailored to your exact bust (28-42 in), underbust, choli waist, lehenga waist (25-42 in), and skirt length (36-43 in) with customizable finishing preferences; handling follows confirmed details.",
     },
 ]
 
@@ -768,7 +775,7 @@ def build_body_html(item: dict, usd_price: str) -> str:
         "  <li><strong>Embroidery:</strong> Antique-gold zardosi, cutdana, pearl, bead, sequin, and multi-thread resham embroidery with scalloped cutwork border.</li>\n"
         "  <li><strong>Set Weight:</strong> Approx. 7.5 kg (complete 4-piece bridal ensemble with attached cancan and double dupatta).</li>\n"
         "  <li><strong>Garment Care:</strong> Professional dry clean only. Store folded in breathable muslin away from direct sunlight and moisture.</li>\n"
-        "  <li><strong>Shipping &amp; Timing:</strong> Ships from India with tracked delivery to the United States (qualifies for free standard U.S. shipping at $150+; no tariffs or import fees collected at your doorstep for U.S. deliveries), Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Without alterations, estimated dispatch for standard sizes is within 1–2 business days; custom sizes or requested alterations dispatch in 3–5 business days once after measurements are confirmed.</li>\n"
+        f"  <li><strong>Shipping &amp; Timing:</strong> {html.escape(SHIPPING_TIMING_NOTICE, quote=False)} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; no U.S. doorstep import fees are collected, and applicable sales tax is calculated at checkout.</li>\n"
         "</ul>"
     )
 
@@ -782,7 +789,7 @@ def build_plain_description(item: dict) -> str:
         "sweetheart neckline, keyhole dori back, elbow sleeves), heavy embroidered cutwork Soft Net veil dupatta, and heavy embroidered Viscose shoulder drape dupatta. "
         "Embroidery: zardosi, cutdana, pearl, bead, and multi-thread resham work with scalloped cutwork border. Set weight approx. 7.5 kg. "
         "Available in standard sizes 32, 34, 36, 38, 40, and 42 plus Custom Fit made-to-measure tailoring (submit measurements at checkout or after ordering). "
-        "Dry clean only. Ships from India; without alterations, estimated dispatch for standard sizes is within 1–2 business days, and custom sizes or requested alterations dispatch in 3–5 business days once after measurements are confirmed."
+        f"Dry clean only. {SHIPPING_TIMING_NOTICE} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; applicable sales tax is calculated at checkout."
     )
 
 
@@ -813,7 +820,6 @@ def build_tags(item: dict) -> list[str]:
         "style:traditional",
         "role:bride",
         "availability:ready-to-ship",
-        "ships-within:2 business days",
         "new-arrival",
     ]
 
@@ -968,7 +974,6 @@ def main() -> None:
                     "finishing": "Handcrafted multi-tier beaded latkan tassels, drawstring & side closure, removable bust pads",
                     "includedPieces": "4-Piece Set: Stitched Bridal Silk Lehenga (with Cancan), Readymade Embroidered Silk Blouse, Embroidered Soft Net Veil Dupatta & Embroidered Viscose Shoulder Dupatta",
                     "care": "Professional dry clean only",
-                    "shipsWithin": "2 business days",
                 },
                 "seoTitle": seo_title,
                 "seoDescription": seo_desc,

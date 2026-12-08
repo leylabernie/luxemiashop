@@ -25,6 +25,7 @@ function toHandle(name: string): string {
 // Import and build handle map at module load time
 import { jewelryProducts } from '../data/jewelryProducts.js';
 import { RETURN_POLICY_FAQ_ANSWER } from '../lib/returnPolicyCopy.js';
+import { SHIPPING_TIMING_NOTICE } from '../config/shippingPolicy.js';
 import {
   generateBreadcrumbSchema,
   generateOrganizationSchema,
@@ -182,7 +183,7 @@ export function generateJewelryProductHtml(product: JewelryProductMinimal, canon
           <div><dt>Availability:</dt><dd>In Stock</dd></div>
         </dl>
         <div class="shipping-info">
-          <strong>Shipping:</strong> Ready-to-Ship orders deliver in 6–9 business days to US/UK/CA via DHL/FedEx. Free U.S. standard shipping at $150 and above ($14.99 below $150).<br>
+          <strong>Shipping:</strong> ${escapeHtml(SHIPPING_TIMING_NOTICE)} U.S. Standard shipping is $14.99 below $150 and free at $150 and above after discounts.<br>
           <strong>Returns:</strong> ${escapeHtml(RETURN_POLICY_FAQ_ANSWER)}<br>
           <strong>Contact:</strong> hello@luxemia.shop | +1-215-341-9990 (Philadelphia, PA)
         </div>

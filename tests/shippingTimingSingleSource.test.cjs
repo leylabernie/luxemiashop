@@ -5,37 +5,61 @@ const path = require('node:path');
 const timing = require('../src/config/shippingTiming.cjs');
 const root = path.resolve(__dirname, '..');
 
-// Approved policy (store owner, 2026-11-27): Ready-to-Ship standard sizes dispatch in
-// 1–2 business days, custom sizes in 3–5; tracked DHL/FedEx transit is 5–7 business days.
-test('shippingTiming.cjs holds the approved dispatch, transit and total windows', () => {
-  assert.deepEqual([timing.STANDARD_DISPATCH_MIN_DAYS, timing.STANDARD_DISPATCH_MAX_DAYS], [1, 2]);
-  assert.deepEqual([timing.CUSTOM_DISPATCH_MIN_DAYS, timing.CUSTOM_DISPATCH_MAX_DAYS], [3, 5]);
-  assert.deepEqual([timing.STANDARD_TRANSIT_MIN_DAYS, timing.STANDARD_TRANSIT_MAX_DAYS], [5, 7]);
-  assert.deepEqual([timing.READY_TO_SHIP_TOTAL_MIN_DAYS, timing.READY_TO_SHIP_TOTAL_MAX_DAYS], [6, 9]);
-  assert.deepEqual([timing.CUSTOM_TAILORED_TOTAL_MIN_DAYS, timing.CUSTOM_TAILORED_TOTAL_MAX_DAYS], [8, 12]);
+// Approved model (owner-confirmed 2026-12-08): stocked ready-made sizes dispatch
+// promptly after QA without a fixed numeric handling promise; custom handling is
+// up to 3 business days; U.S. USPS is up to 14 days after dispatch and DHL Express
+// is 5–6 days after dispatch. Combined figures are estimates, not guarantees.
+test('shippingTiming.cjs separates handling from method-specific transit', () => {
+  assert.deepEqual([timing.HANDLING_MIN_DAYS, timing.HANDLING_MAX_DAYS], [0, 3]);
+  assert.deepEqual([timing.READY_TO_SHIP_HANDLING_MIN_DAYS, timing.READY_TO_SHIP_HANDLING_MAX_DAYS], [0, 0]);
+  assert.deepEqual([timing.CUSTOM_DISPATCH_MIN_DAYS, timing.CUSTOM_DISPATCH_MAX_DAYS], [0, 3]);
+  assert.deepEqual([timing.USPS_STANDARD_TRANSIT_MIN_DAYS, timing.USPS_STANDARD_TRANSIT_MAX_DAYS], [0, 14]);
+  assert.deepEqual([timing.DHL_EXPRESS_TRANSIT_MIN_DAYS, timing.DHL_EXPRESS_TRANSIT_MAX_DAYS], [5, 6]);
+  assert.match(timing.READY_TO_SHIP_DISPATCH_NOTICE, /stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
+  assert.doesNotMatch(timing.READY_TO_SHIP_DISPATCH_NOTICE, /\d+\s+(?:business\s+)?days?/i);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /about 8–9 days total/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 });
 
-test('no customer-facing file still publishes a superseded shipping window', () => {
-  const stale = /15[–-]18 business|9[–-]14[ -]business|3[–-]4[ -]business[ -]day|3[–-]4 day dispatch|add 3 business days|add(?:s)? 3 business days|10[–-]12 business days (?:of )?(?:workshop|tailoring)|4[–-]5 business days (?:transit|of transit|DHL)/i;
+test('customer-facing and generated sources do not publish superseded timing windows', () => {
+  const stalePatterns = [
+    /(?:ready[- ]to[- ]ship|standard sizes?)[^\n]{0,140}(?:dispatch|ship)\s+in\s+1[–-]2\s+business days/i,
+    /(?:custom|tailored|stitching|alteration|finishing)[^\n]{0,140}(?:dispatch|processing|handling)[^\n]{0,60}(?:2[–-]4|3[–-]5)\s+business days/i,
+    /(?:delivery|transit|arriv|deliver)[^\n]{0,140}(?:5[–-]7|6[–-]9|8[–-]12)\s+business days/i,
+    /(?:ships? within 2-3 days|DHL Express delivers in 3-5 days|DHL Express 3-5 days)/i,
+    /published 1[–-]3 business-day processing|processing window of three business days or less/i,
+  ];
   const files = [
     'src/pages/Terms.tsx', 'src/pages/Shipping.tsx', 'src/pages/Alterations.tsx', 'src/pages/Index.tsx',
     'src/pages/CustomizableOutfits.tsx', 'src/pages/ReadyToShip.tsx', 'src/components/home/HomepageIntro.tsx',
-    'src/components/product/DeliveryEstimate.tsx', 'src/config/shopifyCollectionConfig.ts', 'src/config/shippingPolicy.ts',
-    'src/config/shippingTiming.cjs', 'src/data/bridalVol3Catalog.json', 'src/middleware/bridalVol3Fallback.ts',
-    'src/middleware/htmlGenerator.ts', 'src/data/blogPosts.ts', 'src/data/sizingCalloutCopy.ts', 'scripts/prerender.js',
-    'api/gmc-feed.ts',
+    'src/components/product/DeliveryEstimate.tsx', 'src/components/collections/CommercialCollectionIntro.tsx',
+    'src/config/shopifyCollectionConfig.ts', 'src/config/shippingPolicy.ts', 'src/config/shippingTiming.cjs',
+    'src/data/bridalVol3Catalog.json', 'src/middleware/bridalVol3Fallback.ts', 'src/middleware/htmlGenerator.ts',
+    'src/middleware/jewelryFallback.ts', 'src/data/blogPosts.ts', 'src/data/sizingCalloutCopy.ts',
+    'api/gmc-feed.ts', 'public/llms-full.txt', 'public/merchant-feed.xml',
+    'public/LUXEMIA-CATALOG-FIXED.txt', 'public/LUXEMIA-CATALOG-v2-FIXED.csv',
+    'public/LUXEMIA-115-PRODUCTS-COLOR-VARIANTS-SEP19.txt', 'catalog-imports/luxemia-gmc-feed-optimized.csv',
   ];
   for (const rel of files) {
     const text = fs.readFileSync(path.join(root, rel), 'utf8');
-    assert.doesNotMatch(text, stale, `${rel} contains a superseded shipping window`);
+    for (const stale of stalePatterns) {
+      assert.doesNotMatch(text, stale, `${rel} contains a superseded shipping window matching ${stale}`);
+    }
   }
 });
 
-test('Terms 5.3 states the approved custom-size and ready-to-ship windows', () => {
+test('Terms and shared page copy reference the approved timing source', () => {
   const terms = fs.readFileSync(path.join(root, 'src/pages/Terms.tsx'), 'utf8');
-  assert.match(terms, /dispatch in 3–5 business days/);
-  assert.match(terms, /8–12 business days total/);
-  assert.match(terms, /1–2 business days \(6–9 business days total\)/);
+  assert.match(terms, /import \{ SHIPPING_TIMING_NOTICE \} from '@\/config\/shippingPolicy'/);
+  assert.match(terms, /<li>\{SHIPPING_TIMING_NOTICE\}<\/li>/);
+  const shipping = fs.readFileSync(path.join(root, 'src/pages/Shipping.tsx'), 'utf8');
+  assert.match(shipping, /SHIPPING_TIMING_NOTICE/);
+  assert.match(shipping, /DELIVERY_WINDOW_TIERS/);
 });
 
 test('blog callouts render as visible, button-styled banners that survive sanitizing', () => {
@@ -47,9 +71,11 @@ test('blog callouts render as visible, button-styled banners that survive saniti
   assert.match(blog, /ALLOWED_ATTR: \[[\s\S]*?'href'[\s\S]*?\]/);
 });
 
-test('Why Buy From LuxeMia box states dispatch plus the Ready-to-Ship total, not transit alone', () => {
-  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'src/components/pdp/WhyBuyFromLuxeMia.tsx'), 'utf8');
-  assert.doesNotMatch(source, /arrive in 5[–-]7/);
-  assert.match(source, /dispatch in 1–2/);
-  assert.match(source, /READY_TO_SHIP_TOTAL_MIN_DAYS/);
+test('Why Buy From LuxeMia box uses method-specific transit and no Ready-to-Ship numeric handling window', () => {
+  const source = fs.readFileSync(path.join(root, 'src/components/pdp/WhyBuyFromLuxeMia.tsx'), 'utf8');
+  assert.doesNotMatch(source, /arrive in 5[–-]7|READY_TO_SHIP_TOTAL/);
+  assert.match(source, /dispatch promptly/);
+  assert.match(source, /US_STANDARD_TRANSIT_MAX_DAYS/);
+  assert.match(source, /US_EXPRESS_TRANSIT_MIN_DAYS/);
+  assert.match(source, /US_EXPRESS_TRANSIT_MAX_DAYS/);
 });

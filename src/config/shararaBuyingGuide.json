@@ -1,26 +1,44 @@
 {
   "heading": "How to Choose an Embroidered Sharara Suit for a Sangeet",
-  "intro": "A sharara suit pairs a short or knee-length kurti with two wide, flared legs and a dupatta, so the flare, the lining and the included pieces decide how comfortable the set feels across a long sangeet. Compare the current listings by color, work and fabric, then open the exact product page for that set’s specification.",
+  "intro": "A sharara pairs a short or knee-length kurti with two wide, flared legs and a dupatta. Compare listed colors, work and fabric, then confirm the selected set’s details on its product page.",
   "sections": [
     {
       "heading": "Sharara Cuts and Included Pieces",
-      "body": "Sharara and gharara both use flared bottoms, but a sharara is typically gathered at the waist and falls wide from the hip, while a gharara is fitted to the knee before the flare begins. Confirm the kurti length, dupatta, lining and whether the set is supplied stitched or as fabric."
+      "body": "A sharara usually flares from the waist, while a gharara is fitted to the knee before the flare. Confirm the kurti length, dupatta, lining and whether the set is stitched or supplied as fabric."
     },
     {
       "heading": "Fabric and Embroidery Weight",
-      "body": "Georgette, chinon, net and silk blends appear across the collection with mirror, sequin, resham and zari work. Embroidery weight changes how a set moves, so compare the stated fabric and work on each listing rather than the photographs alone."
+      "body": "Georgette, chinon, net and silk blends may feature mirror, sequin, resham or zari work. Compare listed fabric and embroidery weight because they affect movement and feel."
     },
     {
       "heading": "Sizing, Alterations and U.S. Delivery",
-      "body": "Check the size selector and measurements before ordering. Ready-to-Ship sets in standard sizes dispatch in 1–2 business days (6–9 business days total); custom sizes and requested alterations dispatch in 3–5 business days (8–12 total) via tracked DHL/FedEx. U.S. standard shipping is $14.99 below $150 and free at $150 and above; delivery dates are estimates, not guarantees."
+      "body": "Check the size selector and measurements. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate at checkout. Custom Fit or requested alterations add up to 3 business days of handling before dispatch after complete details are confirmed; count handling once per outfit. With the full handling window, allow up to 17 days from order via USPS Standard or about 8–9 days total via DHL Express. U.S. Standard: $14.99 below $150; $150+ may qualify for free shipping after discounts, subject to checkout eligibility. Estimates are not guarantees."
     }
   ],
   "links": [
-    { "label": "All salwar kameez and suits", "href": "/suits" },
-    { "label": "Gharara suits", "href": "/collections/gharara-suits" },
-    { "label": "Anarkali suits", "href": "/collections/anarkali-suits" },
-    { "label": "Indian wedding guest outfits", "href": "/collections/wedding-guest-outfits" },
-    { "label": "Size guide", "href": "/size-guide" },
-    { "label": "Shipping rates and timing", "href": "/shipping" }
+    {
+      "label": "All salwar kameez and suits",
+      "href": "/suits"
+    },
+    {
+      "label": "Gharara suits",
+      "href": "/collections/gharara-suits"
+    },
+    {
+      "label": "Anarkali suits",
+      "href": "/collections/anarkali-suits"
+    },
+    {
+      "label": "Indian wedding guest outfits",
+      "href": "/collections/wedding-guest-outfits"
+    },
+    {
+      "label": "Size guide",
+      "href": "/size-guide"
+    },
+    {
+      "label": "Shipping rates and timing",
+      "href": "/shipping"
+    }
   ]
 }

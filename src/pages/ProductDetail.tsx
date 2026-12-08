@@ -31,7 +31,6 @@ import {
 import { generateProductGroupSchema, getGoogleProductCategory, normalizeBrandName } from '@/lib/schema';
 import { getActualProductSizeValues, NO_FINISHED_GARMENT_SIZE_NOTICE, SIZING_GUIDANCE_LABEL } from '@/lib/productOptionNames';
 import { requiresTailoringEnquiry, TAILORING_ENQUIRY_NOTICE, TAILORING_CATALOG_SIZE_NOTICE } from '@/lib/tailoringEnquiry';
-import { getProductShipsWithin } from '@/lib/shipBy';
 import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
 import type { ShopifyProduct } from '@/lib/shopify';
 
@@ -112,7 +111,6 @@ const ProductDetail = () => {
   );
   const customizableProduct = getCustomizableProduct(product?.handle);
   const madeToOrderProduct = isMadeToOrderProduct(product?.handle, product?.tags);
-  const productShipsWithinDays = getProductShipsWithin(product);
   const stylistConversationHref = product
     ? `https://wa.me/12153419990?text=${encodeURIComponent(
         `Hi LuxeMia, I would like help before ordering this product: ${product.title}\n${`https://luxemia.shop/product/${product.handle}`}\n\nMy preferred color: __\nMy ready-made size: __\nMy event date: __\n\nPlease help me confirm the listed options and delivery suitability.`,
@@ -295,11 +293,11 @@ const ProductDetail = () => {
     }] : []),
     {
       question: `Where does LuxeMia ship the ${product.title}?`,
-      answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is emailed after dispatch.',
+      answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above after discounts; checkout confirms eligibility. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.',
     },
     {
       question: `What is the delivery time for the ${product.title}?`,
-      answer: productShippingTimingNotice(productShipsWithinDays) + ' The selected variant and listing describe the supplied construction; explicit fabric-only or unstitched pieces are not ready-to-wear garments.'
+      answer: productShippingTimingNotice() + ' The selected variant and listing describe the supplied construction; explicit fabric-only or unstitched pieces are not ready-to-wear garments.'
     },
     ...(!isJewelryProduct ? [{
       question: `Does the ${product.title} include inner lining and alteration seam margin?`,
@@ -376,7 +374,6 @@ const ProductDetail = () => {
       material,
       additionalProperties: productAdditionalProperties,
       productGroupId: groupId,
-      shipsWithinDays: productShipsWithinDays,
       omitShippingTiming: mayRequireAlterationProcessing(product),
       variesBy: [
         ...(variants.some((variant) => variant.color) ? ['https://schema.org/color'] : []),
@@ -391,7 +388,6 @@ const ProductDetail = () => {
     productGoogleCategory,
     productMaterial,
     productSchemaCategory,
-    productShipsWithinDays,
   ]);
 
   return (
@@ -432,8 +428,7 @@ const ProductDetail = () => {
             sizes: isJewelryProduct ? [] : productSizeValues,
             additionalProperties: productAdditionalProperties,
             googleProductCategory: productGoogleCategory,
-            shipsWithinDays: productShipsWithinDays,
-      omitShippingTiming: mayRequireAlterationProcessing(product),
+            omitShippingTiming: mayRequireAlterationProcessing(product),
           }}
           structuredProduct={productGroupSchema}
           breadcrumbs={[

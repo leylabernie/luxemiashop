@@ -11,9 +11,14 @@ const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, 
 
 // Commercial collection metadata is maintained in seoArchitecture.json, not rewritten here.
 const routeDescriptions = {
-  '/suits': 'Shop Anarkali, sharara & ready-to-wear palazzo suits for Indian weddings and festivals. Clear sizing & free U.S. standard shipping on orders $150+.',
-  '/menswear': 'Shop Indian groom sherwanis, embroidered kurta pajama & jacket sets for weddings and receptions. Tracked delivery & free U.S. standard shipping $150+.',
+  '/suits': 'Shop Anarkali, sharara and ready-to-wear palazzo suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
+  '/menswear': 'Shop groom sherwanis, kurta pajama & jacket sets for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
   '/jewelry': 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.',
+  '/lehengas': 'Shop bridal, sangeet & reception lehengas with Custom Fit options. U.S. DHL Express: 5–6 days after dispatch; rate at checkout. Estimates only.',
+  '/sarees': 'Indian wedding sarees; compare blouse options and included pieces. U.S. DHL Express: 5–6 days after dispatch; rate at checkout. Estimates only.',
+  '/collections/designer-sarees': 'Shop designer sarees for weddings. U.S. USPS Standard: up to 14 days after dispatch; estimates, not guarantees. DHL Express rate quoted at checkout.',
+  '/collections/sharara-suits': 'Shop sharara and palazzo sets. Review U.S. shipping options and requested Custom Fit/finishing handling before ordering.',
+  '/collections/wedding-guest-outfits': 'Find sarees, lehengas and sharara sets for weddings. U.S. DHL Express: 5–6 days after dispatch; rate at checkout. Estimates only.',
 };
 
 function read(relative) {
@@ -73,9 +78,9 @@ function normalizeCustomerShippingCopy(relative) {
     .split('LuxeMia ships to United States addresses only').join(`LuxeMia ships to ${DESTINATIONS}`)
     .split('United States addresses only').join(DESTINATIONS)
     .split('Only products with a published 1–3 business-day processing window.')
-      .join('Products whose semi-stitched option has a verified 3–5 business-day processing window; stitched and made-to-measure options take longer.')
+      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees.')
     .split('Only products with a published 1-3 business-day processing window.')
-      .join('Products whose semi-stitched option has a verified 3–5 business-day processing window; stitched and made-to-measure options take longer.')
+      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees.')
     .replace(
       /answer: 'No\. LuxeMia (?:currently )?ships to [^']*'/g,
       `answer: 'Yes. LuxeMia ships to ${DESTINATIONS}. Review the Shipping page for destination-based rates, duties and processing guidance.'`,

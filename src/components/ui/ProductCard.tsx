@@ -11,7 +11,6 @@ import { toast } from 'sonner';
 import { fetchProductByHandle, type ShopifyProduct } from '@/lib/shopify';
 import { getOptimizedImage, getResponsiveImage } from '@/lib/imageUtils';
 import { cn } from '@/lib/utils';
-import { getShipByLabel } from '@/lib/shipBy';
 import { isMadeToOrderProduct } from '@/lib/customizableProducts';
 import { hasNativeStitchingChoices } from '@/lib/serviceAddOns';
 import { getDirectCardVariant, requiresProductPageSelection } from '@/lib/purchaseOptions';
@@ -261,7 +260,6 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
   const hasStitchingChoices = hasNativeStitchingChoices(product.node);
   const isAvailable = product.node.variants.edges.some((edge) => edge.node.availableForSale !== false);
   const requiresOptionSelection = requiresProductPageSelection(product.node);
-  const shipByLabel = hasStitchingChoices ? null : getShipByLabel(product.node);
 
   // "New" badge — products added within the last 30 days
   const NEW_ARRIVAL_WINDOW_DAYS = 30;
@@ -448,11 +446,6 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
           <p className={`text-xs font-medium ${isMadeToOrder ? 'text-amber-700 dark:text-amber-400' : 'text-green-700 dark:text-green-400'}`}>
             {hasStitchingChoices ? 'Stitching options available' : product.node.tags?.includes('construction:Saree with stitched blouse') ? 'Stitched blouse included' : product.node.tags?.includes('construction:Unstitched') ? 'Unstitched' : isMadeToOrder ? 'Fit confirmation required' : 'Available to order'}
           </p>
-          {shipByLabel && !isMadeToOrder && (
-            <p className="text-xs text-green-700 dark:text-green-400 font-medium">
-              {shipByLabel}
-            </p>
-          )}
           {product.node.compareAtPriceRange?.minVariantPrice?.amount &&
             parseFloat(product.node.compareAtPriceRange.minVariantPrice.amount) >
             parseFloat(product.node.priceRange.minVariantPrice.amount) && (

@@ -14,6 +14,7 @@ import {
   type PromoSlotId,
 } from '@/hooks/useLatestHomepageImagery';
 import { HOMEPAGE_VALUE_PROPOSITION } from '@/lib/homepageValueProposition';
+import { BASE_SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
 import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 
 const NewArrivals = lazy(() =>
@@ -71,9 +72,9 @@ const PROMO_BANNERS: readonly {
 }[] = [
   {
     slot: 'ready-to-ship',
-    eyebrow: 'Fast Tracked Dispatch',
+    eyebrow: 'Stocked Styles · QA Before Dispatch',
     title: 'Ready to Ship',
-    copy: 'Ready-to-Ship orders in standard sizes dispatch in 1–2 business days. Custom sizes and alterations dispatch in 3–5 business days.',
+    copy: BASE_SHIPPING_TIMING_NOTICE,
     href: '/ready-to-ship',
     cta: 'Shop Ready to Ship',
     fallbackImage:

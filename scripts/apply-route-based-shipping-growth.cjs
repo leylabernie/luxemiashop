@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const { STANDARD_TRANSIT_MIN_DAYS, STANDARD_TRANSIT_MAX_DAYS } = require('../src/config/shippingTiming.cjs');
-const PUBLISHED_TRANSIT_COUNTRIES = ['US', 'CA', 'GB'];
+const PUBLISHED_TRANSIT_COUNTRIES = ['US'];
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -65,7 +65,7 @@ function patchHomepage() {
 
   if (!source.includes('id="shop-by-need-heading"')) {
     const anchor = '        <section aria-labelledby="homepage-heading"';
-    const section = `        <section aria-labelledby="shop-by-need-heading" className="border-b border-[#eaded6] bg-[#fffaf6] py-12 sm:py-16">\n          <div className="container mx-auto max-w-7xl px-5 sm:px-8">\n            <div className="max-w-2xl">\n              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#a96f72]">Start with what matters most</p>\n              <h2 id="shop-by-need-heading" className="mt-3 font-serif text-3xl text-[#291f20] sm:text-4xl">A clearer way to find the right outfit.</h2>\n              <p className="mt-4 text-sm leading-7 text-[#665a59] sm:text-base">Shop by processing time, occasion, fit support or destination before comparing individual product details.</p>\n            </div>\n            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">\n              {[\n                { title: 'Need it sooner', copy: 'Only products with a published 1–3 business-day processing window.', href: '/ready-to-ship', cta: 'Shop ready to ship' },\n                { title: 'Shop the event', copy: 'Browse wedding, festive, reception, Navratri and guest-ready edits.', href: '/collections', cta: 'Explore collections' },\n                { title: 'Fit and customization', copy: 'See only the size, stitching or made-to-measure options stated on each listing.', href: '/collections/customizable-indian-outfits', cta: 'View custom options' },\n                { title: 'Know delivery costs', copy: 'Compare route-based rates, free-shipping thresholds, duties and timing.', href: '/shipping', cta: 'Review shipping' },\n              ].map((item) => (\n                <Link key={item.title} to={item.href} className="group rounded-sm border border-[#eaded6] bg-white p-6 transition-all hover:-translate-y-1 hover:border-[#c99591] hover:shadow-lg">\n                  <h3 className="font-serif text-xl text-[#291f20]">{item.title}</h3>\n                  <p className="mt-3 text-sm leading-6 text-[#716563]">{item.copy}</p>\n                  <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a96f72]">{item.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>\n                </Link>\n              ))}\n            </div>\n          </div>\n        </section>\n\n`;
+    const section = `        <section aria-labelledby="shop-by-need-heading" className="border-b border-[#eaded6] bg-[#fffaf6] py-12 sm:py-16">\n          <div className="container mx-auto max-w-7xl px-5 sm:px-8">\n            <div className="max-w-2xl">\n              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#a96f72]">Start with what matters most</p>\n              <h2 id="shop-by-need-heading" className="mt-3 font-serif text-3xl text-[#291f20] sm:text-4xl">A clearer way to find the right outfit.</h2>\n              <p className="mt-4 text-sm leading-7 text-[#665a59] sm:text-base">Shop by processing time, occasion, fit support or destination before comparing individual product details.</p>\n            </div>\n            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">\n              {[\n                { title: 'Ready-to-Ship', copy: 'Browse stocked, ready-made sizes; dispatch follows the 3-Point Quality Assurance Check.', href: '/ready-to-ship', cta: 'Shop ready to ship' },\n                { title: 'Shop the event', copy: 'Browse wedding, festive, reception, Navratri and guest-ready edits.', href: '/collections', cta: 'Explore collections' },\n                { title: 'Fit and customization', copy: 'See only the size, stitching or made-to-measure options stated on each listing.', href: '/collections/customizable-indian-outfits', cta: 'View custom options' },\n                { title: 'Know delivery costs', copy: 'Compare route-based rates, free-shipping thresholds, duties and timing.', href: '/shipping', cta: 'Review shipping' },\n              ].map((item) => (\n                <Link key={item.title} to={item.href} className="group rounded-sm border border-[#eaded6] bg-white p-6 transition-all hover:-translate-y-1 hover:border-[#c99591] hover:shadow-lg">\n                  <h3 className="font-serif text-xl text-[#291f20]">{item.title}</h3>\n                  <p className="mt-3 text-sm leading-6 text-[#716563]">{item.copy}</p>\n                  <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a96f72]">{item.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>\n                </Link>\n              ))}\n            </div>\n          </div>\n        </section>\n\n`;
     if (!source.includes(anchor)) throw new Error('[route-shipping] Homepage insertion anchor not found');
     source = source.replace(anchor, `${section}${anchor}`);
   }
@@ -218,9 +218,8 @@ function patchHomepageJsonLd() {
     returnPolicy.returnPolicyCountry = ALL_COUNTRIES;
   }
 
-  // Published transit window (src/config/shippingTiming.cjs): 5–7 business days
-  // after dispatch, stated for the US, UK and Canada only. Other destinations
-  // carry no transit estimate.
+  // Published U.S. Standard USPS transit window (src/config/shippingTiming.cjs):
+  // up to 14 days after dispatch. Other destinations carry no invented estimate.
   const publishedTransitTime = () => ({
     '@type': 'ServicePeriod',
     duration: {

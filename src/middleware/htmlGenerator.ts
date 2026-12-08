@@ -7,7 +7,11 @@ import { renderReviewedFitCopy } from '../lib/reviewedFitCopy.mjs';
  * Used by middleware.ts for product page SSR and 404 responses.
  */
 
-import { productShippingTimingNotice } from '../config/shippingPolicy.js';
+import {
+  SHIPPING_TIMING_NOTICE,
+  alterationShippingTimingNotice,
+  productShippingTimingNotice,
+} from '../config/shippingPolicy.js';
 import { RETURN_POLICY_FAQ_ANSWER, normalizeLegacyReturnCopy } from '../lib/returnPolicyCopy.js';
 import { hasNativeFullStitchingOptions, mayRequireAlterationProcessing } from '../lib/serviceAddOns.js';
 import { getCatalogMaterial } from '../lib/catalogMaterial.js';
@@ -157,9 +161,6 @@ function getListedProductAttributes(product: ShopifyProduct) {
     : includedPiecesTag && includedPiecesPrefix
     ? includedPiecesTag.slice(includedPiecesPrefix.length).trim()
     : inferIncludedPiecesFromTitle(product.title || '', product.tags || []) || listedIncludedPieces;
-  const rawShipsWithin = product.shipsWithinMetafield?.value;
-  const shipsWithinDays = rawShipsWithin ? Number.parseInt(rawShipsWithin, 10) : null;
-
   return {
     jewelry,
     color: rawColor && (!jewelry || listingText.includes(rawColor.toLowerCase())) ? rawColor : undefined,
@@ -174,9 +175,6 @@ function getListedProductAttributes(product: ShopifyProduct) {
     googleProductCategory: product.googleProductCategoryMetafield?.value || undefined,
     gender: product.genderMetafield?.value || undefined,
     condition: product.conditionMetafield?.value || undefined,
-    shipsWithinDays: Number.isFinite(shipsWithinDays) && Number(shipsWithinDays) > 0
-      ? Number(shipsWithinDays)
-      : null,
   };
 }
 
@@ -242,7 +240,6 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
     occasions,
     productStyle,
     shopifyCategory,
-    shipsWithinDays,
     sizes,
   } = productAttributes;
   const schemaVariant = product.variants.edges.find((variant) => variant.node.availableForSale)?.node
@@ -333,7 +330,6 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
         material,
         additionalProperties,
         productGroupId: groupId,
-        shipsWithinDays,
         omitShippingTiming: mayRequireAlterationProcessing({...product, description: product.description || '', variants: {edges: product.variants.edges.map(({node}) => ({node: {selectedOptions: node.selectedOptions ?? []}}))}}),
         variesBy: [
           ...(schemaVariants.some((variant) => variant.color) ? ['https://schema.org/color'] : []),
@@ -360,7 +356,6 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
         compareAtPrice,
         currency,
         availability: availability as 'InStock' | 'OutOfStock',
-        shipsWithinDays,
         omitShippingTiming: mayRequireAlterationProcessing({...product, description: product.description || '', variants: {edges: product.variants.edges.map(({node}) => ({node: {selectedOptions: node.selectedOptions ?? []}}))}}),
       });
 
@@ -381,10 +376,17 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
       node: { selectedOptions: node.selectedOptions ?? [] },
     })) },
   });
-  const shippingEstimate = productShippingTimingNotice(shipsWithinDays) + (nativeStitching
-    ? ' The Fabric Only selection retains its listed semi-stitched / unstitched pieces and requires finishing before wearing. Standard Stitched and Custom Stitched fitting selections use the alteration allowance.'
+  const requiresCustomHandling = mayRequireAlterationProcessing({
+    ...product,
+    description: product.description || '',
+    variants: { edges: product.variants.edges.map(({ node }) => ({ node: { selectedOptions: node.selectedOptions ?? [] } })) },
+  });
+  const shippingEstimate = (requiresCustomHandling || nativeStitching
+    ? alterationShippingTimingNotice()
+    : productShippingTimingNotice()) + (nativeStitching
+    ? ' The Fabric Only selection retains its listed semi-stitched / unstitched pieces and requires finishing before wearing; the selected stitching option determines whether handling applies.'
     : product.tags?.includes('construction:Unstitched')
-    ? ' This listing is supplied unstitched, not as a ready-to-wear garment.'
+    ? ' This listing is supplied unstitched, not as a ready-to-wear garment. Separate local stitching before wearing is outside this shipping estimate.'
     : '') + (product.tags?.includes('availability:Confirm before ordering')
     ? ' Confirm the selected size and current availability before ordering.' : '');
 
@@ -624,7 +626,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
           <div class="trust-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Shopify Secure Pay</div>
         </div>
         <div class="shipping-info">
-          <strong>Shipping:</strong> Ready-to-Ship orders deliver in 6–9 business days to US/UK/CA via DHL/FedEx; Custom Tailored orders deliver in 8–12 business days total. Standard U.S. shipping is free at $150 and above ($14.99 below $150).<br>
+          <strong>Shipping:</strong> ${escapeHtml(SHIPPING_TIMING_NOTICE)} U.S. Standard shipping is $14.99 below $150 and free at $150 and above after discounts.<br>
           <strong>Fit &amp; Alterations:</strong> Custom-stitched blouses and suits include a 2-inch internal seam allowance where construction permits + up to $20 USD Local Alteration Credit.<br>
           <strong>Returns &amp; 3-Point QA:</strong> ${escapeHtml(RETURN_POLICY_FAQ_ANSWER)}<br>
           <strong>Contact:</strong> hello@luxemia.shop | +1-215-341-9990 (Philadelphia, PA)

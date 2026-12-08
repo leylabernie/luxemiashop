@@ -1,4 +1,5 @@
 import { ALTERATION_CREDIT_SUMMARY } from '../lib/returnPolicyCopy.js';
+import { SHIPPING_TIMING_NOTICE } from '../config/shippingPolicy.js';
 
 /**
  * Single source for the shopping callouts shown on the sizing guide pages
@@ -9,7 +10,7 @@ import { ALTERATION_CREDIT_SUMMARY } from '../lib/returnPolicyCopy.js';
  * 48-hour notification window covers return requests and damage / defect reports without excluding mandatory rights.
  */
 export const SIZING_CALLOUT_TOP = {
-  text: 'Found your measurements? Shop authentic Ready-to-Ship sarees, lehengas and suits. Orders ship from India via tracked DHL/FedEx and typically arrive in 6–9 business days to the U.S. (an estimate, not a guaranteed date). U.S. standard shipping is free at $150+.',
+  text: `Found your measurements? Shop authentic Ready-to-Ship sarees, lehengas and suits. ${SHIPPING_TIMING_NOTICE}`,
   label: 'Shop Ready-to-Ship Collection',
   href: '/ready-to-ship',
 } as const;

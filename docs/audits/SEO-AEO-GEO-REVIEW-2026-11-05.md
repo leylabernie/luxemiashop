@@ -5,6 +5,8 @@
 **Reviewer role:** SEO + AEO (answer engine) + GEO (generative engine) + conversion
 **Method:** live crawl of 30+ URLs via rendered fetch, repository audit of the current HEAD (`f33c847`), cross-check of the repo's own audit trail (`docs/audits`, `docs/growth`), and third-party corroboration (organic SERP presence, brand/social footprint, Google Business Profile).
 
+> **Historical snapshot:** The shipping observations and delivery windows below describe 2026-11-05 and are superseded for current copy. Use `src/config/shippingTiming.cjs`: Ready-to-Ship means stocked and dispatch follows QA with no fixed numeric handling promise; U.S. USPS Standard can take up to 14 days after dispatch; U.S. DHL Express takes 5–6 days after dispatch, rate quoted at checkout; requested Custom Fit/finishing adds up to 3 business days before dispatch after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees; do not infer non-U.S. transit times.
+
 **Assumption to state up front:** the calendar is the single most important fact in this review. **Diwali 2026 is Sunday 8 November** — three days from today. Every product page quotes **12–18 business days** to a U.S. door. So no Diwali purchase made today can arrive for Diwali, and the homepage hero is still the Diwali campaign. That is a conversion and a trust problem on every single visit, and it is the first thing to fix (Day 1, §5).
 
 ---

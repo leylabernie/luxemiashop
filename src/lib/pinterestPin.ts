@@ -42,10 +42,12 @@ export interface PinterestPinInput {
 }
 
 export interface PinFulfillmentContext {
-  /** Shopify ships-within metafield in business days, when present. */
-  shipsWithinDays?: number | null;
+  /** True only for the currently selected stocked, ready-made state. */
+  isReadyToShip?: boolean;
   isUnstitched?: boolean;
   isCustomTailored?: boolean;
+  /** Deprecated catalog metadata; never converted into a customer-facing timing claim. */
+  shipsWithinDays?: number | null;
   confirmAvailability?: boolean;
 }
 

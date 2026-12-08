@@ -206,28 +206,35 @@ new Function('require', 'module', 'exports', deliveryBuild.outputFiles[0].text)(
 );
 const renderDelivery = props => renderToStaticMarkup(createElement(deliveryModule.exports.DeliveryEstimate, props));
 
-test('rendered native tailoring notice overrides inherited stock and custom ETAs', () => {
+test('rendered native tailoring notice ignores inherited dispatch metadata', () => {
+  const baseline = renderDelivery({ hasStitching: false, requiresTailoringTimingConfirmation: true });
   for (const inherited of [
     { shipsWithinDays: 4 },
     { isMadeToOrder: true },
     { isUnstitched: true, shipsWithinDays: 4 },
   ]) {
     const html = renderDelivery({ hasStitching: false, ...inherited, requiresTailoringTimingConfirmation: true });
+    assert.equal(html, baseline);
     assert.match(html, /Alterations \/ finishing selected/);
-    if (inherited.shipsWithinDays) { assert.match(html, /4–5 business days before dispatch/); assert.match(html, /9–12 business days total/); } else { assert.ok(html.includes(NATIVE_STITCHING_TIMING_NOTICE)); }
+    assert.match(html, /up to 3 business days of handling before dispatch/);
+    assert.match(html, /up to 17 days from order/);
+    assert.doesNotMatch(html, /4–5 business days before dispatch|9–12 business days total|6–9 business days|8–12 business days total/);
     assert.doesNotMatch(html, /Ready to ship|Estimated dispatch|4–5 weeks|Unstitched fabric set/);
   }
 });
 
-test('rendered fabric-only and unrelated ready-stock shipping behavior is unchanged', () => {
+test('rendered fabric-only and ready-stock timing stays aligned with the shared policy', () => {
   const fabric = renderDelivery({ hasStitching: false, isUnstitched: true });
   assert.match(fabric, /Unstitched fabric set/);
   assert.doesNotMatch(fabric, /Alterations \/ finishing selected/);
   const readyStock = renderDelivery({ hasStitching: false });
-  assert.match(readyStock, /Available to order/);
-  assert.match(readyStock, /6–9 business days/);
+  assert.match(readyStock, /Ready-to-Ship — stocked and ready-made sizes dispatch promptly/);
+  assert.match(readyStock, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.doesNotMatch(readyStock, /6–9 business days|1–2 business days/);
   const madeToOrder = renderDelivery({ hasStitching: false, isMadeToOrder: true });
-  assert.match(madeToOrder, /8–12 business days total/);
+  assert.match(madeToOrder, /up to 3 business days of handling before dispatch/);
+  assert.match(madeToOrder, /up to 17 days from order/);
+  assert.doesNotMatch(madeToOrder, /8–12 business days total/);
 });
 
 test('mixed-offer catalog tags use the actual selected Fabric Only variant in delivery', () => {
@@ -258,13 +265,13 @@ test('mixed-offer catalog tags use the actual selected Fabric Only variant in de
   assert.match(source, /isUnstitched=\{isUnstitchedDelivery\}/);
 });
 
-test('native timing guard also covers ship-by badges, specifications and cart attributes', () => {
+test('native timing guards use the shared notice without listing dispatch metadata', () => {
   const source = readFileSync(new URL('../src/components/product/ProductInfo.tsx', import.meta.url), 'utf8');
-  assert.match(source, /const shipByLabel = hasSelectedAlterations \? null : getShipByLabel\(product\)/);
-  assert.match(source, /const shipsWithinDays = getProductShipsWithin\(product\)/);
+  assert.doesNotMatch(source, /shipBy|getProductShipsWithin|shipsWithin/);
   assert.match(source, /requiresTailoringTimingConfirmation=\{requiresNativeTimingConfirmation\}/);
-  assert.match(source, /hasSelectedAlterations\s*\? alterationShippingTimingNotice\(shipsWithinDays\)/);
-  assert.match(source, /key: 'Timing Confirmation', value: alterationShippingTimingNotice\(shipsWithinDays\)/);
+  assert.match(source, /alterationShippingTimingNotice\(\)/);
+  assert.doesNotMatch(source, /alterationShippingTimingNotice\([^)]/);
+  assert.match(source, /key: 'Timing Confirmation', value: alterationShippingTimingNotice\(\)/);
   assert.match(source, /isCustomSizeSelected && !madeToOrderProduct && !requiresNativeTimingConfirmation/);
   assert.match(source, /if \(isCustomSizeSelected && !customSizeConfirmed\)/);
 });
@@ -396,11 +403,12 @@ test('Made to Fit delivery renders tailoring timing while Standard Fit stays rea
     });
     if (tailored) {
       assert.match(html, /Alterations \/ finishing selected/);
-      assert.ok(html.includes(NATIVE_STITCHING_TIMING_NOTICE));
-      assert.doesNotMatch(html, /Ready to ship|6–9 business days/);
+      assert.ok(html.includes(NATIVE_STITCHING_TIMING_NOTICE.replace(/&/g, '&amp;')));
+      assert.doesNotMatch(html, /Ready to ship|6–9 business days|8–12 business days/);
     } else {
-      assert.match(html, /Available to order/);
-      assert.match(html, /6–9 business days/);
+      assert.match(html, /Ready-to-Ship — stocked and ready-made sizes dispatch promptly/);
+      assert.match(html, /USPS Standard transit can take up to 14 days after dispatch/);
+      assert.doesNotMatch(html, /1–2 business days|6–9 business days/);
     }
   }
 });

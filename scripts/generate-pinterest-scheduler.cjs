@@ -47,9 +47,8 @@
  * at run time rather than copied from the CSV, so the regenerated sheet always
  * reflects the catalog as it is today. Occasion is matched from words already in
  * the listing's own title and otherwise falls back to the board's theme; it is
- * never invented. Scheduled pins state BOTH published delivery windows
- * (Ready-to-Ship and Custom Tailored) because a pin cannot know which option the
- * shopper will pick on the PDP.
+ * never invented. Scheduled pins use the shared handling and U.S. route-transit
+ * copy because a pin cannot know which service or fit option a shopper will pick.
  *
  * Usage:
  *   node scripts/generate-pinterest-scheduler.cjs           # verify + rewrite CSVs
@@ -69,8 +68,8 @@ const SCHEDULER_CSV = path.join(OUT_DIR, 'luxemia-pinterest-scheduler-corrected.
 const BOARDS_CSV = path.join(OUT_DIR, 'luxemia-pinterest-boards-corrected.csv');
 
 const STORE_ORIGIN = 'https://luxemia.shop';
-/** First scheduled slot: the day after the 2026-11-25 catalog audit. */
-const SCHEDULE_START_DATE = '2026-11-26';
+/** First scheduled slot: the day after the 2026-12-08 shipping-copy refresh. */
+const SCHEDULE_START_DATE = '2026-12-09';
 const PINS_PER_DAY = 2;
 /** NRI browsing peaks measured in EST, the timezone of the Philadelphia desk. */
 const POST_TIMES_EST = ['8:00 AM EST', '7:30 PM EST', '8:30 AM EST', '8:00 PM EST', '12:30 PM EST'];
@@ -143,27 +142,30 @@ const OCCASION_SIGNALS = [
   ['Wedding Guest', /\bwedding\b/i],
 ];
 
+// Reuse the shared storefront sentence; its day values come from shippingTiming.cjs.
+const BOARD_DELIVERY_COPY = pinCopy.DELIVERY_SENTENCES[DELIVERY_COPY_MODE];
+
 const BOARDS = [
   {
     key: "sarees",
     name: "Ready-to-Wear Sarees for Wedding Guests (USA/UK)",
     event: "Ready-to-Wear Sarees",
     audience: "US/UK Wedding Guests & Sangeet Attendees",
-    keywords: "ready to wear saree USA, readymade saree express shipping, pre stitched saree for wedding guest, fast shipping ethnic wear",
-    description: "Pre-stitched and ready-to-wear Indian sarees for wedding guests, shipped tracked from India to the USA, UK and Canada. Ready-to-Ship selections arrive in 6–9 business days; Custom Tailored blouse options in 8–12 business days total. Lined pieces use a breathable soft cotton or crepe inner lining where applicable. U.S. shipping $14.99, free at $150+. Philadelphia support: +1-215-341-9990.",
+    keywords: "ready to wear saree USA, readymade saree, pre stitched saree for wedding guest, tracked shipping ethnic wear",
+    description: `Pre-stitched sarees for wedding guests, tracked from India. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 7,
-    correction: "Removed \"100% breathable cotton inner linings\" (FAQ states cotton or crepe where applicable) and \"margins on every outfit\"; 5–7 days is delivery, not dispatch.",
+    correction: "Removed universal lining and seam-margin promises; timing now separates QA dispatch, U.S. carrier transit, and confirmed custom handling.",
     defaultOccasion: "Wedding Guest",
   },
   {
     key: "sharara",
-    name: "Sangeet & Haldi Sharara Suits | Fast US Shipping",
+    name: "Sangeet & Haldi Sharara Suits | U.S. Shipping",
     event: "Sharara, Anarkali & Palazzo Suits",
     audience: "Haldi, Mehendi & Sangeet Guests, Bridesmaids",
-    keywords: "sharara suit for sangeet USA, readymade palazzo set USA, comfortable Indian festival wear, haldi mehendi outfit fast shipping",
-    description: "Sharara, Anarkali and palazzo sets for Haldi, Mehendi and Sangeet celebrations, shipped tracked to the US, UK and Canada. Ready-to-Ship selections arrive in 6–9 business days (1–2 dispatch after our 3-Point QA Check plus 5–7 transit); Custom Tailored options take 8–12 business days total. Every listing states the construction actually supplied and the lining used. U.S. shipping $14.99, free at $150+.",
+    keywords: "sharara suit for sangeet USA, readymade palazzo set USA, comfortable Indian festival wear, tracked shipping ethnic wear",
+    description: `Sharara, Anarkali and palazzo sets for Haldi, Mehendi and Sangeet; tracked from India. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 7,
-    correction: "Removed \"5-7 day express\" ambiguity: dispatch 1–2 business days + transit 5–7 business days = 6–9 business days delivery.",
+    correction: "Replaced the former fixed delivery claim with QA-based dispatch, U.S. USPS and DHL transit, and confirmed custom-handling guidance.",
     defaultOccasion: "Sangeet",
   },
   {
@@ -171,10 +173,10 @@ const BOARDS = [
     name: "NRI Bride & Bridesmaid Fashion Guide",
     event: "Bridal & Bridesmaid Lehengas",
     audience: "NRI Brides, Maid of Honor & Close Family",
-    keywords: "bridal lehenga choli USA, designer lehenga express shipping, custom stitching Indian wedding dress, bridesmaid lehenga set NRI",
-    description: "Bridal and bridesmaid lehenga guidance for NRI weddings: fabric, work, included pieces and the measurement handoff, with tracked DHL/FedEx delivery from India. Custom Tailored bridal outfits arrive in 8–12 business days total once measurements are confirmed; Ready-to-Ship selections in 6–9 business days to US/UK/CA. Custom-stitched cholis carry a 2-inch (5 cm) seam allowance where construction permits, with up to $20 USD Local Alteration Credit within 14 days of delivery.",
+    keywords: "bridal lehenga choli USA, custom fit lehenga, Indian wedding outfit NRI, bridesmaid lehenga set NRI",
+    description: `Bridal lehengas: compare included pieces and fit. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 5,
-    correction: "Removed \"handcrafted\" (stripped by productDescriptionEnrichment.ts) and \"fully insured\" (never published); added the measured Custom Tailored window.",
+    correction: "Replaced the fixed Custom Tailored arrival window with shared handling and carrier-transit guidance; retained only conditional fit and credit facts.",
     defaultOccasion: "Bridal",
   },
   {
@@ -183,9 +185,9 @@ const BOARDS = [
     event: "Comfort, Lining & Custom Fitting",
     audience: "First-Time Online Ethnic Wear Buyers (US/UK/CA)",
     keywords: "non itchy Indian clothes online, ethnic wear seam allowance, local alteration credit ethnic wear, online saree store USA",
-    description: "Comfort and fit, stated as the listings state it: lined pieces use a breathable soft cotton or crepe inner lining where applicable, and custom-stitched blouses, cholis and suit tops carry a 2-inch (5 cm) internal seam allowance where construction permits. If a local tailor makes a minor adjustment, LuxeMia issues up to $20 USD Local Alteration Credit against a receipt photo within 14 days of delivery. Ready-to-Ship 6–9 business days to US/UK/CA; Custom Tailored 8–12 business days total.",
+    description: `Lined pieces use cotton or crepe where applicable; listings state construction. Seam allowance depends on garment construction. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 5,
-    correction: "Removed \"2-inch internal alteration margins on all stitched outfits\" and \"Fast 5-day shipping\"; margins are conditional and the credit is up to $20 within 14 days.",
+    correction: "Removed universal margin and fast-delivery promises; seam allowance is conditional, and shipping timing separates handling from U.S. carrier transit.",
     defaultOccasion: null,
   },
   {
@@ -194,9 +196,9 @@ const BOARDS = [
     event: "Reception & Indo-Western",
     audience: "Reception, Cocktail & Evening Event Guests",
     keywords: "pastel lehenga reception guest, grey georgette lehenga USA, modern indo western gown Indian wedding, reception outfit fast shipping",
-    description: "Pastel lehengas and Indo-Western reception outfits for cocktail nights and evening weddings, with tracked DHL/FedEx delivery and live order tracking after dispatch. Ready-to-Ship selections arrive in 6–9 business days to the US, UK & Canada; Custom Tailored options in 8–12 business days total. U.S. shipping $14.99, free at $150+. Philadelphia support: +1-215-341-9990.",
+    description: `Pastel lehengas and Indo-Western reception outfits for cocktail nights and evening weddings, tracked from India. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 5,
-    correction: "Kept \"live order tracking\" only as tracking after dispatch, which /shipping publishes.",
+    correction: "Kept tracking language limited to tracking after dispatch; replaced former arrival windows with shared U.S. route timing and handling guidance.",
     defaultOccasion: "Reception",
   },
 ];
@@ -320,8 +322,12 @@ const addDays = (isoDate, days) => {
  */
 function buildBoardPinDescription({ title, url, priority }) {
   const brandless = String(title).replace(/\s*\|\s*LuxeMia\s*$/i, '').trim();
-  const lead = `${brandless}. ${pinCopy.DELIVERY_SENTENCES[DELIVERY_COPY_MODE]}`;
+  const deliverySentence = pinCopy.DELIVERY_SENTENCES[DELIVERY_COPY_MODE];
   const shopLine = `Shop at LuxeMia: ${url}`;
+  const fullLead = `${brandless}. ${deliverySentence}`;
+  const lead = `${fullLead} ${shopLine}`.length <= pinCopy.PIN_DESCRIPTION_MAX_LENGTH
+    ? fullLead
+    : deliverySentence;
   const included = [];
   let description = `${lead} ${shopLine}`;
   for (const key of priority) {
@@ -332,6 +338,9 @@ function buildBoardPinDescription({ title, url, priority }) {
       included.push(sentence);
       description = candidate;
     }
+  }
+  if (description.length > pinCopy.PIN_DESCRIPTION_MAX_LENGTH || !description.includes(url)) {
+    throw new Error(`Pinterest description could not preserve its timing qualifiers and canonical URL for ${url}`);
   }
   return description;
 }
@@ -367,6 +376,12 @@ function buildSchedule() {
   const usedHandles = new Set();
   const pins = [];
   const problems = [];
+
+  BOARDS.forEach((board) => {
+    if (board.description.length > pinCopy.PIN_DESCRIPTION_MAX_LENGTH) {
+      problems.push(`board "${board.name}" description is ${board.description.length} characters; Pinterest allows ${pinCopy.PIN_DESCRIPTION_MAX_LENGTH}.`);
+    }
+  });
 
   PIN_PLAN.forEach((plan, index) => {
     const board = boardByKey.get(plan.board);

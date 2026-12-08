@@ -132,9 +132,6 @@ export interface ShopifyProduct {
     _originalProductType?: string;
     tags?: string[];
     availableForSale?: boolean;
-    shipsWithin?: number | null;
-    shipsWithinDays?: number | null;
-    shipsWithinMetafield?: { value: string | null } | null;
     fabricMetafield?: { value: string | null } | null;
     materialMetafield?: { value: string | null } | null;
     blouseFabricMetafield?: { value: string | null } | null;
@@ -259,7 +256,6 @@ const STOREFRONT_LISTING_QUERY = `
           productType
           tags
           availableForSale
-          shipsWithinMetafield: metafield(namespace: "custom", key: "ships_within") { value }
           fabricMetafield: metafield(namespace: "custom", key: "fabric") { value }
           materialMetafield: metafield(namespace: "custom", key: "material") { value }
           blouseFabricMetafield: metafield(namespace: "custom", key: "blouse_fabric") { value }
@@ -343,7 +339,6 @@ const PRODUCT_BY_HANDLE_QUERY = `
       productType
       tags
       availableForSale
-      shipsWithinMetafield: metafield(namespace: "custom", key: "ships_within") { value }
       fabricMetafield: metafield(namespace: "custom", key: "fabric") { value }
       materialMetafield: metafield(namespace: "custom", key: "material") { value }
       blouseFabricMetafield: metafield(namespace: "custom", key: "blouse_fabric") { value }
@@ -462,7 +457,6 @@ const COLLECTION_BY_HANDLE_QUERY = `
             productType
             tags
             availableForSale
-            shipsWithinMetafield: metafield(namespace: "custom", key: "ships_within") { value }
             priceRange {
               minVariantPrice { amount currencyCode }
             }
@@ -526,13 +520,6 @@ function parseMetafieldList(value?: string | null): string[] | null {
   }
 }
 
-function parseShipsWithinDays(value?: string | null): number | null {
-  const match = (value || '').match(/\d+/);
-  if (!match) return null;
-  const days = Number.parseInt(match[0], 10);
-  return Number.isFinite(days) && days > 0 ? days : null;
-}
-
 function sanitizeProductNode<T extends ShopifyProduct['node']>(node: T): T {
   const metadata: ProductMetadata = {
     ...node.metadata,
@@ -554,8 +541,6 @@ function sanitizeProductNode<T extends ShopifyProduct['node']>(node: T): T {
   return {
     ...node,
     metadata,
-    shipsWithinDays: parseShipsWithinDays(node.shipsWithinMetafield?.value),
-    shipsWithin: parseShipsWithinDays(node.shipsWithinMetafield?.value),
     description: sanitizeShopifyProductCopy(node.description || ''),
     descriptionHtml: node.descriptionHtml ? sanitizeShopifyProductCopy(node.descriptionHtml) : node.descriptionHtml,
     title: node.title.replace(/\s*\|\s*Ready to Ship/gi, ''),
