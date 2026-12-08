@@ -176,11 +176,11 @@ function sanitizeProductCopy(value) {
     // facts, structured data, or customer-facing copy.
     .replace(/\s*Shipping:\s*5-day express delivery to USA and Canada[\s\S]*$/gi, '')
     .replace(/\s*FAQQ\s*:[\s\S]*$/gi, '')
-    .replace(/(?:U\.S\.\s+)?standard shipping is \$12 below \$150 and free at \$150(?: and above|\+)?/gi, 'U.S. standard shipping is $14.99 below $150 and free at $150 and above')
-    .replace(/standard shipping is free at \$150(?: and above|\+)? and \$12 below \$150/gi, 'U.S. standard shipping is free at $150 and above and $14.99 below $150')
-    .replace(/free (?:U\.S\.\s+)?(?:standard )?shipping (?:at|over) \$150(?: and above|\+)?/gi, 'Free U.S. standard shipping at $150 and above')
-    .replace(/shipping is free at \$150(?: and above|\+)?/gi, 'shipping is free at $150 and above')
-    .replace(/Ships within 1[–-]2 business days from the USA\.\s*Free shipping on orders over \$99\./gi, 'Free U.S. standard shipping at $150 and above. $14.99 below $150. Tracking provided after dispatch.')
+    .replace(/(?:U\.S\.\s+)?standard shipping is \$12 below \$150 and free at \$150(?: and above|\+)?/gi, 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
+    .replace(/standard shipping is free at \$150(?: and above|\+)? and \$12 below \$150/gi, 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
+    .replace(/free (?:U\.S\.\s+)?(?:standard )?shipping (?:at|over) \$150(?: and above|\+)?/gi, 'Tracked shipping to seven supported countries')
+    .replace(/shipping is free at \$150(?: and above|\+)?/gi, 'shipping at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
+    .replace(/Ships within 1[–-]2 business days from the USA\.\s*Free shipping on orders over \$99\./gi, 'Tracked shipping to seven supported countries. $14.99 below $150. Tracking provided after dispatch.')
     .replace(/Free worldwide shipping to the seven supported destination countries via DHL\/USPS\/UPS \(7-10 business days\)/gi, 'Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Current U.S. rates and services are shown at checkout')
     .replace(/Free worldwide shipping to [^.]+?(?:arriving in |delivered in |within )?7-10 business days/gi, 'Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Current U.S. rates and services are shown at checkout')
     .replace(/Free worldwide shipping to [^.]+?via DHL\/USPS\/UPS/gi, 'Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Current U.S. rates and services are shown at checkout')
@@ -455,7 +455,7 @@ function buildVerifiedProductCopy(product) {
   if (CUSTOMIZABLE_PRODUCTS_BY_HANDLE.has(product.handle)) {
     const matched = CUSTOMIZABLE_PRODUCTS_BY_HANDLE.get(product.handle);
     return normalizeWhitespace(
-      `${getCustomProductDescription(matched.title)} ${styleReferenceCopy} Checkout accepts addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.`,
+      `${getCustomProductDescription(matched.title)} ${styleReferenceCopy} Checkout accepts addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.`,
     );
   }
 
@@ -464,7 +464,7 @@ function buildVerifiedProductCopy(product) {
     : '';
   if (sourceVerifiedDescription.length >= 80) {
     return normalizeWhitespace(
-      `${styleReferenceCopy} ${sourceVerifiedDescription} Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.`,
+      `${styleReferenceCopy} ${sourceVerifiedDescription} Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.`,
     );
   }
 
@@ -485,7 +485,7 @@ function buildVerifiedProductCopy(product) {
   }
   parts.push(
     'Review the product images and available options for the exact pieces, measurements, and current availability.',
-    'Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.'
+    'Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.'
   );
 
   return normalizeWhitespace(parts.join(' '));
@@ -1424,7 +1424,7 @@ const FAQ_PAGE_SCHEMA = {
       name: 'Where does LuxeMia ship?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.',
+        text: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.',
       },
     },
     {
@@ -1538,10 +1538,10 @@ const semanticCommerceRoutes = [
     content: '<p>LuxeMia does not invent reviews or alter a customer’s meaning. Verified-purchase labels require a connection to a completed order.</p><h2>Moderation</h2><p>Privacy violations, unlawful content, abuse and spam may be removed. Critical reviews are not rejected simply because they are negative.</p>',
   },
   ...[
-    ['/shipping/united-states', 'Shipping Indian Clothing to the United States', '$14.99 USD below $150 USD and free standard shipping at $150 USD or more'],
-    ['/shipping/canada', 'Shipping Indian Clothing to Canada', '$24.99 USD below $299 USD and free standard shipping at $299 USD or more'],
-    ['/shipping/united-kingdom', 'Shipping Indian Clothing to the United Kingdom', '$24.99 USD below $299 USD and free standard shipping at $299 USD or more'],
-    ['/shipping/australia', 'Shipping Indian Clothing to Australia', '$29.99 USD below $349 USD and free standard shipping at $349 USD or more'],
+    ['/shipping/united-states', 'Shipping Indian Clothing to the United States', '$14.99 USD below $150 USD; orders at $150+ USD after discounts may qualify for free standard shipping, with eligibility confirmed at checkout'],
+    ['/shipping/canada', 'Shipping Indian Clothing to Canada', '$24.99 USD below $299 USD; orders at $299+ USD after discounts may qualify for free standard shipping, with eligibility confirmed at checkout'],
+    ['/shipping/united-kingdom', 'Shipping Indian Clothing to the United Kingdom', '$24.99 USD below $299 USD; orders at $299+ USD after discounts may qualify for free standard shipping, with eligibility confirmed at checkout'],
+    ['/shipping/australia', 'Shipping Indian Clothing to Australia', '$29.99 USD below $349 USD; orders at $349+ USD after discounts may qualify for free standard shipping, with eligibility confirmed at checkout'],
   ].map(([path, h1, rate]) => ({
     path,
     title: `${h1} | LuxeMia`,
@@ -1610,10 +1610,10 @@ const routes = [
         <li><a href="/collections">Festive Wear</a></li>
       </ul>
       <h2>How much is LuxeMia shipping?</h2>
-      <p>Free U.S. standard shipping at $150 and above. $14.99 below $150. Tracking details are emailed when the shipping label is created for dispatch.</p>
+      <p>Tracked shipping to seven supported countries. $14.99 below $150. Tracking details are emailed when the shipping label is created for dispatch.</p>
       <h2>Frequently Asked Questions</h2>
       <h3>Where does LuxeMia ship Indian ethnic wear?</h3>
-      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150+. Canada and the UK are $24.99 below $299 and free at $299+. Australia and New Zealand are $29.99 below $349 and free at $349+. South Africa is $49.99 and Mauritius is $59.99 per order.</p>
+      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.</p>
       <h3>Why shop wedding guest outfits at LuxeMia?</h3>
       <p>${escapeHtml(HOMEPAGE_VALUE_PROPOSITION)}</p>
       <h3>Where can I confirm a product's materials and details?</h3>
@@ -1769,16 +1769,16 @@ const routes = [
   {
     path: '/collections/blouses', category: 'blouses',
     title: 'Saree & Lehenga Blouses Online USA | LuxeMia',
-    description: 'Shop embroidered saree and lehenga blouses in art silk with mirror & bead work. Multiple size options & free U.S. standard shipping on orders $150+.',
+    description: 'Shop embroidered saree and lehenga blouses in art silk with mirror & bead work. Multiple size options & U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Embroidered Saree & Lehenga Blouses',
-    content: '<p>Pair your favorite saree or lehenga skirt with richly embroidered blouses featuring mirror work, bead detailing, and festive borders. Review each listing for stated fabric, size options, and current availability. Free U.S. standard shipping applies at $150 and above ($14.99 below $150).</p><p><a href="/sarees">Wedding &amp; Party Sarees</a> · <a href="/collections/banarasi-sarees">Banarasi Sarees</a> · <a href="/lehengas">Lehengas</a> · <a href="/size-guide">Size Guide</a> · <a href="/collections">All Collections</a></p>',
+    content: '<p>Pair your favorite saree or lehenga skirt with richly embroidered blouses featuring mirror work, bead detailing, and festive borders. Review each listing for stated fabric, size options, and current availability. U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p><p><a href="/sarees">Wedding &amp; Party Sarees</a> · <a href="/collections/banarasi-sarees">Banarasi Sarees</a> · <a href="/lehengas">Lehengas</a> · <a href="/size-guide">Size Guide</a> · <a href="/collections">All Collections</a></p>',
   },
   {
     path: '/collections/couple-outfits', category: 'couple-outfits',
     title: 'Indian Couple Outfits USA | Wedding Sets | LuxeMia',
-    description: 'Shop matching Indian couple outfits with saree and kurta pajama sets for weddings, receptions & festivals. Free U.S. standard shipping at $150+.',
+    description: 'Shop matching Indian couple outfits with saree and kurta pajama sets for weddings, receptions & festivals. Orders at $150+ may qualify for free standard shipping.',
     h1: 'Indian Couple Outfits — Saree & Kurta Pajama Sets',
-    content: '<p>Explore coordinated Indian couple sets pairing a woven or embroidered saree with a matching men’s kurta pajama for wedding receptions, engagements, pujas, and festive celebrations. Open each listing to confirm exact included pieces, blouse details, and men’s sizing. Free U.S. standard shipping applies at $150 and above.</p><p><a href="/sarees">Wedding &amp; Party Sarees</a> · <a href="/menswear">Menswear &amp; Sherwanis</a> · <a href="/collections/wedding-guest-outfits">Wedding Guest Outfits</a> · <a href="/shipping">Shipping &amp; Timing</a> · <a href="/collections">All Collections</a></p>',
+    content: '<p>Explore coordinated Indian couple sets pairing a woven or embroidered saree with a matching men’s kurta pajama for wedding receptions, engagements, pujas, and festive celebrations. Open each listing to confirm exact included pieces, blouse details, and men’s sizing. Tracked shipping to seven supported countries.</p><p><a href="/sarees">Wedding &amp; Party Sarees</a> · <a href="/menswear">Menswear &amp; Sherwanis</a> · <a href="/collections/wedding-guest-outfits">Wedding Guest Outfits</a> · <a href="/shipping">Shipping &amp; Timing</a> · <a href="/collections">All Collections</a></p>',
   },
   ...Object.values(reviewedLehengaCollections).map((config) => ({
     path: `/collections/${config.handle}`,
@@ -1796,7 +1796,7 @@ const routes = [
     path: '/collections/banarasi-sarees',
     category: 'collection:banarasi-sarees',
     title: 'Banarasi Sarees Online USA | Silk & Zari Styles | LuxeMia',
-    description: 'Shop Banarasi sarees in silk blends & georgette with woven zari borders and unstitched blouse fabric. Free U.S. standard shipping on orders $150+.',
+    description: 'Shop Banarasi sarees in silk blends & georgette with woven zari borders and unstitched blouse fabric. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Banarasi Sarees',
     content: '<p>Shop satin silk blends, Mashru silk blends and other clearly labelled fabrics, with zari work and matching unstitched blouse pieces. Open each design to compare its color, current price and woven details.</p><h2>Choosing Your Banarasi Saree</h2><p>Compare the drape, color and zari details across the collection, then review the stated fabric composition and weaving method on your chosen product page.</p><p>Each saree includes matching unstitched blouse fabric for separate tailoring. If you need blouse stitching, contact LuxeMia before ordering to confirm fabric suitability for your measurements and chosen design.</p><p><a href="/sarees">Browse all sarees</a> · <a href="/contact">Ask about blouse tailoring</a> · <a href="/shipping">Shipping rates and timing</a></p>',
   },
@@ -1813,7 +1813,7 @@ const routes = [
     path: '/collections/silk-sarees',
     category: 'collection:silk-sarees',
     title: 'Silk Sarees Online USA | Wedding & Festive | LuxeMia',
-    description: 'Shop silk & silk-blend sarees for Indian weddings, receptions and pujas. Optional blouse stitching & free U.S. standard shipping on orders $150+.',
+    description: 'Shop silk & silk-blend sarees for Indian weddings, receptions and pujas. Optional blouse stitching & U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Silk Sarees',
     content: `
       <p>Browse silk sarees listed for weddings, receptions, pujas and festive celebrations. Each product page states the supplied fabric details so you can compare drape, finish, work and blouse options before ordering.</p>
@@ -2012,7 +2012,7 @@ const routes = [
     path: '/collections',
     category: 'all',
     title: 'Shop Indian Wedding & Festive Collections | LuxeMia',
-    description: 'Shop Indian bridal lehengas, Banarasi sarees, Anarkali & sharara suits, menswear and couple sets online. Free U.S. standard shipping at $150+.',
+    description: 'Shop Indian bridal lehengas, Banarasi sarees, Anarkali & sharara suits, menswear and couple sets online. Orders at $150+ may qualify for free standard shipping.',
     h1: 'All Collections',
     content: `
       <p>Browse our curated collections of Indian ethnic wear, thoughtfully organized for every occasion.</p>
@@ -2049,20 +2049,20 @@ const routes = [
       </ol>
       <p>Other design changes are not included unless LuxeMia confirms them in writing. Rush delivery is not guaranteed. ${CUSTOM_RETURN_SUMMARY}</p>
       <h2>Current shipping availability</h2>
-      <p>Checkout accepts addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Applicable taxes are calculated at checkout.</p>
+      <p>Checkout accepts addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Applicable taxes are calculated at checkout.</p>
       <p><a href="/contact">Contact LuxeMia</a> | <a href="/sizing-measurements-guide">Measurement guide</a> | <a href="/returns">Returns policy</a></p>
     `,
   },
   {
     path: '/products',
     title: 'All Products | Shop Indian Ethnic Wear Online | LuxeMia',
-    description: 'Browse all products at LuxeMia. Designer lehengas, silk sarees, salwar suits, sherwanis & more. Free U.S. standard shipping at $150 and above.',
+    description: 'Browse all products at LuxeMia. Designer lehengas, silk sarees, salwar suits, sherwanis & more. Tracked shipping to seven supported countries.',
     h1: 'All Products',
     content: `
-      <p>Explore our complete collection of Indian ethnic wear. Designer lehengas, silk sarees, salwar suits, sherwanis and more — all with free U.S. standard shipping at $150 and above.</p>
+      <p>Explore our complete collection of Indian ethnic wear. Designer lehengas, silk sarees, salwar suits, sherwanis and more — all with U.S. standard shipping at $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>
       <h2>Shop by Category</h2>
       <p>Browse our full catalog organized by type: <a href="/lehengas">Lehengas</a>, <a href="/sarees">Sarees</a>, <a href="/suits">Salwar Kameez</a>, and <a href="/menswear">Menswear</a>. Use filters to sort by price, color, fabric, and occasion.</p>
-      <p>Pieces ship with tracking to addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is free at $150 and above and $14.99 below $150.</p>
+      <p>Pieces ship with tracking to addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>
     `,
   },
   {
@@ -2076,7 +2076,7 @@ const routes = [
       <p>Use the product grid to compare current styles, then open the exact listing to confirm the supplied fabric, work, included pieces, measurements and selected option. A category label does not confirm the construction or contents of every design.</p>
       <h3>Plan for a Wedding Date</h3>
       <p>For an event with a fixed date, review the selected product details and current policy information before ordering. Use the <a href="/size-guide">size guide</a> to compare measurements and <a href="/shipping">U.S. shipping information</a> for planning details.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>`,
   },
   {
     path: '/collections/sharara-suits',
@@ -2096,12 +2096,12 @@ const routes = [
     title: getIndexableRouteSeo('/collections/gharara-suits').title,
     description: getIndexableRouteSeo('/collections/gharara-suits').description,
     h1: getIndexableRouteSeo('/collections/gharara-suits').h1,
-    content: `<p>Find a gharara suit set online for wedding celebrations, festive gatherings and evening events. Compare embellished styles by color, fabric and size, then confirm the kurti, bottoms and dupatta included in your chosen design. U.S. standard shipping is free at $150 and above.</p>
+    content: `<p>Find a gharara suit set online for wedding celebrations, festive gatherings and evening events. Compare embellished styles by color, fabric and size, then confirm the kurti, bottoms and dupatta included in your chosen design. U.S. orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>
       <h2>Choose a Gharara Set by Color, Work and Included Pieces</h2>
       <p>Compare currently listed colors, fabrics, work and price, then confirm the supplied included pieces, size options and availability on the individual product page. Product details—not a style name alone—are the reliable specification for every outfit.</p>
       <h3>Size and Delivery Planning</h3>
       <p>For a fixed event date, compare your measurements with the selected listing before ordering. Review the <a href="/size-guide">size guide</a>, <a href="/shipping">U.S. shipping information</a> and <a href="/suits">all current suits</a> for planning and comparison.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>`,
   },
   {
     path: '/collections/anarkali-suits',
@@ -2114,7 +2114,7 @@ const routes = [
       <p>Compare current colors, stated fabric, embroidery or work, price and available options in the product grid. Confirm whether the selected set includes a dupatta, bottoms or lining, plus the listed size and current availability.</p>
       <h3>Plan for a Wedding or Celebration</h3>
       <p>For an event with a fixed date, review the selected listing and <a href="/shipping">U.S. shipping information</a> before ordering. Use the <a href="/size-guide">size guide</a> to compare measurements and browse <a href="/suits">all current suits</a> for additional styles.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>`,
   },
   {
     path: '/collections/party-wear-lehengas',
@@ -2127,7 +2127,7 @@ const routes = [
       <p>Use the product grid to compare currently listed styles, then open the selected product page to confirm its supplied fabric, embroidery or work, included pieces, measurements and available option. Do not assume construction or package contents from the category alone.</p>
       <h3>Plan for a Reception or Festive Event</h3>
       <p>For a time-sensitive event, review the selected listing and <a href="/shipping">U.S. shipping information</a> before ordering. Use the <a href="/size-guide">size guide</a> and browse <a href="/lehengas">all current lehengas</a> to compare styles.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>`,
   },
   {
     path: '/collections/wedding-sarees',
@@ -2140,7 +2140,7 @@ const routes = [
       <p>Use the current product grid to compare designs, then verify the selected listing’s fabric wording, blouse details and available options. A category label does not confirm that every saree has the same construction or included pieces.</p>
       <h3>Plan Size and Delivery for a Wedding Event</h3>
       <p>Read the <a href="/size-guide">size guide</a> and the selected product details before ordering for a fixed date. Review <a href="/shipping">U.S. shipping information</a> and browse <a href="/sarees">all current sarees</a> for additional comparison.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>`,
   },
   {
     path: '/collections/designer-sarees',
@@ -2153,7 +2153,7 @@ const routes = [
       <p>Use the product grid to compare currently listed colors, stated fabric, embroidery or work, price and available options. Open the selected listing to verify its blouse details, dimensions, included pieces and current availability before ordering.</p>
       <h3>Plan for a Reception or Celebration</h3>
       <p>For a fixed event date, review the selected listing and <a href="/shipping">U.S. shipping information</a> before ordering. Use the <a href="/size-guide">size guide</a> and browse <a href="/sarees">all current sarees</a> to compare styles.</p>
-      <p>Free U.S. standard shipping applies at $150 and above; shipping is $14.99 below $150.</p>`,
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>`,
   },
   {
     path: '/collections/reception-outfits',
@@ -2202,7 +2202,7 @@ const routes = [
     schemas: [FAQ_PAGE_SCHEMA],
     content: `<p>Find answers to common questions about LuxeMia orders, shipping, U.S. return deadlines and costs, covered order issues, sizing, product details and payment.</p>
       <h2>Where does LuxeMia ship?</h2>
-      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.</p>
+      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>
       <h2>How long does LuxeMia shipping take?</h2>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)}</p>
       <h2>How should I choose a LuxeMia size?</h2>
@@ -2222,11 +2222,11 @@ const routes = [
       <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa and Mauritius. Processing time happens before carrier transit, and checkout shows the final available service and converted amount where supported.</p>
       <h2>Standard shipping rates</h2>
       <h3>United States</h3>
-      <ul><li>$14.99 below $150</li><li>Free at $150+ after discounts; checkout confirms eligibility</li></ul>
+      <ul><li>$14.99 below $150</li><li>Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>Canada and the United Kingdom</h3>
-      <ul><li>$24.99 below $299</li><li>Free standard shipping at $299 and above</li></ul>
+      <ul><li>$24.99 below $299</li><li>Orders at $299+ may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>Australia and New Zealand</h3>
-      <ul><li>$29.99 below $349</li><li>Free standard shipping at $349 and above</li></ul>
+      <ul><li>$29.99 below $349</li><li>Orders at $349+ may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>South Africa</h3><p>$49.99 per order.</p>
       <h3>Mauritius</h3><p>$59.99 per order.</p>
       <h2>U.S. delivery timing by shipping method</h2>
@@ -2331,13 +2331,13 @@ const routes = [
     path: '/new-arrivals',
     category: 'all',
     title: 'New Arrivals | Latest Indian Wedding Wear | LuxeMia',
-    description: 'Shop new Indian wedding lehengas, Banarasi sarees, Anarkali suits & groom menswear at LuxeMia. Free U.S. standard shipping on orders $150+.',
+    description: 'Shop new Indian wedding lehengas, Banarasi sarees, Anarkali suits & groom menswear at LuxeMia. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'New Arrivals',
     content: `
       <p>Browse recently added Indian ethnic wear, including lehengas, sarees, sharara sets, salwar suits, menswear, and jewelry with shipping to addresses in the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius.</p>
       <h2>What is new at LuxeMia?</h2>
       <p>This collection brings together LuxeMia's latest wedding, reception, festival, and special-occasion styles so shoppers can find newly added pieces in one place.</p>
-      <p>Free U.S. standard shipping is available at $150 and above, with $14.99 shipping below $150. Tracking is provided after dispatch.</p>
+      <p>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch.</p>
     `,
   },
   {
@@ -2355,13 +2355,13 @@ const routes = [
   {
     path: '/nri',
     title: 'Indian Ethnic Wear Online for U.S. Shoppers | LuxeMia',
-    description: 'Shop Indian ethnic wear online for delivery to United States addresses. Compare exact product details, sizing and availability. Free U.S. standard shipping at $150 and above.',
+    description: 'Shop Indian ethnic wear online for delivery to United States addresses. Compare exact product details, sizing and availability. Tracked shipping to seven supported countries.',
     h1: 'Indian Ethnic Wear Online for U.S. Shoppers',
     content: `
       <p>Browse lehengas, sarees, salwar kameez, menswear and jewelry available online for delivery to United States addresses.</p>
       <p><a href="/indian-ethnic-wear-usa">Shopping in the USA? Compare sarees, lehengas, shararas and USA delivery details.</a></p>
       <h2>Shipping to the United States</h2>
-      <p>Shipping is free at $150 and above and costs $14.99 below $150. Tracking is provided after dispatch. Review each product page for exact sizing, tailoring options and availability.</p>
+      <p>Shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch. Review each product page for exact sizing, tailoring options and availability.</p>
     `,
   },
   {
@@ -2385,7 +2385,7 @@ const routes = [
     path: '/collections/diwali-outfits',
     category: 'occasion:diwali',
     title: 'Diwali Outfits — Current Festive Listings | LuxeMia',
-    description: 'Shop festive Diwali sarees, embroidered lehengas, salwar suits & menswear for celebrations and pujas. Free U.S. standard shipping on orders $150+.',
+    description: 'Shop festive Diwali sarees, embroidered lehengas, salwar suits & menswear for celebrations and pujas. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Diwali Outfits',
     content: `
       <p>This collection shows currently available products whose catalog title, product type, or tags explicitly mention Diwali, festive, or festival.</p>
@@ -2398,7 +2398,7 @@ const routes = [
         <li><a href="/suits">Suits</a></li>
         <li><a href="/indowestern">Indo-Western</a></li>
       </ul>
-      <p>U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is emailed after dispatch.</p>
+      <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is emailed after dispatch.</p>
     `,
   },
   {
@@ -2418,14 +2418,14 @@ const routes = [
         <li><a href="/suits">Suits</a></li>
         <li><a href="/collections/mehendi-outfits">Mehendi Outfits</a></li>
       </ul>
-      <p>U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is emailed after dispatch.</p>
+      <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is emailed after dispatch.</p>
     `,
   },
   {
     path: '/collections/mehendi-outfits',
     category: 'occasion:mehendi',
     title: 'Mehendi Ceremony Outfits — Current Listings | LuxeMia',
-    description: 'Shop green, lime & festive mehendi outfits—lehengas, sharara suits and sarees for Indian wedding celebrations. Free U.S. standard shipping at $150+.',
+    description: 'Shop green, lime & festive mehendi outfits—lehengas, sharara suits and sarees for Indian wedding celebrations. Orders at $150+ may qualify for free standard shipping.',
     h1: 'Mehendi Ceremony Outfits',
     content: `
       <p>This collection shows currently available products whose catalog title, product type, or tags explicitly mention mehendi or mehndi.</p>
@@ -2436,14 +2436,14 @@ const routes = [
         <li><a href="/suits">Suits</a></li>
         <li><a href="/collections/wedding-guest-outfits">Wedding Guest Outfits</a></li>
       </ul>
-      <p>U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is emailed after dispatch.</p>
+      <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is emailed after dispatch.</p>
     `,
   },
   {
     path: '/collections/haldi-outfits',
     category: 'occasion:haldi',
     title: 'Haldi Ceremony Outfits — Current Listings | LuxeMia',
-    description: 'Shop yellow, mustard & marigold haldi ceremony outfits—sarees, lehengas and suits for Indian weddings. Free U.S. standard shipping on orders $150+.',
+    description: 'Shop yellow, mustard & marigold haldi ceremony outfits—sarees, lehengas and suits for Indian weddings. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Haldi Ceremony Outfits',
     content: `
       <p>This collection shows currently available products whose catalog title, product type, or tags explicitly mention haldi or turmeric.</p>
@@ -2454,14 +2454,14 @@ const routes = [
         <li><a href="/suits">Suits</a></li>
         <li><a href="/collections/mehendi-outfits">Mehendi Outfits</a></li>
       </ul>
-      <p>U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is emailed after dispatch.</p>
+      <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is emailed after dispatch.</p>
     `,
   },
   {
     path: '/collections/eid-outfits',
     category: 'occasion:eid',
     title: 'Eid Outfits — Current Listings | LuxeMia',
-    description: 'Shop embroidered Eid salwar suits, Anarkalis, sharara sets & chikankari styles for festive gatherings. Free U.S. standard shipping on orders $150+.',
+    description: 'Shop embroidered Eid salwar suits, Anarkalis, sharara sets & chikankari styles for festive gatherings. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Eid Outfits',
     content: `
       <p>This collection shows currently available products whose catalog title, product type, or tags explicitly mention Eid, Ramadan, or chikankari.</p>
@@ -2472,7 +2472,7 @@ const routes = [
         <li><a href="/lehengas">Lehengas</a></li>
         <li><a href="/collections/wedding-guest-outfits">Wedding Guest Outfits</a></li>
       </ul>
-      <p>U.S. standard shipping is $14.99 below $150 and free at $150 and above. Confirm timing before ordering for a fixed date.</p>
+      <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Confirm timing before ordering for a fixed date.</p>
     `,
   },
   {
@@ -2492,7 +2492,7 @@ const routes = [
         <li><a href="/suits">Shop Anarkali and Salwar Suits</a></li>
         <li><a href="/sizing-measurements-guide">Sizing and Measurement Guide</a></li>
       </ul>
-      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is provided after dispatch. Use FIRST10 for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.</p>
+      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch. Use FIRST10 for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.</p>
       <p>Contact LuxeMia before ordering when your celebration date is fixed. Delivery by a particular event is not guaranteed.</p>
     `,
   },
@@ -3178,7 +3178,7 @@ function generateHtml(template, route, allShopifyProducts) {
       ${productQuestionsHtml}
       ${siblingProductLinksHtml}
       <h2>Shipping &amp; Delivery</h2>
-      <p>Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is free at $150 and above and $14.99 below $150. Tracking details are emailed when the shipping label is created for dispatch.</p>
+      <p>Shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking details are emailed when the shipping label is created for dispatch.</p>
       <p><a href="${escapeHtml(categoryLink)}">${escapeHtml(categoryLabel)}</a> | <a href="/collections">All Collections</a></p>`;
   } else if (route.htmlSitemap && allShopifyProducts && allShopifyProducts.size > 0) {
     const approvedProducts = Array.from(allShopifyProducts.values())

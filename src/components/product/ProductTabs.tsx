@@ -864,7 +864,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
               <ul className="text-sm text-muted-foreground space-y-1.5">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span>U.S. Standard shipping is free at $150+ after discounts; checkout confirms eligibility</span>
+                  <span>Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />

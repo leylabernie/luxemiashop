@@ -1058,7 +1058,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       });
     } catch {
       toast.success(`${WELCOME_OFFER.code} — enter at checkout`, {
-        description: 'One use per customer. U.S. free shipping $150+ applies after discounts.',
+        description: 'One use per customer. U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility.',
       });
     }
   };
@@ -1177,7 +1177,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             : hasSelectedAlterations
               ? alterationShippingTimingNotice()
               : productShippingTimingNotice()}{' '}
-          U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; checkout confirms eligibility.{' '}
+          U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.{' '}
           <a href="sms:+12153419990" className="text-link underline">Text +1-215-341-9990</a> to confirm event dates.
         </p>
         <p>Inspected before dispatch · Coverage for shipping damage or defects · Up to $20 local alteration credit for eligible custom-stitched blouses and suit tops · U.S. support in Philadelphia. <Link to="/returns" className="text-link underline">See terms</Link>.</p>
@@ -1194,7 +1194,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             First order: {WELCOME_OFFER.code} → {WELCOME_OFFER.discountPercent} percent off at checkout
           </button>
           <p className="text-[10px] text-muted-foreground leading-none">
-            One use per customer · entered at checkout · U.S. free shipping $150+ applies after discounts
+            One use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility
           </p>
         </div>
       )}

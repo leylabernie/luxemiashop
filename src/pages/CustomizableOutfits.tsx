@@ -39,7 +39,7 @@ const customizableFaqs = [
   },
   {
     question: 'Where does LuxeMia currently ship these outfits?',
-    answer: 'Checkout currently accepts shipping addresses in seven countries only. U.S. standard shipping is $14.99 below $150 and free at $150 and above.',
+    answer: 'Checkout currently accepts shipping addresses in seven countries only. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.',
   },
   {
     question: 'Can a custom order be returned?',
@@ -267,7 +267,7 @@ const CustomizableOutfits = () => {
           <div className="container mx-auto max-w-4xl px-4 lg:px-8">
             <h2 className="text-center font-serif text-2xl">Ordering, shipping, and return terms</h2>
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
-              <p>LuxeMia checkout currently accepts shipping addresses in seven countries only. U.S. standard shipping is $14.99 below $150 and free at $150 and above.</p>
+              <p>LuxeMia checkout currently accepts shipping addresses in seven countries only. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</p>
               <p>{CUSTOM_RETURN_EXCLUSION} Review the <Link to="/returns" className="text-primary underline underline-offset-4">Returns Policy</Link> before ordering.</p>
               <p>Need help before completing the form? Use <Link to="/contact" className="text-primary underline underline-offset-4">LuxeMia contact options</Link> with the exact product link, requested colour, measurements question, event date, and U.S. ZIP code.</p>
             </div>

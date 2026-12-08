@@ -584,7 +584,7 @@ export function getBridalVol3ProductByHandle(handle: string): ShopifyProduct | n
     };
   });
 
-  const fullDescription = `${entry.description} Includes bridal lehenga skirt, matching choli blouse, and coordinated dupatta. ${SHIPPING_TIMING_NOTICE} U.S. Standard shipping is free at $150 and above after discounts, and $14.99 below the threshold.`;
+  const fullDescription = `${entry.description} Includes bridal lehenga skirt, matching choli blouse, and coordinated dupatta. ${SHIPPING_TIMING_NOTICE} U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.`;
 
   return {
     id: `gid://luxemia-preview/Product/${entry.sku}`,

@@ -17,6 +17,6 @@ test('built trust rejects stale exact $12 shipping claims', () => {
 
 test('built trust does not mistake larger or fractional product prices for $12 shipping', () => {
   for (const price of ['$123.33', '$120.99', '$12.99', '$1,200.00']) {
-    assert.doesNotMatch(`Shop Jewelry (${price}) at LuxeMia. Free U.S. standard shipping at $150+ after discounts.`, pattern);
+    assert.doesNotMatch(`Shop Jewelry (${price}) at LuxeMia. U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates.`, pattern);
   }
 });

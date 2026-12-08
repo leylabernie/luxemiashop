@@ -775,7 +775,7 @@ def build_body_html(item: dict, usd_price: str) -> str:
         "  <li><strong>Embroidery:</strong> Antique-gold zardosi, cutdana, pearl, bead, sequin, and multi-thread resham embroidery with scalloped cutwork border.</li>\n"
         "  <li><strong>Set Weight:</strong> Approx. 7.5 kg (complete 4-piece bridal ensemble with attached cancan and double dupatta).</li>\n"
         "  <li><strong>Garment Care:</strong> Professional dry clean only. Store folded in breathable muslin away from direct sunlight and moisture.</li>\n"
-        f"  <li><strong>Shipping &amp; Timing:</strong> {html.escape(SHIPPING_TIMING_NOTICE, quote=False)} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; no U.S. doorstep import fees are collected, and applicable sales tax is calculated at checkout.</li>\n"
+        f"  <li><strong>Shipping &amp; Timing:</strong> {html.escape(SHIPPING_TIMING_NOTICE, quote=False)} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; no U.S. doorstep import fees are collected, and applicable sales tax is calculated at checkout.</li>\n"
         "</ul>"
     )
 
@@ -789,7 +789,7 @@ def build_plain_description(item: dict) -> str:
         "sweetheart neckline, keyhole dori back, elbow sleeves), heavy embroidered cutwork Soft Net veil dupatta, and heavy embroidered Viscose shoulder drape dupatta. "
         "Embroidery: zardosi, cutdana, pearl, bead, and multi-thread resham work with scalloped cutwork border. Set weight approx. 7.5 kg. "
         "Available in standard sizes 32, 34, 36, 38, 40, and 42 plus Custom Fit made-to-measure tailoring (submit measurements at checkout or after ordering). "
-        f"Dry clean only. {SHIPPING_TIMING_NOTICE} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; applicable sales tax is calculated at checkout."
+        f"Dry clean only. {SHIPPING_TIMING_NOTICE} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; applicable sales tax is calculated at checkout."
     )
 
 

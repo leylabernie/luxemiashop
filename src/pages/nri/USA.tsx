@@ -16,7 +16,7 @@ const USA = () => (
       heroIntro: usaLanding.intro,
       heroSubtitle: 'Product Details, Sizing Guidance and Tracked Shipping',
       shippingTime: 'tracking provided after dispatch',
-      shippingCost: '$14.99 per order; free at $150 and above',
+      shippingCost: '$14.99 per order; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout',
       customsNote: US_IMPORT_COVERAGE_NOTICE,
       faqs: [
         {
@@ -25,7 +25,7 @@ const USA = () => (
         },
         {
           question: 'Is shipping free to the United States?',
-          answer: 'Shipping is free at $150 and above and costs $14.99 below that. The applicable rate is shown at checkout.',
+          answer: 'Shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.',
         },
         {
           question: 'Will taxes be charged?',
@@ -41,7 +41,7 @@ const USA = () => (
         },
       ],
       benefits: [
-        { icon: Truck, title: 'U.S. Delivery', description: '$14.99 per order; free at $150 and above' },
+        { icon: Truck, title: 'U.S. Delivery', description: '$14.99 per order; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout' },
         { icon: Shield, title: 'Clear Policies', description: 'Shipping and damage-claim terms online' },
         { icon: Clock, title: 'Tracked', description: 'Tracking provided after dispatch' },
       ],

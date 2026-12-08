@@ -41,10 +41,10 @@ function renderer() {
 
 const template = '<html><head><title>Fixture</title><meta name="description" content="fixture" /><link rel="canonical" href="https://luxemia.shop/" /></head><body><div id="root"></div></body></html>';
 const expectedMetadata = {
-  '/sarees': ['Indian Wedding & Festive Sarees Online USA | LuxeMia', 'Shop Indian wedding, reception & festive sarees online. Free U.S. shipping over $150, 2–4 day blouse stitching, and 6–9 day U.S. delivery.'],
-  '/lehengas': ['Bridal & Party Lehengas Online USA | LuxeMia', 'Shop bridal, sangeet & reception lehengas with custom blouse stitching in 2–4 business days. Free U.S. shipping over $150 & 6–9 day delivery.'],
-  '/collections/sharara-suits': ['Sharara Suits & Festive Sets Online USA | LuxeMia', 'Shop wedding-ready sharara suits and palazzo sets in the USA. Free shipping over $150, custom sizing, and 6–9 business day U.S. delivery.'],
-  '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Find sarees, lehengas, and sharara sets for Indian weddings in the USA. Free shipping over $150 and fast 6–9 business day delivery.'],
+  '/sarees': ['Indian Wedding & Festive Sarees Online USA | LuxeMia', 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
+  '/lehengas': ['Bridal & Party Lehengas Online USA | LuxeMia', 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
+  '/collections/sharara-suits': ['Sharara Suits & Festive Sets Online USA | LuxeMia', 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
+  '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Wedding guest outfits. Requested finishing: up to 3 business days. U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.'],
 };
 
 test('commercial collection metadata matches the brief, including a fifth distinct designer-saree target', async () => {
@@ -99,9 +99,9 @@ test('all five collection intros and shopping links render identically in React 
     const server = generateHtml(template, resolved, catalog);
     assert.ok(server.includes(client), `${pathname}: initial HTML must use the exact shared component`);
     assert.ok(server.indexOf(client) < server.indexOf('<h2>Products in this Collection</h2>'), pathname);
-    assert.match(client, /Free U\.S\. shipping over \$150/);
-    assert.match(client, /2–4 business days.*where offered/);
-    assert.match(client, /Ready-to-Ship standard sizes: estimated 6–9 business day U\.S\. delivery; custom orders take longer/);
+    assert.match(client, /orders at \$150\+ after discounts may qualify for free standard shipping/);
+    assert.match(client, /up to 3 business days of handling before dispatch/);
+    assert.match(client, /allow up to 17 days from order with USPS Standard/);
     assert.match(client, /tel:\+12153419990/);
     assert.match(client, /mailto:hello@luxemia\.shop/);
     assert.ok(copy.intro.length > 70 && copy.intro.length < 260);
@@ -142,10 +142,10 @@ test('size-conversion article has exact metadata, illustrative U.S. references, 
     assert.ok(cta.includes(`href="${href}"`), href);
   }
   assert.match(cta, /bg-primary/);
-  assert.match(cta, /Free U\.S\. shipping over \$150/);
-  assert.match(cta, /2–4 business day stitching turnaround/);
-  assert.match(cta, /6–9 business day U\.S\. delivery/);
-  assert.match(cta, /custom sizes and alterations take longer/);
+  assert.match(cta, /orders at \$150\+ after discounts may qualify for free standard shipping/);
+  assert.match(cta, /Custom Fit, blouse stitching, pico &amp; fall, and other finishing add up to 3 business days of handling before dispatch/);
+  assert.match(cta, /allow up to 17 days from order via USPS Standard/);
+  assert.match(cta, /These are estimates, not guarantees/);
   const { generateHtml } = await renderer();
   const initial = generateHtml(template, { path: `/blog/${post.slug}`, title: post.seoTitle, description: post.seoDescription, h1: post.title, content: post.content }, new Map());
   const SEOHead = (await load('src/components/seo/SEOHead.tsx')).default;

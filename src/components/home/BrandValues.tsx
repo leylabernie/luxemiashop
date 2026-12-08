@@ -10,7 +10,7 @@ const values = [
   {
     icon: Leaf,
     title: 'Clear Shipping Cost',
-    description: 'U.S. standard shipping is $14.99 below $150 and free at $150 and above.',
+    description: 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.',
   },
   {
     icon: Heart,

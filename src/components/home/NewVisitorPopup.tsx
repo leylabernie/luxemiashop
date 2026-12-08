@@ -319,7 +319,7 @@ const NewVisitorPopup = () => {
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span><strong className="text-foreground">Free US shipping</strong> at $150 and above. $14.99 below that.</span>
+                          <span><strong className="text-foreground">Free US shipping</strong> may apply at $150+ after discounts. $14.99 below that; checkout confirms eligibility.</span>
                         </li>
                       </ul>
 

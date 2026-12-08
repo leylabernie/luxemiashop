@@ -18,7 +18,7 @@ test('compact initial view retains method-specific transit, cost, origin and exp
  assert.match(html,/USPS Standard transit can take up to 14 days after dispatch/);
  assert.match(html,/DHL Express transit is 5–6 days after dispatch/);
  assert.doesNotMatch(html,/6–9 business days|8–12 business days/);
- assert.match(html,/\$14.99 below \$150; free at \$150\+/);
+ assert.match(html,/\$14.99 below \$150; orders at \$150\+ after discounts may qualify for free standard shipping/);
  assert.match(html,/Ships from India/); assert.match(html,/No U\.S\. doorstep import fees; sales tax at checkout/);
  assert.match(html,/Other-country shipping rates and import charges vary/);
  assert.match(html,/<details class="group"><summary/); assert.doesNotMatch(html,/<details[^>]* open/);

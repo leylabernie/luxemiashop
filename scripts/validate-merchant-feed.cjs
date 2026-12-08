@@ -650,7 +650,7 @@ if (imageAttributeFailures.length > 0) {
 
 // Target country, language, tax, and U.S. shipping stay account-managed.
 // A U.S. shipping price would override the verified account order-total table
-// ($14.99 below $150, free at $150+) and its delivery settings. Retain the six
+// ($14.99 below $150; $150+ may qualify for free standard shipping) and its delivery settings. Retain the six
 // international overrides unchanged until their account policies are verified.
 for (const accountManagedTag of ['g:target_country', 'g:content_language', 'g:tax']) {
   if (xml.includes(`<${accountManagedTag}>`)) {

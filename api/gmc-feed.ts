@@ -558,7 +558,7 @@ export function buildGmcFeedRows(
     const baseDescription = sanitizeGmcText(product.description);
     const shippingSupportNote =
       `${SHIPPING_TIMING_NOTICE} ` +
-      'U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; checkout confirms eligibility. ' +
+      'U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. ' +
       'U.S. support: +1-215-341-9990 or hello@luxemia.shop.';
     const enrichedDescription = (
       baseDescription

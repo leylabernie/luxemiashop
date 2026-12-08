@@ -40,11 +40,11 @@ const shippingBlock = `  {
       <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa and Mauritius. Processing time happens before carrier transit, and checkout shows the final available service and converted amount where supported.</p>
       <h2>Standard shipping rates</h2>
       <h3>United States</h3>
-      <ul><li>$14.99 below $150</li><li>Free at $150+ after discounts; checkout confirms eligibility</li></ul>
+      <ul><li>$14.99 below $150</li><li>Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>Canada and the United Kingdom</h3>
-      <ul><li>$24.99 below $299</li><li>Free standard shipping at $299 and above</li></ul>
+      <ul><li>$24.99 below $299</li><li>Orders at $299+ may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>Australia and New Zealand</h3>
-      <ul><li>$29.99 below $349</li><li>Free standard shipping at $349 and above</li></ul>
+      <ul><li>$29.99 below $349</li><li>Orders at $349+ may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>South Africa</h3><p>$49.99 per order.</p>
       <h3>Mauritius</h3><p>$59.99 per order.</p>
       <h2>U.S. delivery timing by shipping method</h2>
@@ -114,7 +114,7 @@ updateFile(PRERENDER, (source) => {
   output = output
     .replace(
       "text: 'LuxeMia ships to United States addresses only. U.S. standard shipping is $12 below $150 and free at $150 and above.'",
-      "text: 'LuxeMia ships to seven supported countries. U.S. standard shipping is $14.99 below $150 and free at $150 and above; other destinations use route-based rates.'",
+      "text: 'LuxeMia ships to seven supported countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; other destinations use route-based rates.'",
     )
     .replace(
       "text: 'All sales are final and exchanges are not accepted, subject to applicable law. Report shipping damage, a defective or incorrect item, or a missing item within 48 hours of delivery with clear photos and a continuous unboxing video.'",

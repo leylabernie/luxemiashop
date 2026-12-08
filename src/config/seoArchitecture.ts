@@ -11,12 +11,12 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/lehengas": {
       "title": "Bridal & Party Lehengas Online USA | LuxeMia",
-      "description": "Bridal, sangeet & reception lehengas. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Estimates only.",
+      "description": "Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Wedding & Festive Lehenga Choli Online in the USA"
     },
     "/sarees": {
       "title": "Indian Wedding & Festive Sarees Online USA | LuxeMia",
-      "description": "Indian wedding sarees; compare blouse options & included pieces. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
+      "description": "Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Indian Wedding Sarees Online in the USA"
     },
     "/suits": {
@@ -61,7 +61,7 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/collections/sharara-suits": {
       "title": "Sharara Suits & Festive Sets Online USA | LuxeMia",
-      "description": "Sharara & palazzo sets. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Finishing adds up to 3 business days.",
+      "description": "Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
       "h1": "Sharara Suits Online in the USA"
     },
     "/collections/gharara-suits": {

@@ -293,7 +293,7 @@ const ProductDetail = () => {
     }] : []),
     {
       question: `Where does LuxeMia ship the ${product.title}?`,
-      answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above after discounts; checkout confirms eligibility. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.',
+      answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.',
     },
     {
       question: `What is the delivery time for the ${product.title}?`,
