@@ -70,7 +70,14 @@ test('product search descriptions preserve identity and end with complete copy',
   }
 });
 
-const { getPrimaryCategory, getCatalogDisplayCategory, selectLatestArrivals } = await import('../src/lib/catalogCategories.mjs');
+const {
+  getPrimaryCategory,
+  getCatalogDisplayCategory,
+  selectLatestArrivals,
+  NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+  selectLatestArrivalsByCategory,
+  selectLatestArrivalsAcrossCategories,
+} = await import('../src/lib/catalogCategories.mjs');
 const { filterByCategory } = await loadSource('src/hooks/useShopifyProducts.ts');
 test('all current merchandise types have an accessible primary category', () => {
   const expected = {
@@ -100,16 +107,57 @@ test('boys and couple sets retain their category despite adult menswear words', 
   assert.equal(getCatalogDisplayCategory('Suit'), 'Salwar Kameez');
   assert.equal(getCatalogDisplayCategory('Suit Set'), 'Salwar Kameez');
 });
-test('New Arrivals selects the global latest 12 without limiting the full category', () => {
+test('New Arrivals keeps a fixed recent cap per category and replaces older items', () => {
   const now = Date.parse('2026-10-08T12:00:00Z');
-  const products = Array.from({length: 30}, (_, index) => ({node: {
-    ...product('Suit', 'Suit'), id: String(index),
-    createdAt: new Date(now - index * 3600000).toISOString(),
-  }})).reverse();
-  const latest = selectLatestArrivals(products, now);
-  assert.deepEqual(latest.map(p => p.node.id), Array.from({length: 12}, (_, index) => String(index)));
-  assert.equal(filterByCategory(products, 'suits').length, 30);
+  const types = [
+    'Lehenga', 'Saree', 'Suit', 'Sherwani', 'Kids Ethnic Set',
+    'Indo-Western', 'Blouse', 'Couple Set', 'Kundan Necklace Set',
+  ];
+  const products = types.flatMap((productType, categoryIndex) => Array.from({length: 7}, (_, index) => ({node: {
+    ...product('Imported style', productType),
+    id: `${productType}-${index}`,
+    createdAt: new Date(now - ((categoryIndex + 1) * 86400000 + index * 3600000)).toISOString(),
+  }})));
+  products.push({node: {
+    ...product('Old suit', 'Suit'), id: 'old-suit',
+    createdAt: new Date(now - 31 * 86400000).toISOString(),
+  }});
+  products.push({node: {
+    ...product('Billing add-on', 'Service Add-On'), id: 'service-add-on',
+    createdAt: new Date(now).toISOString(),
+  }});
+
+  const grouped = selectLatestArrivalsByCategory(products, now, 2);
+  const defaultGroups = selectLatestArrivalsByCategory(products, now);
+  for (const productType of types) {
+    const category = getCatalogDisplayCategory(productType);
+    const items = grouped.get(category);
+    assert.equal(items.length, 2, `${category} should show no more than two newest arrivals`);
+    assert.equal(defaultGroups.get(category).length, NEW_ARRIVALS_PER_CATEGORY_LIMIT);
+    assert.deepEqual(items.map(item => item.node.id), [`${productType}-0`, `${productType}-1`]);
+  }
+  assert.equal(grouped.has('Service Add-On'), false);
+
+  const freshLehenga = {node: {
+    ...products[0].node, id: 'fresh-lehenga', createdAt: new Date(now - 1000).toISOString(),
+  }};
+  const replaced = selectLatestArrivalsByCategory([...products, freshLehenga], now, 2).get('Lehengas');
+  assert.deepEqual(replaced.map(item => item.node.id), ['fresh-lehenga', 'Lehenga-0']);
+
+  const all = selectLatestArrivalsAcrossCategories(products, now, 12, 2);
+  const represented = new Set(all.map(item => getCatalogDisplayCategory(item.node.productType)));
+  assert.equal(all.length, 12);
+  assert.equal(selectLatestArrivals(products, now).length, 12);
+  for (const productType of types) assert.ok(represented.has(getCatalogDisplayCategory(productType)));
+  assert.equal(filterByCategory(products, 'suits').length, 8, 'regular category browsing remains uncapped');
   assert.equal(selectLatestArrivals([{node: {...products[0].node, createdAt: '2026-01-01T00:00:00Z'}}], now).length, 0);
+});
+test('homepage, New Arrivals page and prerender use the category-balanced selector', () => {
+  const read = filename => require('node:fs').readFileSync(path.join(root, filename), 'utf8');
+  assert.match(read('src/pages/NewArrivals.tsx'), /selectLatestArrivalsByCategory\(products/);
+  assert.match(read('src/pages/NewArrivals.tsx'), /selectLatestArrivalsAcrossCategories/);
+  assert.match(read('src/components/home/NewArrivals.tsx'), /selectLatestArrivalsAcrossCategories/);
+  assert.match(read('scripts/prerender.js'), /if \(newestFirst\) return selectLatestArrivalsAcrossCategories/);
 });
 test('active sold-out products stay categorized and native types survive display enrichment', () => {
   const node = {...product('Three-Piece Set', 'Salwar Kameez'), _originalProductType: 'Sharara Suit', availableForSale: false};
