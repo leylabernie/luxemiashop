@@ -288,7 +288,7 @@ export function generateProductGroupSchema(input: {
   // Only explicit tailoring-request variants are dropped; any other variant stays.
   const variesBySize = input.variesBy.includes('https://schema.org/size');
   const isTailoringRequest = (variant: ProductVariantSchemaInput) =>
-    !variant.size && /(?:^|[\s—–-])(?:custom(?:\s|-)?(?:fit|size|tailor\w*)|made(?:\s|-)to(?:\s|-)measure)\s*$/i.test(variant.name.trim());
+    !variant.size && /(?:^|[\s—–/-])(?:custom(?:\s|-)?(?:fit|size|tailor\w*)|made(?:\s|-)to(?:\s|-)measure)(?:\s*\/|\s*$)/i.test(variant.name.trim());
   const keptVariants = variesBySize
     ? input.variants.filter((variant) => !isTailoringRequest(variant))
     : input.variants;
