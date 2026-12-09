@@ -300,10 +300,17 @@ test('dangling product hyphens redirect permanently while preserving variants an
 
 test('removed named blog slugs redirect to the blog, while unknown slugs stay 404', async () => {
   const run = await loadBundledMiddleware(async () => { throw new Error('redirects and unknown slugs must not fetch'); });
-  for (const slug of ['indian-wedding-dress-complete-guide', 'how-to-choose-perfect-lehenga-wedding-2026']) {
+  for (const [slug, destination] of Object.entries({
+    'indian-wedding-dress-complete-guide': '/collections/wedding-guest-outfits',
+    'how-to-choose-perfect-lehenga-wedding-2026': '/lehengas',
+    'kanchipuram-silk-saree-south-indian-wedding-guide': '/sarees',
+    'indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry': '/blog',
+    'indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka': '/jewelry',
+    'neeta-lulla-designer-profile-national-award-costume-bridal': '/blog',
+  })) {
     const response = await run(`https://luxemia.shop/blog/${slug}`);
     assert.equal(response.status, 301);
-    assert.equal(response.headers.get('location'), 'https://luxemia.shop/blog');
+    assert.equal(response.headers.get('location'), `https://luxemia.shop${destination}`);
   }
   assert.equal((await run('https://luxemia.shop/blog/no-such-unpublished-article')).status, 404);
 });

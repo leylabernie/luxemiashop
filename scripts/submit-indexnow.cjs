@@ -21,8 +21,28 @@ async function main() {
     console.log(`[indexnow] Skipped for ${process.env.VERCEL_ENV}; preview builds must not submit production URLs.`);
     return;
   }
-  const urls = [...new Set(SITEMAPS.flatMap(urlsFromSitemap))].slice(0, 10000);
-  if (urls.length === 0) throw new Error('No canonical URLs were found in the generated scoped sitemaps');
+  // Builds do not share a reliable previous-deployment snapshot. Never treat
+  // every sitemap URL as changed; require an externally verified change list.
+  const changeFile = process.env.INDEXNOW_CHANGED_URLS_FILE;
+  if (!changeFile) {
+    console.log('[indexnow] Skipped: no verified changed-URL list supplied.');
+    return;
+  }
+  const eligible = new Set(SITEMAPS.flatMap(urlsFromSitemap).filter((value) => {
+    try {
+      const url = new URL(value);
+      return url.origin === SITE_URL && !url.search && !url.hash;
+    } catch { return false; }
+  }));
+  const changed = JSON.parse(fs.readFileSync(changeFile, 'utf8'));
+  if (!Array.isArray(changed) || changed.some(value => typeof value !== 'string')) {
+    throw new Error('Changed-URL list must be a JSON array of absolute URLs');
+  }
+  const urls = [...new Set(changed)].filter(value => eligible.has(value)).slice(0, 10000);
+  if (urls.length === 0) {
+    console.log('[indexnow] Skipped: no changed URLs in validated sitemaps.');
+    return;
+  }
   const response = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
