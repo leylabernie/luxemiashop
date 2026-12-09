@@ -25,7 +25,7 @@ import catalogSource from './storefront-catalog.cjs';
 import reviewedLehengaCatalog from '../src/lib/reviewedLehengaCollections.cjs';
 const { reviewedLehengaCollections, isReviewedLehengaCollection, filterReviewedLehengaProducts } = reviewedLehengaCatalog;
 const { fetchCompleteStorefrontCatalog, retainLiveProductRoutes } = catalogSource;
-import { getPrimaryCategory, getCatalogDisplayCategory, selectLatestArrivals } from '../src/lib/catalogCategories.mjs';
+import { getPrimaryCategory, getCatalogDisplayCategory, selectLatestArrivalsAcrossCategories } from '../src/lib/catalogCategories.mjs';
 import { hasReviewedProductCopy, renderReviewedProductHtml } from '../src/lib/reviewedProductCopy.mjs';
 import { appendReviewedFitCopy, renderReviewedFitCopy } from '../src/lib/reviewedFitCopy.mjs';
 
@@ -950,7 +950,7 @@ function filterProductsForCategory(allProducts, category, newestFirst = false, m
     return true;
   });
 
-  if (newestFirst) return selectLatestArrivals(allowed, Date.now(), Math.min(12, maxProducts));
+  if (newestFirst) return selectLatestArrivalsAcrossCategories(allowed, Date.now(), Math.min(12, maxProducts));
 
   if (category === 'all') return allowed.slice(0, maxProducts);
 
