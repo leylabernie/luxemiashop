@@ -652,8 +652,12 @@ async function routeRequest(request: Request): Promise<Response> {
     '/blog/indian-wedding-guest-outfits-men-usa-guide': '/menswear',
     '/blog/mehendi-outfit-by-role': '/collections/mehendi-outfits',
     // These old slugs are absent from the published articles and topic hubs.
-    '/blog/indian-wedding-dress-complete-guide': '/blog',
-    '/blog/how-to-choose-perfect-lehenga-wedding-2026': '/blog',
+    '/blog/indian-wedding-dress-complete-guide': '/collections/wedding-guest-outfits',
+    '/blog/how-to-choose-perfect-lehenga-wedding-2026': '/lehengas',
+    '/blog/kanchipuram-silk-saree-south-indian-wedding-guide': '/sarees',
+    '/blog/indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry': '/blog',
+    '/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka': '/jewelry',
+    '/blog/neeta-lulla-designer-profile-national-award-costume-bridal': '/blog',
   };
   if (LEGACY_BLOG_REDIRECTS[pathname]) {
     return Response.redirect(new URL(LEGACY_BLOG_REDIRECTS[pathname], request.url).toString(), 301);
