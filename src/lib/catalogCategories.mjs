@@ -40,14 +40,74 @@ export function getCatalogDisplayCategory(productType) {
   return category ? CATEGORY_LABELS[category] : (productType || 'Designer Wear');
 }
 
+export const NEW_ARRIVAL_WINDOW_DAYS = 30;
 export const NEW_ARRIVALS_LIMIT = 12;
+export const NEW_ARRIVALS_PER_CATEGORY_LIMIT = 5;
+
+const arrivalNode = product => product.node || product;
+const arrivalCreatedAt = product => new Date(arrivalNode(product).createdAt).getTime();
+
+function isRecentArrival(product, now) {
+  const node = arrivalNode(product);
+  const productType = (node._originalProductType || node.productType || '').trim().toLowerCase();
+  const createdAt = arrivalCreatedAt(product);
+  return productType !== 'service add-on'
+    && Number.isFinite(createdAt)
+    && createdAt > now - NEW_ARRIVAL_WINDOW_DAYS * 86400000;
+}
+
 export function selectLatestArrivals(products, now = Date.now(), limit = NEW_ARRIVALS_LIMIT) {
-  const cutoff = now - 30 * 86400000;
-  return products.filter(product => {
-    const node = product.node || product;
-    return node.productType !== 'Service Add-On' && new Date(node.createdAt).getTime() > cutoff;
-  }).sort((a, b) => {
-    const left = a.node || a, right = b.node || b;
-    return new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime();
+  return products.filter(product => isRecentArrival(product, now)).sort((a, b) => {
+    return arrivalCreatedAt(b) - arrivalCreatedAt(a);
   }).slice(0, limit);
+}
+
+/** Return a fixed, newest-first window for every product category. */
+export function selectLatestArrivalsByCategory(
+  products,
+  now = Date.now(),
+  perCategoryLimit = NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+) {
+  const groups = new Map();
+  for (const product of products) {
+    if (!isRecentArrival(product, now)) continue;
+    const node = arrivalNode(product);
+    const category = getCatalogDisplayCategory(node._originalProductType || node.productType);
+    if (!groups.has(category)) groups.set(category, []);
+    groups.get(category).push(product);
+  }
+
+  for (const items of groups.values()) {
+    items.sort((a, b) => arrivalCreatedAt(b) - arrivalCreatedAt(a));
+    items.splice(Math.max(0, perCategoryLimit));
+  }
+  return groups;
+}
+
+/** Pick a rolling, category-balanced set; a newer item pushes older items out. */
+export function selectLatestArrivalsAcrossCategories(
+  products,
+  now = Date.now(),
+  limit = NEW_ARRIVALS_LIMIT,
+  perCategoryLimit = NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+) {
+  if (!(limit > 0)) return [];
+  const groups = [...selectLatestArrivalsByCategory(products, now, perCategoryLimit).entries()]
+    .sort(([leftCategory, left], [rightCategory, right]) => (
+      arrivalCreatedAt(right[0]) - arrivalCreatedAt(left[0])
+      || leftCategory.localeCompare(rightCategory)
+    ));
+  const selected = [];
+
+  for (let offset = 0; selected.length < limit; offset += 1) {
+    let addedAtThisDepth = false;
+    for (const [, items] of groups) {
+      if (!items[offset]) continue;
+      selected.push(items[offset]);
+      addedAtThisDepth = true;
+      if (selected.length >= limit) break;
+    }
+    if (!addedAtThisDepth) break;
+  }
+  return selected;
 }

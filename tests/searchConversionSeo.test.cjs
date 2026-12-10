@@ -121,8 +121,8 @@ test('all five collection intros and shopping links render identically in React 
 test('size-conversion article has exact metadata, illustrative U.S. references, caveats and a prominent shopping funnel', async () => {
   const { blogPosts } = await load('src/data/blogPosts.ts');
   const post = blogPosts.find(post => post.id === '67');
-  assert.equal(post.seoTitle, 'Indian to US Clothing Size Chart (S, M, L, XL) | LuxeMia');
-  assert.equal(post.seoDescription, "Convert Indian women's and men's clothing sizes (S, M, L, XL, 36-44) to US dress and shirt sizes with bust, waist & hip measurements.");
+  assert.equal(post.seoTitle, 'Indian to US Clothing Size Chart (Women & Men) | LuxeMia');
+  assert.equal(post.seoDescription, "Compare Indian and US clothing sizes using example women’s and men’s measurements. Check the garment’s size chart before choosing your fit.");
   assert.match(post.content, /Indian-to-US Size Reference Table/);
   assert.match(post.content, /Approx\. U\.S\. dress sizes to compare/);
   assert.match(post.content, /Bust \(in\).*Waist \(in\).*Hip \(in\)/);

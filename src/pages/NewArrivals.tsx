@@ -13,14 +13,18 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { selectLatestArrivals } from '@/lib/catalogCategories.mjs';
+import {
+  NEW_ARRIVAL_WINDOW_DAYS,
+  NEW_ARRIVALS_LIMIT,
+  NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+  selectLatestArrivalsAcrossCategories,
+  selectLatestArrivalsByCategory,
+} from '@/lib/catalogCategories.mjs';
 import { useShopifyProducts } from '@/hooks/useShopifyProducts';
 import { sortProducts } from '@/lib/productFilters';
 
-const NEW_ARRIVAL_WINDOW_DAYS = 30;
-// "All" is a rolling latest drop: the newest 12 overall, new uploads push the
-// oldest out. Category pills show the FULL recent list per category so nothing
-// new is ever hidden from its category.
+// Arrivals stay within a rolling 30-day window. Each category is capped, so
+// newer products replace older ones instead of making this page grow forever.
 const RECENT_PRODUCT_QUERY = `created_at:>='${new Date(
   Date.now() - NEW_ARRIVAL_WINDOW_DAYS * 86400000,
 ).toISOString().slice(0, 10)}'`;
@@ -41,7 +45,7 @@ const CATEGORIES = [
   { key: 'Jewelry', label: 'Jewelry' },
 ] as const;
 
-type CategoryKey = (typeof CATEGORIES)[number]['key'];
+type CategoryKey = string;
 
 const sortOptions = [
   { label: 'Newest First', value: 'newest' },
@@ -55,57 +59,43 @@ const NewArrivals = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryKey>('all');
   const [sortBy, setSortBy] = useState('newest');
 
-  // 1. Keep the full recent catalog in each category.
-  const recentByCategory = useMemo(() => {
-    const now = Date.now();
-    const cutoff = now - NEW_ARRIVAL_WINDOW_DAYS * 86400000;
-    const groups: Record<string, typeof products> = {};
+  // Each category keeps only its configured number of newest arrivals.
+  const recentByCategory = useMemo(
+    () => selectLatestArrivalsByCategory(products, Date.now(), NEW_ARRIVALS_PER_CATEGORY_LIMIT),
+    [products],
+  );
 
-    for (const product of products) {
-      const created = new Date(product.node.createdAt).getTime();
-      if (created > cutoff) {
-        const cat = product.node.productType || 'Other';
-        if (cat === 'Service Add-On') continue; // hidden billing line, not a product
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(product);
-      }
-    }
+  // The default All view rotates through categories before filling its 12 slots.
+  const allOrdered = useMemo(
+    () => selectLatestArrivalsAcrossCategories(
+      products,
+      Date.now(),
+      NEW_ARRIVALS_LIMIT,
+      NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+    ),
+    [products],
+  );
 
-    for (const cat of Object.keys(groups)) {
-      groups[cat].sort(
-        (a, b) => new Date(b.node.createdAt).getTime() - new Date(a.node.createdAt).getTime()
-      );
-
-    }
-
-    return groups;
-  }, [products]);
-
-  // 2. "All" view = the newest 12 overall (across every category), newest first.
-  //    Category tabs retain their full recent lists.
-  const allOrdered = useMemo(() => {
-    const flat: typeof products = [];
-    for (const cat of Object.keys(recentByCategory)) {
-      flat.push(...recentByCategory[cat]);
-    }
-    flat.sort(
-      (a, b) => new Date(b.node.createdAt).getTime() - new Date(a.node.createdAt).getTime()
-    );
-    return selectLatestArrivals(flat);
+  const categoryTabs = useMemo(() => {
+    const knownKeys = new Set<string>(CATEGORIES.map(({ key }) => key));
+    const additionalCategories = [...recentByCategory.keys()]
+      .filter((category) => !knownKeys.has(category))
+      .sort((left, right) => left.localeCompare(right))
+      .map((category) => ({ key: category, label: category }));
+    return [...CATEGORIES, ...additionalCategories];
   }, [recentByCategory]);
 
-  // 3. Apply category filter then sort
+  // Apply the category filter and requested sort to the fixed rolling selection.
   const filteredProducts = useMemo(() => {
-    const source = activeCategory === 'all' ? allOrdered : (recentByCategory[activeCategory] || []);
+    const source = activeCategory === 'all'
+      ? allOrdered
+      : (recentByCategory.get(activeCategory) || []);
     return sortProducts(source, sortBy);
   }, [activeCategory, allOrdered, recentByCategory, sortBy]);
 
-  // 4. Tab counts
   const tabCounts = useMemo(() => {
     const counts: Record<string, number> = { all: allOrdered.length };
-    for (const cat of Object.keys(recentByCategory)) {
-      counts[cat] = recentByCategory[cat].length;
-    }
+    for (const [category, items] of recentByCategory) counts[category] = items.length;
     return counts;
   }, [allOrdered, recentByCategory]);
 
@@ -128,7 +118,7 @@ const NewArrivals = () => {
         <div className="border-b border-border/30 bg-background sticky top-[90px] lg:top-[132px] z-30">
           <div className="container mx-auto px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-              {CATEGORIES.map((cat) => {
+              {categoryTabs.map((cat) => {
                 const count = tabCounts[cat.key] || 0;
                 if (cat.key !== 'all' && count === 0) return null;
 

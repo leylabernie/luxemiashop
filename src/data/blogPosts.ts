@@ -345,8 +345,8 @@ export const blogPosts: BlogPost[] = [
     id: '67',
     slug: 'indian-to-us-clothing-size-conversion-guide',
     title: 'Indian to US Clothing Size Conversion: M, L & XL',
-    seoTitle: "Indian to US Clothing Size Chart (S, M, L, XL) | LuxeMia",
-    seoDescription: "Convert Indian women's and men's clothing sizes (S, M, L, XL, 36-44) to US dress and shirt sizes with bust, waist & hip measurements.",
+    seoTitle: "Indian to US Clothing Size Chart (Women & Men) | LuxeMia",
+    seoDescription: "Compare Indian and US clothing sizes using example women’s and men’s measurements. Check the garment’s size chart before choosing your fit.",
     excerpt: 'Indian to US clothing size conversion: what M, L or XL means in US dress sizes, with bust, waist and hip measurements plus inch-to-cm examples.',
     content: `
       ${editorialNote}
@@ -366,6 +366,10 @@ export const blogPosts: BlogPost[] = [
         </tbody>
       </table>
       ${sizingFitCalloutHtml}
+
+      <h2>Shop by style and check your measurements</h2>
+      <p>Use each listing’s own measurements and construction details before choosing a size. Need help? <a href="/sizing-measurements-guide">Use our measurement guide</a> or <a href="/contact">contact us</a>.</p>
+      <p>Explore <a href="/collections/wedding-guest-outfits">wedding guest outfits</a>, <a href="/collections/sharara-suits">sharara suits</a>, <a href="/collections/wedding-sarees">wedding sarees</a>, <a href="/collections/designer-sarees">designer sarees</a>, <a href="/collections/bridal-lehengas">bridal lehengas</a> or <a href="/lehengas">all lehengas</a>.</p>
 
       <h2>Indian-to-US Size Reference Table</h2>
       <p>Use these illustrative adult retail ranges to start a measurement comparison, not as a universal conversion or a LuxeMia product chart. Indian S, M, L and XL labels may cover different measurements from the example letters below. The approximate U.S. dress sizes are shopping starting points only; the exact product chart takes priority.</p>

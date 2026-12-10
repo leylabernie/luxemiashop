@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { isMadeToOrderProduct } from '@/lib/customizableProducts';
 import { hasNativeStitchingChoices } from '@/lib/serviceAddOns';
 import { getDirectCardVariant, requiresProductPageSelection } from '@/lib/purchaseOptions';
+import { NEW_ARRIVAL_WINDOW_DAYS } from '@/lib/catalogCategories.mjs';
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -261,8 +262,7 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
   const isAvailable = product.node.variants.edges.some((edge) => edge.node.availableForSale !== false);
   const requiresOptionSelection = requiresProductPageSelection(product.node);
 
-  // "New" badge — products added within the last 30 days
-  const NEW_ARRIVAL_WINDOW_DAYS = 30;
+  // "New" badge shares the rolling window used by the New Arrivals page.
   const isNew = (() => {
     if (!product.node.createdAt) return false;
     const daysSince = (Date.now() - new Date(product.node.createdAt).getTime()) / 86400000;

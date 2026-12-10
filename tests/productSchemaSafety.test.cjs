@@ -159,3 +159,36 @@ test('ProductGroup structured data uses absolute image URLs', async () => {
   assert.deepEqual(group.image, ['https://luxemia.shop/images/a.webp', 'https://cdn.example/b.jpg']);
   assert.deepEqual(group.hasVariant[0].image, ['https://luxemia.shop/images/a.webp']);
 });
+
+
+test('LM-BV3-173 fallback excludes Custom Fit with a following color from ProductGroup without changing the visible options', async () => {
+  const { getBridalVol3ProductByHandle } = await load('src/middleware/bridalVol3Fallback.ts');
+  const { generateProductHtml } = await load('src/middleware/htmlGenerator.ts');
+  const handle = 'crimson-red-silk-rajputana-palace-bridal-lehenga-double-dupatta';
+  const product = getBridalVol3ProductByHandle(handle);
+  assert.ok(product);
+  const options = product.variants.edges.map(({ node }) => node.selectedOptions.find(option => option.name === 'Size')?.value);
+  assert.deepEqual(options, ['32', '34', '36', '38', '40', '42', '44', '46', 'Custom Fit']);
+  const html = generateProductHtml(product, `https://luxemia.shop/product/${handle}`);
+  assert.match(html, /Custom Fit/);
+  const group = parseScripts(html).find(node => node['@type'] === 'ProductGroup');
+  assert.equal(group.productGroupID, 'pLM-BV3-173');
+  assert.deepEqual(group.hasVariant.map(variant => variant.size), ['32', '34', '36', '38', '40', '42', '44', '46']);
+  assert.equal(group.hasVariant.some(variant => /Custom Fit/i.test(variant.name)), false);
+});
+
+test('tailoring request matching is segment-aware and retains genuine sizes and other variants', async () => {
+  const { generateProductGroupSchema } = await load('src/lib/schema.ts');
+  const make = (sku, name, size) => ({ sku, name, size, description: 'd', url: `https://luxemia.shop/product/x?variant=${sku}`, image: [], price: '1', currency: 'USD', availability: 'InStock' });
+  const group = generateProductGroupSchema({
+    name: 'Lehenga', description: 'd', url: 'https://luxemia.shop/product/x', image: [], productGroupId: 'x',
+    variesBy: ['https://schema.org/size'], variants: [
+      make('32', 'Lehenga — 32 / Red', '32'),
+      make('request', 'Lehenga — Custom Fit / Crimson Red'),
+      make('reverse', 'Lehenga — Red / Custom Fit'),
+      make('real', 'Lehenga — Custom Fit / Red', '38'),
+      make('other', 'Lehenga — Ready to Wear / Red'),
+    ],
+  });
+  assert.deepEqual(group.hasVariant.map(variant => variant.sku), ['32', 'real', 'other']);
+});

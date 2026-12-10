@@ -2,13 +2,15 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { selectLatestArrivals } from '@/lib/catalogCategories.mjs';
+import {
+  NEW_ARRIVAL_WINDOW_DAYS,
+  selectLatestArrivalsAcrossCategories,
+} from '@/lib/catalogCategories.mjs';
 import { selectDistinctHomepageProducts } from '@/lib/selectLatestHomepageImagery.mjs';
 import { useLatestHomepageImagery } from '@/hooks/useLatestHomepageImagery';
 import { useShopifyProducts } from '@/hooks/useShopifyProducts';
 import ProductCard from '@/components/ui/ProductCard';
 
-const NEW_ARRIVAL_WINDOW_DAYS = 30;
 const RECENT_PRODUCT_QUERY = `created_at:>='${new Date(
   Date.now() - NEW_ARRIVAL_WINDOW_DAYS * 86400000,
 ).toISOString().slice(0, 10)}'`;
@@ -18,12 +20,8 @@ export const NewArrivals = () => {
   const latestImagery = useLatestHomepageImagery();
 
   const displayedProducts = useMemo(() => {
-    const cutoff = Date.now() - NEW_ARRIVAL_WINDOW_DAYS * 86400000;
-    const recent = products.filter(
-      (product) => new Date(product.node.createdAt).getTime() > cutoff,
-    );
-    const sorted = selectLatestArrivals(recent, Date.now(), 120);
-    return selectDistinctHomepageProducts(sorted, {
+    const categoryBalanced = selectLatestArrivalsAcrossCategories(products, Date.now(), 120);
+    return selectDistinctHomepageProducts(categoryBalanced, {
       limit: 10,
       hardAvoid: Object.values(latestImagery.promos),
       softAvoid: [
