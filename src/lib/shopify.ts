@@ -773,8 +773,15 @@ export async function fetchCollectionByHandle(
       id: collection.id,
       title: collection.title,
       handle: collection.handle,
-      description: collection.description || '',
-      descriptionHtml: collection.descriptionHtml || '',
+      // Collection copy comes from Shopify like product copy does, so it gets
+      // the same legacy-return sanitizer. Products were already sanitized via
+      // sanitizeProductNode; the collection's own description was returned raw,
+      // which let a stale final-sale / unboxing-video block render on
+      // collection pages.
+      description: sanitizeShopifyProductCopy(collection.description || ''),
+      descriptionHtml: collection.descriptionHtml
+        ? sanitizeShopifyProductCopy(collection.descriptionHtml)
+        : collection.descriptionHtml,
       image: collection.image || null,
       products: (collection.products?.edges || [])
         .map(sanitizeProductEdge)

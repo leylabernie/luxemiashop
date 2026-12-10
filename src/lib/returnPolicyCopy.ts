@@ -86,6 +86,10 @@ export const SUPPORT_CLAIM_SUMMARY =
 export const RETURN_POLICY_REFERENCE =
   'See https://luxemia.shop/returns for return deadlines, postage costs, restocking fees, item exclusions and mandatory rights.';
 
+/** Approved one-sentence replacement for stale damage-report copy that demanded an unboxing video. */
+export const COVERED_ISSUE_REPORT_SENTENCE =
+  `For a covered issue, contact hello@luxemia.shop or WhatsApp +1-215-341-9990 within ${RETURN_REQUEST_WINDOW} after delivery with ${RETURN_EVIDENCE_REQUIREMENT}. No unboxing video is required.`;
+
 /** Retire obsolete catalog boilerplate without rewriting product facts or markup. */
 export function normalizeLegacyReturnCopy(value: string): string {
   return (value || '')
@@ -95,5 +99,20 @@ export function normalizeLegacyReturnCopy(value: string): string {
     .replace(/\bEligible non-custom U\.S\. (?:items|orders) have 14-day(?: free)? returns\b[^<.!?]*(?:[.!?]|(?=<)|$)/gi, RETURN_POLICY_REFERENCE)
     .replace(/\b14-day free U\.S\. returns\b[^<.!?]*(?:[.!?]|(?=<)|$)/gi, RETURN_POLICY_REFERENCE)
     .replace(/\bRequest (?:your return|returns) within 14 calendar days (?:of|after) delivery\b[^<.!?]*(?:[.!?]|(?=<)|$)/gi, RETURN_POLICY_REFERENCE)
-    .replace(/\b48[- ]hour (?:photo-verified )?order protection\b/gi, 'covered-order-issue protection');
+    .replace(/\b48[- ]hour (?:photo-verified )?order protection\b/gi, 'covered-order-issue protection')
+    // A heading implying no returns contradicts the approved December 5, 2026
+    // terms; this section is shipping and returns now.
+    .replace(/Shipping and Final[ -]Sale Policy/gi, 'Shipping and Returns')
+    // The stale damage-report sentence survived the earlier rules: it neither
+    // refuses change-of-mind returns nor states the retired no-returns rule,
+    // so it slipped through with its unboxing-video demand intact.
+    // Replace the whole sentence with the approved reporting instruction.
+    .replace(/Report shipping damage[^<.!?]*?(?:[.!?]|(?=<)|$)/gi, COVERED_ISSUE_REPORT_SENTENCE)
+    // Belt and braces: any other sentence still demanding an unboxing video
+    // (continuous, unboxing/opening, or unboxing-or-package-opening form)
+    // becomes the approved reporting sentence. The approved
+    // "No unboxing video is required." sentence matches none of these.
+    .replace(/[^<.!?]*continuous unboxing[^<.!?]*(?:[.!?]|(?=<)|$)/gi, COVERED_ISSUE_REPORT_SENTENCE)
+    .replace(/[^<.!?]*unboxing\/opening video[^<.!?]*(?:[.!?]|(?=<)|$)/gi, COVERED_ISSUE_REPORT_SENTENCE)
+    .replace(/[^<.!?]*unboxing or package-opening video[^<.!?]*(?:[.!?]|(?=<)|$)/gi, COVERED_ISSUE_REPORT_SENTENCE);
 }

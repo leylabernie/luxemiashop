@@ -92,3 +92,41 @@ Store Quality has no penalty. An "Incomplete" metric just earns no score.
 - Which country is the "Return cost: Incomplete" warning shown for? Is the US default policy
   currently "defective only", and is it Verified?
 - Did the Shopify refund policy get replaced? Recheck checkout.luxemia.shop/policies/refund-policy.
+
+## Update — Dec 10, 2026: stale final-sale / unboxing-video copy in SSR fallbacks (fixed in repo)
+- Bhamini reported collection pages (e.g. `/suits`) and product pages still
+  rendered an outdated "Shipping and Final-Sale Policy" block in the HTML/SSR
+  fallback. Root cause, verified by running the code: `normalizeLegacyReturnCopy`
+  (`src/lib/returnPolicyCopy.ts`) replaced the "does not accept voluntary
+  change-of-mind returns" sentence but did NOT strip the second sentence,
+  "Report shipping damage ... with clear photos and a continuous
+  unboxing/opening video." That sentence flowed through every sanitizer into
+  product descriptions, meta descriptions, and the collection ItemList JSON-LD
+  (`scripts/prerender.js` `buildVerifiedProductCopy`), which is how it reached
+  `/suits`. The heading itself was also never renamed by the normalizer.
+- A second hole: `fetchCollectionByHandle` (`src/lib/shopify.ts`) returned the
+  Shopify collection `description`/`descriptionHtml` raw, while products were
+  sanitized. It now applies `sanitizeShopifyProductCopy`.
+- Fixes (branch `arena/738ec1c5-luxemiashop`): normalizer now renames the
+  heading to "Shipping and Returns" and rewrites the damage-report sentence
+  (plus any other continuous / unboxing-opening / package-opening video
+  sentence) to the approved reporting sentence (48 hours, 2–3 clear photos,
+  no unboxing video required); `scripts/prerender.js`
+  `applyCustomizableProductDetails` sanitizes the joined description;
+  `docs/schema/product-jsonld-reference.html` stale FAQ answer replaced with
+  the approved `RETURN_POLICY_FAQ_ANSWER` text.
+- New `tests/returnPolicyEverywhere.test.cjs` (in `npm test`) unit-tests the
+  normalizer against the exact stale fixtures and scans all render inputs
+  (src, scripts, docs/policies, docs/schema) for the stale patterns, with a
+  documented allowlist for the guards that must name the wording to remove it
+  (the normalizer's own search patterns and the build-time codemods, whose
+  self-healing is verified by `returnsPolicy20261205.test.cjs`).
+- `docs/policies/shopify-refund-policy.html` re-verified current
+  (`--check` passes). The Shopify-hosted policy at
+  checkout.luxemia.shop/policies/refund-policy STILL needs the manual paste
+  in Shopify Admin — nothing in the repo updates it automatically.
+- Live-page note: the example product URL Bhamini cited
+  (`/product/muslin-cotton-multi-color-navratri-wear-mirror-work-lehenga-choli-029`)
+  returned HTTP 410 when checked Dec 10, and the live `/suits` text no longer
+  shows the stale block in a text fetch; the stale wording lived in the
+  JSON-LD/descriptions inside the HTML. Re-verify after the next deploy.

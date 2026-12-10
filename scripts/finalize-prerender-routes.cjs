@@ -121,6 +121,12 @@ updateFile(PRERENDER, (source) => {
       "text: RETURN_POLICY_FAQ_ANSWER",
     );
 
+  // The return-policy FAQ answer must be the approved December 5, 2026
+  // RETURN_POLICY_FAQ_ANSWER; fail loudly if the rewrite above did not land.
+  if (!output.includes('text: RETURN_POLICY_FAQ_ANSWER')) {
+    throw new Error('[prerender-routes] FAQ return answer is not the approved RETURN_POLICY_FAQ_ANSWER');
+  }
+
   return output;
 }, 'prerender shipping and Ready-to-Ship pages');
 

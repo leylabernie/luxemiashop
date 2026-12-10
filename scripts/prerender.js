@@ -101,7 +101,10 @@ function applyCustomizableProductDetails(product) {
   const matched = CUSTOMIZABLE_PRODUCTS_BY_HANDLE.get(product?.handle);
   if (!matched) return product;
 
-  const description = [product.description, getCustomProductDescription(matched.title)].filter(Boolean).join(' ');
+  // The Shopify description can still carry the retired final-sale /
+  // unboxing-video block, so it goes through the same sanitizer as the
+  // prerendered product copy instead of flowing raw into seo.description.
+  const description = [sanitizeProductCopy(product.description), getCustomProductDescription(matched.title)].filter(Boolean).join(' ');
 
   return {
     ...product,
