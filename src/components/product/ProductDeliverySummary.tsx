@@ -42,7 +42,7 @@ export const ProductDeliverySummary = ({
       </p>
     )}
     <p className="text-muted-foreground">
-      Ships from India. U.S. USPS Standard shipping is ${US_STANDARD_SHIPPING_RATE.toFixed(2)} below ${US_FREE_SHIPPING_THRESHOLD}; free at ${US_FREE_SHIPPING_THRESHOLD}+ after discounts. No U.S. doorstep import fees; sales tax at checkout. Other-country shipping rates and import charges vary; see details.
+      Ships from India. U.S. USPS Standard shipping is ${US_STANDARD_SHIPPING_RATE.toFixed(2)} below ${US_FREE_SHIPPING_THRESHOLD}; orders at ${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. No U.S. doorstep import fees; sales tax at checkout. Other-country shipping rates and import charges vary; see details.
     </p>
     <details className="group">
       <summary className="cursor-pointer font-medium text-link hover:text-link/80 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">

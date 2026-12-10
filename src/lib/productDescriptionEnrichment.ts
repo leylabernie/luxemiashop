@@ -19,7 +19,7 @@ export type ProductCategory =
   | 'indo-western';
 
 const SHIPPING_POLICY =
-  'Tracked shipping is available to the United States, Canada, United Kingdom, Australia, New Zealand, South Africa and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above; tracking is provided after dispatch. Check the listing for processing and stitching options.';
+  'Tracked shipping is available to the United States, Canada, United Kingdom, Australia, New Zealand, South Africa and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; tracking is provided after dispatch. Check the listing for processing and stitching options.';
 
 // GEO/AEO helper — answer-first sentence for AI search engines
 function buildAnswerFirstSentence(title: string, productType: string, material?: string, color?: string): string {
@@ -151,10 +151,10 @@ export function generateMetaDescription(
   const factsText = facts.length ? `${facts.join(' · ')}.` : '';
   // Fixed-priority shipping sentences; the longest one that still fits is used.
   const shippingOptions = [
-    'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts. No U.S. doorstep import fees.',
-    'Tracked delivery from India. Free U.S. standard shipping at $150+ after discounts.',
-    'Tracked delivery from India. Free U.S. standard shipping at $150+.',
-    'Free U.S. standard shipping at $150+.',
+    'Tracked delivery from India. U.S. Standard may be free at $150+ after discounts. No U.S. doorstep import fees.',
+    'Tracked delivery from India. U.S. Standard may be free at $150+ after discounts.',
+    'Tracked delivery from India. U.S. Standard may be free at $150+.',
+    'U.S. Standard may be free at $150+.',
   ];
   let result = lead;
   if (result.length > max) {

@@ -6,9 +6,9 @@
  *
  * The storefront, Shopify Markets, checkout zones, Merchant Center account
  * settings, structured data, and generated catalog copy must agree on:
- * - United States: $12 below $150; free at $150+
+ * - United States: $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout
  * - Canada, United Kingdom, Australia, New Zealand, South Africa, Mauritius:
- *   $14.99 below $300; free at $300+
+ *   $14.99 below $300; orders at $300+ may qualify for free standard shipping, with eligibility confirmed at checkout
  * - Return terms are maintained separately in src/lib/returnPolicyCopy.ts.
  *
  * This script is intentionally idempotent. It also repairs generated source
@@ -23,8 +23,8 @@ const SHIPPING_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
 const INTERNATIONAL_SHIPPING_COUNTRIES = ['CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
 const DESTINATIONS_NO_ARTICLE = 'United States, Canada, United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
-const INTERNATIONAL_RATE_COPY = 'International standard shipping is $14.99 below $300 and free at $300 and above';
-const SHIPPING_PROMISE = `Shipping is available to ${DESTINATIONS}. U.S. standard shipping is $12 below $150 and free at $150 and above. ${INTERNATIONAL_RATE_COPY}. Duties, import taxes, brokerage, or carrier fees may apply unless checkout explicitly states otherwise. Tracking is provided after dispatch.`;
+const INTERNATIONAL_RATE_COPY = 'International standard shipping is $14.99 below $300; orders at $300+ may qualify for free standard shipping, with eligibility confirmed at checkout';
+const SHIPPING_PROMISE = `Shipping is available to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. ${INTERNATIONAL_RATE_COPY}. Duties, import taxes, brokerage, or carrier fees may apply unless checkout explicitly states otherwise. Tracking is provided after dispatch.`;
 
 const roots = [
   'index.html',
@@ -92,7 +92,7 @@ function applyTextReplacements(input) {
     ['United States shipping only', 'Shipping to seven countries'],
     ['International shipping is not currently available.', `${INTERNATIONAL_RATE_COPY}. Duties, import taxes, brokerage, or carrier fees may apply unless checkout explicitly states otherwise.`],
     ['international shipping is not currently available.', `${INTERNATIONAL_RATE_COPY}. Duties, import taxes, brokerage, or carrier fees may apply unless checkout explicitly states otherwise.`],
-    ['International shipping: not currently available', 'International standard shipping: $14.99 USD below $300 USD; free at $300 USD and above'],
+    ['International shipping: not currently available', 'International standard shipping: $14.99 USD below $300 USD; orders at $300+ USD may qualify for free standard shipping, with eligibility confirmed at checkout'],
     ['International rates are shown at checkout.', `${INTERNATIONAL_RATE_COPY}; checkout shows the final available service.`],
     ['international rates are shown at checkout.', `${INTERNATIONAL_RATE_COPY}; checkout shows the final available service.`],
     ['International rates are shown at checkout', `${INTERNATIONAL_RATE_COPY}; checkout shows the final available service`],
@@ -128,15 +128,15 @@ function applyTextReplacements(input) {
     .replace(/\bUS-only shipping\b/gi, 'seven-country shipping')
     .replace(
       /U\.S\. standard shipping is \$12 below \$150 and free at \$150 and above\. Tracking is provided after dispatch\./g,
-      `U.S. standard shipping is $12 below $150 and free at $150 and above. ${INTERNATIONAL_RATE_COPY}. Tracking is provided after dispatch.`,
+      `U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. ${INTERNATIONAL_RATE_COPY}. Tracking is provided after dispatch.`,
     )
     .replace(
       /U\.S\. standard shipping is \$12 below \$150 and free at \$150 and above; international rates are shown at checkout\./gi,
-      `U.S. standard shipping is $12 below $150 and free at $150 and above; ${INTERNATIONAL_RATE_COPY.toLowerCase()}.`,
+      `U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. ${INTERNATIONAL_RATE_COPY.toLowerCase()}.`,
     )
     .replace(
       /Standard shipping is \$12 for orders below \$150 and free at \$150 and above\. Tracking is emailed after dispatch\./g,
-      `U.S. standard shipping is $12 below $150 and free at $150 and above. ${INTERNATIONAL_RATE_COPY}. Tracking is emailed after dispatch.`,
+      `U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. ${INTERNATIONAL_RATE_COPY}. Tracking is emailed after dispatch.`,
     );
 
   return text;
@@ -434,7 +434,7 @@ const requiredChecks = {
     '"MU"',
   ],
   'src/pages/Shipping.tsx': [
-    'International standard shipping is $14.99 below $300 and free at $300 and above',
+    'International standard shipping is $14.99 below $300; orders at $300+ may qualify for free standard shipping, with eligibility confirmed at checkout',
   ],
 };
 

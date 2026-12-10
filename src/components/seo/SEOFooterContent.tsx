@@ -54,7 +54,7 @@ const SEOFooterContent = () => {
                 <p>
                   Need an outfit sooner? Browse <Link to="/ready-to-ship" className="text-foreground hover:text-primary transition-colors underline">ready-to-ship styles</Link> at LuxeMia
                   and review each listing for its stated dispatch timing, sizes and included pieces before ordering.
-                  Perfect for weddings, festivals, and celebrations. Free U.S. standard shipping at $150 and above; $14.99 below that.
+                  Perfect for weddings, festivals, and celebrations. U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates; $14.99 below that.
                 </p>
               </div>
             </div>
@@ -105,7 +105,7 @@ const SEOFooterContent = () => {
             <div className="text-center mt-8 pt-6 border-t border-border/50">
               <h3 className="font-serif text-lg text-foreground mb-3">Why Choose LuxeMia?</h3>
               <p>
-                LuxeMia offers Indian ethnic clothing online for shoppers in seven countries. Review each listing for its stated fabric or materials, included pieces, available sizes, stitching options, price, and current availability. We offer <strong className="text-foreground">free U.S. standard shipping at $150 and above and $14.99 below that</strong>, with support by WhatsApp, phone, and email for questions before ordering.
+                LuxeMia offers Indian ethnic clothing online for shoppers in seven countries. Review each listing for its stated fabric or materials, included pieces, available sizes, stitching options, price, and current availability. We offer <strong className="text-foreground">U.S. standard shipping at $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout</strong>, with support by WhatsApp, phone, and email for questions before ordering.
                 <Link to="/about" className="text-foreground hover:text-primary transition-colors underline"> Read our story</Link> and discover
                 how LuxeMia presents Indian ethnic wear for weddings and celebrations.
               </p>

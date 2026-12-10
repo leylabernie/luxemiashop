@@ -35,7 +35,7 @@ const mehendiOutfitFaqs = [
   },
   {
     question: 'Do you ship mehendi outfits to the United States?',
-    answer: 'LuxeMia ships mehendi outfits to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Standard shipping is free at $150 and above and $14.99 below $150. Confirm timing before ordering for a fixed wedding date.',
+    answer: 'LuxeMia ships mehendi outfits to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Confirm timing before ordering for a fixed wedding date.',
   },
   {
     question: 'How do I confirm what comes with an outfit?',
@@ -53,7 +53,7 @@ const MehendiOutfits = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Mehendi Ceremony Outfits — Current Listings | LuxeMia"
-        description="Shop green, lime & festive mehendi outfits—lehengas, sharara suits and sarees for Indian wedding celebrations. Free U.S. standard shipping at $150+."
+        description="Shop green, lime & festive mehendi outfits—lehengas, sharara suits and sarees for Indian wedding celebrations. U.S. Standard may be free at $150+."
         canonical="https://luxemia.shop/collections/mehendi-outfits"
         breadcrumbs={[
           { name: 'Home', url: '/' },

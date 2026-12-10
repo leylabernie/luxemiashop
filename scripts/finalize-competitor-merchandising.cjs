@@ -23,7 +23,7 @@ const changed = [];
 const { SHIPPING_TIMING_NOTICE } = require('../src/config/shippingTiming.cjs');
 
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
-const PRODUCT_SHIPPING_ANSWER = `LuxeMia ships to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150 and free at $150 and above after discounts; checkout confirms eligibility. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.`;
+const PRODUCT_SHIPPING_ANSWER = `LuxeMia ships to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.`;
 const PRODUCT_READY_DELIVERY_ANSWER = `Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. ${SHIPPING_TIMING_NOTICE} Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately.`;
 const READY_PAGE_DESCRIPTION = 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS transit can take up to 14 days after dispatch; DHL Express takes 5–6 days, rate quoted at checkout.';
 const READY_ROUTE_CONTENT = `  {
@@ -385,7 +385,7 @@ function patchDeliveryEstimate() {
   source = source
     .replace(
       'United States shipping only. Standard shipping is free at $150 and above and $12 below.',
-      'Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150 and free at $150 and above; other destinations use route-based rates.',
+      'Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; other destinations use route-based rates.',
     )
     .replace(
       'Delivery timing depends on the item and selected options. Tracking details are emailed when the shipping label is created for dispatch.',
@@ -401,15 +401,15 @@ function patchRuntimeShopifySanitizer() {
 
   source = source
     .split('U.S. standard shipping is $12 below $150 and free at $150 and above')
-      .join('U.S. standard shipping is $14.99 below $150 and free at $150 and above')
+      .join('U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
     .split('Standard shipping is free at $150 and above and $12 below $150')
-      .join('Tracked shipping is available to seven countries; U.S. standard shipping is $14.99 below $150 and free at $150 and above')
-    .split('Free U.S. shipping at $150 and above. $12 flat below that. Tracking provided after dispatch.')
-      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is provided after dispatch.')
-    .split('Free U.S. shipping at $150 and above')
+      .join('Tracked shipping is available to seven countries; U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
+    .split('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates. $12 flat below that. Tracking provided after dispatch.')
+      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch.')
+    .split('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates')
       .join('Tracked shipping to seven supported countries')
     .split('United States shipping only. Standard shipping is $12 below $150 and free at $150 and above')
-      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150 and free at $150 and above')
+      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
     .split('United States shipping only')
       .join('Tracked shipping to seven supported countries')
     .split('Shipping is available to United States addresses only. Current U.S. rates and services are shown at checkout')
@@ -432,15 +432,15 @@ function patchMerchantFeedSource() {
 
   source = source
     .split('Tracked U.S. delivery and free shipping on orders $150+')
-      .join('Tracked shipping to seven countries; U.S. shipping is free at $150+')
+      .join('Tracked shipping to seven countries; U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility')
     .split('Free U.S. shipping on orders $150+')
-      .join('U.S. shipping is free at $150+')
-    .split('Free U.S. shipping at $150 and above')
-      .join('U.S. shipping is free at $150 and above')
+      .join('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility')
+    .split('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates')
+      .join('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility')
     .split('Tracked U.S. delivery')
       .join('Tracked shipping to seven supported countries')
     .split('United States shipping only. Standard shipping is $12 below $150 and free at $150 and above')
-      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150 and free at $150 and above')
+      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
     .split('Shipping is available to United States addresses only. Current U.S. rates and services are shown at checkout')
       .join('Tracked shipping is available to seven countries; route-based rates are shown on the Shipping page and at checkout')
     .split('USA, Canada, and Australia')
@@ -483,12 +483,12 @@ function isMadeToOrderProduct(product) {
 
   source = source
     .split('U.S. standard shipping is $12 below $150 and free at $150 and above')
-      .join('U.S. standard shipping is $14.99 below $150 and free at $150 and above')
+      .join('U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
     .split('Standard shipping is free at $150 and above and $12 below $150')
-      .join('Tracked shipping is available to seven countries; U.S. standard shipping is $14.99 below $150 and free at $150 and above')
-    .split('Free U.S. shipping at $150 and above. $12 flat below that. Tracking provided after dispatch.')
-      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is provided after dispatch.')
-    .split('Free U.S. shipping at $150 and above')
+      .join('Tracked shipping is available to seven countries; U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout')
+    .split('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates. $12 flat below that. Tracking provided after dispatch.')
+      .join('Tracked shipping is available to seven countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch.')
+    .split('U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates')
       .join('Tracked shipping to seven supported countries')
     .split('Shipping is available to United States addresses only. Current U.S. rates and services are shown at checkout')
       .join('Tracked shipping is available to seven countries; route-based rates are shown on the Shipping page and at checkout')
@@ -548,7 +548,7 @@ function isMadeToOrderProduct(product) {
 
   source = source.replace(
     /return `\$\{getCustomProductDescription\(matched\.title\)\} Checkout accepts [^`]*`;/,
-    `return \`\${getCustomProductDescription(matched.title)} Tracked shipping is available to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150 and free at $150 and above; other destinations use route-based rates.\`;`,
+    `return \`\${getCustomProductDescription(matched.title)} Tracked shipping is available to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; other destinations use route-based rates.\`;`,
   );
 
   write(relative, source);

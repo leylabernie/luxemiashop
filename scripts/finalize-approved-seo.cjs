@@ -14,11 +14,11 @@ const routeDescriptions = {
   '/suits': 'Shop Anarkali, sharara and ready-to-wear palazzo suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
   '/menswear': 'Shop groom sherwanis, kurta pajama & jacket sets for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
   '/jewelry': 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.',
-  '/lehengas': 'Shop bridal, sangeet & reception lehengas with Custom Fit options. U.S. DHL Express: 5–6 days after dispatch; rate at checkout. Estimates only.',
-  '/sarees': 'Indian wedding sarees; compare blouse options and included pieces. U.S. DHL Express: 5–6 days after dispatch; rate at checkout. Estimates only.',
-  '/collections/designer-sarees': 'Shop designer sarees for weddings. U.S. USPS Standard: up to 14 days after dispatch; estimates, not guarantees. DHL Express rate quoted at checkout.',
-  '/collections/sharara-suits': 'Shop sharara and palazzo sets. Review U.S. shipping options and requested Custom Fit/finishing handling before ordering.',
-  '/collections/wedding-guest-outfits': 'Find sarees, lehengas and sharara sets for weddings. U.S. DHL Express: 5–6 days after dispatch; rate at checkout. Estimates only.',
+  '/lehengas': 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
+  '/sarees': 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
+  '/collections/designer-sarees': 'Designer wedding sarees. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Estimates only.',
+  '/collections/sharara-suits': 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
+  '/collections/wedding-guest-outfits': 'Wedding guest outfits. Requested finishing: up to 3 business days. U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.',
 };
 
 function read(relative) {

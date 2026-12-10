@@ -10,11 +10,11 @@ const NRIGeneral = () => (
       countryCode: 'US',
       slug: 'nri',
       seoTitle: 'Indian Ethnic Wear Online for U.S. Shoppers | LuxeMia',
-      seoDescription: 'Shop Indian ethnic wear online for U.S. delivery. Compare exact product details, sizing and availability. Free shipping at $150 and above; tracking after dispatch.',
+      seoDescription: 'Shop Indian ethnic wear online for U.S. delivery. Compare exact product details, sizing and availability. Free standard shipping may apply at $150+ after discounts; checkout confirms eligibility; tracking after dispatch.',
       heroTitle: 'Indian Ethnic Wear Online for U.S. Shoppers',
       heroSubtitle: 'Compare Exact Product Details Before Ordering',
       shippingTime: 'tracking provided after dispatch',
-      shippingCost: '$14.99 per order; free at $150 and above',
+      shippingCost: '$14.99 per order; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout',
       customsNote: US_IMPORT_COVERAGE_NOTICE,
       faqs: [
         {
@@ -23,7 +23,7 @@ const NRIGeneral = () => (
         },
         {
           question: 'When does shipping become free?',
-          answer: 'Orders at $150 and above qualify for free U.S. shipping. Orders below $150 cost $14.99 per order.',
+          answer: 'Orders at $150+ after discounts may qualify for free U.S. standard shipping, with eligibility confirmed at checkout. Orders below $150 cost $14.99 per order.',
         },
         {
           question: 'Will taxes be charged?',
@@ -39,7 +39,7 @@ const NRIGeneral = () => (
         },
       ],
       benefits: [
-        { icon: Truck, title: 'U.S. Delivery', description: '$14.99 per order; free at $150 and above' },
+        { icon: Truck, title: 'U.S. Delivery', description: '$14.99 per order; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout' },
         { icon: Shield, title: 'Clear Product Details', description: 'Review materials, sizing and included pieces' },
         { icon: Clock, title: 'Tracked', description: 'Tracking provided after dispatch' },
       ],

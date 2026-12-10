@@ -47,7 +47,7 @@ lines.push('- Phone support languages: English, Hindi, Gujarati (founder answers
 lines.push('- Ships to: United States, Canada, United Kingdom, Australia, New Zealand, South Africa, Mauritius');
 lines.push('- U.S. Standard shipping: $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, subject to checkout eligibility.');
 lines.push(`- U.S. delivery timeline: ${shippingTiming.SHIPPING_TIMING_NOTICE}`);
-lines.push('- Canada & UK: $24.99 below $299, free at $299+. Australia & New Zealand: $29.99 below $349, free at $349+. South Africa: $49.99. Mauritius: $59.99');
+lines.push('- Canada & UK: $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia & New Zealand: $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa: $49.99. Mauritius: $59.99');
 lines.push('- Product pages are the controlling source for price, availability, fabric, sizes, stitching options and included pieces. Variant choices can affect price and availability.');
 lines.push('- Returns: eligible non-custom U.S. returns: notify us within 48 hours after delivery, obtain written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Custom items, jewelry and other exclusions apply; covered issues and mandatory rights remain protected. See /returns for full terms. Verified defects or LuxeMia errors have no restocking fee and approved return postage is reimbursed against a receipt. Read /shipping for delivery terms.');
 lines.push('');

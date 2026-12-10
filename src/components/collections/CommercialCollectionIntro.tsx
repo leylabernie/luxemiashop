@@ -28,7 +28,7 @@ export default function CommercialCollectionIntro({
         ))}
       </nav>
       <p>
-        <strong className="text-foreground">U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts.</strong>{' '}
+        <strong className="text-foreground">U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</strong>{' '}
         {SHIPPING_TIMING_NOTICE} For event dates, check the DHL Express option and the selected listing before ordering.
       </p>
       <p>

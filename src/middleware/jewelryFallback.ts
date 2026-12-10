@@ -83,7 +83,7 @@ export function generateJewelryProductHtml(product: JewelryProductMinimal, canon
         "name": `Where does LuxeMia ship ${product.category.toLowerCase()}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `LuxeMia ships ${product.category.toLowerCase()} to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Standard shipping is free at $150 and above and $14.99 below $150.`
+          "text": `LuxeMia ships ${product.category.toLowerCase()} to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.`
         }
       }
     ]
@@ -183,7 +183,7 @@ export function generateJewelryProductHtml(product: JewelryProductMinimal, canon
           <div><dt>Availability:</dt><dd>In Stock</dd></div>
         </dl>
         <div class="shipping-info">
-          <strong>Shipping:</strong> ${escapeHtml(SHIPPING_TIMING_NOTICE)} U.S. Standard shipping is $14.99 below $150 and free at $150 and above after discounts.<br>
+          <strong>Shipping:</strong> ${escapeHtml(SHIPPING_TIMING_NOTICE)} U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.<br>
           <strong>Returns:</strong> ${escapeHtml(RETURN_POLICY_FAQ_ANSWER)}<br>
           <strong>Contact:</strong> hello@luxemia.shop | +1-215-341-9990 (Philadelphia, PA)
         </div>

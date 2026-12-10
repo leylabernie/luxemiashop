@@ -8,7 +8,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const ALL_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
-const ROUTE_SUMMARY = 'U.S. standard shipping is $14.99 below $150 and free at $150+. Canada and the UK are $24.99 below $299 and free at $299+. Australia and New Zealand are $29.99 below $349 and free at $349+. South Africa is $49.99 and Mauritius is $59.99 per order.';
+const ROUTE_SUMMARY = 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.';
 
 function read(relative) {
   return fs.readFileSync(path.join(ROOT, relative), 'utf8');
@@ -40,7 +40,7 @@ function patchSeoArchitecture() {
     ['Indian Ethnic Wear, Sarees & Lehengas USA | LuxeMia', 'LuxeMia Ethnic Wear | Indian Wedding Sarees & Bridal Lehengas USA'],
     ['Shop LuxeMia Indian ethnic wear for U.S. celebrations: bridal lehengas, wedding sarees, salwar kameez, menswear and jewelry with tracked shipping.', 'Shop South Asian bridal wear, wedding sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and other supported markets.'],
     ['LuxeMia Indian Ethnic Wear for U.S. Weddings & Celebrations', 'Indian Wedding Sarees, Bridal Lehengas & Ethnic Wear'],
-    ['Free U.S. shipping at $150+.', 'U.S. shipping is free at $150+.'],
+    ['Free U.S. shipping at $150+.', 'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility.'],
   ];
   for (const relative of ['src/config/seoArchitecture.ts', 'src/config/seoArchitecture.json']) {
     let source = read(relative);
@@ -59,7 +59,7 @@ function patchHomepage() {
     )
     .replace(
       /question: "How much is US shipping\?",\s*answer: "[^"]*"/,
-      'question: "How much is U.S. shipping?",\n    answer: "U.S. standard shipping is $14.99 below $150 and free at $150 and above after discounts. Other countries use route-based rates shown on the Shipping page."',
+      'question: "How much is U.S. shipping?",\n    answer: "U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Other countries use route-based rates shown on the Shipping page."',
     )
     .replace('Thoughtful U.S. delivery', 'Tracked delivery to 7 countries');
 
@@ -106,17 +106,17 @@ function patchTextSurfaces() {
   roots.forEach(walk);
 
   const replacements = [
-    ['U.S. standard shipping is $12 below $150 and free at $150 and above.', 'U.S. standard shipping is $14.99 below $150 and free at $150 and above.'],
-    ['U.S. standard shipping is $12 below $150 and free at $150 and above', 'U.S. standard shipping is $14.99 below $150 and free at $150 and above'],
-    ['Standard shipping is $12 below $150 and free at $150 and above.', 'U.S. standard shipping is $14.99 below $150 and free at $150 and above.'],
+    ['U.S. standard shipping is $12 below $150 and free at $150 and above.', 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.'],
+    ['U.S. standard shipping is $12 below $150 and free at $150 and above', 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout'],
+    ['Standard shipping is $12 below $150 and free at $150 and above.', 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.'],
     ['$12 standard shipping below $150', '$14.99 U.S. standard shipping below $150'],
-    ['Free U.S. shipping at $150 and above', 'Free U.S. standard shipping at $150 and above'],
-    ['free U.S. shipping at $150 and above', 'free U.S. standard shipping at $150 and above'],
-    ['Free U.S. shipping at $150+', 'Free U.S. standard shipping at $150+'],
+    ['Free U.S. shipping at $150 and above', 'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates'],
+    ['free U.S. shipping at $150 and above', 'orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility'],
+    ['Free U.S. shipping at $150+', 'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates'],
     ['free at $150+', 'free at $150+'],
     ['International standard shipping is $14.99 below $300 and free at $300 and above.', ROUTE_SUMMARY],
     ['International standard shipping is $14.99 below $300 and free at $300 and above', ROUTE_SUMMARY],
-    ['$14.99 USD below $300 USD; free at $300 USD and above', 'Canada/UK: $24.99 below $299, free at $299+; Australia/New Zealand: $29.99 below $349, free at $349+; South Africa: $49.99; Mauritius: $59.99'],
+    ['$14.99 USD below $300 USD; free at $300 USD and above', 'Canada/UK: $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia/New Zealand: $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa: $49.99; Mauritius: $59.99'],
   ];
 
   for (const relative of files) {

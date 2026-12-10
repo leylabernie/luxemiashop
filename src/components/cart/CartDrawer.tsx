@@ -124,7 +124,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
       });
     } catch {
       toast.success(`${WELCOME_OFFER.code} — enter at checkout`, {
-        description: 'One use per customer. U.S. free shipping $150+ applies after discounts.',
+        description: 'One use per customer. U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility.',
       });
     }
   };
@@ -292,7 +292,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                 <div className="space-y-1 px-4 pt-3 pb-2 text-xs text-muted-foreground sm:px-6 sm:pt-3.5">
                   <p className="flex items-start gap-1.5">
                     <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    <span>U.S. Standard shipping is $14.99 below $150; free at $150+ after discounts. Checkout confirms eligibility.</span>
+                    <span>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</span>
                   </p>
                   <p className="pl-5 font-medium text-foreground/80">
                     Need it for an event? {EXPRESS_TRANSIT_NOTICE} {CUSTOM_HANDLING_NOTICE}
@@ -331,7 +331,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                         First order? Copy {WELCOME_OFFER.code} → {WELCOME_OFFER.discountPercent} percent off at checkout
                       </button>
                       <p className="text-[10px] text-center text-muted-foreground">
-                        One use per customer · entered at checkout · U.S. free shipping $150+ applies after discounts
+                        One use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility
                       </p>
                     </>
                   )}

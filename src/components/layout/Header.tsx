@@ -23,8 +23,8 @@ import {
 // discount before this copy ships — see src/config/welcomeOffer.ts.
 const shippingAnnouncements = [
   ...(WELCOME_OFFER.enabled ? [`First order? Use ${WELCOME_OFFER.code} for ${WELCOME_OFFER.discountPercent}% off at checkout. One use per customer.`] : []),
-  'Free U.S. standard shipping at $150 and above. $14.99 below that. Tracking provided after dispatch.',
-  'Tracked U.S. shipping — $14.99 below $150 and free at $150+.',
+  'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates. $14.99 below that. Tracking provided after dispatch.',
+  'Tracked U.S. shipping — $14.99 below $150; orders at $150+ may qualify for free standard shipping.',
 ];
 
 // Categories without a mega-menu (groups: []) render as plain links.

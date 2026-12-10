@@ -12,8 +12,8 @@ const HOME_DESCRIPTION = 'Shop South Asian bridal wear, wedding sarees, lehengas
 const HOME_H1 = 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.';
 const MENSWEAR_DESCRIPTION = 'Shop sherwanis, kurta pajama and Indo-Western menswear. Compare fabric, included pieces, sizes, availability and U.S. shipping.';
 const DESTINATION_LIST = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
-const US_RATE_SUMMARY = 'U.S. standard shipping is $14.99 below $150 and free at $150 and above.';
-const ROUTE_RATE_SUMMARY = `${US_RATE_SUMMARY} Canada and the UK are $24.99 below $299 and free at $299 and above. Australia and New Zealand are $29.99 below $349 and free at $349 and above. South Africa is $49.99 and Mauritius is $59.99 per order.`;
+const US_RATE_SUMMARY = 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.';
+const ROUTE_RATE_SUMMARY = `${US_RATE_SUMMARY} Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.`;
 
 const architecturePath = 'src/config/seoArchitecture.json';
 const architecture = JSON.parse(read(architecturePath));
@@ -83,27 +83,27 @@ function patchLegacyShippingSurface(relativePath) {
     ],
     [
       'U.S. standard shipping is $12 below $150 and free at $150 and above',
-      'U.S. standard shipping is $14.99 below $150 and free at $150 and above',
+      'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout',
     ],
     [
       'Standard shipping is free at $150 and above and $12 below $150',
-      'U.S. standard shipping is free at $150 and above and $14.99 below $150',
+      'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout',
     ],
     [
       'U.S. standard shipping is free at $150 and above and $12 below $150',
-      'U.S. standard shipping is free at $150 and above and $14.99 below $150',
+      'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout',
     ],
     [
       '$12 USD below $150 USD; free at $150 USD and above',
-      '$14.99 USD below $150 USD; free at $150 USD and above',
+      '$14.99 USD below $150 USD; orders at $150+ USD after discounts may qualify for free standard shipping, with eligibility confirmed at checkout',
     ],
     [
       'Free U.S. shipping at $150 and above',
-      'Free U.S. standard shipping at $150 and above',
+      'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates',
     ],
     [
       'free US shipping at $150 and above',
-      'free U.S. standard shipping at $150 and above',
+      'orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility',
     ],
     [
       '$12 flat below that',
@@ -122,10 +122,10 @@ function patchLegacyShippingSurface(relativePath) {
     .replace(/to United States addresses only/g, `to addresses in ${DESTINATION_LIST}`)
     .replace(/costs \$12 below \$150/g, 'costs $14.99 below $150')
     .replace(/costs \$12 below that/g, 'costs $14.99 below $150')
-    .replace(/free at \$150 and above/g, 'free at $150 and above')
-    .replace(/free at \$150\+/g, 'free at $150+')
-    .replace(/Free U\.S\. shipping at \$150\+/g, 'Free U.S. standard shipping at $150+')
-    .replace(/free U\.S\. shipping at \$150\+/g, 'free U.S. standard shipping at $150+');
+    .replace(/free at \$150 and above( after discounts)?/g, 'may qualify for free standard shipping at $150+ after discounts')
+    .replace(/free at \$150\+( after discounts)?/g, 'may qualify for free standard shipping at $150+ after discounts')
+    .replace(/Free U\.S\. shipping at \$150\+/g, 'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates')
+    .replace(/free U\.S\. shipping at \$150\+( after discounts)?/g, 'orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility');
 
   if (relativePath === 'public/llms.txt') {
     source = source
@@ -139,7 +139,7 @@ function patchLegacyShippingSurface(relativePath) {
       )
       .replace(
         '- International shipping: not currently available',
-        '- International standard shipping: Canada/UK $24.99 below $299 and free at $299+; Australia/New Zealand $29.99 below $349 and free at $349+; South Africa $49.99; Mauritius $59.99',
+        '- International standard shipping: Canada/UK $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia/New Zealand $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa $49.99; Mauritius $59.99',
       );
   }
 

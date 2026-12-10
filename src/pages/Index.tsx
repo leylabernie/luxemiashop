@@ -27,7 +27,7 @@ const homepageFaqs = [
   {
     question: 'Where does LuxeMia ship Indian ethnic wear?',
     answer:
-      'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150+. Canada and the UK are $24.99 below $299 and free at $299+. Australia and New Zealand are $29.99 below $349 and free at $349+. South Africa is $49.99 and Mauritius is $59.99 per order.',
+      'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.',
   },
   {
     question: 'Why shop wedding guest outfits at LuxeMia?',
@@ -51,7 +51,7 @@ const homepageFaqs = [
   {
     question: 'How much is U.S. shipping?',
     answer:
-      'U.S. standard shipping is $14.99 below $150 and free at $150 and above after discounts. Other countries use route-based rates shown on the Shipping page.',
+      'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Other countries use route-based rates shown on the Shipping page.',
   },
   {
     question: 'How can I get styling advice for a specific occasion?',
@@ -97,7 +97,7 @@ const PROMO_BANNERS: readonly {
 const SHOPPING_GUIDES = [
   {
     label: 'Shopping in the USA?',
-    detail: 'Free U.S. standard shipping at $150+ and no doorstep tariff collection.',
+    detail: 'U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility. No doorstep tariff collection.',
     href: '/indian-ethnic-wear-usa',
     cta: 'Explore USA Shopping',
   },

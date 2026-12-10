@@ -72,7 +72,7 @@ export const DeliveryEstimate = ({
               {SHIPPING_ORIGIN_NOTICE} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa and Mauritius.
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              U.S. Standard shipping is $14.99 below $150 and free at $150+ after discounts; checkout confirms eligibility. USPS Standard transit can take up to 14 days after dispatch. DHL Express takes 5–6 days after dispatch, with its rate quoted at checkout. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.
+              U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. USPS Standard transit can take up to 14 days after dispatch. DHL Express takes 5–6 days after dispatch, with its rate quoted at checkout. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.
             </p>
           </div>
         </div>

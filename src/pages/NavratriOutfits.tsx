@@ -45,7 +45,7 @@ const navratriOutfitFaqs = [
   },
   {
     question: 'How much is U.S. shipping for Navratri outfits?',
-    answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above. Tracking is provided after dispatch.',
+    answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch.',
   },
   {
     question: 'Is there a festive discount?',
@@ -120,7 +120,7 @@ const NavratriOutfits = () => {
           <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
             <div className="grid gap-3 text-sm sm:grid-cols-3">
               <p className="flex items-center justify-center gap-2 text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-primary" /> Current catalog listings</p>
-              <p className="flex items-center justify-center gap-2 text-muted-foreground"><Truck className="h-4 w-4 text-primary" /> $14.99 below $150 · Free at $150+</p>
+              <p className="flex items-center justify-center gap-2 text-muted-foreground"><Truck className="h-4 w-4 text-primary" /> $14.99 below $150 · Free standard shipping may apply at $150+ after discounts</p>
               <p className="flex items-center justify-center gap-2 text-muted-foreground"><Gift className="h-4 w-4 text-primary" /> Use FIRST10 for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.</p>
             </div>
           </div>

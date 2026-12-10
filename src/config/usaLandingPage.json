@@ -6,7 +6,7 @@
   "buyerDetails": [
     {
       "heading": "USA shipping costs",
-      "copy": "Standard U.S. shipping is $14.99 below $150 and free at $150 and above after discounts. Tracking is provided after dispatch.",
+      "copy": "Standard U.S. shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch.",
       "href": "/shipping",
       "linkText": "See USA shipping terms"
     },

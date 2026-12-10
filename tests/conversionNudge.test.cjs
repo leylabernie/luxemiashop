@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const retiredCodes = /LUXE10|LUXE15|LUXE20/;
 const welcomeCopy =
-  'One use per customer · entered at checkout · U.S. free shipping $150+ applies after discounts';
+  'One use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility';
 
 function read(relative) {
   return fs.readFileSync(path.join(root, relative), 'utf8');

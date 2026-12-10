@@ -30,7 +30,7 @@ export function buildEstimatedDeliveryBadgeModel({
   const timing = isCustomTailored
     ? alterationShippingTimingNotice()
     : productShippingTimingNotice();
-  const subline = `${timing}${isUnstitched ? ' Listed unstitched pieces are not finished garments.' : ''} U.S. Standard: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; free at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts. DHL Express: ${DHL_EXPRESS_TRANSIT_MIN_DAYS}–${DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch; rate quoted at checkout.`;
+  const subline = `${timing}${isUnstitched ? ' Listed unstitched pieces are not finished garments.' : ''} U.S. Standard: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; orders at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. DHL Express: ${DHL_EXPRESS_TRANSIT_MIN_DAYS}–${DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch; rate quoted at checkout.`;
 
   return { headline, subline };
 }

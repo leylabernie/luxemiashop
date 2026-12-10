@@ -47,7 +47,7 @@ const FAQ = () => {
       faqs: [
         {
           question: 'Where do you ship to?',
-          answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150 and free at $150 and above.',
+          answer: 'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.',
         },
         {
           question: 'How long does shipping take?',
@@ -67,7 +67,7 @@ const FAQ = () => {
         },
         {
           question: 'Do you offer free U.S. standard shipping?',
-          answer: 'Yes. We offer free U.S. standard shipping at $150 and above. A flat $14.99 shipping rate applies below $150.',
+          answer: 'Yes. U.S. orders of $150+ after discounts may qualify for free standard shipping; checkout confirms final eligibility and shipping rates. A flat $14.99 shipping rate applies below $150.',
         },
       ],
     },
