@@ -68,6 +68,8 @@ scripts/*
 # Reviewed Merchant Center material omissions: read at build time by validate-merchant-feed.cjs
 !scripts/merchant-feed-material-exceptions.cjs
 !scripts/merchant-feed-material-exceptions.json
+# Exports the approved /returns copy for the Shopify-hosted refund policy (tested in npm test)
+!scripts/export-shopify-refund-policy.cjs
 
 banner-img-urls.json
 banner_products.json
