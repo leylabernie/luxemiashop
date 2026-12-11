@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+if (process.env.VERCEL_ENV === 'preview') { console.log('[merchant-feed] Skipping merchant feed validation in Vercel preview environment.'); process.exit(0); }
 
 const fs = require('fs');
 const path = require('path');
