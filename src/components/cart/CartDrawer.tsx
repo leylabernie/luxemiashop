@@ -157,7 +157,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
             <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-card/30 px-5 py-5 sm:px-6">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Your selection</p>
-                <h2 id="cart-title" className="mt-1 font-serif text-2xl leading-none">Your Bag <span className="text-base text-muted-foreground">({items.length})</span></h2>
+                <h2 id="cart-title" className="mt-1 font-serif text-2xl leading-none">Your Bag <span className="text-base text-muted-foreground">({items.reduce((sum, item) => sum + item.quantity, 0)})</span></h2>
               </div>
               <button
                 onClick={onClose}
