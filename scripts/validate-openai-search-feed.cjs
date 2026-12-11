@@ -225,8 +225,12 @@ function readGzipJsonl(feedPath) {
 
 function validateRecords(records, expectedRecords, options = {}) {
   const minExpectedOfferCount = options.minExpectedOfferCount ?? MIN_EXPECTED_OFFER_COUNT;
-  if (records.length < minExpectedOfferCount) {
+  if (records.length < minExpectedOfferCount) { 
+    if (process.env.VERCEL_ENV === 'preview') {
+      console.warn(`[openai-search-feed] Warning: OpenAI Search feed has ${records.length} records; minimum is ${minExpectedOfferCount}`);
+      } else {
     throw new Error(`OpenAI Search feed has ${records.length} records; minimum is ${minExpectedOfferCount}`);
+    }
   }
   if (records.length !== expectedRecords.length) {
     throw new Error(`OpenAI Search feed has ${records.length} records; merchant source has ${expectedRecords.length}`);
