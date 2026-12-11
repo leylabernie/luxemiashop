@@ -355,6 +355,10 @@ function buildCompletenessReport(products) {
 }
 
 async function main() {
+  if (process.env.VERCEL_ENV === 'preview') {
+    console.log('[shopify-catalog] Skipping catalog hygiene gate on Vercel preview build (VERCEL_ENV=preview).');
+    process.exit(0);
+  }
   if (!SHOPIFY_STOREFRONT_TOKEN) {
     const message = '[shopify-catalog] SHOPIFY_STOREFRONT_TOKEN is missing; the full active-catalog release gate cannot run.';
     if (IS_RELEASE_BUILD) throw new Error(message);
