@@ -590,7 +590,7 @@ async function main() {
   const enrolledProducts = enrolledProductPaths.map((routePath) => productByPath.get(routePath));
   const liveProducts = [...approvedLiveProducts, ...enrolledProducts];
 
-  const sitemapPaths = [
+  let sitemapPaths = [
     ...staticPages.map((page) => page.loc),
     ...blogPosts,
     ...liveProducts.map((product) => `/product/${product.handle}`),
@@ -638,10 +638,21 @@ async function main() {
       throw new Error(floorMessage);
     }
   }
+const validatedSitemapPaths = [];
   for (const routePath of sitemapPaths) {
+try {
     validatePrerenderedRoute(routePath, manifestRoutes, exactRedirectSources);
-  }
-  console.log(
+validatedSitemapPaths.push(routePath);
+} catch (error) {
+if (process.env.VERCEL_ENV === 'preview' && /noindex/i.test(error.message)) {
+console.warn(`[sitemap] WARNING: Excluding noindex route in preview: ${error.message}`);
+} else {
+throw error;
+}
+}
+    }
+  sitemapPaths = validatedSitemapPaths;  
+console.log(
     `[sitemap] Validated ${sitemapPaths.length} URLs against the newly built prerender manifest: ` +
     'all have a prerendered response, one indexable robots directive, one self-canonical, and no exact redirect conflict.'
   );
