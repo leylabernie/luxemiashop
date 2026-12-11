@@ -837,7 +837,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     }
 
     if (!isBlouseServiceSelectionConfirmed(product, selectedAvailableServiceAddOnCodes, blouseServiceConfirmed)) {
-      blouseConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof blouseConfirmationRef !== 'undefined') blouseConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Confirm the blouse measurement and fit requirements before adding to bag');
       return;
     }
@@ -848,7 +848,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     }
 
     if (isCustomSizeSelected && !customSizeConfirmed) {
-      customSizeConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof customSizeConfirmationRef !== 'undefined') customSizeConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Confirm the custom-size measurement requirement');
       return;
     }
