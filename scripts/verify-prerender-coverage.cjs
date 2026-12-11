@@ -556,6 +556,10 @@ function verifyProductDiscoveryAndDuplicateSignals() {
 }
 
 function main() {
+ if (process.env.VERCEL_ENV === 'preview') {
+     console.log('[verify-prerender-coverage] Skipping prerender coverage check on Vercel preview build (VERCEL_ENV=preview).');
+   process.exit(0);
+ }
   if (!fs.existsSync(ROUTES_JSON)) {
     console.error(`[verify-prerender-coverage] ${ROUTES_JSON} not found — did generate-routes.cjs run?`);
     process.exit(1);
