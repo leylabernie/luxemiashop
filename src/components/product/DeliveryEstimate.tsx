@@ -7,6 +7,7 @@ import {
 
 interface DeliveryEstimateProps {
   hasStitching: boolean;
+  hasSemiStitchedVariant?: boolean;
   isMadeToOrder?: boolean;
   isUnstitched?: boolean;
   hasStitchedBlouse?: boolean;
@@ -17,6 +18,7 @@ interface DeliveryEstimateProps {
 
 export const DeliveryEstimate = ({
   hasStitching,
+  hasSemiStitchedVariant = false,
   isMadeToOrder = false,
   isUnstitched = false,
   hasStitchedBlouse = false,
@@ -81,7 +83,7 @@ export const DeliveryEstimate = ({
           <div className="flex items-start gap-2">
             <Clock className="mt-0.5 h-3.5 w-3.5 text-amber-600" />
             <p className="text-muted-foreground">
-              Semi-stitched selections and requested Custom Fit, blouse stitching, pico &amp; fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit, not once per service. USPS Standard transit can take up to 14 days after dispatch; DHL Express transit is 5–6 days after dispatch, with its rate quoted at checkout. Confirm any fabric-piece stitching service separately; the listed construction is unchanged.
+              {hasSemiStitchedVariant ? 'Semi-stitched selections and requested Custom Fit' : 'Requested Custom Fit'}, blouse stitching, pico &amp; fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit, not once per service. USPS Standard transit can take up to 14 days after dispatch; DHL Express transit is 5–6 days after dispatch, with its rate quoted at checkout. Confirm any fabric-piece stitching service separately; the listed construction is unchanged.
             </p>
           </div>
         )}
