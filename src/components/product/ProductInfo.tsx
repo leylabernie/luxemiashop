@@ -582,7 +582,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   const currentReferencePrice = getVariantReferencePrice(activeVariantForGallery, currentPrice);
   const hasAvailableVariant = product.variants.edges.some(
     (edge) => edge.node.availableForSale !== false
-  );
+  ); 
+  const hasSemiStitchedVariant = useMemo(() => product.variants.edges.some((edge) => (edge.node.selectedOptions ?? []).some((opt) => /\bsemi[-\s]?stitched\b/i.test(opt.value))), [product.variants.edges]);
   const isAvailable = purchasableVariant?.node.availableForSale ?? false;
   const sku = purchasableVariant?.node.sku || product.variants.edges[0]?.node.sku;
   
@@ -1806,7 +1807,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         <p className="text-xs text-muted-foreground">{DESTINATION_IMPORT_NOTICE}</p>
 
         {/* Shipping terms — timing is confirmed from the selected product and service */}
-        <DeliveryEstimate hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
+        <DeliveryEstimate hasSemiStitchedVariant={hasSemiStitchedVariant} hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
       </ProductDeliverySummary>
 
       {/* ─── Utsav-style "Customize" Section ─── */}
