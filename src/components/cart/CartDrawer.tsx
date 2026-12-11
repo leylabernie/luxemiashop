@@ -288,18 +288,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
             {/* Footer — keeps Subtotal & Checkout immediately visible; detailed policies collapse */}
             {items.length > 0 && (
               <div className="shrink-0 border-t border-border bg-card safe-area-bottom">
-                {/* Shipping eligibility depends on the post-discount checkout total; the local cart only knows the undiscounted subtotal. */}
-                <div className="space-y-1 px-4 pt-3 pb-2 text-xs text-muted-foreground sm:px-6 sm:pt-3.5">
-                  <p className="flex items-start gap-1.5">
-                    <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    <span>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</span>
-                  </p>
-                  <p className="pl-5 font-medium text-foreground/80">
-                    Need it for an event? {EXPRESS_TRANSIT_NOTICE} {CUSTOM_HANDLING_NOTICE}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5 px-4 pb-3 sm:px-6 sm:pb-4">
+                <div className="space-y-2 px-4 py-2.5 sm:px-6 sm:py-3">
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between text-sm sm:text-base">
                       <span className="font-medium text-foreground">Subtotal</span>
@@ -321,8 +310,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                     </p>
                   )}
                   {WELCOME_OFFER.enabled && checkoutUrl && unavailableItems.length === 0 && (
-                    <>
-                      <button
+                    <button
                         type="button"
                         onClick={copyWelcomeCode}
                         className="w-full flex items-center justify-center gap-2 border border-background bg-background rounded-sm py-2.5 text-xs sm:text-sm font-medium transition-colors hover:bg-muted text-foreground"
@@ -330,12 +318,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                         <Copy className="h-4 w-4 shrink-0" />
                         First order? Copy {WELCOME_OFFER.code} → {WELCOME_OFFER.discountPercent} percent off at checkout
                       </button>
-                      <p className="text-[10px] text-center text-muted-foreground">
-                        One use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility
-                      </p>
-                    </>
                   )}
-                  <p className="text-[11px] text-center text-muted-foreground">Check the selected shipping method and product handling at checkout when ordering for a fixed event date; delivery estimates are not guarantees.</p>
                   {checkoutUrl && unavailableItems.length === 0 ? (
                     <Button
                       asChild
@@ -411,7 +394,16 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                       <span className="shrink-0 text-xs font-medium text-link underline underline-offset-4 group-open:hidden">Details</span>
                       <span className="hidden shrink-0 text-xs font-medium text-link underline underline-offset-4 group-open:inline">Hide</span>
                     </summary>
-                    <div className="mt-2 max-h-32 space-y-1.5 overflow-y-auto overscroll-contain border-t border-border/50 pt-2 text-left">
+                    <div className="mt-2 max-h-40 space-y-1.5 overflow-y-auto overscroll-contain border-t border-border/50 pt-2 text-left">
+                      <p className="flex items-start gap-1.5">
+                        <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <span>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</span>
+                      </p>
+                      <p className="font-medium text-foreground/80">Need it for an event? {EXPRESS_TRANSIT_NOTICE} {CUSTOM_HANDLING_NOTICE}</p>
+                      <p>Check the selected shipping method and product handling at checkout when ordering for a fixed event date; delivery estimates are not guarantees.</p>
+                      {WELCOME_OFFER.enabled && (
+                        <p>Welcome code {WELCOME_OFFER.code}: one use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility.</p>
+                      )}
                       <p>Subtotal excludes shipping and applicable sales tax. Enter any eligible discount codes at checkout; eligibility and final amounts are confirmed there.</p>
                       <p>{SHIPPING_PROMISE}</p>
                       <p>{DESTINATION_IMPORT_NOTICE}</p>
