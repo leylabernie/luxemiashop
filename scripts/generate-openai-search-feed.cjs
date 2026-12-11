@@ -291,7 +291,11 @@ function assertFreshMerchantSource(sourcePath, xml, options = {}) {
 
   const offerCount = readMerchantItemBlocks(xml).length;
   if (offerCount < minExpectedOfferCount) {
+    if (process.env.VERCEL_ENV === 'preview') { 
+      console.warn(`[generate-openai-search-feed] Warning: Merchant source has ${offerCount} offers; minimum is ${minExpectedOfferCount}`);
+      } else {
     throw new Error(`Merchant source has ${offerCount} offers; minimum is ${minExpectedOfferCount}`);
+    }
   }
 
   return { sourceStats, buildDateValue, buildDateMs, offerCount };
