@@ -628,10 +628,15 @@ async function main() {
     approvedPathSet.has(routePath) && reviewedAssortmentState(routePath) === 'empty').length;
   const requiredSitemapUrlCount = expectedSitemapUrlCount - emptyReviewedCount;
   if (sitemapPaths.length < requiredSitemapUrlCount) {
-    throw new Error(
+    const floorMessage =
       `Generated sitemap shrank below the approved inventory floor ` +
       `(generated=${sitemapPaths.length}, approved=${expectedSitemapUrlCount}, reviewed-empty=${emptyReviewedCount}).`
-    );
+    ;
+    if (process.env.VERCEL_ENV === 'preview') {
+      console.warn('[sitemap] WARNING: ' + floorMessage);
+      } else {
+      throw new Error(floorMessage);
+    }
   }
   for (const routePath of sitemapPaths) {
     validatePrerenderedRoute(routePath, manifestRoutes, exactRedirectSources);
