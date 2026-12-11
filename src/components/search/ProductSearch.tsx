@@ -39,6 +39,7 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedFabrics, setSelectedFabrics] = useState<string[]>([]);
   const [allProducts, setAllProducts] = useState<SearchResult[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
@@ -48,6 +49,7 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
     if (!isOpen || allProducts.length > 0) return;
 
     let cancelled = false;
+    setIsLoading(true);
     (async () => {
       try {
         const shopifyProducts = await fetchAllProducts();
@@ -85,6 +87,8 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
         if (!cancelled) setAllProducts(products);
       } catch (err) {
         console.error('ProductSearch: Failed to fetch products from Shopify:', err);
+      } finally {
+        if (!cancelled) setIsLoading(false);
       }
     })();
     return () => { cancelled = true; };
@@ -324,6 +328,10 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
                         </motion.button>
                       ))}
                     </div>
+                  </div>
+                ) : isLoading && (query.trim().length >= 2 || hasActiveFilters) ? (
+                  <div className="text-center py-8">
+                    <p className="text-muted-foreground">Searching products...</p>
                   </div>
                 ) : query.trim().length >= 2 || hasActiveFilters ? (
                   <div className="text-center py-8">
