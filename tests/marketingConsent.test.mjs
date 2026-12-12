@@ -188,7 +188,7 @@ test('MarketingConsent source gates the unknown banner on configured pixel IDs',
   const source = readFileSync(new URL('../src/components/MarketingConsent.tsx', import.meta.url), 'utf8');
   assert.match(source, /import \{ MARKETING_PIXEL_IDS \} from '@\/lib\/marketingPixels'/);
   assert.match(source, /const hasPixels = Boolean\(/);
-  assert.match(source, /const visible = \(consent === 'unknown' && hasPixels\) \|\| open;/);
+  assert.match(source, /const visible = \(consent === 'unknown' && hasPixels && !dismissed\) \|\| open;/);
   // Existing accessibility surface is unchanged.
   assert.match(source, /aria-expanded=\{visible\}/);
   assert.match(source, /aria-labelledby="marketing-privacy-title"/);
@@ -253,4 +253,11 @@ test('MarketingConsent renders nothing when consent is unknown and no pixel IDs 
   assert.equal(html.includes('<section id="marketing-privacy-choices"'), false, 'consent banner panel must be suppressed without pixels');
   assert.equal(html.includes('Privacy choices'), true);
   assert.equal(html.includes('aria-expanded="false"'), true);
+});
+
+test('MarketingConsent dismisses the unknown-consent banner on Close and resets on Privacy choices', () => {
+  const source = readFileSync(new URL('../src/components/MarketingConsent.tsx', import.meta.url), 'utf8');
+  assert.match(source, /const \[dismissed, setDismissed\] = useState\(false\);/);
+  assert.match(source, /setDismissed\(false\); setOpen\(true\);/);
+  assert.match(source, /setOpen\(false\); setDismissed\(true\);/);
 });
