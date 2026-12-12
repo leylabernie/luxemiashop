@@ -31,6 +31,8 @@ const quickFilterOptions = {
   fabric: ['Silk', 'Velvet', 'Georgette', 'Cotton', 'Chiffon'],
 };
 
+let cachedSearchProducts: SearchResult[] | null = null;
+
 const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProps) => {
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -38,18 +40,32 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedFabrics, setSelectedFabrics] = useState<string[]>([]);
-  const [allProducts, setAllProducts] = useState<SearchResult[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [allProducts, setAllProducts] = useState<SearchResult[]>(() => cachedSearchProducts ?? []);
+  const [isLoading, setIsLoading] = useState(() => !cachedSearchProducts?.length);
+  const [loadError, setLoadError] = useState(false);
+  const [retryToken, setRetryToken] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
   // Build the live search index only after a shopper opens search. This keeps
   // the full-catalog Storefront API request out of the initial page load.
   useEffect(() => {
-    if (!isOpen || allProducts.length > 0) return;
+    if (!isOpen) return;
+    if (allProducts.length > 0) {
+      setIsLoading(false);
+      setLoadError(false);
+      return;
+    }
+    if (cachedSearchProducts?.length) {
+      setAllProducts(cachedSearchProducts);
+      setIsLoading(false);
+      setLoadError(false);
+      return;
+    }
 
     let cancelled = false;
     setIsLoading(true);
+    setLoadError(false);
     (async () => {
       try {
         const shopifyProducts = await fetchAllProducts();
@@ -84,15 +100,22 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
             color,
           };
         });
-        if (!cancelled) setAllProducts(products);
+        if (cancelled) return;
+        if (products.length === 0) {
+          setLoadError(true);
+          return;
+        }
+        cachedSearchProducts = products;
+        setAllProducts(products);
       } catch (err) {
         console.error('ProductSearch: Failed to fetch products from Shopify:', err);
+        if (!cancelled) setLoadError(true);
       } finally {
         if (!cancelled) setIsLoading(false);
       }
     })();
     return () => { cancelled = true; };
-  }, [allProducts.length, isOpen]);
+  }, [allProducts.length, isOpen, retryToken]);
 
   // Filter products based on query and filters
   useEffect(() => {
@@ -333,6 +356,19 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
                   <div className="text-center py-8">
                     <p className="text-muted-foreground">Searching products...</p>
                   </div>
+                ) : loadError && (query.trim().length >= 2 || hasActiveFilters) ? (
+                  <div className="text-center py-8 space-y-3">
+                    <p className="text-muted-foreground">
+                      Unable to load products right now. Please try again.
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setRetryToken(prev => prev + 1)}
+                    >
+                      Retry
+                    </Button>
+                  </div>
                 ) : query.trim().length >= 2 || hasActiveFilters ? (
                   <div className="text-center py-8">
                     <p className="text-muted-foreground">No products found</p>
@@ -343,9 +379,20 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
                 ) : (
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-sm font-medium text-muted-foreground mb-3 uppercase tracking-wider">
-                        Browse Categories
-                      </h3>
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                          Browse Categories
+                        </h3>
+                        {loadError && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setRetryToken(prev => prev + 1)}
+                          >
+                            Retry
+                          </Button>
+                        )}
+                      </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         {popularCategories.map((category) => (
                           <Link
@@ -359,7 +406,7 @@ const ProductSearch = ({ isOpen, onClose, initialQuery = '' }: ProductSearchProp
                                 {category.name}
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                {category.count} products
+                                {isLoading ? 'Loading...' : `${category.count} products`}
                               </p>
                             </div>
                             <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
