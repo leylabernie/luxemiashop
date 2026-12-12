@@ -48,12 +48,16 @@ function cleanSchema(value) {
 
   const outputTypes = Array.isArray(output['@type']) ? output['@type'] : [output['@type']];
   if (outputTypes.includes('Organization')) {
-    output.name = 'LuxeMia';
-    output.description = 'LuxeMia is an online Indian ethnic wear store serving shoppers in seven countries with product details, sizing guidance and tracking after dispatch.';
-    if (output.contactPoint && typeof output.contactPoint === 'object') {
-      output.contactPoint.email = 'hello@luxemia.shop';
-      output.contactPoint.telephone = '+1-215-341-9990';
-      output.contactPoint.areaServed = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
+    const isEditorialAuthor = output.name === 'LuxeMia Editorial Team'
+      || (typeof output.url === 'string' && output.url.endsWith('/authors/luxemia-editorial-team'));
+    if (!isEditorialAuthor) {
+      output.name = 'LuxeMia';
+      output.description = 'LuxeMia is an online Indian ethnic wear store serving shoppers in seven countries with product details, sizing guidance and tracking after dispatch.';
+      if (output.contactPoint && typeof output.contactPoint === 'object') {
+        output.contactPoint.email = 'hello@luxemia.shop';
+        output.contactPoint.telephone = '+1-215-341-9990';
+        output.contactPoint.areaServed = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
+      }
     }
   }
   if (outputTypes.includes('OnlineStore') || outputTypes.includes('ClothingStore')) {
