@@ -395,7 +395,7 @@ function parseCommercialCollectionHtml(route, category, allowNoIndex = false) {
   const linkedHandles = [...html.matchAll(/href="\/product\/([^"?#]+)"/g)].map((match) => match[1]);
   if (linkedHandles.length === 0) return `${route}: prerendered HTML has no product links`;
 
-  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((match) => {
       try {
         return JSON.parse(match[1]);

@@ -249,7 +249,7 @@ try {
 
 try {
   const html = read('index.html');
-  const scripts = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (scripts.length === 0) failures.push('index.html has no JSON-LD');
   for (const [index, match] of scripts.entries()) {
     try {

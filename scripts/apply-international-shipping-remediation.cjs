@@ -307,9 +307,9 @@ function patchPrerenderSource(source) {
 }
 
 function patchIndexStructuredData(html) {
-  const marker = '<script type="application/ld+json">';
-  const scriptStart = html.indexOf(marker);
-  if (scriptStart < 0) throw new Error('[international-shipping] Homepage JSON-LD script not found');
+  const markerMatch = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>/i);
+  if (!markerMatch) throw new Error('[international-shipping] Homepage JSON-LD script not found');
+  const scriptStart = html.indexOf(markerMatch[0]);
   const jsonStart = html.indexOf('{', scriptStart);
   const scriptEnd = html.indexOf('</script>', jsonStart);
   if (jsonStart < 0 || scriptEnd < 0) throw new Error('[international-shipping] Homepage JSON-LD bounds not found');

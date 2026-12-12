@@ -182,8 +182,8 @@ function patchHomepageJsonLd() {
   html = html.replace(/<title>[^<]*<\/title>/, '<title>LuxeMia Ethnic Wear | Indian Wedding Sarees & Bridal Lehengas USA</title>');
   html = html.replace(/<meta name="description" content="[^"]*"\s*\/>/, '<meta name="description" content="Shop South Asian bridal wear, wedding sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and other supported markets." />');
 
-  const marker = '<script type="application/ld+json">';
-  const scriptStart = html.indexOf(marker);
+  const markerMatch = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>/i);
+  const scriptStart = markerMatch ? html.indexOf(markerMatch[0]) : -1;
   const jsonStart = html.indexOf('{', scriptStart);
   const scriptEnd = html.indexOf('</script>', jsonStart);
   if (scriptStart < 0 || jsonStart < 0 || scriptEnd < 0) throw new Error('[route-shipping] Homepage JSON-LD not found');

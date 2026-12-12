@@ -44,7 +44,7 @@ function requireTitle(label, source, title) {
 }
 
 function inspectJsonLd(label, source, required = false) {
-  const scripts = [...source.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
+  const scripts = [...source.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (required && scripts.length === 0) failures.push(`${label} has no JSON-LD blocks`);
   for (const [index, match] of scripts.entries()) {
     try {

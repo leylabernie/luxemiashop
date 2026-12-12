@@ -382,12 +382,12 @@ function patchIndex() {
   html = replaceMeta(html, 'name', 'twitter:description', HOME_DESCRIPTION);
   html = replaceMeta(html, 'name', 'twitter:image:alt', OG_IMAGE_ALT);
 
-  html = html.replace(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi, (full, body) => {
+  html = html.replace(/(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)<\/script>/gi, (full, openTag, body) => {
     try {
       const parsed = JSON.parse(body.trim());
       const cleaned = cleanSchemaValue(parsed);
       if (cleaned === null) return '';
-      return `<script type="application/ld+json">\n${serializeJsonLd(cleaned, 2)}\n</script>`;
+      return `${openTag}\n${serializeJsonLd(cleaned, 2)}\n</script>`;
     } catch {
       return full;
     }
