@@ -27,6 +27,21 @@ interface HeroSlide {
 
 const SLIDE_INTERVAL_MS = 5500;
 const SWIPE_THRESHOLD_PX = 44;
+const HERO_IMAGE_WIDTHS = [480, 768, 1120] as const;
+
+function buildShopifyHeroSrcSet(url: string): string | undefined {
+  if (!url.includes('cdn.shopify.com')) return undefined;
+  try {
+    const parsed = new URL(url);
+    return HERO_IMAGE_WIDTHS.map((w) => {
+      parsed.searchParams.set('width', String(w));
+      return `${parsed.toString()} ${w}w`;
+    }).join(', ');
+  } catch {
+    const sep = url.includes('?') ? '&' : '?';
+    return HERO_IMAGE_WIDTHS.map((w) => `${url}${sep}width=${w} ${w}w`).join(', ');
+  }
+}
 
 const HERO_SLIDES: readonly HeroSlide[] = [
   {
@@ -247,11 +262,20 @@ export default function HomepageIntro() {
                   {(() => {
                     const media = latestImagery.hero[slide.id];
                     if (!media) return null;
+                    const heroSizes = '(max-width: 767px) 100vw, 600px';
+                    const webpSrcSet = media.webpUrl
+                      ? buildShopifyHeroSrcSet(media.webpUrl) || media.webpUrl
+                      : undefined;
+                    const imgSrcSet = buildShopifyHeroSrcSet(media.url);
                     return (
                       <picture className="block h-full w-full">
-                        {media.webpUrl && <source srcSet={media.webpUrl} type="image/webp" />}
+                        {webpSrcSet && (
+                          <source srcSet={webpSrcSet} sizes={heroSizes} type="image/webp" />
+                        )}
                         <img
                           src={media.url}
+                          srcSet={imgSrcSet}
+                          sizes={heroSizes}
                           alt={media.alt}
                           width={media.width}
                           height={media.height}

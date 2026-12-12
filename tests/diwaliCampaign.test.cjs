@@ -36,7 +36,7 @@ test('homepage and New Arrivals use evergreen current-product copy with working 
 });
 test('preload and performance gate cannot reintroduce retired seasonal creative',()=>{
  const index=read('index.html');
- assert.match(index,/Grey-Georgette-Wedding-Wear-Embroidery-Work-Lehenga-Choli/);
+ assert.match(index,/<link rel="preconnect" href="https:\/\/cdn\.shopify\.com"/);
  assert.doesNotMatch(index,/luxemia-diwali|luxemia-new-arrivals-2026/);
  assert.match(index,/\[data-home-hero\]\{height:auto;min-height:0/);
  assert.doesNotMatch(index,/\[data-home-hero\]\{height:(?:620px|min\(78vh)/);
