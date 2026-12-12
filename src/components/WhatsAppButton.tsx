@@ -13,7 +13,7 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp for styling help"
-      className={`fixed ${isProductRoute ? 'bottom-24 md:bottom-3 right-3' : 'bottom-20 md:bottom-6 right-4'} z-10 flex flex-col items-center gap-1 group`}
+      className={`fixed ${isProductRoute ? 'bottom-36 md:bottom-3 right-3' : 'bottom-20 md:bottom-6 right-4'} z-10 flex flex-col items-center gap-1 group`}
     >
       <span
         className="flex items-center justify-center h-10 w-10 md:h-11 md:w-11 rounded-full shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:shadow-xl"
