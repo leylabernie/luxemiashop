@@ -346,11 +346,11 @@ async function fetchAllProducts() {
 
 // ─── Sitemap XML Generation ─────────────────────────────────────────────────
 
-function generateSitemap(products) {
+function generateSitemap(products, pages = staticPages, posts = blogPosts) {
   const urls = [];
 
   // Static pages
-  for (const page of staticPages) {
+  for (const page of pages) {
     urls.push(`  <url>
     <loc>${SITE_URL}${page.loc}</loc>
     <changefreq>${page.changefreq}</changefreq>
@@ -358,7 +358,7 @@ function generateSitemap(products) {
   </url>`);
   }
   // Blog posts — uses the compact published blogPosts source
-  for (const blogPath of blogPosts) {
+  for (const blogPath of posts) {
     urls.push(`  <url>
     <loc>${SITE_URL}${blogPath}</loc>
     <changefreq>monthly</changefreq>
@@ -689,7 +689,12 @@ console.log(
     );
   }
 
-  const combinedSitemap = generateSitemap(liveProducts);
+  const validatedPathSet = new Set(sitemapPaths);
+  const combinedSitemap = generateSitemap(
+    liveProducts.filter((product) => validatedPathSet.has(`/product/${product.handle}`)),
+    staticPages.filter((page) => validatedPathSet.has(page.loc)),
+    blogPosts.filter((routePath) => validatedPathSet.has(routePath)),
+  );
   const splitSitemaps = splitSitemap(combinedSitemap);
   const sitemap = generateSitemapIndex();
 
