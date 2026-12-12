@@ -19,7 +19,7 @@ interface ShopifyProductOptionLike {
 }
 
 export function isConventionalProductSizeValue(value?: string | null): boolean {
-  return /^(?:xxs|xs|s|m|l|xl|xxl|xxxl|[2-6]xl|\d{2,3}|one[-\s]?size|free[-\s]?size)$/i.test((value || '').trim());
+  return /^(?:xxs|xs|s|m|l|xl|xxl|xxxl|[2-6]xl|\d{2,3}|one[-\s]?size|free[-\s]?size)(?:\s*\((?:[^()]*\b(?:us|uk|eu|bust|chest|waist|hip|size)\b[^()]*)\))?$/i.test((value || '').trim());
 }
 
 /** A fit request is not evidence of a supplied garment size. */

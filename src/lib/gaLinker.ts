@@ -19,7 +19,7 @@ export function isCheckoutRedirectHost(hostname: string): boolean {
 }
 
 const SAFE_GA_VALUE = /^[A-Za-z0-9._*-]{4,128}$/;
-const SAFE_GL_VALUE = /^[A-Za-z0-9._*~-]{4,256}$/;
+const SAFE_GL_VALUE = /^[A-Za-z0-9._*~-]{4,256}$/; const SAFE_EPIK_VALUE = /^[A-Za-z0-9._~=-]{4,256}$/;
 
 export interface GaLinkerContext {
   cookie?: string;
@@ -28,7 +28,7 @@ export interface GaLinkerContext {
 
 export function extractGaClientParams(context?: GaLinkerContext): {
   ga?: string;
-  gl?: string;
+  gl?: string; epik?: string;
 } {
   const cookieSource =
     context?.cookie !== undefined
@@ -44,13 +44,13 @@ export function extractGaClientParams(context?: GaLinkerContext): {
         : '';
 
   let ga: string | undefined;
-  let gl: string | undefined;
+  let gl: string | undefined; let epik: string | undefined;
 
   if (searchSource) {
     try {
       const params = new URLSearchParams(searchSource);
       const urlGa = params.get('_ga')?.trim();
-      const urlGl = params.get('_gl')?.trim();
+      const urlGl = params.get('_gl')?.trim(); const urlEpik = params.get('epik')?.trim(); if (urlEpik && SAFE_EPIK_VALUE.test(urlEpik)) { epik = urlEpik; }
       if (urlGa && SAFE_GA_VALUE.test(urlGa)) {
         ga = urlGa;
       }
@@ -77,7 +77,7 @@ export function extractGaClientParams(context?: GaLinkerContext): {
     }
   }
 
-  return { ga, gl };
+  if (!epik && cookieSource) { const match = cookieSource.match(/(?:^|;\s*)_epik=([^;]+)/); if (match && match[1]) { let decoded = match[1].trim(); try { decoded = decodeURIComponent(decoded); } catch {} if (SAFE_EPIK_VALUE.test(decoded)) { epik = decoded; } } } return { ga, gl, epik };
 }
 
 /**
@@ -105,7 +105,7 @@ export function appendGaLinkerParams(
     return checkoutUrl;
   }
 
-  const { ga, gl } = extractGaClientParams(context);
+  const { ga, gl, epik } = extractGaClientParams(context);
   if (ga && !parsed.searchParams.has('_ga')) {
     parsed.searchParams.set('_ga', ga);
   }
@@ -113,5 +113,5 @@ export function appendGaLinkerParams(
     parsed.searchParams.set('_gl', gl);
   }
 
-  return parsed.toString();
+  if (epik && !parsed.searchParams.has('epik')) { parsed.searchParams.set('epik', epik); } return parsed.toString();
 }

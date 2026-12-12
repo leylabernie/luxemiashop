@@ -364,8 +364,8 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
           </button>
 
           {/* Hover Actions - Desktop only */}
-          <div className="hidden lg:flex absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-            <div className="flex gap-2 w-full">
+          <div className="hidden lg:flex absolute inset-x-0 bottom-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+            <div className="flex gap-1.5 w-full">
               {isMadeToOrder ? (
                 <span className="flex w-full items-center justify-center bg-background/95 px-3 py-2 text-xs font-medium text-foreground backdrop-blur-sm">
                   View fit request details
@@ -374,10 +374,10 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
                 <button
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsQuickViewOpen(true); }}
                   data-testid={`quick-view-${product.node.handle}`}
-                  className="flex items-center justify-center gap-1.5 rounded-[2px] border border-[#dfc8c2] bg-[#fffaf6]/95 px-3 py-2 text-xs font-medium text-[#3b292c] backdrop-blur-sm transition-colors hover:bg-[#f4e3df]"
+                  className="flex items-center justify-center shrink-0 gap-1 rounded-[2px] border border-[#dfc8c2] bg-[#fffaf6]/95 px-2.5 py-1.5 text-[11px] font-medium text-[#3b292c] whitespace-nowrap backdrop-blur-sm transition-colors hover:bg-[#f4e3df]"
                   aria-label="Quick view"
                 >
-                  <Eye className="h-3.5 w-3.5" />
+                  <Eye className="h-3 w-3 shrink-0" />
                   Quick View
                 </button>
               )}
@@ -385,10 +385,10 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
                 <Button
                   onClick={handleQuickAdd}
                   size="sm"
-                  className="flex-1 rounded-[2px] bg-[#3b292c] py-2 text-xs font-medium text-[#fff9f4] hover:bg-[#a96f72]"
+                  className="flex-1 min-w-0 rounded-[2px] bg-[#3b292c] px-2.5 py-1.5 text-[11px] font-medium text-[#fff9f4] hover:bg-[#a96f72]"
                 >
-                  {requiresOptionSelection ? <Eye className="h-3.5 w-3.5 mr-1" /> : <Plus className="h-3.5 w-3.5 mr-1" />}
-                  {requiresOptionSelection ? 'Choose Options' : 'Add to Bag'}
+                  {requiresOptionSelection ? <Eye className="h-3 w-3 mr-1 shrink-0" /> : <Plus className="h-3 w-3 mr-1 shrink-0" />}
+                  <span className="truncate">{requiresOptionSelection ? 'Choose Options' : 'Add to Bag'}</span>
                 </Button>
               )}
             </div>

@@ -40,6 +40,7 @@ const restoredRoutes = [
   '/jewelry',
 ];
 const intentionallyEmptyRoutes = [
+  '/collections/blouses',
   '/collections/customizable-indian-outfits',
   '/collections/mirror-work-lehengas',
   '/collections/bollywood-inspired-indian-outfits',

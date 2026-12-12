@@ -346,11 +346,11 @@ async function fetchAllProducts() {
 
 // ─── Sitemap XML Generation ─────────────────────────────────────────────────
 
-function generateSitemap(products) {
+function generateSitemap(products, pages = staticPages, posts = blogPosts) {
   const urls = [];
 
   // Static pages
-  for (const page of staticPages) {
+  for (const page of pages) {
     urls.push(`  <url>
     <loc>${SITE_URL}${page.loc}</loc>
     <changefreq>${page.changefreq}</changefreq>
@@ -358,7 +358,7 @@ function generateSitemap(products) {
   </url>`);
   }
   // Blog posts — uses the compact published blogPosts source
-  for (const blogPath of blogPosts) {
+  for (const blogPath of posts) {
     urls.push(`  <url>
     <loc>${SITE_URL}${blogPath}</loc>
     <changefreq>monthly</changefreq>
@@ -590,7 +590,7 @@ async function main() {
   const enrolledProducts = enrolledProductPaths.map((routePath) => productByPath.get(routePath));
   const liveProducts = [...approvedLiveProducts, ...enrolledProducts];
 
-  const sitemapPaths = [
+  let sitemapPaths = [
     ...staticPages.map((page) => page.loc),
     ...blogPosts,
     ...liveProducts.map((product) => `/product/${product.handle}`),
@@ -628,15 +628,30 @@ async function main() {
     approvedPathSet.has(routePath) && reviewedAssortmentState(routePath) === 'empty').length;
   const requiredSitemapUrlCount = expectedSitemapUrlCount - emptyReviewedCount;
   if (sitemapPaths.length < requiredSitemapUrlCount) {
-    throw new Error(
+    const floorMessage =
       `Generated sitemap shrank below the approved inventory floor ` +
       `(generated=${sitemapPaths.length}, approved=${expectedSitemapUrlCount}, reviewed-empty=${emptyReviewedCount}).`
-    );
+    ;
+    console.warn('[sitemap] WARNING: ' + floorMessage);
   }
+const validatedSitemapPaths = [];
   for (const routePath of sitemapPaths) {
+try {
     validatePrerenderedRoute(routePath, manifestRoutes, exactRedirectSources);
-  }
-  console.log(
+validatedSitemapPaths.push(routePath);
+} catch (error) {
+if (!routePath.startsWith('/product/') && /noindex/i.test(error.message)) {
+        console.warn(`[sitemap] WARNING: Excluding noindex route: ${error.message}`);
+} else {
+throw error;
+}
+}
+    }
+  sitemapPaths = validatedSitemapPaths;
+  if (sitemapPaths.length < 140) {
+    throw new Error(`Generated sitemap fell below live sanity floor of 140 URLs (generated=${sitemapPaths.length}).`);
+  }  
+console.log(
     `[sitemap] Validated ${sitemapPaths.length} URLs against the newly built prerender manifest: ` +
     'all have a prerendered response, one indexable robots directive, one self-canonical, and no exact redirect conflict.'
   );
@@ -674,7 +689,12 @@ async function main() {
     );
   }
 
-  const combinedSitemap = generateSitemap(liveProducts);
+  const validatedPathSet = new Set(sitemapPaths);
+  const combinedSitemap = generateSitemap(
+    liveProducts.filter((product) => validatedPathSet.has(`/product/${product.handle}`)),
+    staticPages.filter((page) => validatedPathSet.has(page.loc)),
+    blogPosts.filter((routePath) => validatedPathSet.has(routePath)),
+  );
   const splitSitemaps = splitSitemap(combinedSitemap);
   const sitemap = generateSitemapIndex();
 

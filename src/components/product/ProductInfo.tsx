@@ -434,6 +434,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   const [showStitchingInfo, setShowStitchingInfo] = useState<string | null>(null);
   const [selectedServiceAddOnCodes, setSelectedServiceAddOnCodes] = useState<ServiceAddOnCode[]>(presentation.alteration ? ['garment-alteration'] : []);
   const legacySelectionApplied = useRef(false);
+  const blouseConfirmationRef = useRef<HTMLDivElement>(null);
+  const customSizeConfirmationRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (presentation.alteration && !legacySelectionApplied.current) {
       setSelectedServiceAddOnCodes(['garment-alteration']);
@@ -580,7 +582,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   const currentReferencePrice = getVariantReferencePrice(activeVariantForGallery, currentPrice);
   const hasAvailableVariant = product.variants.edges.some(
     (edge) => edge.node.availableForSale !== false
-  );
+  ); 
+  const hasSemiStitchedVariant = useMemo(() => product.variants.edges.some((edge) => (edge.node.selectedOptions ?? []).some((opt) => /\bsemi[-\s]?stitched\b/i.test(opt.value))), [product.variants.edges]);
   const isAvailable = purchasableVariant?.node.availableForSale ?? false;
   const sku = purchasableVariant?.node.sku || product.variants.edges[0]?.node.sku;
   
@@ -835,6 +838,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     }
 
     if (!isBlouseServiceSelectionConfirmed(product, selectedAvailableServiceAddOnCodes, blouseServiceConfirmed)) {
+      if (typeof blouseConfirmationRef !== 'undefined') blouseConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Confirm the blouse measurement and fit requirements before adding to bag');
       return;
     }
@@ -845,6 +849,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     }
 
     if (isCustomSizeSelected && !customSizeConfirmed) {
+      if (typeof customSizeConfirmationRef !== 'undefined') customSizeConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Confirm the custom-size measurement requirement');
       return;
     }
@@ -1019,6 +1024,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       return;
     }
     if (isCustomSizeSelected && !customSizeConfirmed) {
+      customSizeConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Confirm the custom-size measurement requirement');
       return;
     }
@@ -1170,16 +1176,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         {Object.entries(selectedOptions).filter(([name, value]) => isProductSizeOptionName(name) && value && value !== 'Default Title').map(([name, value]) => (
           <p key={name}><strong>Fit ({name}):</strong> {value}</p>
         ))}
-        <p>
-          <strong>Dispatch &amp; shipping:</strong>{' '}
-          {product.tags?.includes('availability:Confirm before ordering')
-            ? `Confirm size and availability before ordering. ${productShippingTimingNotice()}`
-            : hasSelectedAlterations
-              ? alterationShippingTimingNotice()
-              : productShippingTimingNotice()}{' '}
-          U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.{' '}
-          <a href="sms:+12153419990" className="text-link underline">Text +1-215-341-9990</a> to confirm event dates.
-        </p>
         <p>Inspected before dispatch · Coverage for shipping damage or defects · Up to $20 local alteration credit for eligible custom-stitched blouses and suit tops · U.S. support in Philadelphia. <Link to="/returns" className="text-link underline">See terms</Link>.</p>
       </section>
 
@@ -1525,7 +1521,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                 })}
               </div>
               {needsBlouseServiceConfirmation && (
-                <div className="space-y-2 rounded-sm border border-primary/30 bg-background p-3">
+                <div ref={blouseConfirmationRef} className="space-y-2 rounded-sm border border-primary/30 bg-background p-3">
                   <p className="text-sm font-medium">Blouse measurements and design confirmation</p>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     The included blouse piece is unstitched. No finished blouse size is guaranteed by this listing.
@@ -1553,7 +1549,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         )}
 
         {isCustomSizeSelected && !customizableProduct && !tailoringEnquiryOnly && (
-          <section className="space-y-3 rounded-sm border border-primary/30 bg-primary/5 p-4" aria-labelledby="custom-size-confirmation-heading">
+          <section ref={customSizeConfirmationRef} className="space-y-3 rounded-sm border border-primary/30 bg-primary/5 p-4" aria-labelledby="custom-size-confirmation-heading">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-link">Custom size selected</p>
               <h3 id="custom-size-confirmation-heading" className="mt-1 font-serif text-xl">Measurements must be confirmed before alterations</h3>
@@ -1679,32 +1675,25 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                 className="w-full h-14 text-base whitespace-nowrap relative overflow-hidden group"
                 variant="luxury"
               >
-                <motion.span
-                  initial={false}
-                  animate={{ y: isAdding ? -30 : 0, opacity: isAdding ? 0 : 1 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex items-center gap-2"
-                >
-                  <ShoppingBag className="h-5 w-5 shrink-0" />
-                  {selectionRequiresEnquiry
-                    ? 'Quote Required'
-                    : isAvailable
-                      ? isPreviewCatalogListing
-                        ? 'Order Selected Fit'
-                        : 'Add to Bag'
-                      : hasAvailableVariant
-                        ? 'Select Options'
-                        : 'Out of Stock'}
-                </motion.span>
-                <motion.span
-                  initial={false}
-                  animate={{ y: isAdding ? 0 : 30, opacity: isAdding ? 1 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="absolute inset-0 flex items-center justify-center gap-2"
-                >
-                  <Check className="h-5 w-5" />
-                  Added!
-                </motion.span>
+                {isAdding ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <Check className="h-5 w-5 shrink-0" />
+                    Added!
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <ShoppingBag className="h-5 w-5 shrink-0" />
+                    {selectionRequiresEnquiry
+                      ? 'Quote Required'
+                      : isAvailable
+                        ? isPreviewCatalogListing
+                          ? 'Order Selected Fit'
+                          : 'Add to Bag'
+                        : hasAvailableVariant
+                          ? 'Select Options'
+                          : 'Out of Stock'}
+                  </span>
+                )}
               </Button>
             </motion.div>
 
@@ -1747,15 +1736,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             <span className="flex items-center gap-1"><Lock className="h-3.5 w-3.5" />Secure checkout</span>
             <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5" />Philadelphia, PA support</span>
           </div>
-
-          {/* Dispatch + U.S. standard delivery window above the fold, next to Add to Bag */}
-          <p className="text-[11px] text-muted-foreground">
-            {usDeliveryWindowNotice({
-              hasAlterations: requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder,
-              isMadeToOrder: currentSelectionIsMadeToOrder,
-              confirmAvailability: product.tags?.includes('availability:Confirm before ordering'),
-            })}
-          </p>
 
           <WhyBuyFromLuxeMia />
         </div>
@@ -1827,7 +1807,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         <p className="text-xs text-muted-foreground">{DESTINATION_IMPORT_NOTICE}</p>
 
         {/* Shipping terms — timing is confirmed from the selected product and service */}
-        <DeliveryEstimate hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
+        <DeliveryEstimate hasSemiStitchedVariant={hasSemiStitchedVariant} hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
       </ProductDeliverySummary>
 
       {/* ─── Utsav-style "Customize" Section ─── */}

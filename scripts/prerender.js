@@ -3217,7 +3217,7 @@ function generateHtml(template, route, allShopifyProducts) {
     if (collectionProducts.length > 0) {
       // ItemList JSON-LD — Google Merchant Center reads this for collection rich results.
       const itemListJsonLd = generateItemListJsonLd(collectionProducts, route.category, route.path);
-      html = html.replace('</head>', () => `    <script type="application/ld+json">${serializeJsonLd(itemListJsonLd)}</script>\n</head>`);
+      html = html.replace('</head>', () => `    <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(itemListJsonLd)}</script>\n</head>`);
 
       const collectionPageJsonLd = {
         '@context': 'https://schema.org',
@@ -3265,7 +3265,7 @@ function generateHtml(template, route, allShopifyProducts) {
     const homepagePayload = buildInitialDataPayload(homepageProducts, 'all', route.path);
     html = html.replace('</head>', () => `    <script>window.__INITIAL_DATA__ = ${homepagePayload};</script>\n</head>`);
     const itemListJsonLd = generateItemListJsonLd(homepageProducts, 'all', route.path);
-    html = html.replace('</head>', () => `    <script type="application/ld+json">${serializeJsonLd(itemListJsonLd)}</script>\n</head>`);
+    html = html.replace('</head>', () => `    <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(itemListJsonLd)}</script>\n</head>`);
     mainBodyContent = `
       <h1>${escapeHtml(route.h1)}</h1>
       ${routeContent}
