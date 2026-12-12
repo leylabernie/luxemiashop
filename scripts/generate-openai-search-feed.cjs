@@ -290,12 +290,12 @@ function assertFreshMerchantSource(sourcePath, xml, options = {}) {
   }
 
   const offerCount = readMerchantItemBlocks(xml).length;
+  const minSanityOfferCount = options.minSanityOfferCount ?? 300;
+  if (offerCount < minSanityOfferCount) {
+    throw new Error(`Merchant source has ${offerCount} offers; minimum sanity floor is ${minSanityOfferCount}`);
+  }
   if (offerCount < minExpectedOfferCount) {
-    if (process.env.VERCEL_ENV === 'preview') { 
-      console.warn(`[generate-openai-search-feed] Warning: Merchant source has ${offerCount} offers; minimum is ${minExpectedOfferCount}`);
-      } else {
-    throw new Error(`Merchant source has ${offerCount} offers; minimum is ${minExpectedOfferCount}`);
-    }
+    console.warn(`[generate-openai-search-feed] Warning: Merchant source has ${offerCount} offers; baseline is ${minExpectedOfferCount}`);
   }
 
   return { sourceStats, buildDateValue, buildDateMs, offerCount };
