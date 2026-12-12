@@ -12,6 +12,7 @@ import {
 export default function MarketingConsent() {
   const [consent, setConsent] = useState(getMarketingConsent);
   const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [isProductRoute, setIsProductRoute] = useState(false);
   const choicesButton = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -22,7 +23,7 @@ export default function MarketingConsent() {
   const hasPixels = Boolean(
     MARKETING_PIXEL_IDS.meta || MARKETING_PIXEL_IDS.pinterest || MARKETING_PIXEL_IDS.tiktok,
   );
-  const visible = (consent === 'unknown' && hasPixels) || open;
+  const visible = (consent === 'unknown' && hasPixels && !dismissed) || open;
 
   useEffect(() => {
     setIsProductRoute(
@@ -36,6 +37,7 @@ export default function MarketingConsent() {
     setMarketingConsent(choice);
     if (choice === 'denied' && consent === 'granted') reloadWithMarketingDenied();
     setOpen(false);
+    setDismissed(false);
     choicesButton.current?.focus();
   };
 
@@ -46,7 +48,7 @@ export default function MarketingConsent() {
         type="button"
         aria-expanded={visible}
         aria-controls="marketing-privacy-choices"
-        onClick={() => setOpen(true)}
+        onClick={() => { setDismissed(false); setOpen(true); }}
         className={
           visible
             ? 'sr-only focus:not-sr-only focus:fixed focus:bottom-16 focus:left-2 focus:z-50 focus:rounded-md focus:border focus:border-foreground/30 focus:bg-background focus:px-2.5 focus:py-1.5 focus:text-[11px] focus:text-foreground focus:shadow-md'
@@ -67,7 +69,7 @@ export default function MarketingConsent() {
             </h2>
             <button
               type="button"
-              onClick={() => { setOpen(false); choicesButton.current?.focus(); }}
+              onClick={() => { setOpen(false); setDismissed(true); choicesButton.current?.focus(); }}
               className="-mt-1 -mr-1 min-h-7 px-1.5 text-[11px] underline"
               aria-label="Close marketing privacy choices"
             >
