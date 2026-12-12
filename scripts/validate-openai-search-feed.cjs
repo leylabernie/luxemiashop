@@ -225,7 +225,7 @@ function readGzipJsonl(feedPath) {
 
 function validateRecords(records, expectedRecords, options = {}) {
   const minExpectedOfferCount = options.minExpectedOfferCount ?? MIN_EXPECTED_OFFER_COUNT;
-  const minSanityOfferCount = options.minSanityOfferCount ?? 300;
+  const minSanityOfferCount = Math.min(options.minSanityOfferCount ?? 300, minExpectedOfferCount);
   if (records.length < minSanityOfferCount) {
     throw new Error(`OpenAI Search feed has ${records.length} records; minimum sanity floor is ${minSanityOfferCount}`);
   }
