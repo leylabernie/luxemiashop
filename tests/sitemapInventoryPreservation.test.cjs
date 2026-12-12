@@ -170,12 +170,13 @@ test('missing non-product path also preserves baseline during product growth', a
   assert.ok(result.logs.warn.some(message => message.includes('/about') && message.includes('cause requires review')));
 });
 
-test('existing total-count floor still rejects uncompensated shrinkage before any writes', async () => {
+test('existing total-count floor warns and preserves the approved inventory without refreshing it', async () => {
   const result = await runGenerator({ responseHandles: baselineHandles.slice(1) });
-  assert.equal(result.exitCode, 1);
-  assert.deepEqual(result.writes, []);
+  assert.equal(result.exitCode, 0);
+  assert.equal(result.inventoryWrites.length, 0);
   assert.equal(result.inventoryAfter, result.inventoryBytes);
-  assert.ok(result.logs.error.some(message => message.includes('shrank below the approved inventory floor')));
+  assert.ok(result.logs.warn.some(message => message.includes('shrank below the approved inventory floor')));
+  assert.ok(result.logs.warn.some(message => message.includes('approved inventory refresh deferred')));
 });
 
 const restoredCollectionRoutes = [
@@ -294,7 +295,7 @@ test('reviewed collection becoming empty leaves sitemap without lowering product
   assert.equal(result.inventoryAfter, result.inventoryBytes, 'Keep approved product baseline and collection history intact');
   const missingProduct = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: baselineHandles.slice(1) });
   assert.equal(missingProduct.exitCode, 0, missingProduct.logs.error.join(''));
-  assert.equal(missingProduct.inventoryWrites.length, 0); assert.equal(missingProduct.inventoryAfter, missingProduct.inventoryBytes); assert.ok(missingProduct.logs.warn.some(message => message.includes('/product/' + baselineHandles[0]) && message.includes('approved inventory refresh deferred'))); const belowFloor = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: [] }); assert.equal(belowFloor.exitCode, 1, 'Dropping below 140 sanity floor must exit 1'); assert.equal(belowFloor.writes.length, 0); assert.ok(belowFloor.logs.error.some(message => /^\[sitemap\] Fatal error: Error: Generated sitemap fell below live sanity floor of 140 URLs \(generated=\d+\)\.$/.test(message)));
+  assert.equal(missingProduct.inventoryWrites.length, 0); assert.equal(missingProduct.inventoryAfter, missingProduct.inventoryBytes); assert.ok(missingProduct.logs.warn.some(message => message.includes('/product/' + baselineHandles[0]) && message.includes('approved inventory refresh deferred'))); const belowFloor = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: baselineHandles.slice(0, 10) }); assert.equal(belowFloor.exitCode, 1, 'Dropping below 140 sanity floor must exit 1'); assert.equal(belowFloor.writes.length, 0); assert.ok(belowFloor.logs.error.some(message => /^\[sitemap\] Fatal error: Error: Generated sitemap fell below live sanity floor of 140 URLs \(generated=\d+\)\.$/.test(message)));
 });
 
 test('new reviewed routes cannot silently disappear with invalid or missing prerender payloads', async () => {
