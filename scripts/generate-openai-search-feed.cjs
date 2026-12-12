@@ -290,7 +290,7 @@ function assertFreshMerchantSource(sourcePath, xml, options = {}) {
   }
 
   const offerCount = readMerchantItemBlocks(xml).length;
-  const minSanityOfferCount = options.minSanityOfferCount ?? 300;
+  const minSanityOfferCount = Math.min(options.minSanityOfferCount ?? 300, minExpectedOfferCount);
   if (offerCount < minSanityOfferCount) {
     throw new Error(`Merchant source has ${offerCount} offers; minimum sanity floor is ${minSanityOfferCount}`);
   }
