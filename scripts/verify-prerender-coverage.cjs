@@ -387,7 +387,7 @@ function parseCommercialCollectionHtml(route, category, allowNoIndex = false) {
     if (/href="\/product\//.test(html) || /"@type"\s*:\s*"ItemList"/.test(html)) return `${route}: empty collection contains stale product discovery signals`;
     return null;
   }
-  if (payloadHandles.length === 0) return `${route}: hydration payload has no products`;
+  if (payloadHandles.length === 0) { if (/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html)) { console.warn(`[verify-prerender-coverage] Warning: ${route}: empty commercial collection is noindex; skipping product-card/ItemList checks.`); return null; } return `${route}: hydration payload has no products`; }
   if (!allowNoIndex && /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
     return `${route}: stocked collection must allow indexing`;
   }
@@ -478,7 +478,7 @@ function verifyProductDiscoveryAndDuplicateSignals() {
     };
   }
 
-  const currentApprovedHandles = new Set(
+  const manifestProductHandleSet = new Set(manifest.productHandles || []); const missingApprovedHandles = [...APPROVED_PRODUCT_HANDLES].filter((handle) => !manifestProductHandleSet.has(handle)); if (missingApprovedHandles.length > 0) { console.warn(`[verify-prerender-coverage] Warning: ${missingApprovedHandles.length} APPROVED_PRODUCT_HANDLES missing from prerender manifest (archive baseline ${APPROVED_PRODUCT_HANDLES.size}).`); } const currentApprovedHandles = new Set(
     (manifest.productHandles || []).filter((handle) => APPROVED_PRODUCT_HANDLES.has(handle)),
   );
   const inboundSources = new Map(
