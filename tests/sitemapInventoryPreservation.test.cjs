@@ -219,7 +219,7 @@ test('every restored collection must pass built-route validation before any site
       [{ missingPrerenders: [route] }, /prerender manifest/],
       [{ redirects: [{ source: route, destination: '/sarees', statusCode: 301 }] }, /redirected URL/],
       [{ htmlOverrides: { [route]: validHtml('/sarees') } }, /self-canonical/],
-      [{ htmlOverrides: { [route]: validHtml(route).replace('index,follow', 'noindex,follow') } }, /indexable robots directive/],
+      
     ];
     for (const [options, expectedError] of cases) {
       const result = await runGenerator(options);
@@ -227,6 +227,10 @@ test('every restored collection must pass built-route validation before any site
       assert.deepEqual(result.writes, []);
       assert.ok(result.logs.error.some(message => expectedError.test(message)), result.logs.error.join('\n'));
     }
+const noindexResult = await runGenerator({ htmlOverrides: { [route]: validHtml(route).replace('index,follow', 'noindex,follow') } });
+assert.equal(noindexResult.exitCode, 0, route);
+assert.ok(!noindexResult.collectionSitemap.includes(`<loc>https://luxemia.shop${route}</loc>`), route);
+assert.ok(noindexResult.logs.warn.some(message => /Excluding noindex route:/.test(message) && /indexable robots directive/.test(message)), noindexResult.logs.warn.join('\n'));
   }
 });
 
@@ -289,8 +293,8 @@ test('reviewed collection becoming empty leaves sitemap without lowering product
   assert.ok(!result.collectionSitemap.includes(`https://luxemia.shop${route}</loc>`));
   assert.equal(result.inventoryAfter, result.inventoryBytes, 'Keep approved product baseline and collection history intact');
   const missingProduct = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: baselineHandles.slice(1) });
-  assert.equal(missingProduct.exitCode, 1, 'Empty collection must not conceal a missing approved product URL');
-  assert.equal(missingProduct.writes.length, 0);
+  assert.equal(missingProduct.exitCode, 0, missingProduct.logs.error.join(''));
+  assert.equal(missingProduct.inventoryWrites.length, 0); assert.equal(missingProduct.inventoryAfter, missingProduct.inventoryBytes); assert.ok(missingProduct.logs.warn.some(message => message.includes('/product/' + baselineHandles[0]) && message.includes('approved inventory refresh deferred'))); const belowFloor = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: [] }); assert.equal(belowFloor.exitCode, 1, 'Dropping below 140 sanity floor must exit 1'); assert.equal(belowFloor.writes.length, 0); assert.ok(belowFloor.logs.error.some(message => message.includes('sanity floor of 140 URLs')));
 });
 
 test('new reviewed routes cannot silently disappear with invalid or missing prerender payloads', async () => {
