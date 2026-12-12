@@ -26,7 +26,7 @@ function loadSchema() {
 }
 
 function shippingServicesFrom(html) {
-  const match = html.match(/<script type="application\/ld\+json">\s*(\{[\s\S]*?)\s*<\/script>/);
+  const match = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>\s*(\{[\s\S]*?)\s*<\/script>/i);
   assert.ok(match, 'homepage JSON-LD graph is present');
   const graph = JSON.parse(match[1])['@graph'] || [];
   return graph.filter(node => node['@type'] === 'ShippingService');

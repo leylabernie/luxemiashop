@@ -69,7 +69,7 @@ test('USA buyer terms share one source across browser and prerender', () => {
 });
 
 test('homepage brand graph preserves social identities and functional search target', () => {
-  const graph = [...read('index.html').matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  const graph = [...read('index.html').matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
     .flatMap((match) => { const data = JSON.parse(match[1]); return data['@graph'] ?? [data]; });
   const organization = graph.find((node) => node['@type'] === 'Organization');
   const website = graph.find((node) => node['@type'] === 'WebSite');

@@ -570,7 +570,7 @@ test('the summary page carries machine-readable identity matching the catalog fe
   assert.match(res.body, /<span itemprop="price" content="108\.99">\$108\.99<\/span><meta itemprop="priceCurrency" content="USD"><link itemprop="availability" href="https:\/\/schema\.org\/InStock">/);
   assert.match(res.body, /<span itemprop="price" content="77\.49">\$77\.49<\/span>/);
   // JSON-LD an ItemList of Product items with sku and url.
-  const ld = res.body.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1];
+  const ld = res.body.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/i)[1];
   const parsed = JSON.parse(ld);
   assert.equal(parsed['@type'], 'ItemList');
   assert.equal(parsed.itemListElement.length, 2);

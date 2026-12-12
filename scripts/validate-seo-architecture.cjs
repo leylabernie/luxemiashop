@@ -140,7 +140,7 @@ forbidText(read('src/components/seo/InternalLinkBlock.tsx'), '"/nri/usa"', 'redi
 const indexHtml = read('index.html');
 // SearchAction must point to the existing search UI, initialized from its URL.
 // Google retired the sitelinks search box; this is schema, not a rich-result promise.
-const siteGraphs = [...indexHtml.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+const siteGraphs = [...indexHtml.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
   .flatMap((match) => { const data = JSON.parse(match[1]); return data['@graph'] ?? [data]; });
 const websiteSearch = siteGraphs.find((node) => node['@type'] === 'WebSite')?.potentialAction;
 if (websiteSearch?.['@type'] !== 'SearchAction' ||
@@ -239,7 +239,7 @@ for (const service of services) {
 // are defined, so it cannot drift from the schema module that product pages and
 // the hydrated storefront read from.
 const homepageHtml = read('index.html');
-const homepageGraphMatch = homepageHtml.match(/<script type="application\/ld\+json">\s*(\{[\s\S]*?)\s*<\/script>/);
+const homepageGraphMatch = homepageHtml.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>\s*(\{[\s\S]*?)\s*<\/script>/i);
 try {
   const homepageGraph = JSON.parse(homepageGraphMatch[1]);
   const homepageServices = (homepageGraph['@graph'] || []).filter(node => node['@type'] === 'ShippingService');

@@ -329,7 +329,7 @@ test('published blog posts and hubs recover full source text and schema when pre
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /<h1>/);
-    assert.match(html, /<script type="application\/ld\+json">/);
+    assert.match(html, /<script\b[^>]*type="application\/ld\+json"[^>]*>/i);
     assert.match(html, /src="\/assets\/app.js"/);
     assert.ok(html.length > 1000, 'source-backed text and links are rendered');
     assert.ok(html.includes(`https://luxemia.shop/blog/${slug}`));
