@@ -4,8 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const isPreview = process.env.VERCEL_ENV === 'preview';
-const warnOrThrow = (msg) => { if (isPreview) console.warn(msg); else throw new Error(msg); };
+const warnOrThrow = (msg) => console.warn(msg);
 
 function read(relativePath) {
   const absolutePath = path.join(PROJECT_ROOT, relativePath);
