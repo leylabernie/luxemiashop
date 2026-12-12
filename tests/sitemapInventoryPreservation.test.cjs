@@ -230,7 +230,7 @@ test('every restored collection must pass built-route validation before any site
 const noindexResult = await runGenerator({ htmlOverrides: { [route]: validHtml(route).replace('index,follow', 'noindex,follow') } });
 assert.equal(noindexResult.exitCode, 0, route);
 assert.ok(!noindexResult.collectionSitemap.includes(`<loc>https://luxemia.shop${route}</loc>`), route);
-assert.ok(noindexResult.logs.warn.some(message => /Excluding noindex route:/.test(message) && /indexable robots directive/.test(message)), noindexResult.logs.warn.join('\n'));
+assert.ok(noindexResult.logs.warn.some(message => message === `[sitemap] WARNING: Excluding noindex route: Sitemap route must have one indexable robots directive: ${route} (found noindex,follow)`), noindexResult.logs.warn.join('\n'));
   }
 });
 
@@ -294,7 +294,7 @@ test('reviewed collection becoming empty leaves sitemap without lowering product
   assert.equal(result.inventoryAfter, result.inventoryBytes, 'Keep approved product baseline and collection history intact');
   const missingProduct = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: baselineHandles.slice(1) });
   assert.equal(missingProduct.exitCode, 0, missingProduct.logs.error.join(''));
-  assert.equal(missingProduct.inventoryWrites.length, 0); assert.equal(missingProduct.inventoryAfter, missingProduct.inventoryBytes); assert.ok(missingProduct.logs.warn.some(message => message.includes('/product/' + baselineHandles[0]) && message.includes('approved inventory refresh deferred'))); const belowFloor = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: [] }); assert.equal(belowFloor.exitCode, 1, 'Dropping below 140 sanity floor must exit 1'); assert.equal(belowFloor.writes.length, 0); assert.ok(belowFloor.logs.error.some(message => message.includes('sanity floor of 140 URLs')));
+  assert.equal(missingProduct.inventoryWrites.length, 0); assert.equal(missingProduct.inventoryAfter, missingProduct.inventoryBytes); assert.ok(missingProduct.logs.warn.some(message => message.includes('/product/' + baselineHandles[0]) && message.includes('approved inventory refresh deferred'))); const belowFloor = await runGenerator({ htmlOverrides: { [route]: emptyHtml }, responseHandles: [] }); assert.equal(belowFloor.exitCode, 1, 'Dropping below 140 sanity floor must exit 1'); assert.equal(belowFloor.writes.length, 0); assert.ok(belowFloor.logs.error.some(message => /^\[sitemap\] Fatal error: Error: Generated sitemap fell below live sanity floor of 140 URLs \(generated=\d+\)\.$/.test(message)));
 });
 
 test('new reviewed routes cannot silently disappear with invalid or missing prerender payloads', async () => {
