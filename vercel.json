@@ -783,15 +783,6 @@
       ]
     },
     {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Link",
-          "value": "<https://kesimg.b-cdn.net>; rel=preconnect; crossorigin, <https://lovable-project-zlh0w.myshopify.com>; rel=preconnect; crossorigin"
-        }
-      ]
-    },
-    {
       "source": "/(.*)",
       "headers": [
         {
