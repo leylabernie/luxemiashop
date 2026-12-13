@@ -108,7 +108,9 @@ test('owner removal batch is exactly nine reversible archives and keeps a 379-pr
   }
   const source=fs.readFileSync(path.join(root,'scripts/validate-shopify-catalog-hygiene.cjs'),'utf8');
   assert.match(source,/Math\.max\(retirement\.retained\.length,[\s\S]*?minimumExpectedActiveProducts\)/);
-  assert.match(source,/if \(missing\.length \|\| resurfaced\.length\) throw new Error/);
+  assert.match(source,/if \(missing\.length\) \{/);
+  assert.match(source,/Warning: missing retirement\.retained handles=/);
+  assert.match(source,/if \(resurfaced\.length\) \{\s*throw new Error\('Retirement catalog mismatch: resurfaced='/);
 });
 
  test('November 9 archive is exact and cannot retire the billing service or reactivate permanent retirements', () => {

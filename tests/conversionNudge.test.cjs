@@ -48,12 +48,13 @@ test('ProductInfo shows a FIRST10 copy-code pill near the price block with compl
 test('ProductInfo surfaces the U.S. delivery window inside #product-add-to-bag', () => {
   const source = read('src/components/product/ProductInfo.tsx');
 
-  assert.match(source, /usDeliveryWindowNotice/);
   const addToBagStart = source.indexOf('id="product-add-to-bag"');
   assert(addToBagStart > -1);
-  const noticeInAddToBag = source.indexOf('usDeliveryWindowNotice', addToBagStart);
-  assert(noticeInAddToBag > addToBagStart);
-  assert(noticeInAddToBag < source.indexOf('<ProductDeliverySummary', addToBagStart));
+  const deliveryBadge = source.indexOf('<EstimatedDeliveryBadge', addToBagStart);
+  assert(deliveryBadge > addToBagStart);
+  assert(deliveryBadge < source.indexOf('<ProductDeliverySummary', addToBagStart));
+  assert.match(read('src/components/pdp/EstimatedDeliveryBadge.tsx'), /US_STANDARD_SHIPPING_RATE/);
+  assert.match(read('src/components/pdp/EstimatedDeliveryBadge.tsx'), /DHL_EXPRESS_TRANSIT_MIN_DAYS/);
   assert.doesNotMatch(source, retiredCodes);
 });
 

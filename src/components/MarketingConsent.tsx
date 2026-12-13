@@ -30,7 +30,9 @@ export default function MarketingConsent() {
     setIsProductRoute(
       typeof window !== 'undefined' && window.location.pathname.startsWith('/product/'),
     );
-    setIsHomepageRoute(typeof window !== 'undefined' && window.location.pathname === '/');
+    setIsHomepageRoute(
+      typeof window !== 'undefined' && window.location.pathname === '/',
+    );
   }, []);
   useEffect(() => subscribeMarketingConsent(setConsent), []);
   useEffect(() => { if (open) title.current?.focus(); }, [open]);

@@ -735,7 +735,7 @@ DESIGNS = [
 def usd_from_inr(inr: int) -> str:
     """Strict conversion formula: USD = (INR * 2) / 90 rounded half-up to cents."""
     val = (Decimal(inr) * Decimal(2)) / Decimal(90)
-    return f"{val.quantize(Decimal('1'), rounding=ROUND_HALF_UP)}.00"
+    return f"{val.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):.2f}"
 
 
 def cost_from_inr(inr: int) -> str:
@@ -745,9 +745,9 @@ def cost_from_inr(inr: int) -> str:
 
 
 def compare_at_from_usd(usd_str: str) -> str:
-    """Consistent 1.30x reference compare-at price."""
+    """Consistent 1.30x reference compare-at price, rounded half-up to cents."""
     val = Decimal(usd_str) * Decimal("1.30")
-    return f"{val.quantize(Decimal('1'), rounding=ROUND_HALF_UP)}.00"
+    return f"{val.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):.2f}"
 
 
 def build_body_html(item: dict, usd_price: str) -> str:
