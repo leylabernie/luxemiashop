@@ -14,6 +14,7 @@ export default function MarketingConsent() {
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [isProductRoute, setIsProductRoute] = useState(false);
+  const [isHomepageRoute, setIsHomepageRoute] = useState(false);
   const choicesButton = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
 
@@ -29,6 +30,7 @@ export default function MarketingConsent() {
     setIsProductRoute(
       typeof window !== 'undefined' && window.location.pathname.startsWith('/product/'),
     );
+    setIsHomepageRoute(typeof window !== 'undefined' && window.location.pathname === '/');
   }, []);
   useEffect(() => subscribeMarketingConsent(setConsent), []);
   useEffect(() => { if (open) title.current?.focus(); }, [open]);
@@ -52,7 +54,7 @@ export default function MarketingConsent() {
         className={
           visible
             ? 'sr-only focus:not-sr-only focus:fixed focus:bottom-16 focus:left-2 focus:z-50 focus:rounded-md focus:border focus:border-foreground/30 focus:bg-background focus:px-2.5 focus:py-1.5 focus:text-[11px] focus:text-foreground focus:shadow-md'
-            : `fixed ${isProductRoute ? 'bottom-[calc(8rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 z-40 rounded-full border border-foreground/25 bg-background/95 px-2.5 py-1 text-[10px] leading-none text-foreground/85 shadow-sm backdrop-blur-sm transition-colors hover:bg-card hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:bottom-2 lg:left-2`
+            : `fixed ${isProductRoute ? 'bottom-[calc(8rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 z-40 rounded-full border border-foreground/25 bg-background/95 px-2.5 py-1 text-[10px] leading-none text-foreground/85 shadow-sm backdrop-blur-sm transition-colors hover:bg-card hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${isHomepageRoute ? 'lg:bottom-auto lg:top-24 lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'}`
         }
       >
         Privacy choices
@@ -61,7 +63,7 @@ export default function MarketingConsent() {
         <section
           id="marketing-privacy-choices"
           aria-labelledby="marketing-privacy-title"
-          className={`fixed ${isProductRoute ? 'bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 right-2 z-50 isolate max-h-[40dvh] overflow-y-auto rounded-lg border border-foreground/25 bg-background/95 p-2.5 text-foreground shadow-xl backdrop-blur-sm sm:left-3 sm:right-auto sm:max-w-[280px] sm:p-3 lg:bottom-2 lg:left-2`}
+          className={`fixed ${isProductRoute ? 'bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 right-2 z-50 isolate max-h-[40dvh] overflow-y-auto rounded-lg border border-foreground/25 bg-background/95 p-2.5 text-foreground shadow-xl backdrop-blur-sm sm:left-3 sm:right-auto sm:max-w-[280px] sm:p-3 ${isHomepageRoute ? 'lg:bottom-auto lg:top-24 lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'}`}
         >
           <div className="flex items-start justify-between gap-2">
             <h2 ref={title} tabIndex={-1} id="marketing-privacy-title" className="text-xs font-medium leading-snug">

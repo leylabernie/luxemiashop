@@ -194,6 +194,7 @@ export const useCartStore = create<CartStore>()(
             checkoutError: null,
             checkoutUrl: null,
             cartId: null,
+            isCartOpen: true,
             items: items.map((current) => (
               current.variantId === item.variantId
               && sameAttributes(current.customAttributes, item.customAttributes)
@@ -202,7 +203,7 @@ export const useCartStore = create<CartStore>()(
             )),
           });
         } else {
-          set({ items: [...items, normalizedItem], checkoutError: null, checkoutUrl: null, cartId: null });
+          set({ items: [...items, normalizedItem], checkoutError: null, checkoutUrl: null, cartId: null, isCartOpen: true });
         }
       },
 

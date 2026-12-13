@@ -295,7 +295,9 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
     const variantId = variant.id.split('/').pop() || '';
     const selectedOptions = variant.selectedOptions || [];
     const colorValue = selectedOptions.find(option => ['color', 'colour'].includes(option.name.toLowerCase()))?.value || '';
-    const sizeValue = productAttributes.sizes.find(value => selectedOptions.some(option => option.value === value)) || '';
+    const sizeValue = selectedOptions.find((option) =>
+      getActualProductSizeValues([{ name: option.name, values: [option.value] }]).includes(option.value),
+    )?.value || productAttributes.sizes.find(value => selectedOptions.some(option => option.value === value)) || '';
     const optionLabel = [...new Set(selectedOptions
       .filter(option => option.value && option.name.toLowerCase() !== 'title' && option.value.toLowerCase() !== 'default title')
       .map(option => option.value))].join(' / ');

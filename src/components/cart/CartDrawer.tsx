@@ -14,10 +14,12 @@ import {
   DESTINATION_IMPORT_NOTICE,
   EXPRESS_TRANSIT_NOTICE,
   SHIPPING_POLICY_SUMMARY,
+  SHIPPING_ZONES,
 } from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
 import { appendGaLinkerParams } from '../../lib/gaLinker';
 const SHIPPING_PROMISE = SHIPPING_POLICY_SUMMARY;
+const US_FREE_SHIPPING_THRESHOLD = SHIPPING_ZONES.find((zone) => zone.id === 'us')?.freeShippingThreshold ?? 150;
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -167,6 +169,33 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            <section className="shrink-0 border-b border-border/60 bg-card/30 px-5 py-3 sm:px-6" aria-label="U.S. shipping progress">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs font-medium text-foreground" aria-live="polite">
+                  {subtotal >= US_FREE_SHIPPING_THRESHOLD
+                    ? 'Free U.S. Standard Shipping unlocked!'
+                    : `Add ${formatPrice(US_FREE_SHIPPING_THRESHOLD - subtotal, currencyCode)} more for Free U.S. Standard Shipping ($150+)`}
+                </p>
+                <span className="shrink-0 text-[10px] text-muted-foreground">${US_FREE_SHIPPING_THRESHOLD}+</span>
+              </div>
+              <div
+                className="mt-2 h-1.5 overflow-hidden rounded-full bg-border"
+                role="progressbar"
+                aria-label="Progress toward U.S. free standard shipping threshold"
+                aria-valuemin={0}
+                aria-valuemax={US_FREE_SHIPPING_THRESHOLD}
+                aria-valuenow={Math.min(subtotal, US_FREE_SHIPPING_THRESHOLD)}
+              >
+                <div
+                  className="h-full rounded-full bg-primary transition-[width] duration-300"
+                  style={{ width: `${Math.min((subtotal / US_FREE_SHIPPING_THRESHOLD) * 100, 100)}%` }}
+                />
+              </div>
+              <p className="mt-1.5 text-[10px] leading-snug text-muted-foreground">
+                Eligible U.S. orders may qualify after discounts; checkout confirms eligibility.
+              </p>
+            </section>
 
             {/* Cart Items */}
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-5 sm:space-y-6 sm:p-6">

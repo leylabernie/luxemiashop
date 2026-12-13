@@ -2857,7 +2857,9 @@ function generateHtml(template, route, allShopifyProducts) {
       const variantId = variant?.id?.split('/').pop() || '';
       const selectedOptions = variant?.selectedOptions || [];
       const color = selectedOptions.find((option) => ['color', 'colour'].includes((option?.name || '').toLowerCase()))?.value || '';
-      const size = productAttributes.sizes.find(value => selectedOptions.some(option => option.value === value)) || '';
+      const size = selectedOptions.find((option) =>
+        getActualProductSizeValues([{ name: option.name, values: [option.value] }]).includes(option.value),
+      )?.value || productAttributes.sizes.find(value => selectedOptions.some(option => option.value === value)) || '';
       const visibleOptions = selectedOptions
         .filter((option) => option?.value && (option?.name || '').toLowerCase() !== 'title' && option.value.toLowerCase() !== 'default title')
         .map((option) => option.value);

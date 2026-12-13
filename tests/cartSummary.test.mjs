@@ -52,23 +52,27 @@ test('no subtotal or date resurrects the retired campaign',()=>{
   }
  }
 });
-test('quantity changes update the actual subtotal without estimating shipping eligibility',()=>{
+test('quantity changes update the actual subtotal and shipping progress without promising eligibility',()=>{
  const one=render(79.99,1), two=render(79.99,2), three=render(79.99,3);
  assert.ok(one.includes('$79.99'));
  assert.ok(two.includes('$159.98'));
  assert.ok(three.includes('$239.97'));
+ assert.ok(one.includes('Add $70.01 more for Free U.S. Standard Shipping ($150+)'));
+ assert.ok(two.includes('Free U.S. Standard Shipping unlocked!'));
+ assert.ok(three.includes('Free U.S. Standard Shipping unlocked!'));
  for(const html of [one,two,three]) {
-  assert.ok(html.includes('eligibility confirmed at checkout'));
-  assert.doesNotMatch(html,/Add \$[0-9.]+ more for free|current subtotal meets the free/i);
+  assert.ok(html.includes('Eligible U.S. orders may qualify after discounts; checkout confirms eligibility.'));
  }
 });
-test('free-shipping notice preserves the $150 after-discount rule and defers eligibility to checkout',()=>{
- for(const amount of [149.99,150,150.01]) {
-  const html=render(amount);
+test('free-shipping progress uses the $150 subtotal threshold and defers final eligibility to checkout',()=>{
+ const below=render(149.99), at=render(150), above=render(150.01);
+ for(const html of [below,at,above]) {
   assert.ok(html.includes('U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.'));
   assert.ok(html.includes('eligibility confirmed at checkout'));
-  assert.doesNotMatch(html,/Add \$[0-9.]+ more for free|current subtotal meets the free/i);
  }
+ assert.ok(below.includes('Add $0.01 more for Free U.S. Standard Shipping ($150+)'));
+ assert.ok(at.includes('Free U.S. Standard Shipping unlocked!'));
+ assert.ok(above.includes('Free U.S. Standard Shipping unlocked!'));
 });
 
 test('prepared Shopify checkout uses a native anchor for the Google linker click',()=>{
