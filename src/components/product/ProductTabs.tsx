@@ -4,6 +4,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette, PenTool, Truck, Shield, RotateCcw, Gem, Crown, Sparkle, Heart } from 'lucide-react';
 import { COVERED_ORDER_ISSUE_ANSWER, RETURN_CLAIM_WINDOW, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
 import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
+import { sizeChart } from '@/data/sizeChart';
+
+const NUMERIC_US_SIZE_LABELS: Record<number, string> = {
+  34: 'XS',
+  36: 'S',
+  38: 'M',
+  40: 'L',
+  42: 'XL',
+  44: 'XXL',
+};
+const US_SIZE_REFERENCE_ROWS = sizeChart
+  .filter((row) => Object.prototype.hasOwnProperty.call(NUMERIC_US_SIZE_LABELS, Number.parseInt(row.size, 10)))
+  .map((row) => ({
+    ...row,
+    numericSize: Number.parseInt(row.size, 10),
+    alphaSize: NUMERIC_US_SIZE_LABELS[Number.parseInt(row.size, 10)],
+  }));
 
 interface ProductTabsProps {
   description?: string;
@@ -845,9 +862,39 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
           <p className="text-muted-foreground">Sizes and measurements vary by design. Use the available options and any verified size chart or garment measurements in this listing. A size label alone does not establish bust, chest, waist, hip or length measurements.</p>
           <p className="text-muted-foreground">Measure with a soft tape and record the units. Confirm whether the listing describes body measurements or finished-garment measurements before comparing them.</p>
           <p className="text-muted-foreground">If important measurements are missing or you are between sizes, contact LuxeMia before ordering. This guide does not replace a product-specific size chart.</p>
-          <a href="/size-guide" className="font-medium text-link hover:text-link/80 underline underline-offset-2">How to compare product measurements</a>
         </div>
         )}
+        <div className="mt-6 space-y-3">
+          <h3 className="font-medium">U.S. numeric size reference (inches)</h3>
+          <div className="overflow-x-auto rounded-sm border border-border">
+            <table className="w-full min-w-[34rem] text-left text-xs" aria-label="U.S. clothing size reference measurements in inches">
+              <thead className="bg-muted/60 text-foreground">
+                <tr>
+                  <th scope="col" className="px-3 py-2">Alpha size</th>
+                  <th scope="col" className="px-3 py-2">U.S. reference</th>
+                  <th scope="col" className="px-3 py-2">Bust (in)</th>
+                  <th scope="col" className="px-3 py-2">Waist (in)</th>
+                  <th scope="col" className="px-3 py-2">Hip (in)</th>
+                  <th scope="col" className="px-3 py-2">Length (in)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {US_SIZE_REFERENCE_ROWS.map((row) => (
+                  <tr key={row.size} className="border-t border-border/70">
+                    <th scope="row" className="px-3 py-2 font-medium">{row.alphaSize}</th>
+                    <td className="px-3 py-2">{row.numericSize}</td>
+                    <td className="px-3 py-2">{row.bust}</td>
+                    <td className="px-3 py-2">{row.waist}</td>
+                    <td className="px-3 py-2">{row.hip}</td>
+                    <td className="px-3 py-2 text-muted-foreground">See product listing</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-muted-foreground">Reference only: size labels vary by brand. Garment length is product-specific; check that listing for its length in inches rather than assuming one length fits every style.</p>
+          <a href="/size-guide" className="inline-block font-medium text-link hover:text-link/80 underline underline-offset-2">How to compare product measurements</a>
+        </div>
       </TabsContent>
       )}
 
@@ -876,11 +923,11 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span>Tracking is sent after dispatch; carrier transit starts at dispatch</span>
+                  <span>Tracking is sent after dispatch; carrier transit starts at dispatch.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span>shipping addresses in seven countries only</span>
+                  <span>Tracked shipping is available to addresses in seven countries.</span>
                 </li>
               </ul>
             </div>

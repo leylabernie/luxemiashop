@@ -286,9 +286,18 @@ export function generateProductGroupSchema(input: {
   // so it has no size value and was reported as a critical Merchant listings
   // error. Keep it purchasable on the page, but leave it out of the structured data.
   // Only explicit tailoring-request variants are dropped; any other variant stays.
-  const variesBySize = input.variesBy.includes('https://schema.org/size');
-  const isTailoringRequest = (variant: ProductVariantSchemaInput) =>
-    !variant.size && /(?:^|[\s—–/-])(?:custom(?:\s|-)?(?:fit|size|tailor\w*)|made(?:\s|-)to(?:\s|-)measure)(?:\s*\/|\s*$)/i.test(variant.name.trim());
+  const isTailoringRequest = (variant: ProductVariantSchemaInput) => {
+    const sizeValue = variant.size?.trim() || '';
+    return sizeValue
+      ? /^(?:custom(?:\s|-)?(?:fit|size|tailor\w*)|made(?:\s|-)to(?:\s|-)measure)$/i.test(sizeValue)
+      : /(?:^|[\s—–/-])(?:custom(?:\s|-)?(?:fit|size|tailor\w*)|made(?:\s|-)to(?:\s|-)measure)(?:\s*\/|\s*$)/i.test(variant.name.trim());
+  };
+  const hasSizeVariants = input.variants.some((variant) => Boolean(variant.size?.trim()) && !isTailoringRequest(variant));
+  const schemaVariesBy = [...new Set([
+    ...input.variesBy,
+    ...(hasSizeVariants ? ['https://schema.org/size'] : []),
+  ])];
+  const variesBySize = schemaVariesBy.includes('https://schema.org/size');
   const keptVariants = variesBySize
     ? input.variants.filter((variant) => !isTailoringRequest(variant))
     : input.variants;
@@ -313,7 +322,7 @@ export function generateProductGroupSchema(input: {
       })),
     }),
     productGroupID: input.productGroupId,
-    variesBy: input.variesBy,
+    variesBy: schemaVariesBy,
     ...(groupAggregateRating && { aggregateRating: groupAggregateRating }),
     hasVariant: schemaVariants.map((variant) => ({
       '@type': 'Product',

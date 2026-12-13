@@ -393,7 +393,7 @@ test('generic size modal gives product-specific guidance for every category with
   assert.match(read('src/components/ui/dialog.tsx'),/DialogPrimitive.Close/);
 });
 
-test('product sizing tab removes invented universal dimensions but preserves verified blouse labels and product facts', () => {
+test('product sizing tab adds only chart-sourced reference values and preserves verified blouse labels and product facts', () => {
   // Select the real sizing panel for SSR; all actual tab primitives are retained.
   const source=read('src/components/product/ProductTabs.tsx').replace('defaultValue="details"','defaultValue="sizing"');
   const {outputFiles}=buildSync({stdin:{contents:source,loader:'tsx',resolveDir:root},bundle:true,write:false,format:'cjs',platform:'node',packages:'external',jsx:'automatic',alias:{'@':path.join(root,'src')}});
@@ -404,13 +404,17 @@ test('product sizing tab removes invented universal dimensions but preserves ver
     assert.match(html,/Product-specific fit guidance/);
     assert.match(html,/role="tabpanel"/);
     assert.match(html,/body measurements or finished-garment measurements/);
-    assert.doesNotMatch(html,/<table|All measurements are in inches/);
+    assert.match(html,/<table/);
+    assert.match(html,/U\.S\. numeric size reference \(inches\)/);
+    assert.match(html,/See product listing/);
+    assert.match(html,/Bust \(in\).*Waist \(in\).*Hip \(in\).*Length \(in\)/);
   }
   const blouse=render({productType:'Saree',blouseSizeValues:['34','36','38','44']});
   assert.match(blouse,/Available blouse sizes: 34, 36, 38, 44/);
   assert.match(blouse,/size labels, not complete bra sizes/);
   assert.match(blouse,/No cup size, blouse length or garment measurement is implied/);
-  assert.doesNotMatch(blouse,/Product-specific fit guidance|<table/);
+  assert.doesNotMatch(blouse,/Product-specific fit guidance/);
+  assert.match(blouse,/<table/);
   assert.doesNotMatch(render({productType:'Jewelry'}),/Product-specific fit guidance|Choose the stitched blouse size/);
   // Product-supplied descriptions/charts still use the existing sanitizer, including table tags.
   assert.match(source,/DOMPurify.sanitize\(descriptionHtml/);

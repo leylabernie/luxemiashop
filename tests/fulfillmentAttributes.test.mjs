@@ -89,6 +89,19 @@ test('legacy and current insertion in either direction produces one canonical li
   assert.deepEqual(store.getState().items, [line(newAttributes, 3)]);
 });
 
+test('adding a valid line opens the cart for both new and existing items', () => {
+  store.setState({ items: [], isCartOpen: false });
+  store.getState().addItem(line([]));
+  assert.equal(store.getState().isCartOpen, true);
+
+  store.getState().closeCart();
+  assert.equal(store.getState().isCartOpen, false);
+  store.getState().addItem(line([]));
+  assert.equal(store.getState().items.length, 1);
+  assert.equal(store.getState().items[0].quantity, 2);
+  assert.equal(store.getState().isCartOpen, true);
+});
+
 test('different requested colors, measurements, or service Applies To never merge', () => {
   for (const key of ['Requested Custom Color', 'Measurements', 'Fit Request', 'Applies To']) {
     store.setState({ items: [] });
@@ -151,6 +164,23 @@ test('drawer renders canonical automatic metadata even for an old unhydrated lin
 });
 
 after(() => { globalThis.localStorage = originalStorage; globalThis.fulfillmentCheckoutCalls = originalCalls; });
+
+test('cart shipping progress shows the remaining U.S. threshold and unlock message from the subtotal', () => {
+  const previous = globalThis.fulfillmentRenderStore;
+  try {
+    globalThis.fulfillmentRenderStore = { items: [line([])], isLoading: false, checkoutError: null };
+    let html = renderToStaticMarkup(React.createElement(CartDrawer, { isOpen: true, onClose() {} }));
+    assert.match(html, /Add \$50\.03 more for Free U\.S\. Standard Shipping \(\$150\+\)/);
+    assert.match(html, /aria-valuemax="150"/);
+
+    globalThis.fulfillmentRenderStore = { items: [line([], 2)], isLoading: false, checkoutError: null };
+    html = renderToStaticMarkup(React.createElement(CartDrawer, { isOpen: true, onClose() {} }));
+    assert.match(html, /Free U\.S\. Standard Shipping unlocked!/);
+    assert.match(html, /Eligible U\.S\. orders may qualify after discounts/);
+  } finally {
+    globalThis.fulfillmentRenderStore = previous;
+  }
+});
 
 test('legacy automatic timing ignores unverified dispatch metadata without changing free text', () => {
  const result = normalizeFulfillmentAttributes(oldAttributes, 6);

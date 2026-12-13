@@ -336,7 +336,9 @@ const ProductDetail = () => {
     const description = enrichedDescription || product.description || product.title;
     const variants = product.variants.edges.map(({ node: variant }) => {
       const color = variant.selectedOptions.find((option) => ['color', 'colour'].includes(option.name.toLowerCase()))?.value;
-      const size = productSizeValues.find(value => variant.selectedOptions.some(option => option.value === value));
+      const size = variant.selectedOptions.find((option) =>
+        getActualProductSizeValues([{ name: option.name, values: [option.value] }]).includes(option.value),
+      )?.value || productSizeValues.find(value => variant.selectedOptions.some(option => option.value === value));
       const variantId = variant.id.split('/').pop() || '';
       const optionLabel = variant.selectedOptions
         .filter((option) => option.name.toLowerCase() !== 'title' && option.value.toLowerCase() !== 'default title')

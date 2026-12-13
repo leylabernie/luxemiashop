@@ -66,6 +66,25 @@ test('a ProductGroup replaces, rather than duplicates, the React Product node', 
   assert.deepEqual(nodes.find(node => node['@type'] === 'ProductGroup'), group);
 });
 
+test('ProductGroup automatically varies by size whenever size-bearing variants are supplied', async () => {
+  const { generateProductGroupSchema } = await load('src/lib/schema.ts');
+  const product = {
+    name: 'Silk suit', description: 'Fixture', url: 'https://luxemia.shop/product/silk-suit',
+    image: [], productGroupId: 'silk-suit', variesBy: [],
+  };
+  const group = generateProductGroupSchema({
+    ...product,
+    variants: ['S', 'M'].map((size, index) => ({
+      id: String(index + 1), name: `Silk suit — ${size}`, description: 'Fixture',
+      url: `${product.url}?variant=${index + 1}`, image: [], size,
+      price: '99.00', currency: 'USD', availability: 'InStock',
+    })),
+  });
+  assert.deepEqual(group.variesBy, ['https://schema.org/size']);
+  assert.equal(group.hasVariant.length, 2);
+  assert.deepEqual(group.hasVariant.map(variant => variant.size), ['S', 'M']);
+});
+
 test('existing footer retains privacy and policy destinations without unverified identity claims', async () => {
   const Footer = (await load('src/components/layout/Footer.tsx')).default;
   const html = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(Footer)));
