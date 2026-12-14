@@ -124,7 +124,7 @@ const CustomizableOutfits = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Customizable Indian Outfits & Custom Colors | LuxeMia"
-        description="Review fit and color options. Semi-stitched, Custom Fit, blouse stitching, pico & fall, and finishing may add up to 3 business days before dispatch; DHL Express timing and rate are shown at checkout."
+        description="Review fit and color options. Semi-stitched, Custom Fit, blouse stitching, pico & fall, and finishing may add up to 3 business days before dispatch; available shipping methods and rates are confirmed at checkout."
         canonical="https://luxemia.shop/collections/customizable-indian-outfits"
         type="collection"
         breadcrumbs={[

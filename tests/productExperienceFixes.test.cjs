@@ -33,9 +33,9 @@ test('homepage privacy panel moves away from the trust ribbon on desktop', () =>
   assert.match(consent, /id="marketing-privacy-choices"/);
 });
 
-test('product-page WhatsApp button sits low and right on desktop, clear of the purchase controls', () => {
+test('product-page WhatsApp button uses the left gutter, clear of right-side purchase controls', () => {
   const source = read('src/components/WhatsAppButton.tsx');
-  assert.match(source, /isProductRoute \? 'bottom-36 md:bottom-3 right-3'/);
+  assert.match(source, /isProductRoute \? 'bottom-36 md:bottom-24 left-4 right-auto'/);
   const productInfo = read('src/components/product/ProductInfo.tsx');
   assert.match(productInfo, /aria-label=\{isWishlisted \? 'Remove product from wishlist' : 'Save product to wishlist'\}/);
 });

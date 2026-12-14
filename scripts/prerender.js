@@ -1807,7 +1807,7 @@ const routes = [
     title: 'Ready-to-Wear Palazzo Suits | Stitched 3-Piece | LuxeMia',
     description: 'Shop ready-to-wear palazzo suit sets: stitched 3-piece with embroidered top, trousers and dupatta. Ready-made sizes dispatch promptly after quality checks; review U.S. transit options at checkout.',
     h1: 'Ready-to-Wear Palazzo Suits',
-    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
+    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
   },
   {
     path: '/collections/silk-sarees',
@@ -2235,7 +2235,7 @@ const routes = [
       <p>${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
       <h2>Carriers, consolidation and express service</h2>
-      <p>U.S. Standard shipping uses USPS, with transit up to 14 days after dispatch. DHL Express transit is 5–6 days after dispatch and its rate is quoted at checkout where the option is available. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
+      <p>U.S. Standard shipping uses USPS, with transit up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
     `,
@@ -2244,10 +2244,10 @@ const routes = [
     path: '/ready-to-ship',
     category: 'ready-to-ship',
     title: 'Ready-to-Ship Indian Ethnic Wear | LuxeMia',
-    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS transit can take up to 14 days after dispatch; DHL Express takes 5–6 days, rate quoted at checkout.',
+    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit can take up to 14 days after dispatch. Check available shipping methods and rates at checkout.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: `
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch (up to two weeks in transit). For U.S. orders, DHL Express transit is 5–6 days after dispatch; its rate is quoted at checkout. Semi-stitched, Custom Fit, blouse-stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow up to 17 days from order with USPS Standard, or about 8–9 days total with DHL Express. Timing is an estimate, not a guarantee. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch (up to two weeks in transit). Other shipping methods and rates, if available, are confirmed at checkout. Semi-stitched, Custom Fit, blouse-stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow up to 17 days from order with USPS Standard. Timing is an estimate, not a guarantee. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately.</p>
       <h2>Stocked selections and custom selections</h2>
       <p>Some stocked products also offer a Custom Size, Custom Stitching or Made-to-Measure selection. Requested fit changes require additional processing and use the timing stated on the product page; no new garment production is promised.</p>
       <h2>Processing and carrier transit are separate</h2>

@@ -29,7 +29,7 @@ export default function CommercialCollectionIntro({
       </nav>
       <p>
         <strong className="text-foreground">U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</strong>{' '}
-        {SHIPPING_TIMING_NOTICE} For event dates, check the DHL Express option and the selected listing before ordering.
+        {SHIPPING_TIMING_NOTICE} For event dates, review the selected listing and shipping methods shown at checkout before ordering.
       </p>
       <p>
         U.S. sizing support: <a href="tel:+12153419990" className="underline underline-offset-4">+1-215-341-9990</a>{' '}

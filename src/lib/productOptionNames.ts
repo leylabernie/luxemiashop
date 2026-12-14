@@ -19,7 +19,10 @@ interface ShopifyProductOptionLike {
 }
 
 export function isConventionalProductSizeValue(value?: string | null): boolean {
-  return /^(?:xxs|xs|s|m|l|xl|xxl|xxxl|[2-6]xl|\d{2,3}|one[-\s]?size|free[-\s]?size)(?:\s*\((?:[^()]*\b(?:us|uk|eu|bust|chest|waist|hip|size)\b[^()]*)\))?$/i.test((value || '').trim());
+  // Shopify imports commonly annotate alpha sizes with their numeric label,
+  // e.g. XS (34) through XXL (44). The parenthetical number is still part of
+  // the listed size, not an unsupported measurement claim.
+  return /^(?:xxs|xs|s|m|l|xl|xxl|xxxl|[2-6]xl|\d{2,3}|one[-\s]?size|free[-\s]?size)(?:\s*\((?:[^()]*\b(?:us|uk|eu|bust|chest|waist|hip|size)\b[^()]*|\d{2,3})\))?$/i.test((value || '').trim());
 }
 
 /** A fit request is not evidence of a supplied garment size. */

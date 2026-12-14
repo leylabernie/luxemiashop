@@ -124,8 +124,8 @@ test('pin copy stays inside Pinterest limits and keeps the delivery truth', () =
       `${pin['Pin ID']}: missing standard-transit route`);
     assert.match(description, /Requested finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit/,
       `${pin['Pin ID']}: missing confirmed-handling qualification`);
-    assert.match(description, /For U.S. orders, DHL Express: 5–6 days after dispatch, rate at checkout/,
-      `${pin['Pin ID']}: missing quoted express route`);
+    assert.match(description, /Other methods and rates appear at checkout if available/,
+      `${pin['Pin ID']}: missing checkout-confirmed method note`);
     assert.match(description, /Estimates only/, `${pin['Pin ID']}: missing estimate qualification`);
     assert.doesNotMatch(description, /6–9 business days|8–12 business days total|1–2 business days/,
       `${pin['Pin ID']}: contains a retired fixed window`);

@@ -23,8 +23,6 @@ test('U.S. handling and method-specific transit notices follow the approved mode
     US_READY_STOCK_DISPATCH_MAX_DAYS,
     US_STANDARD_TRANSIT_MIN_DAYS,
     US_STANDARD_TRANSIT_MAX_DAYS,
-    US_EXPRESS_TRANSIT_MIN_DAYS,
-    US_EXPRESS_TRANSIT_MAX_DAYS,
     READY_TO_SHIP_DISPATCH_NOTICE,
     SHIPPING_TIMING_NOTICE,
     alterationShippingTimingNotice,
@@ -36,17 +34,15 @@ test('U.S. handling and method-specific transit notices follow the approved mode
   assert.equal(US_READY_STOCK_DISPATCH_MAX_DAYS, 0);
   assert.equal(US_STANDARD_TRANSIT_MIN_DAYS, 0);
   assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 14);
-  assert.equal(US_EXPRESS_TRANSIT_MIN_DAYS, 5);
-  assert.equal(US_EXPRESS_TRANSIT_MAX_DAYS, 6);
 
   assert.match(READY_TO_SHIP_DISPATCH_NOTICE, /stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
   assert.doesNotMatch(READY_TO_SHIP_DISPATCH_NOTICE, /\d+\s+(?:business\s+)?days?/i);
   assert.match(SHIPPING_TIMING_NOTICE, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(SHIPPING_TIMING_NOTICE, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(SHIPPING_TIMING_NOTICE, /Other shipping methods and rates, if available/);
   assert.match(SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
   assert.match(SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
   assert.match(SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
-  assert.match(SHIPPING_TIMING_NOTICE, /about 8–9 days total/);
+  assert.match(SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
   assert.match(SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 
   // Listing-level ships-within metadata is deliberately not published as a
@@ -56,14 +52,14 @@ test('U.S. handling and method-specific transit notices follow the approved mode
   assert.equal(withLegacyMetadata, withoutMetadata);
   assert.match(withLegacyMetadata, /dispatch promptly after our 3-Point Quality Assurance Check/);
   assert.match(withLegacyMetadata, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(withLegacyMetadata, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(withLegacyMetadata, /Other shipping methods and rates, if available/);
   assert.doesNotMatch(withLegacyMetadata, /6–9 business days|8–12 business days|DHL\/FedEx/);
 
   const custom = alterationShippingTimingNotice();
   assert.match(custom, /up to 3 business days of handling before dispatch/);
   assert.match(custom, /counted once per outfit, not per service/);
   assert.match(custom, /up to 17 days from order/);
-  assert.match(custom, /about 8–9 days total/);
+  assert.match(custom, /up to 17 days from order/);
   assert.match(custom, /Dates are estimates, not guarantees/);
 
   const confirmFirst = usDeliveryWindowNotice({ confirmAvailability: true });

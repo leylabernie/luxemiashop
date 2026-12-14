@@ -7,22 +7,21 @@ const root = path.resolve(__dirname, '..');
 
 // Approved model (owner-confirmed 2026-12-08): stocked ready-made sizes dispatch
 // promptly after QA without a fixed numeric handling promise; custom handling is
-// up to 3 business days; U.S. USPS is up to 14 days after dispatch and DHL Express
-// is 5–6 days after dispatch. Combined figures are estimates, not guarantees.
+// up to 3 business days; U.S. USPS transit can take up to 14 days after dispatch.
+// Any additional method and rate must be confirmed by checkout.
 test('shippingTiming.cjs separates handling from method-specific transit', () => {
   assert.deepEqual([timing.HANDLING_MIN_DAYS, timing.HANDLING_MAX_DAYS], [0, 3]);
   assert.deepEqual([timing.READY_TO_SHIP_HANDLING_MIN_DAYS, timing.READY_TO_SHIP_HANDLING_MAX_DAYS], [0, 0]);
   assert.deepEqual([timing.CUSTOM_DISPATCH_MIN_DAYS, timing.CUSTOM_DISPATCH_MAX_DAYS], [0, 3]);
   assert.deepEqual([timing.USPS_STANDARD_TRANSIT_MIN_DAYS, timing.USPS_STANDARD_TRANSIT_MAX_DAYS], [0, 14]);
-  assert.deepEqual([timing.DHL_EXPRESS_TRANSIT_MIN_DAYS, timing.DHL_EXPRESS_TRANSIT_MAX_DAYS], [5, 6]);
   assert.match(timing.READY_TO_SHIP_DISPATCH_NOTICE, /stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
   assert.doesNotMatch(timing.READY_TO_SHIP_DISPATCH_NOTICE, /\d+\s+(?:business\s+)?days?/i);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /Other shipping methods and rates, if available/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /about 8–9 days total/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 });
 
@@ -76,6 +75,5 @@ test('Why Buy From LuxeMia box uses method-specific transit and no Ready-to-Ship
   assert.doesNotMatch(source, /arrive in 5[–-]7|READY_TO_SHIP_TOTAL/);
   assert.match(source, /dispatch promptly/);
   assert.match(source, /US_STANDARD_TRANSIT_MAX_DAYS/);
-  assert.match(source, /US_EXPRESS_TRANSIT_MIN_DAYS/);
-  assert.match(source, /US_EXPRESS_TRANSIT_MAX_DAYS/);
+  assert.match(source, /OTHER_SHIPPING_METHODS_NOTICE/);
 });

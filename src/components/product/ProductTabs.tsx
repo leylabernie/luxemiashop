@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify';
 import { renderReviewedProductHtml } from '@/lib/reviewedProductCopy.mjs';
+import { sanitizeUnsupportedExpressShippingHtml, sanitizeUnsupportedExpressShippingText } from '@/lib/productDescriptionEnrichment';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette, PenTool, Truck, Shield, RotateCcw, Gem, Crown, Sparkle, Heart } from 'lucide-react';
 import { COVERED_ORDER_ISSUE_ANSWER, RETURN_CLAIM_WINDOW, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
@@ -418,7 +419,12 @@ function getLabel(key: string): string {
 export const ProductTabs = ({ description, descriptionHtml, productType, isStitchable, tags, blouseSizeValues }: ProductTabsProps) => {
   // Shopify is the source of truth for visible listing details. The API client
   // sanitizes the source, and DOMPurify preserves only safe catalog markup.
-  const descriptionHtmlForDisplay = normalizeLegacyReturnCopy(descriptionHtml || '');
+  const descriptionHtmlForDisplay = sanitizeUnsupportedExpressShippingHtml(
+    normalizeLegacyReturnCopy(descriptionHtml || ''),
+  );
+  const descriptionTextForDisplay = sanitizeUnsupportedExpressShippingText(
+    normalizeLegacyReturnCopy(description || ''),
+  );
   const shopifyDescriptionHtml = descriptionHtmlForDisplay
     ? (typeof window === 'undefined'
       ? renderReviewedProductHtml(descriptionHtmlForDisplay)
@@ -521,7 +527,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
       <TabsContent value="details" className="pt-6">
         <div className="prose prose-sm max-w-none text-muted-foreground">
           {shopifyDescriptionHtml ? <div dangerouslySetInnerHTML={{ __html: shopifyDescriptionHtml }} /> : <p className="leading-relaxed">
-            {normalizeLegacyReturnCopy(description || '') || (
+            {descriptionTextForDisplay || (
               isJewelry
                 ? 'Review the product images and listed details for the exact pieces, finish, colors, measurements, and closure.'
                 : 'Review the product images and listed details for the exact pieces, fabric, color, work, and available sizing.'

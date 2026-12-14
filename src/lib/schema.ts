@@ -81,9 +81,8 @@ export function generateReturnPolicySchema() {
 //
 // The published U.S. Standard method is USPS: up to 14 days in transit after
 // dispatch. Ready-to-Ship has no fixed numeric handling promise; custom handling
-// is option-dependent and described on-page. DHL Express is 5–6 days after
-// dispatch but has no verified rate, so it is customer-facing only, not a schema offer.
-// Other destinations have no verified delivery window here.
+// is option-dependent and described on-page. Checkout confirms any other
+// available methods and rates. Other destinations have no verified delivery window here.
 export const PUBLISHED_TRANSIT_COUNTRIES = ['US'];
 
 export function hasPublishedTransitWindow(countries: string | string[]) {
@@ -144,8 +143,8 @@ export function generateUsShippingServiceSchema() {
 // USPS transit window here: Ready-to-Ship dispatch has no fixed numeric promise,
 // while custom handling depends on the selected option and confirmed details.
 // Keep order-value rates on ShippingService: a direct OfferShippingDetails rate
-// would misstate the post-discount $150 threshold. DHL Express is omitted until
-// its checkout rate is known.
+// would misstate the post-discount $150 threshold. Checkout controls any other
+// shipping methods and rates that may be offered.
 export function generateOfferShippingReferences() {
   return generateUsShippingServiceSchema().map(service => ({
     '@type': 'OfferShippingDetails',

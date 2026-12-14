@@ -12,7 +12,7 @@ import { isGarmentAlterationCartLine, isHiddenBillingProductHandle } from '@/lib
 import {
   CUSTOM_HANDLING_NOTICE,
   DESTINATION_IMPORT_NOTICE,
-  EXPRESS_TRANSIT_NOTICE,
+  OTHER_SHIPPING_METHODS_NOTICE,
   SHIPPING_POLICY_SUMMARY,
   SHIPPING_ZONES,
 } from '@/config/shippingPolicy';
@@ -433,7 +433,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                         <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         <span>U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.</span>
                       </p>
-                      <p className="font-medium text-foreground/80">Need it for an event? {EXPRESS_TRANSIT_NOTICE} {CUSTOM_HANDLING_NOTICE}</p>
+                      <p className="font-medium text-foreground/80">Need it for an event? {OTHER_SHIPPING_METHODS_NOTICE} {CUSTOM_HANDLING_NOTICE}</p>
                       <p>Check the selected shipping method and product handling at checkout when ordering for a fixed event date; delivery estimates are not guarantees.</p>
                       <p>Subtotal excludes shipping and applicable sales tax. Enter any eligible discount codes at checkout; eligibility and final amounts are confirmed there.</p>
                       <p>{SHIPPING_PROMISE}</p>

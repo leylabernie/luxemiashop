@@ -44,7 +44,7 @@ const expectedMetadata = {
   '/sarees': ['Indian Wedding & Festive Sarees Online USA | LuxeMia', 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
   '/lehengas': ['Bridal & Party Lehengas Online USA | LuxeMia', 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
   '/collections/sharara-suits': ['Sharara Suits & Festive Sets Online USA | LuxeMia', 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
-  '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Wedding guest outfits. Requested finishing: up to 3 business days. U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.'],
+  '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit can take up to 14 days; other rates confirmed at checkout.'],
 };
 
 test('commercial collection metadata matches the brief, including a fifth distinct designer-saree target', async () => {

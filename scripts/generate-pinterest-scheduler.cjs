@@ -15,7 +15,7 @@
  * non-canonical /products/ path, which 301s to /product/ (vercel.json). The pin
  * and board copy also repeated claims luxemia.shop does not publish ("100%
  * breathable cotton lining", 2-inch margins on every stitched outfit, 5–7 day
- * dispatch, insured DHL Express, "handcrafted", a $20 fit "guarantee").
+ * dispatch, carrier service guarantees, "handcrafted", a $20 fit "guarantee").
  * docs/growth/ZERO-BUDGET-PLAYBOOK-VERIFIED-2026-11-25.md carries the full audit
  * and the source-of-truth claim table.
  *
@@ -165,7 +165,7 @@ const BOARDS = [
     keywords: "sharara suit for sangeet USA, readymade palazzo set USA, comfortable Indian festival wear, tracked shipping ethnic wear",
     description: `Sharara, Anarkali and palazzo sets for Haldi, Mehendi and Sangeet; tracked from India. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 7,
-    correction: "Replaced the former fixed delivery claim with QA-based dispatch, U.S. USPS and DHL transit, and confirmed custom-handling guidance.",
+    correction: "Replaced the former fixed delivery claim with QA-based dispatch, published USPS transit, and confirmed custom-handling guidance.",
     defaultOccasion: "Sangeet",
   },
   {

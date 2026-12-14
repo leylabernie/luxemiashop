@@ -77,7 +77,7 @@ export function sanitizeProductTitle(value?: string): string {
  * construction, care, blouse material, or can-can status of a given listing.
  */
 function cleanCatalogDescription(value?: string): string {
-  return cleanText(value)
+  const cleaned = cleanText(value)
     .replace(/(?:estimated\s+)?delivery\s*:\s*[^.]+\.?/gi, '')
     .replace(/U\.?S\.?\s+standard\s+shipping\s+is[^.]+\.?/gi, '')
     .replace(/Shipping\s+is\s+available\s+to\s+[^.]+\.?/gi, '')
@@ -96,6 +96,25 @@ function cleanCatalogDescription(value?: string): string {
     .replace(/Plus-size\s+friendly\.?/gi, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
+  return sanitizeUnsupportedExpressShippingText(cleaned);
+}
+
+/** Strip unverified express-carrier claims from customer-facing catalog text. */
+export function sanitizeUnsupportedExpressShippingText(value?: string): string {
+  return String(value || '')
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/\bDHL(?:\s+Express)?\b/i.test(sentence))
+    .join(' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/** Remove a supplier shipping paragraph/list item from live HTML descriptions. */
+export function sanitizeUnsupportedExpressShippingHtml(value?: string): string {
+  return String(value || '')
+    .replace(/<(p|li)\b[^>]*>(?:(?!<\/\1>)[\s\S])*?\bDHL(?:\s+Express)?\b(?:(?!<\/\1>)[\s\S])*?<\/\1>/gi, '')
+    .replace(/<p\b[^>]*>\s*<\/p>/gi, '')
+    .replace(/<li\b[^>]*>\s*<\/li>/gi, '');
 }
 
 /**

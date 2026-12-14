@@ -61,7 +61,7 @@ COLLECTION & POSITIONING:
 - Price: $${Math.round((p.price_inr * 2) / 90)} USD (compare at $${Math.round((p.mrp_inr * 2) / 90)})
 - Target occasions: Wedding, Reception, Engagement, Mehendi, Wedding Guest
 - Target audience: NRI brides and wedding guests in United States
-- Shipping: Free over $350, 2 business days to ship via DHL/USPS/UPS
+- Shipping: Current methods and rates are shown at checkout; do not promise a carrier or delivery speed.
 
 Return ONLY the HTML.`;
 }

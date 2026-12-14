@@ -94,9 +94,9 @@ lines.push('- [Frequently Asked Questions | LuxeMia](https://luxemia.shop/faq) �
 lines.push('');
 lines.push('## Quick Buyer Answers');
 lines.push('');
-lines.push(`- **How long does custom stitching take?** ${shippingTiming.CUSTOM_HANDLING_NOTICE} USPS Standard transit can take up to ${shippingTiming.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch, so a customized order may take up to 17 days from order. DHL Express takes ${shippingTiming.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${shippingTiming.DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch (about 8–9 days total with the full handling window); its rate is quoted at checkout.`);
+lines.push(`- **How long does custom stitching take?** ${shippingTiming.CUSTOM_HANDLING_NOTICE} USPS Standard transit can take up to ${shippingTiming.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch, so a customized order may take up to 17 days from order. Other shipping methods and rates, if available, are confirmed at checkout.`);
 lines.push('- **What is included with a saree or lehenga?** The individual product page states the supplied pieces and whether blouse fabric or stitching is included.');
-lines.push('- **How can I check delivery before a fixed wedding date?** Share the product link and event date with LuxeMia support, and compare DHL Express at checkout (5–6 days after dispatch; rate quoted there).');
+lines.push('- **How can I check delivery before a fixed wedding date?** Share the product link and event date with LuxeMia support, and review the shipping methods shown at checkout.');
 lines.push('');
 
 const out = `${lines.join('\n').trimEnd()}\n`;

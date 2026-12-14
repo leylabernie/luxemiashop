@@ -140,6 +140,20 @@ test('mixed native Size splits actual garment sizes from request values, preserv
   assert.deepEqual(resolved.price, price);
 });
 
+test('alpha sizes with parenthetical catalog numbers count as listed garment sizes', () => {
+  const alphaOption = { name: 'Size', values: ['XS (34)', 'S (36)', 'M (38)', 'L (40)', 'XL (42)', 'XXL (44)'] };
+  assert.equal(hasNativeProductSizeOption([alphaOption]), true);
+  assert.deepEqual(getActualProductSizeValues([alphaOption]), alphaOption.values);
+  assert.deepEqual(getProductOptionDisplayGroups(alphaOption), [
+    { name: 'Size', label: 'Size', values: alphaOption.values, kind: 'size' },
+  ]);
+
+  const product = { ...targetProduct(), handle: 'cream-crepe-saree', title: 'Cream Crepe Saree', options: [alphaOption] };
+  const { html } = renderPdp(product);
+  assert.match(html, /Listed garment sizes: XS \(34\), S \(36\), M \(38\), L \(40\), XL \(42\), XXL \(44\)/);
+  assert.doesNotMatch(html, /No finished-garment size is specified/);
+});
+
 test('pure construction is not native fit and is labeled construction/tailoring', () => {
   for (const values of [['Unstitched'], ['Semi-Stitched', 'Fully Stitched'], ['Fabric Only', 'Not Applicable']]) {
     const option = { name: 'Size', values };

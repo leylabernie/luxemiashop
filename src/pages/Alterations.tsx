@@ -161,7 +161,7 @@ const Alterations = () => {
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <p>{SHIPPING_TIMING_NOTICE}</p>
                 <p>
-                  For an event date, compare DHL Express at checkout: transit is 5–6 days after dispatch and the rate is quoted there. Confirm the selected option and product timing before ordering.
+                  For an event date, review the selected product’s handling and the shipping methods shown at checkout before ordering. USPS Standard transit can take up to 14 days after dispatch; timing is an estimate, not a guarantee.
                 </p>
                 <p>
                   Review route-based shipping rates and free-shipping thresholds on our{' '}
