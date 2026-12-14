@@ -151,8 +151,9 @@ test('size-conversion article has exact metadata, illustrative U.S. references, 
   const SEOHead = (await load('src/components/seo/SEOHead.tsx')).default;
   const context = {};
   renderToStaticMarkup(React.createElement(HelmetProvider, { context }, React.createElement(SEOHead, { title: post.seoTitle, description: post.seoDescription })));
-  assert.ok(initial.includes(`<title>${post.seoTitle}</title>`));
-  assert.ok(context.helmet.title.toString().includes(post.seoTitle));
+  const escapedSeoTitle = post.seoTitle.replaceAll('&', '&amp;');
+  assert.ok(initial.includes(`<title>${escapedSeoTitle}</title>`));
+  assert.ok(context.helmet.title.toString().includes(escapedSeoTitle));
 });
 
 test('targeted titles, snippets, headings and new shopping copy obey the brand exclusions', async () => {

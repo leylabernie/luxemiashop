@@ -346,7 +346,12 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                       >
                         <Copy className="h-4 w-4 shrink-0" />
                         First order? Copy {WELCOME_OFFER.code} → {WELCOME_OFFER.discountPercent} percent off at checkout
-                      </button>
+                    </button>
+                  )}
+                  {WELCOME_OFFER.enabled && checkoutUrl && unavailableItems.length === 0 && (
+                    <p className="text-[10px] text-center text-muted-foreground">
+                      One use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility
+                    </p>
                   )}
                   {checkoutUrl && unavailableItems.length === 0 ? (
                     <Button
@@ -430,9 +435,6 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                       </p>
                       <p className="font-medium text-foreground/80">Need it for an event? {EXPRESS_TRANSIT_NOTICE} {CUSTOM_HANDLING_NOTICE}</p>
                       <p>Check the selected shipping method and product handling at checkout when ordering for a fixed event date; delivery estimates are not guarantees.</p>
-                      {WELCOME_OFFER.enabled && (
-                        <p>Welcome code {WELCOME_OFFER.code}: one use per customer · entered at checkout · U.S. orders at $150+ after discounts may qualify for free shipping; checkout confirms eligibility.</p>
-                      )}
                       <p>Subtotal excludes shipping and applicable sales tax. Enter any eligible discount codes at checkout; eligibility and final amounts are confirmed there.</p>
                       <p>{SHIPPING_PROMISE}</p>
                       <p>{DESTINATION_IMPORT_NOTICE}</p>

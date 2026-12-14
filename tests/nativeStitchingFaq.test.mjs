@@ -37,7 +37,7 @@ test('native FAQs use shared timing and construction cautions for 32–42, 32–
       assert.match(answer, /up to 3 business days of handling before dispatch/);
       assert.match(answer, /USPS Standard transit can take up to 14 days after dispatch/);
       assert.match(answer, /DHL Express transit is 5–6 days after dispatch/);
-      assert.match(answer, /estimate, not a guarantee/);
+      assert.match(answer, /Dates are estimates, not guarantees/);
       assert.doesNotMatch(answer, /1–2 business|6–9 business|8–12 business|3–4 business|4–5 week/);
     }
     assert.doesNotMatch(care(product, null, hasNativeFullStitchingOptions, false), /dry clean|hand wash|iron/i);
@@ -86,7 +86,11 @@ test('crawler delivery and FAQ JSON-LD retain shared timing plus native construc
   const evalStatic = (name, p, nativeStitching) => {
     const scope = {
       p, nativeStitching, isCustomizable: false, productAttributes: { jewelry: false },
-      isMadeToOrderProduct: () => false, productShippingTimingNotice, alterationShippingTimingNotice,
+      isMadeToOrderProduct: () => false,
+      customTimingApplies: nativeStitching
+        || p.tags?.includes('construction:Unstitched')
+        || p.tags?.includes('availability:Confirm before ordering'),
+      productShippingTimingNotice, alterationShippingTimingNotice,
     };
     const evaluate = key => {
       const expression = prerender.match(new RegExp(`const ${key} = ([\\s\\S]+?);\\n`))[1];

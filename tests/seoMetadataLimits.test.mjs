@@ -73,7 +73,7 @@ test('product snippets use supplied facts without inventing missing pieces or am
   assert.ok(clampDescription(rich).length <= 155);
   const sparse = generateMetaDescription('', 'Suit', 'Silk Suit');
   assert.doesNotMatch(sparse, /Includes|\$99/);
-  assert.match(sparse, /shipping at \$150\+ after discounts/);
+  assert.match(sparse, /U\.S\. Standard may be free at \$150\+ after discounts/);
   const long = generateMetaDescription('', '', 'Wedding outfit '.repeat(30));
   assert.ok(clampDescription(long).length <= 155);
   assert.doesNotMatch(long, /…/);

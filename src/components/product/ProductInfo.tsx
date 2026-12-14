@@ -4,7 +4,6 @@ import {
   BASE_SHIPPING_TIMING_NOTICE,
   alterationShippingTimingNotice,
   productShippingTimingNotice,
-  usDeliveryWindowNotice,
 } from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
 import { CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';

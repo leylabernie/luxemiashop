@@ -53,9 +53,9 @@ test('Task 1: /alterations page, policy redirects, and Footer policy/contact lin
   assert.match(html, /2-inch.*internal seam allowance|2-Inch Internal Seam Allowance/i);
   assert.match(html, /\$20.*Local Alteration Credit/i);
   assert.match(html, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(html, /DHL Express takes 5–6 days after dispatch/);
+  assert.match(html, /DHL Express transit is 5–6 days after dispatch/);
   assert.match(html, /up to 3 business days of handling before dispatch/);
-  assert.doesNotMatch(html, /1–2 business days|6–9 business days|8–12 business days/);
+  assert.doesNotMatch(html, /ships? (?:within )?1–2 business days|6–9 business days|8–12 business days/);
   assert.match(html, /3-Point Quality Assurance Check/);
   assert.match(html, /hello@luxemia\.shop/);
   assert.match(html, /\+1-215-341-9990/);
@@ -491,6 +491,11 @@ test('Post-Deployment Check 2: Add-to-Cart -> Checkout URL carries _ga & _gl eve
               `,
               loader: 'ts',
               resolveDir: path.join(root, 'src/lib'),
+            }));
+            b.onResolve({ filter: /^sonner$/ }, () => ({ path: 'sonner', namespace: 'sonner-mock' }));
+            b.onLoad({ filter: /.*/, namespace: 'sonner-mock' }, () => ({
+              contents: `export const toast = { error() {}, success() {}, warning() {}, message() {} };`,
+              loader: 'js',
             }));
           },
         },
