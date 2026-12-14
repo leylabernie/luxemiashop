@@ -40,10 +40,11 @@ test('full and compact pin timing copy comes from the shared source of truth', (
   assert.equal(pinCopy.CUSTOM_TAILORED_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`);
   assert.equal(pinCopy.DISPATCH_WINDOW, `${timing.HANDLING_MIN_DAYS}–${timing.HANDLING_MAX_DAYS}`);
   assert.equal(pinCopy.TRANSIT_WINDOW, `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`);
-  assert.equal(pinCopy.DELIVERY_SENTENCES['ready-to-ship'].includes(`${timing.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${timing.DHL_EXPRESS_TRANSIT_MAX_DAYS}`), true);
+  assert.match(pinCopy.DELIVERY_SENTENCES['ready-to-ship'], /Other methods and rates appear at checkout if available/);
+  assert.doesNotMatch(pinCopy.DELIVERY_SENTENCES['ready-to-ship'], /DHL|Express/i);
   assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, new RegExp(`U\\.S\\. USPS: up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`));
   assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, new RegExp(`requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`));
-  assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, new RegExp(`U\\.S\\. DHL Express: ${timing.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${timing.DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch`));
+  assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, /Other methods and rates appear at checkout if available/);
 });
 
 test('shipping rate and threshold mirror src/config/shippingPolicy.ts', () => {
@@ -132,7 +133,7 @@ test('social classification uses explicit fulfillment state and ignores unverifi
   assert.match(custom, /complete measurements and service details are confirmed/);
   assert.match(custom, /once per outfit/);
   assert.match(custom, /up to 17 days from order/);
-  assert.match(custom, /about 8–9 days total/);
+  assert.match(custom, /up to 17 days from order/);
   assert.doesNotMatch(
     pinCopy.buildPinDescription({ title: 'X', url: 'https://luxemia.shop/product/x', fulfillment: 'custom-tailored' }),
     /Ready-to-Ship/,

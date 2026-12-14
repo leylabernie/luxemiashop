@@ -16,9 +16,9 @@ const routeDescriptions = {
   '/jewelry': 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.',
   '/lehengas': 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
   '/sarees': 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
-  '/collections/designer-sarees': 'Designer wedding sarees. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Estimates only.',
+  '/collections/designer-sarees': 'Designer wedding sarees. USPS Standard transit can take up to 14 days after dispatch; other methods and rates confirmed at checkout.',
   '/collections/sharara-suits': 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
-  '/collections/wedding-guest-outfits': 'Wedding guest outfits. Requested finishing: up to 3 business days. U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.',
+  '/collections/wedding-guest-outfits': 'Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit can take up to 14 days; other rates confirmed at checkout.',
 };
 
 function read(relative) {
@@ -78,9 +78,9 @@ function normalizeCustomerShippingCopy(relative) {
     .split('LuxeMia ships to United States addresses only').join(`LuxeMia ships to ${DESTINATIONS}`)
     .split('United States addresses only').join(DESTINATIONS)
     .split('Only products with a published 1–3 business-day processing window.')
-      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees.')
+      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Other shipping methods and rates, if available, are confirmed at checkout. Estimates are not guarantees.')
     .split('Only products with a published 1-3 business-day processing window.')
-      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch, rate quoted at checkout. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Estimates are not guarantees.')
+      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Other shipping methods and rates, if available, are confirmed at checkout. Estimates are not guarantees.')
     .replace(
       /answer: 'No\. LuxeMia (?:currently )?ships to [^']*'/g,
       `answer: 'Yes. LuxeMia ships to ${DESTINATIONS}. Review the Shipping page for destination-based rates, duties and processing guidance.'`,

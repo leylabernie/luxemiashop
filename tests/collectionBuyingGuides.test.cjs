@@ -46,8 +46,8 @@ test('wedding-guest collection copy uses current route timing and qualified ship
   assert.match(weddingGuest, /SHIPPING_TIMING_NOTICE/);
   assert.match(weddingGuest, /may qualify for free shipping after discounts, with eligibility confirmed at checkout/);
   assert.match(description, /up to 3 business days/);
-  assert.match(description, /USPS transit: up to 14 days after dispatch/);
-  assert.match(description, /DHL Express: 5–6 days after dispatch/);
+  assert.match(description, /USPS Standard transit can take up to 14 days/);
+  assert.match(description, /other rates confirmed at checkout/);
   assert.doesNotMatch(`${weddingGuest} ${description}`, /2[–-]4 business days|3[–-]5 business days|6[–-]9 business days|8[–-]12 business days/);
 });
 
@@ -89,9 +89,9 @@ test('guides state the approved handling and route-based transit timing without 
     assert.match(delivery, /up to 3 business days of handling before dispatch/, slug);
     assert.match(delivery, /count handling once per outfit/, slug);
     assert.match(delivery, /USPS Standard transit can take up to 14 days after dispatch/, slug);
-    assert.match(delivery, /DHL Express takes 5–6 days after dispatch/, slug);
+    assert.match(delivery, /Other shipping methods and rates, if available/, slug);
     assert.match(delivery, /up to 17 days from order via USPS Standard/, slug);
-    assert.match(delivery, /about 8–9 days total via DHL Express/, slug);
+    assert.match(delivery, /up to 17 days from order via USPS Standard/, slug);
     assert.match(delivery, /estimates are not guarantees/i, slug);
     assert.doesNotMatch(delivery, /1–2 business days|3–5 business days|6–9 business days|8–12 business days/);
   }

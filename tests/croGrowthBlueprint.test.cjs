@@ -53,7 +53,7 @@ test('Task 1: /alterations page, policy redirects, and Footer policy/contact lin
   assert.match(html, /2-inch.*internal seam allowance|2-Inch Internal Seam Allowance/i);
   assert.match(html, /\$20.*Local Alteration Credit/i);
   assert.match(html, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(html, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(html, /Other shipping methods and rates, if available/);
   assert.match(html, /up to 3 business days of handling before dispatch/);
   assert.doesNotMatch(html, /ships? (?:within )?1–2 business days|6–9 business days|8–12 business days/);
   assert.match(html, /3-Point Quality Assurance Check/);
@@ -102,15 +102,14 @@ test('Task 2: EstimatedDeliveryBadge uses approved route-based timing without in
   const readyModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: false });
   assert.equal(readyModel.headline, 'Ready-to-Ship ready-made sizes dispatch promptly');
   assert.match(readyModel.subline, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(readyModel.subline, /DHL Express transit is 5–6 days after dispatch/);
-  assert.match(readyModel.subline, /rate is quoted at checkout/);
+  assert.match(readyModel.subline, /Other shipping methods and rates, if available/);
   assert.doesNotMatch(readyModel.subline, /1–2 business days|6–9 business days|8–12 business days/);
 
   const customModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: true });
   assert.equal(customModel.headline, 'Custom or finishing requests add handling before dispatch');
   assert.match(customModel.subline, /up to 3 business days of handling before dispatch/);
   assert.match(customModel.subline, /up to 17 days from order via USPS Standard/);
-  assert.match(customModel.subline, /about 8–9 days total with the full handling window/);
+  assert.match(customModel.subline, /up to 17 days from order (?:with|via) USPS Standard/);
   assert.match(customModel.subline, /Dates are estimates, not guarantees/);
   assert.doesNotMatch(customModel.subline, /6–9 business days|8–12 business days total/);
 

@@ -50,12 +50,12 @@ const collectionConfigs: Record<string, ShopifyCollectionPageConfig> = {
     editorialTitle: 'A Complete Outfit, with Fit Details to Check',
     editorial: [
       'Choose your preferred color, then compare your measurements with the exact product size guide. These sets are supplied stitched; full garment construction is not an additional requirement. Any optional alteration is a separate request whose scope and timing must be confirmed.',
-      'Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch and its rate is quoted at checkout. Custom Fit or requested alterations add up to 3 business days of handling before dispatch after complete details are confirmed; count handling once per outfit. Check the selected product and checkout for current options before ordering for an event date.',
+      'Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch; Other shipping methods and rates, if available, are confirmed at checkout. Custom Fit or requested alterations add up to 3 business days of handling before dispatch after complete details are confirmed; count handling once per outfit. Check the selected product and checkout for current options before ordering for an event date.',
     ],
     faqs: [
       { question: 'What is included in these palazzo sets?', answer: 'Each reviewed listing in this selection includes a stitched top, palazzo trousers and dupatta. Styling accessories are not included unless the product description says otherwise.' },
       { question: 'Are these outfits unstitched?', answer: 'No. These selected sets are listed as stitched and ready to wear. Choose a listed size after checking the exact product measurements.' },
-      { question: 'Does ready to wear mean immediate delivery?', answer: 'No. Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch. DHL Express takes 5–6 days after dispatch and its rate is quoted at checkout. Custom Fit or finishing requests add up to 3 business days of handling before dispatch after complete details are confirmed; count it once per outfit.' },
+      { question: 'Does ready to wear mean immediate delivery?', answer: 'No. Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Custom Fit or finishing requests add up to 3 business days of handling before dispatch after complete details are confirmed; count it once per outfit.' },
     ],
   },
 

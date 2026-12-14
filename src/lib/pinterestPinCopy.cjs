@@ -11,9 +11,9 @@
  *
  * - Delivery timing: `src/config/shippingTiming.cjs` (the source of truth
  *   behind /shipping). Ready-made sizes dispatch promptly; U.S. USPS Standard
- *   transit can take up to 14 days after dispatch. DHL Express takes 5–6 days
- *   after dispatch and is quoted at checkout. Custom/finishing adds up to 3
- *   business days before dispatch; the full USPS window can reach 17 days total.
+ *   transit can take up to 14 days after dispatch. Custom/finishing adds up to
+ *   3 business days before dispatch; the full USPS window can reach 17 days.
+ *   Other methods and rates are mentioned only as subject to checkout availability.
  * - Lining: "breathable soft cotton or crepe inner lining where applicable"
  *   (product FAQ). Never "100% cotton" for every style.
  * - Seam allowance: 2-inch (5 cm) internal allowance on both side seams of
@@ -52,12 +52,8 @@ const READY_TO_SHIP_WINDOW = 'promptly after the 3-Point Quality Assurance Check
 const CUSTOM_TAILORED_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`;
 const DISPATCH_WINDOW = range(timing.HANDLING_MIN_DAYS, timing.HANDLING_MAX_DAYS);
 const TRANSIT_WINDOW = `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`;
-const EXPRESS_WINDOW = range(timing.DHL_EXPRESS_TRANSIT_MIN_DAYS, timing.DHL_EXPRESS_TRANSIT_MAX_DAYS);
 const CUSTOM_USPS_TOTAL_MAX_DAYS = timing.CUSTOM_DISPATCH_MAX_DAYS + timing.USPS_STANDARD_TRANSIT_MAX_DAYS;
-const CUSTOM_EXPRESS_TOTAL_WINDOW = range(
-  timing.CUSTOM_DISPATCH_MAX_DAYS + timing.DHL_EXPRESS_TRANSIT_MIN_DAYS,
-  timing.CUSTOM_DISPATCH_MAX_DAYS + timing.DHL_EXPRESS_TRANSIT_MAX_DAYS,
-);
+const CHECKOUT_METHODS = 'Other methods and rates appear at checkout if available. Estimates only.';
 
 const cleanPart = (value) =>
   String(value ?? '')
@@ -96,28 +92,25 @@ function buildPinTitle(input = {}) {
 // Qualifiers are never shortened away — they are what keeps the copy truthful.
 const DELIVERY_SENTENCES = {
   'ready-to-ship':
-    `Ready-to-Ship means stocked; ready-made sizes dispatch ${READY_TO_SHIP_WINDOW}. U.S. USPS Standard transit can take ${TRANSIT_WINDOW}. `
-    + `For U.S. orders, DHL Express takes ${EXPRESS_WINDOW} days after dispatch; its rate is quoted at checkout. Estimates only.`,
+    `Ready-to-Ship means stocked; ready-made sizes dispatch ${READY_TO_SHIP_WINDOW}. U.S. USPS Standard transit can take ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
   'custom-tailored':
     `Custom Fit/finishing adds ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements and service details are confirmed, once per outfit. `
-    + `For U.S. orders, USPS Standard transit can take up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch; DHL Express takes ${EXPRESS_WINDOW} days after dispatch, rate quoted at checkout. `
-    + `With full handling, allow up to ${CUSTOM_USPS_TOTAL_MAX_DAYS} days from order via USPS Standard or about ${CUSTOM_EXPRESS_TOTAL_WINDOW} days total via DHL Express. Estimates only.`,
+    + `U.S. USPS Standard transit can take up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch; with full handling, allow up to ${CUSTOM_USPS_TOTAL_MAX_DAYS} days from order. ${CHECKOUT_METHODS}`,
   unstitched:
-    `Unstitched set — the listing states the included pieces and it is not a finished garment. U.S. USPS Standard transit can take ${TRANSIT_WINDOW}; DHL Express takes ${EXPRESS_WINDOW} days after dispatch, rate quoted at checkout. Estimates only.`,
-  // When the current variant is uncertain, state the published method and
+    `Unstitched set — the listing states the included pieces and it is not a finished garment. U.S. USPS Standard transit can take ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
+  // When the current variant is uncertain, state only published method and
   // handling facts without promising which handling path the shopper selected.
   both:
     `Ready-to-Ship means stocked; dispatch follows the 3-Point QA Check. U.S. USPS Standard: ${TRANSIT_WINDOW}. `
-    + `Requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit. `
-    + `For U.S. orders, DHL Express: ${EXPRESS_WINDOW} days after dispatch, rate at checkout. Estimates only.`,
+    + `Requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit. ${CHECKOUT_METHODS}`,
   unknown: 'Review this listing’s construction and options; confirm fit or finishing requests before ordering.',
 };
 
 const COMPACT_DELIVERY_SENTENCES = {
-  'ready-to-ship': `Ready-to-Ship means stocked; dispatch follows QA. U.S. USPS: ${TRANSIT_WINDOW}; U.S. DHL Express: ${EXPRESS_WINDOW} days after dispatch, rate at checkout. Estimates only.`,
-  'custom-tailored': `Custom/finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling before dispatch after complete details are confirmed, once per outfit. U.S. USPS: ${TRANSIT_WINDOW}; U.S. DHL Express: ${EXPRESS_WINDOW} days after dispatch, rate at checkout. Full handling: up to ${CUSTOM_USPS_TOTAL_MAX_DAYS} days from order via USPS or about ${CUSTOM_EXPRESS_TOTAL_WINDOW} days total via DHL. Estimates only.`,
-  unstitched: `Unstitched pieces are not a finished garment. U.S. USPS: ${TRANSIT_WINDOW}; U.S. DHL Express: ${EXPRESS_WINDOW} days after dispatch, rate at checkout. Estimates only.`,
-  both: `Ready-to-Ship means stocked; dispatch follows QA. U.S. USPS: ${TRANSIT_WINDOW}; requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling before dispatch after complete details are confirmed, once per outfit. U.S. DHL Express: ${EXPRESS_WINDOW} days after dispatch, rate at checkout. Estimates only.`,
+  'ready-to-ship': `Ready-to-Ship means stocked; dispatch follows QA. U.S. USPS: ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
+  'custom-tailored': `Custom/finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days before dispatch, counted once per outfit. U.S. USPS: ${TRANSIT_WINDOW}; full handling: up to ${CUSTOM_USPS_TOTAL_MAX_DAYS} days from order. ${CHECKOUT_METHODS}`,
+  unstitched: `Unstitched pieces are not a finished garment. U.S. USPS: ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
+  both: `Ready-to-Ship means stocked; dispatch follows QA. U.S. USPS: ${TRANSIT_WINDOW}; requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days before dispatch, counted once per outfit. ${CHECKOUT_METHODS}`,
   unknown: 'Review this listing’s construction and options; confirm fit or finishing requests before ordering.',
 };
 

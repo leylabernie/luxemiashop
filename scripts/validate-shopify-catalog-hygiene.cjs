@@ -120,7 +120,7 @@ const STALE_COPY_PATTERNS = [
   },
   {
     // U.S. carrier transit is published only after dispatch: USPS Standard up
-    // to 14 days, DHL Express 5–6 days. Ready-to-Ship has no numeric handling
+    // to 14 days. Other available methods and rates are confirmed at checkout.
     // promise; custom finishing can add up to 3 business days. Reject unrelated
     // legacy fixed delivery windows such as 7–10 or 10–15 business days.
     label: 'unverified fixed delivery-window claim',

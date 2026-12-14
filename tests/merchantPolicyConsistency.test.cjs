@@ -45,7 +45,7 @@ function requireStandardTiming(text) {
   assert.match(text, /Ready-to-Ship means the item is stocked/);
   assert.match(text, /ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
   assert.match(text, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(text, /DHL Express (?:transit is|takes) 5–6 days after dispatch/);
+  assert.match(text, /Other shipping methods and rates, if available/);
   assert.match(text, /add up to 3 business days of handling before dispatch/);
   assert.match(text, /once per outfit, not once per service/);
   assert.match(text, /estimate(?:s)?, not (?:a )?guarantee(?:s)?/i);
@@ -62,7 +62,7 @@ function requireReturnPolicy(text) {
 test('shared shipping estimates and every rate/threshold remain unchanged except confirmed India origin', () => {
   requireStandardTiming(shipping.SHIPPING_TIMING_NOTICE);
   assert.match(shipping.SHIPPING_TIMING_NOTICE, /up to 17 days from order with USPS Standard/);
-  assert.match(shipping.SHIPPING_TIMING_NOTICE, /about 8–9 days total with DHL Express/);
+  assert.match(shipping.SHIPPING_TIMING_NOTICE, /up to 17 days from order with USPS Standard/);
   assert.doesNotMatch(shipping.SHIPPING_TIMING_NOTICE, /8–12 business days total|DHL\/FedEx/);
   assert.equal(shipping.US_STANDARD_SHIPPING_RATE, 14.99);
   assert.equal(shipping.US_FREE_SHIPPING_THRESHOLD, 150);
@@ -169,7 +169,7 @@ test('crawler confirmation and unstitched guards override default and explicit p
       const answer = faq.mainEntity.find(q=>q.name==='How is this product shipped?').acceptedAnswer.text;
       for (const text of [html,answer]) {
         assert.match(text,/USPS Standard transit can take up to 14 days after dispatch/);
-        assert.match(text,/DHL Express transit is 5–6 days after dispatch/);
+        assert.match(text,/Other shipping methods and rates, if available/);
         assert.match(text,/up to 3 business days of handling before dispatch/);
         assert.match(text,/up to 17 days from order/);
         if (shipsWithinMetafield) assert.doesNotMatch(text,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch/);

@@ -22,7 +22,7 @@ test('sizing callouts only make claims backed by the published policies', () => 
   const all = [copy.SIZING_CALLOUT_TOP, copy.SIZING_CALLOUT_FIT, copy.SIZING_CALLOUT_END].map(c => c.text).join(' ');
   assert.match(copy.SIZING_CALLOUT_TOP.text, /Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly/);
   assert.match(copy.SIZING_CALLOUT_TOP.text, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(copy.SIZING_CALLOUT_TOP.text, /DHL Express transit is 5–6 days after dispatch/);
+  assert.match(copy.SIZING_CALLOUT_TOP.text, /Other shipping methods and rates, if available/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /Custom-stitched blouses, cholis, and suit tops/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /up to \$20 USD in Local Alteration Credit/);
   assert.match(copy.SIZING_CALLOUT_END.text, /no tariffs or import fees are collected at your doorstep/);

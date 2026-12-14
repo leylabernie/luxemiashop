@@ -117,11 +117,10 @@ requireAll('src/pages/ReadyToShip.tsx', [
 requireAll('src/config/shippingTiming.cjs', [
   'ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check',
   'USPS Standard transit can take up to 14 days after dispatch',
-  'DHL Express transit is 5–6 days after dispatch',
+  'Other shipping methods and rates, if available for your address and order, are shown at checkout.',
   'add up to 3 business days of handling before dispatch',
   'count this handling once per outfit, not once per service',
   'allow up to 17 days from order',
-  'about 8–9 days total',
   'Timing is an estimate, not a guarantee',
 ]);
 requireAll('src/lib/productFilters.ts', [

@@ -28,17 +28,17 @@ test('the delivery numbers are read from shippingTiming.cjs, not retyped', () =>
   assert.equal(copy.DISPATCH_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`);
   assert.equal(copy.TRANSIT_WINDOW, `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`);
   assert.equal(copy.CUSTOM_TAILORED_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`);
-  assert.match(copy.EXPRESS_WINDOW, new RegExp(`${timing.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${timing.DHL_EXPRESS_TRANSIT_MAX_DAYS}`));
+  assert.doesNotMatch(copy.TRANSIT_WINDOW, /DHL|Express/);
 });
 
-test('the email distinguishes prompt dispatch, USPS Standard transit, DHL Express and customization handling', () => {
+test('the email distinguishes prompt dispatch, USPS Standard transit, checkout-confirmed shipping methods and customization handling', () => {
   const delivery = email.blocks.find((block) => block.id === 'delivery').body;
   assert.match(delivery, /Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly/);
   assert.match(delivery, /USPS Standard transit can take up to 14 days after dispatch/);
-  assert.match(delivery, /DHL Express takes 5–6 days after dispatch and its rate is quoted at checkout/);
+  assert.match(delivery, /Other shipping methods and rates, if available/);
   assert.match(delivery, /Semi-stitched selections and requested Custom Fit, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit/);
   assert.match(delivery, /up to 17 days from order via USPS Standard/);
-  assert.match(delivery, /about 8–9 days total via DHL Express/);
+  assert.match(delivery, /up to 17 days from order via USPS Standard/);
   assert.match(delivery, /Orders ship from India/);
   assert.match(delivery, /3-Point Quality Assurance Check/);
   assert.match(delivery, /tracking is sent after dispatch/);

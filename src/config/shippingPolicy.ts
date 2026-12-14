@@ -7,15 +7,13 @@ import {
   CUSTOM_DISPATCH_MAX_DAYS,
   USPS_STANDARD_TRANSIT_MIN_DAYS,
   USPS_STANDARD_TRANSIT_MAX_DAYS,
-  DHL_EXPRESS_TRANSIT_MIN_DAYS,
-  DHL_EXPRESS_TRANSIT_MAX_DAYS,
   BASE_SHIPPING_TIMING_NOTICE,
   ALTERATION_TIMING_NOTICE,
   SHIPPING_TIMING_NOTICE,
   SHIPPING_PROCESSING_NOTICE,
   READY_TO_SHIP_DISPATCH_NOTICE,
   STANDARD_TRANSIT_NOTICE,
-  EXPRESS_TRANSIT_NOTICE,
+  OTHER_SHIPPING_METHODS_NOTICE,
   CUSTOM_HANDLING_NOTICE,
   getDispatchBusinessDayRange,
   formatBusinessDayRange,
@@ -30,16 +28,14 @@ export const SHIPPING_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'] as 
 export const US_STANDARD_SHIPPING_RATE = 14.99;
 export const US_FREE_SHIPPING_THRESHOLD = 150;
 
-// U.S. handling and transit are separate. Standard is USPS; DHL Express is
-// quoted at checkout and is intentionally not assigned a rate here.
+// U.S. handling and transit are separate. USPS Standard is the only published
+// delivery window/rate here; checkout confirms any other available method.
 export const US_HANDLING_MIN_DAYS = HANDLING_MIN_DAYS;
 export const US_HANDLING_MAX_DAYS = HANDLING_MAX_DAYS;
 export const US_READY_STOCK_DISPATCH_MIN_DAYS = READY_TO_SHIP_HANDLING_MIN_DAYS;
 export const US_READY_STOCK_DISPATCH_MAX_DAYS = READY_TO_SHIP_HANDLING_MAX_DAYS;
 export const US_STANDARD_TRANSIT_MIN_DAYS = USPS_STANDARD_TRANSIT_MIN_DAYS;
 export const US_STANDARD_TRANSIT_MAX_DAYS = USPS_STANDARD_TRANSIT_MAX_DAYS;
-export const US_EXPRESS_TRANSIT_MIN_DAYS = DHL_EXPRESS_TRANSIT_MIN_DAYS;
-export const US_EXPRESS_TRANSIT_MAX_DAYS = DHL_EXPRESS_TRANSIT_MAX_DAYS;
 
 export {
   HANDLING_MIN_DAYS,
@@ -50,15 +46,13 @@ export {
   CUSTOM_DISPATCH_MAX_DAYS,
   USPS_STANDARD_TRANSIT_MIN_DAYS,
   USPS_STANDARD_TRANSIT_MAX_DAYS,
-  DHL_EXPRESS_TRANSIT_MIN_DAYS,
-  DHL_EXPRESS_TRANSIT_MAX_DAYS,
   BASE_SHIPPING_TIMING_NOTICE,
   ALTERATION_TIMING_NOTICE,
   SHIPPING_TIMING_NOTICE,
   SHIPPING_PROCESSING_NOTICE,
   READY_TO_SHIP_DISPATCH_NOTICE,
   STANDARD_TRANSIT_NOTICE,
-  EXPRESS_TRANSIT_NOTICE,
+  OTHER_SHIPPING_METHODS_NOTICE,
   CUSTOM_HANDLING_NOTICE,
   getDispatchBusinessDayRange,
   formatBusinessDayRange,
@@ -82,17 +76,17 @@ export const DELIVERY_WINDOW_TIERS: DeliveryWindowTier[] = [
     id: 'ready-to-ship',
     category: 'Ready-to-Ship (stocked, ready-made sizes)',
     processingWindow: 'Dispatch promptly after the 3-Point Quality Assurance Check; no fixed handling duration is promised',
-    transitWindow: 'U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch',
+    transitWindow: 'U.S. USPS Standard: up to 14 days after dispatch',
     totalWindow: 'Transit estimates begin at dispatch; no fixed order-to-door window is promised for ready-made sizes',
-    notes: 'Ready to Ship means stocked and ready-made, not same-day dispatch. DHL Express rate is quoted at checkout.',
+    notes: 'Ready to Ship means stocked and ready-made, not same-day dispatch. Checkout confirms currently available shipping methods and rates.',
   },
   {
     id: 'custom-tailored',
     category: 'Semi-stitched, Custom Fit, blouse stitching, pico & fall, or other finishing',
     processingWindow: 'Up to 3 business days of handling before dispatch after complete measurements and service details are confirmed',
-    transitWindow: 'U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch',
-    totalWindow: 'Up to 17 days from order via USPS Standard; about 8–9 days total via DHL Express with the full handling window',
-    notes: 'Count handling once per outfit, not once per service. DHL Express rate is quoted at checkout; estimates are not guarantees.',
+    transitWindow: 'U.S. USPS Standard: up to 14 days after dispatch',
+    totalWindow: 'Up to 17 days from order via USPS Standard with the full handling window',
+    notes: 'Count handling once per outfit, not once per service. Checkout confirms available shipping methods and rates; estimates are not guarantees.',
   },
 ];
 
@@ -111,7 +105,7 @@ export function usDeliveryWindowNotice({
   if (confirmAvailability || isMadeToOrder || hasAlterations) {
     return `${confirmAvailability || isMadeToOrder ? 'Confirm size and availability before ordering. ' : ''}${ALTERATION_TIMING_NOTICE}`;
   }
-  return `${READY_TO_SHIP_DISPATCH_NOTICE} ${STANDARD_TRANSIT_NOTICE} ${EXPRESS_TRANSIT_NOTICE} ${CUSTOM_HANDLING_NOTICE} Dates are estimates, not guarantees.`;
+  return `${READY_TO_SHIP_DISPATCH_NOTICE} ${STANDARD_TRANSIT_NOTICE} ${OTHER_SHIPPING_METHODS_NOTICE} ${CUSTOM_HANDLING_NOTICE} Dates are estimates, not guarantees.`;
 }
 
 export interface ShippingZonePolicy {
@@ -177,12 +171,12 @@ export const SHIPPING_DESTINATION_NAMES =
 export const SUPPORTED_DESTINATION_LIST = SHIPPING_DESTINATION_NAMES;
 
 export const SHIPPING_POLICY_SUMMARY =
-  'Tracked shipping is available to seven countries. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch; DHL Express takes 5–6 days after dispatch and is quoted at checkout. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. Requested Custom Fit, semi-stitched selections, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count handling once per outfit, not once per service. With the full handling window, allow up to 17 days from order via USPS Standard or about 8–9 days via DHL Express. Timing is an estimate, not a guarantee. U.S. Standard shipping is $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.';
+  'Tracked shipping is available to seven countries. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. Requested Custom Fit, semi-stitched selections, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count handling once per outfit, not once per service. With the full handling window, allow up to 17 days from order via USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. U.S. Standard shipping is $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.';
 
 export const SHIPPING_ORIGIN_NOTICE = 'Orders ship from India.';
 
 export const SHIPPING_CONSOLIDATION_NOTICE =
-  'Multi-item orders are normally consolidated into one shipment after every item is ready. DHL Express is shown at checkout where available; its rate is quoted there. Contact LuxeMia before ordering for a separately quoted split shipment.';
+  'Multi-item orders are normally consolidated into one shipment after every item is ready. Current shipping methods and rates are confirmed at checkout. Contact LuxeMia before ordering for a separately quoted split shipment.';
 
 export function formatShippingThreshold(zone: ShippingZonePolicy): string {
   if (!zone.freeShippingThreshold) return 'Flat standard rate per order';

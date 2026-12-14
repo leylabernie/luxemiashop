@@ -73,7 +73,7 @@ const Privacy = () => {
                   <h2 className="text-xl font-serif text-foreground mb-4">2. How We Use Your Information</h2>
                   <p>We use the information we collect for the following purposes:</p>
                   <ul className="list-disc pl-6 space-y-2 mt-4">
-                    <li><strong>Order Processing & Fulfillment:</strong> To process your payments, confirm orders, arrange shipping via DHL Express, USPS, UPS, or FedEx, provide tracking information, and handle returns or damage claims.</li>
+                    <li><strong>Order Processing & Fulfillment:</strong> To process your payments, confirm orders, arrange shipping with the carrier or logistics provider selected for your order, provide tracking information, and handle returns or damage claims.</li>
                     <li><strong>Account Management:</strong> To create and manage your LuxeMia account, maintain your order history, and save your preferences and wishlist items.</li>
                     <li><strong>Customer Support:</strong> To respond to your inquiries, resolve issues, process returns and covered-order-issue claims, and provide styling consultations via WhatsApp or email.</li>
                     <li><strong>Personalization:</strong> To recommend products based on your browsing and purchase history, display relevant content, and tailor your shopping experience.</li>
@@ -99,7 +99,7 @@ const Privacy = () => {
                   <h2 className="text-xl font-serif text-foreground mb-4">4. Information Sharing & Disclosure</h2>
                   <p>We do not sell, rent, or trade your personal information to third parties for their marketing purposes. We may share your information in the following circumstances:</p>
                   <ul className="list-disc pl-6 space-y-2 mt-4">
-                    <li><strong>Shipping & Logistics Partners:</strong> DHL Express, USPS, UPS, FedEx, and Aramex receive your name, shipping address, and phone number for delivery purposes only.</li>
+                    <li><strong>Shipping & Logistics Partners:</strong> The carrier and logistics providers assigned to your order receive your name, shipping address, and phone number for delivery purposes only.</li>
                     <li><strong>Payment Processors:</strong> Shopify and the payment provider shown at checkout process the payment information required for your transaction.</li>
                     <li><strong>Platform Provider:</strong> Shopify Inc. hosts our online store and processes transactions on our behalf. Shopify's data practices are governed by their own Privacy Policy at shopify.com/legal/privacy.</li>
                     <li><strong>Analytics Providers:</strong> Google Analytics (GA4) helps us understand how visitors interact with our Site. Data is collected pseudonymously and aggregated.</li>

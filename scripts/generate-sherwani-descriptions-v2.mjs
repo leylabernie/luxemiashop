@@ -83,7 +83,7 @@ COLLECTION & POSITIONING:
 - Price: $310 USD (compare at $399)
 - Target occasions: ${occasions.join(', ')}
 - Target audience: NRI grooms and wedding party members in United States
-- Shipping: Free over $350 (so this qualifies), 2 business days to ship via DHL/USPS/UPS
+- Shipping: Current methods and rates are shown at checkout; do not promise a carrier or delivery speed.
 
 Return ONLY the HTML.`;
 }

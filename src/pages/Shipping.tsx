@@ -19,7 +19,7 @@ const Shipping = () => {
     <div className="min-h-screen flex flex-col">
       <SEOHead
         title="U.S. Shipping Rates & Delivery Policy | LuxeMia"
-        description="U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Requested finishing may add up to 3 business days of handling."
+        description="U.S. USPS Standard transit can take up to 14 days after dispatch. Requested finishing may add up to 3 business days of handling; checkout confirms available methods and rates."
         canonical="https://luxemia.shop/shipping"
       />
       <Header />
@@ -28,13 +28,13 @@ const Shipping = () => {
         <section className="py-12 lg:py-16 bg-secondary/30">
           <div className="container mx-auto px-4 max-w-4xl text-center">
             <span className="text-xs uppercase tracking-[0.3em] text-primary mb-2 block">
-              Policies &amp; Express Transit
+              Shipping Information
             </span>
             <h1 className="font-serif text-3xl lg:text-5xl mb-4">
               Shipping Rates, Delivery Windows &amp; Policy
             </h1>
             <p className="text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. For U.S. orders, <strong className="text-foreground font-medium">USPS Standard transit can take up to 14 days after dispatch</strong>. <strong className="text-foreground font-medium">DHL Express takes 5–6 days after dispatch</strong>; its rate is quoted at checkout. Ready-to-Ship ready-made sizes dispatch promptly; customization or finishing can add up to 3 business days before dispatch.
+              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. For U.S. orders, <strong className="text-foreground font-medium">USPS Standard transit can take up to 14 days after dispatch</strong>. Ready-to-Ship ready-made sizes dispatch promptly; customization or finishing can add up to 3 business days before dispatch. Checkout confirms currently available shipping methods and rates.
             </p>
           </div>
         </section>
@@ -42,13 +42,13 @@ const Shipping = () => {
         {/* Explicit Delivery Windows Matrix */}
         <section className="py-10 lg:py-12 border-b border-border">
           <div className="container mx-auto px-4 max-w-4xl">
-            <div className="mb-6 rounded-sm border border-primary/30 bg-primary/5 p-5" aria-label="DHL Express event-date option">
-              <h2 className="font-serif text-xl text-foreground">Shopping for an event date? Compare DHL Express at checkout.</h2>
+            <div className="mb-6 rounded-sm border border-primary/30 bg-primary/5 p-5" aria-label="Checkout shipping options">
+              <h2 className="font-serif text-xl text-foreground">Ordering for an event date?</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                DHL Express transit is 5–6 days after dispatch. Its rate is quoted at checkout and the option may depend on destination and order. Ready-to-Ship ready-made sizes dispatch promptly; semi-stitched, Custom Fit, blouse-stitching, pico &amp; fall, or other finishing can add up to 3 business days before dispatch. USPS Standard transit can take up to 14 days after dispatch.
+                Check the selected product details and available shipping methods at checkout before ordering. Requested semi-stitched finishing, Custom Fit, blouse stitching, pico &amp; fall, or other alterations can add up to 3 business days of handling before dispatch. USPS Standard transit can take up to 14 days after dispatch.
               </p>
             </div>
-            <h2 className="font-serif text-2xl mb-2">U.S. delivery timing by shipping method</h2>
+            <h2 className="font-serif text-2xl mb-2">U.S. delivery timing</h2>
             <p className="text-sm text-muted-foreground mb-5">
               Handling happens before dispatch; carrier transit starts after dispatch. The windows below are estimates, not guaranteed arrival dates.
             </p>
@@ -58,7 +58,7 @@ const Shipping = () => {
                   <tr>
                     <th className="p-4 font-medium">Outfit Selection</th>
                     <th className="p-4 font-medium">Dispatch / Tailoring</th>
-                    <th className="p-4 font-medium">Courier Transit</th>
+                    <th className="p-4 font-medium">U.S. Standard Transit</th>
                     <th className="p-4 font-medium">Total Delivery Window</th>
                   </tr>
                 </thead>
@@ -137,7 +137,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-2xl">Carriers and Tracking</h2>
               </div>
               <p>
-                For U.S. orders, USPS Standard transit can take up to 14 days after dispatch. DHL Express takes 5–6 days after dispatch; its rate is quoted at checkout and the option is confirmed only when it appears for your order. Other destinations use tracked route-based services selected for destination and parcel details. Tracking is emailed after dispatch.
+                For U.S. orders, USPS Standard transit can take up to 14 days after dispatch. Other shipping methods, if available for your destination and order, and their rates are confirmed at checkout. Other destinations use tracked route-based services selected for destination and parcel details. Tracking is emailed after dispatch.
               </p>
             </div>
 
@@ -176,7 +176,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-xl">Planning for a wedding or event deadline?</h2>
               </div>
               <p className="mb-4">
-                For a fixed event date, select DHL Express at checkout if it is offered for your order (5–6 days after dispatch; rate quoted there). Add up to 3 business days before dispatch for requested Custom Fit, blouse stitching, pico &amp; fall, semi-stitched finishing, or other alterations; allow up to 17 days from order for USPS Standard on a customized outfit. Confirm the selected product and details before ordering.
+                For a fixed event date, review the exact product option and current shipping methods at checkout before ordering. Requested Custom Fit, blouse stitching, pico &amp; fall, semi-stitched finishing, or other alterations can add up to 3 business days before dispatch; allow up to 17 days from order for USPS Standard with the full handling window. Dates are estimates, not guarantees.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild variant="luxury" size="sm">

@@ -13,12 +13,12 @@
  *
  * ── Two claims from the original brief are deliberately NOT here ─────────────
  *
- * 1. "Delivery Guarantee: 5–7 Day Expedited International Shipping via DHL".
- *    The approved model separates handling from transit: Ready-to-Ship means
+ * 1. Any expedited-carrier delivery claim. The published model separates
+ *    handling from transit: Ready-to-Ship means
  *    stocked, ready-made sizes dispatch promptly after the 3-Point Quality
- *    Assurance Check; U.S. USPS Standard can take up to 14 days after dispatch,
- *    while DHL Express takes 5–6 days after dispatch. Custom Fit and requested
- *    finishing can add up to 3 business days of handling after complete details
+ *    Assurance Check; U.S. USPS Standard can take up to 14 days after dispatch.
+ *    Custom Fit and requested finishing can add up to 3 business days of handling
+ *    after complete details
  *    are confirmed. All dates are estimates, not guarantees.
  *
  * 2. "$20 Saree/Lehenga Custom Alteration Credit Guarantee". The published
@@ -53,7 +53,6 @@ const STORE_ORIGIN = 'https://luxemia.shop';
 const READY_TO_SHIP_WINDOW = timing.READY_TO_SHIP_DISPATCH_NOTICE;
 const DISPATCH_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`;
 const TRANSIT_WINDOW = `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`;
-const EXPRESS_WINDOW = `${timing.DHL_EXPRESS_TRANSIT_MIN_DAYS}–${timing.DHL_EXPRESS_TRANSIT_MAX_DAYS} days after dispatch`;
 const CUSTOM_TAILORED_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`;
 
 /** The one sentence in which the word "guaranteed" may appear. */
@@ -99,11 +98,10 @@ const WELCOME_EMAIL_BLOCKS = [
     id: 'delivery',
     heading: 'When it arrives',
     body: `Orders ship from India. ${READY_TO_SHIP_WINDOW} `
-      + `For U.S. orders, USPS Standard transit can take ${TRANSIT_WINDOW}; DHL Express takes ${EXPRESS_WINDOW} `
-      + `and its rate is quoted at checkout. Semi-stitched selections and requested Custom Fit, blouse stitching, `
+      + `For U.S. orders, USPS Standard transit can take ${TRANSIT_WINDOW}. Semi-stitched selections and requested Custom Fit, blouse stitching, `
       + `pico & fall, or other finishing add ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements `
       + `and service details are confirmed; count this handling once per outfit. With the full handling window, `
-      + `allow up to 17 days from order via USPS Standard or about 8–9 days total via DHL Express. Every listing `
+      + `allow up to 17 days from order via USPS Standard. Other shipping methods and rates, if available, are confirmed at checkout. Every listing `
       + 'states the supplied construction and the selected option; tracking is sent after dispatch. '
       + `${DELIVERY_NOT_GUARANTEED_SENTENCE}`,
   },
@@ -195,7 +193,6 @@ module.exports = {
   READY_TO_SHIP_WINDOW,
   DISPATCH_WINDOW,
   TRANSIT_WINDOW,
-  EXPRESS_WINDOW,
   CUSTOM_TAILORED_WINDOW,
   DELIVERY_NOT_GUARANTEED_SENTENCE,
   POSTAL_ADDRESS_PLACEHOLDER,

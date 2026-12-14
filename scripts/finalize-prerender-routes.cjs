@@ -47,13 +47,13 @@ const shippingBlock = `  {
       <ul><li>$29.99 below $349</li><li>Orders at $349+ may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>South Africa</h3><p>$49.99 per order.</p>
       <h3>Mauritius</h3><p>$59.99 per order.</p>
-      <h2>U.S. delivery timing by shipping method</h2>
+      <h2>U.S. delivery timing</h2>
       <p>\${escapeHtml(SHIPPING_TIMING_NOTICE)}</p>
       <h2>Processing and carrier transit</h2>
       <p>\${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>\${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
-      <h2>Carriers, consolidation and express service</h2>
-      <p>U.S. Standard shipping uses USPS, with transit up to 14 days after dispatch. DHL Express transit is 5–6 days after dispatch and its rate is quoted at checkout where the option is available. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
+      <h2>Carriers and order consolidation</h2>
+      <p>U.S. Standard shipping uses USPS, with transit up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>\${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
     \`,

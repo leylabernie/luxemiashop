@@ -46,17 +46,17 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/collections/party-wear-lehengas": {
       "title": "Party Wear Lehengas Online USA | Wedding Guest | LuxeMia",
-      "description": "Party-wear lehengas for weddings, sangeet & receptions. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
+      "description": "Party-wear lehengas for weddings & receptions. U.S. USPS Standard: up to 14 days after dispatch; other rates confirmed at checkout.",
       "h1": "Party-Wear Lehengas Online in the USA"
     },
     "/collections/wedding-sarees": {
       "title": "Wedding Guest Sarees & Reception Sarees USA | LuxeMia",
-      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
+      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: up to 14 days; other rates confirmed at checkout.",
       "h1": "Indian Wedding Guest & Reception Sarees in the USA"
     },
     "/collections/designer-sarees": {
       "title": "Designer Wedding & Party Sarees Online USA | LuxeMia",
-      "description": "Designer wedding sarees. U.S. USPS Standard: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch. Estimates only.",
+      "description": "Designer wedding sarees. USPS Standard transit can take up to 14 days after dispatch; other methods and rates confirmed at checkout.",
       "h1": "Designer & Party-Wear Sarees Online in the USA"
     },
     "/collections/sharara-suits": {
@@ -81,7 +81,7 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/collections/wedding-guest-outfits": {
       "title": "Indian Wedding Guest Outfits Online USA | LuxeMia",
-      "description": "Wedding guest outfits. Requested finishing: up to 3 business days. U.S. USPS transit: up to 14 days after dispatch; DHL Express: 5–6 days after dispatch.",
+      "description": "Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit can take up to 14 days; other rates confirmed at checkout.",
       "h1": "Indian Wedding Guest Outfits Online in the USA"
     },
     "/kids": {

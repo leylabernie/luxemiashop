@@ -36,7 +36,7 @@ test('native FAQs use shared timing and construction cautions for 32–42, 32–
       assert.match(answer, /explicit fabric-only or unstitched pieces are not ready-to-wear garments/);
       assert.match(answer, /up to 3 business days of handling before dispatch/);
       assert.match(answer, /USPS Standard transit can take up to 14 days after dispatch/);
-      assert.match(answer, /DHL Express transit is 5–6 days after dispatch/);
+      assert.match(answer, /Other shipping methods and rates, if available/);
       assert.match(answer, /Dates are estimates, not guarantees/);
       assert.doesNotMatch(answer, /1–2 business|6–9 business|8–12 business|3–4 business|4–5 week/);
     }

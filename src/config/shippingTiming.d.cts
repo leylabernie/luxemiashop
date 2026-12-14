@@ -8,8 +8,6 @@ export declare const CUSTOM_TAILORING_PREP_MIN_DAYS = 0;
 export declare const CUSTOM_TAILORING_PREP_MAX_DAYS = 3;
 export declare const USPS_STANDARD_TRANSIT_MIN_DAYS = 0;
 export declare const USPS_STANDARD_TRANSIT_MAX_DAYS = 14;
-export declare const DHL_EXPRESS_TRANSIT_MIN_DAYS = 5;
-export declare const DHL_EXPRESS_TRANSIT_MAX_DAYS = 6;
 export declare const STANDARD_DISPATCH_MIN_DAYS = 0;
 export declare const STANDARD_DISPATCH_MAX_DAYS = 3;
 export declare const DEFAULT_READY_DISPATCH_MIN_DAYS = 0;
@@ -19,7 +17,7 @@ export declare const STANDARD_TRANSIT_MAX_DAYS = 14;
 
 export declare const READY_TO_SHIP_DISPATCH_NOTICE: string;
 export declare const STANDARD_TRANSIT_NOTICE: string;
-export declare const EXPRESS_TRANSIT_NOTICE: string;
+export declare const OTHER_SHIPPING_METHODS_NOTICE: string;
 export declare const CUSTOM_HANDLING_NOTICE: string;
 export declare const BASE_SHIPPING_TIMING_NOTICE: string;
 export declare const SHIPPING_TIMING_NOTICE: string;

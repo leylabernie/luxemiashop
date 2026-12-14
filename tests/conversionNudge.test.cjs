@@ -54,7 +54,7 @@ test('ProductInfo surfaces the U.S. delivery window inside #product-add-to-bag',
   assert(deliveryBadge > addToBagStart);
   assert(deliveryBadge < source.indexOf('<ProductDeliverySummary', addToBagStart));
   assert.match(read('src/components/pdp/EstimatedDeliveryBadge.tsx'), /US_STANDARD_SHIPPING_RATE/);
-  assert.match(read('src/components/pdp/EstimatedDeliveryBadge.tsx'), /DHL_EXPRESS_TRANSIT_MIN_DAYS/);
+  assert.doesNotMatch(read('src/components/pdp/EstimatedDeliveryBadge.tsx'), /DHL|Express/i);
   assert.doesNotMatch(source, retiredCodes);
 });
 
