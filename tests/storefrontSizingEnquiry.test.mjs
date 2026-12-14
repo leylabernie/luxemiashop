@@ -154,6 +154,42 @@ test('alpha sizes with parenthetical catalog numbers count as listed garment siz
   assert.doesNotMatch(html, /No finished-garment size is specified/);
 });
 
+test('cream crepe saree hyphenated XS–XXL catalog labels resolve in specifications and product FAQ', async () => {
+  const sizes = ['XS - 34', 'S - 36', 'M - 38', 'L - 40', 'XL - 42', 'XXL - 44'];
+  const option = { name: 'Size', values: [...sizes, 'Custom Fit'] };
+  assert.deepEqual(getActualProductSizeValues([option]), sizes);
+  assert.deepEqual(getProductOptionDisplayGroups(option), [
+    { name: 'Size', label: 'Size', values: sizes, kind: 'size' },
+    { name: 'Size', label: 'Tailoring request', values: ['Custom Fit'], kind: 'tailoring-request' },
+  ]);
+
+  const product = {
+    ...targetProduct(),
+    handle: 'embroidered-crepe-saree-with-readymade-blouse-in-cream-for-weddings-1',
+    title: 'Embroidered Crepe Saree with Readymade Blouse in Cream for Weddings',
+    productType: 'Saree',
+    options: [option],
+    variants: { edges: option.values.map((value, index) => ({ node: {
+      id: `gid://shopify/ProductVariant/cream-${index}`,
+      title: value,
+      availableForSale: true,
+      price,
+      selectedOptions: [{ name: 'Size', value }],
+    } })) },
+  };
+  const clientHtml = renderPdp(product).html;
+  assert.match(clientHtml, /Listed garment sizes: XS - 34, S - 36, M - 38, L - 40, XL - 42, XXL - 44/);
+  assert.doesNotMatch(clientHtml, /No finished-garment size is specified/);
+
+  const { generateProductHtml } = await bundle('src/middleware/htmlGenerator.ts');
+  const serverHtml = generateProductHtml(product, `https://luxemia.shop/product/${product.handle}`);
+  assert.match(serverHtml, /<dt>Sizing &amp; Measurements<\/dt><dd>Listed garment sizes: XS - 34, S - 36, M - 38, L - 40, XL - 42, XXL - 44/);
+  assert.match(serverHtml, /<h3[^>]*>What sizes are available for the Embroidered Crepe Saree with Readymade Blouse in Cream for Weddings\?<\/h3><p>Listed garment sizes:/);
+  assert.match(serverHtml, /Product Questions/);
+  assert.match(serverHtml, /Listed garment sizes: XS - 34, S - 36, M - 38, L - 40, XL - 42, XXL - 44\. Review sizing \/ measurement guidance before ordering\./);
+  assert.doesNotMatch(serverHtml, /No finished-garment size is specified/);
+});
+
 test('pure construction is not native fit and is labeled construction/tailoring', () => {
   for (const values of [['Unstitched'], ['Semi-Stitched', 'Fully Stitched'], ['Fabric Only', 'Not Applicable']]) {
     const option = { name: 'Size', values };
