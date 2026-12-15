@@ -156,7 +156,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
             aria-labelledby="cart-title"
           >
             {/* Header */}
-            <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-card/30 px-5 py-5 sm:px-6">
+            <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-card/30 px-5 py-5 sm:px-6 [@media(max-height:700px)]:py-2">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Your selection</p>
                 <h2 id="cart-title" className="mt-1 font-serif text-2xl leading-none">Your Bag <span className="text-base text-muted-foreground">({items.reduce((sum, item) => sum + item.quantity, 0)})</span></h2>
@@ -170,7 +170,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
               </button>
             </div>
 
-            <section className="shrink-0 border-b border-border/60 bg-card/30 px-5 py-3 sm:px-6" aria-label="U.S. shipping progress">
+            <section className="shrink-0 border-b border-border/60 bg-card/30 px-5 py-3 sm:px-6 [@media(max-height:700px)]:py-2" aria-label="U.S. shipping progress">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-medium text-foreground" aria-live="polite">
                   {subtotal >= US_FREE_SHIPPING_THRESHOLD
@@ -283,7 +283,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                           ) : (
                             <div className="flex items-center gap-3 rounded-sm border border-border/60 bg-background px-2 py-1">
                               <button
-                                className="rounded-full p-1 transition-colors hover:bg-card"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-card"
                                 aria-label="Decrease quantity"
                                 onClick={() => updateQuantity(item.variantId, item.quantity - 1, item.customAttributes)}
                               >
@@ -291,7 +291,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                               </button>
                               <span className="w-4 text-center text-sm">{item.quantity}</span>
                               <button
-                                className="rounded-full p-1 transition-colors hover:bg-card"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-card"
                                 aria-label="Increase quantity"
                                 onClick={() => updateQuantity(item.variantId, item.quantity + 1, item.customAttributes)}
                               >
@@ -316,8 +316,8 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
 
             {/* Footer — keeps Subtotal & Checkout immediately visible; detailed policies collapse */}
             {items.length > 0 && (
-              <div className="shrink-0 border-t border-border bg-card safe-area-bottom">
-                <div className="space-y-2 px-4 py-2.5 sm:px-6 sm:py-3">
+              <div className="shrink-0 border-t border-border bg-card safe-area-bottom [@media(max-height:700px)]:max-h-[calc(100dvh-320px)] [@media(max-height:700px)]:overflow-y-auto">
+                <div className="space-y-2 px-4 py-2.5 sm:px-6 sm:py-3 [@media(max-height:700px)]:space-y-1 [@media(max-height:700px)]:py-1.5">
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between text-sm sm:text-base">
                       <span className="font-medium text-foreground">Subtotal</span>

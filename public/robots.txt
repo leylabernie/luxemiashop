@@ -16,15 +16,15 @@ Disallow: /order-confirmation
 Disallow: /_prerender/
 # Legacy /products URLs remain crawlable so search engines can discover their
 # redirects to the current /product and /collections URLs.
-# Public query URLs remain crawlable so middleware can return the clean canonical
-# and, for filter/search noise, an HTTP noindex directive. Blocking them here
-# would prevent crawlers from seeing those consolidation signals. Product
-# ?variant= URLs specifically remain crawlable and canonical-only because they
-# can be legitimate product-variant and Merchant landing URLs.
+# Public query URLs remain crawlable so middleware can return clean canonicals
+# and noindex directives for filter/search noise. Product ?variant= selections
+# are the exception: they are not separate indexable URLs and use a clean canonical.
+Disallow: /*?*variant=
 
 # ─── Googlebot ───────────────────────────────────────────────────────────────
 User-agent: Googlebot
 Allow: /
+Disallow: /*?*variant=
 Allow: /product/
 Allow: /collections/
 Allow: /blog/

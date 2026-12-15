@@ -337,45 +337,6 @@ export const recoveredBlogPosts: BlogPost[] = [
     sources: [{"title": "Care Labeling of Textile Wearing Apparel", "url": "https://www.ftc.gov/legal-library/browse/rules/care-labeling-textile-wearing-apparel-certain-piece-goods-text", "publisher": "U.S. Federal Trade Commission"}, {"title": "Current Shipping Policy", "url": "https://luxemia.shop/shipping", "publisher": "LuxeMia"}, {"title": "Sizing and Measurement Guide", "url": "https://luxemia.shop/sizing-measurements-guide", "publisher": "LuxeMia"}, {"title": "Clothing and Textiles", "url": "https://www.ftc.gov/business-guidance/industry/clothing-and-textiles", "publisher": "U.S. Federal Trade Commission"}],
   },
   {
-    slug: "what-to-pack-indian-wedding-from-usa-nri-guide",
-    seoTitle: "Packing for an Indian Wedding from the USA",
-    title: "What to Pack for an Indian Wedding When Traveling from the USA",
-    excerpt: "Build an event-by-event packing list for outfits, accessories and garment care without overpacking.",
-    publishedAt: "2026-07-22",
-    category: "Wedding Guide",
-    tags: ["Indian wedding packing list", "wedding travel outfits", "NRI wedding planning"],
-    content: `
-<h2>Build the list from the invitation</h2>
-<p>A wedding trip can involve several outfits, travel days and changes of venue. Start with the actual invitation and host instructions. There is no standard number of ceremonies, compulsory color palette or universal guest wardrobe for every Indian wedding.</p>
-<p>Make one row for each event: date, venue, dress guidance, outfit, shoes and accessories. Ask the hosts when the schedule or expected formality is unclear. Use the <a href="/blog/wedding-guest-outfit-ideas">wedding guest outfit guide</a> to compare options once you know the plan.</p>
-<h2>Pack complete outfits together</h2>
-<p>Try on each complete look before the trip. Check sitting, walking and reaching, and make sure the hem works with the intended shoes. A garment that looks right while standing may need a different fastening or adjustment for a long event.</p>
-<table><thead><tr><th>Look</th><th>Pieces to check</th></tr></thead><tbody>
-<tr><td>Saree</td><td>Saree, correct blouse, chosen underskirt or support, fastening supplies and footwear</td></tr>
-<tr><td>Lehenga</td><td>Skirt, choli, dupatta, closures, undergarments and shoes</td></tr>
-<tr><td>Suit or kurta set</td><td>Top, intended bottoms, dupatta if included, and footwear</td></tr>
-</tbody></table>
-<p>Put small accessories in labeled pouches with the corresponding look. Keep earrings and necklaces separated so they cannot easily catch on embroidered fabric. Choose a neutral shoe or bag for more than one event when it suits the outfits and your comfort.</p>
-<h2>Protect embellishments without guessing about care</h2>
-<p>Inspect the garment label before folding, ironing or steaming. The <a href="https://www.ftc.gov/legal-library/browse/rules/care-labeling-textile-wearing-apparel-certain-piece-goods-text">FTC care-label guidance</a> makes care instructions a useful starting point; it does not establish that every embellished outfit can be steamed or washed.</p>
-<p>Separate delicate surface work from hooks, zippers and jewelry. Use clean protective layers appropriate to the garment and avoid forcing a heavily decorated piece into a tightly compressed space. If a label is missing or unclear, ask the seller or a qualified cleaner rather than applying heat or a stain treatment experimentally.</p>
-<h2>What belongs on the travel checklist?</h2>
-<ul><li>The invitation, venue addresses and contact details</li><li>A complete outfit checklist, including undergarments</li><li>Comfortable shoes suited to the venue</li><li>Any garment fastening supplies you use confidently</li><li>A separate bag for worn clothing</li><li>Any personal essentials and medication you normally travel with</li></ul>
-<p>Check your own airline's current baggage limits and permitted items before deciding what goes in cabin or checked luggage. Do not assume a garment bag is an additional free allowance. Keep essential travel items accessible and choose how to carry an important outfit within those rules.</p>
-<h2>Buying something before departure?</h2>
-<p>Check the product-specific dispatch estimate and current <a href="/shipping">shipping information</a> against your departure date, not only the wedding date. Allow time to inspect and try on the order. Read <a href="/blog/how-early-to-order-for-a-fixed-wedding-date">how to plan an order for a fixed date</a> before relying on a narrow schedule.</p>
-<p>Browse current <a href="/lehengas">lehengas</a>, <a href="/sarees">sarees</a> or <a href="/menswear">menswear</a> for any gap in your list. Pack for the events you will attend, rather than adding an outfit for every ceremony name you have heard.</p>
-`,
-    id: "restored-20261009-what-to-pack-indian-wedding-from-usa-nri-guide",
-    author: "LuxeMia Editorial Team",
-    updatedAt: "2026-10-09",
-    factCheckedAt: "2026-10-09",
-    image: "",
-    imagePresentation: "editorial",
-    readTime: 5,
-    sources: [{"title": "Care Labeling of Textile Wearing Apparel", "url": "https://www.ftc.gov/legal-library/browse/rules/care-labeling-textile-wearing-apparel-certain-piece-goods-text", "publisher": "U.S. Federal Trade Commission"}, {"title": "Current Shipping Policy", "url": "https://luxemia.shop/shipping", "publisher": "LuxeMia"}, {"title": "Sizing and Measurement Guide", "url": "https://luxemia.shop/sizing-measurements-guide", "publisher": "LuxeMia"}],
-  },
-  {
     slug: "haldi-vs-mehendi-outfits-complete-guide",
     seoTitle: "Haldi vs Mehendi Outfits: Guest Guide",
     title: "Haldi vs Mehendi Outfits: A Practical Guest Planning Guide",
@@ -404,7 +365,7 @@ export const recoveredBlogPosts: BlogPost[] = [
 <p>Try the entire outfit with shoes and undergarments. Confirm the top, bottoms and any dupatta are included rather than relying on photographs. Read the <a href="/blog/does-a-saree-come-with-a-blouse">saree blouse guide</a> if your look requires separate stitching.</p>
 <p>Follow the garment's care instructions. <a href="https://www.ftc.gov/legal-library/browse/rules/care-labeling-textile-wearing-apparel-certain-piece-goods-text">FTC care-label guidance</a> supports checking those instructions; a fabric name alone is not a stain-removal method. Ask a qualified cleaner about any accidental marks.</p>
 <h2>One final check with the hosts</h2>
-<p>Confirm any color request, expected participation and footwear needs. Then choose the outfit that meets those details and feels comfortable. For a multi-event trip, use the <a href="/blog/what-to-pack-indian-wedding-from-usa-nri-guide">wedding packing checklist</a> to keep each complete look together.</p>
+<p>Confirm any color request, expected participation and footwear needs. Then choose the outfit that meets those details and feels comfortable. For a multi-event trip, use the <a href="/wedding-guest-outfits">wedding packing checklist</a> to keep each complete look together.</p>
 `,
     id: "restored-20261009-haldi-vs-mehendi-outfits-complete-guide",
     author: "LuxeMia Editorial Team",
