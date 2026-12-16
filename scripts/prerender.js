@@ -2408,6 +2408,8 @@ const routes = [
     description: getIndexableRouteSeo('/collections/wedding-guest-outfits').description,
     h1: 'Indian Wedding Guest Outfits',
     content: `
+      <h2>Quick Answer</h2>
+      <p>For an Indian wedding in the USA, choose a lehenga choli or Anarkali suit for the Sangeet and Mehendi, and a draped saree or Indo-Western gown for the ceremony or Reception. At LuxeMia, ready-to-ship outfits include standard U.S. sizing (XS - 34 to XXL - 44) or custom blouse stitching (up to 3 business days handling), with free U.S. standard shipping on orders $150+ and no doorstep tariff collection.</p>
       <p>This collection shows currently available products whose catalog title, product type, or tags explicitly mention a wedding-guest role, bridesmaid role, sangeet, or reception.</p>
       <h2>How to Choose</h2>
       <p>Use the invitation and host guidance for dress code, color, and formality because wedding customs vary. Open the exact listing to confirm fabric, work, included pieces, size options, price, and availability.</p>
