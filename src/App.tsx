@@ -250,6 +250,9 @@ const App = () => (
                 <Route path="/uk-indian-clothing" element={<Navigate to="/nri" replace />} />
                 <Route path="/uk-designer-sarees" element={<Navigate to="/nri" replace />} />
                 <Route path="/admin" element={<Suspense fallback={<PageLoader />}><AdminDashboard /></Suspense>} />
+                {/* Canonical destinations retained for historical GSC links. */}
+                <Route path="/wedding-guest-outfits" element={<Suspense fallback={<PageLoader />}><WeddingGuestOutfits /></Suspense>} />
+                <Route path="/indian-wedding-glossary" element={<Navigate to="/blog/indian-wedding-terms-glossary-50-events-rituals-roles" replace />} />
                 {/* Blog */}
                 <Route path="/blog" element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
                 {/* Utsavpedia-style blog category hub routes — MUST come before /blog/:slug to avoid route collision */}

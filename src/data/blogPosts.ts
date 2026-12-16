@@ -89,7 +89,6 @@ export const PUBLISHED_BLOG_SLUGS = [
   'how-should-a-sherwani-fit-measurement-checklist',
   'how-to-buy-a-bridal-lehenga-online-checklist',
   'nri-guide-buying-indian-ethnic-wear-online-usa-uk-canada',
-  'what-to-pack-indian-wedding-from-usa-nri-guide',
   'haldi-vs-mehendi-outfits-complete-guide',
   'diwali-outfit-ideas-nri-women-usa-canada-australia',
 ] as const;

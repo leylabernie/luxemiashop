@@ -47,6 +47,11 @@ const legacyHubRedirects = new Map([
 ]);
 const exactRedirects = redirects.filter(redirect => !isParameterized(redirect.source));
 const exactSources = new Set(exactRedirects.map(redirect => redirect.source));
+// The GSC-approved jewelry glossary destination is explicitly /collections/jewelry.
+// That legacy alias then resolves to /jewelry; preserve the requested 301 target.
+const approvedGscRedirectChain = new Map([
+  ['/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka', '/collections/jewelry'],
+]);
 
 if (exactSources.has('/ready-to-ship')) {
   fail('/ready-to-ship is a published landing page and must not be shadowed by a redirect.');
@@ -125,7 +130,12 @@ for (const redirect of redirects) {
     }
   }
 
-  if (!isParameterized(source) && !isParameterized(destination) && exactSources.has(destination)) {
+  if (
+    !isParameterized(source)
+    && !isParameterized(destination)
+    && exactSources.has(destination)
+    && approvedGscRedirectChain.get(source) !== destination
+  ) {
     fail(`${source} starts a redirect chain through ${destination}.`);
   }
 }
@@ -140,4 +150,4 @@ for (const legacySizePath of [
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log(`[legacy-redirects] OK — ${redirects.length} redirects contain no published-article shadows, generic article/product fallbacks, or exact redirect chains.`);
+console.log(`[legacy-redirects] OK — ${redirects.length} redirects contain no published-article shadows, generic article/product fallbacks, or unapproved exact redirect chains.`);
