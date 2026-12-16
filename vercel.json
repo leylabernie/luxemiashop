@@ -2,7 +2,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "redirects": [
+  "redirects": [{"source": "/blog/kanchipuram-silk-saree-south-indian-wedding-guide", "destination": "/sarees", "statusCode": 301}, {"source": "/blog/indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry", "destination": "/indian-wedding-glossary", "statusCode": 301}, {"source": "/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka", "destination": "/collections/jewelry", "statusCode": 301}, {"source": "/blog/indian-wedding-dress-complete-guide", "destination": "/wedding-guest-outfits", "statusCode": 301}, {"source": "/blog/how-to-choose-perfect-lehenga-wedding-2026", "destination": "/lehengas", "statusCode": 301}, {"source": "/blog/neeta-lulla-designer-profile-national-award-costume-bridal", "destination": "/about", "statusCode": 301}, {"source": "/blog/what-to-pack-indian-wedding-from-usa-nri-guide", "destination": "/wedding-guest-outfits", "statusCode": 301},
     {
       "source": "/blog/attires",
       "destination": "/blog/indian-wedding-guest-attire",
