@@ -6,32 +6,32 @@
     {
       "source": "/blog/kanchipuram-silk-saree-south-indian-wedding-guide",
       "destination": "/sarees",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry",
       "destination": "/collections",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka",
       "destination": "/jewelry",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/indian-wedding-dress-complete-guide",
       "destination": "/collections/wedding-guest-outfits",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/how-to-choose-perfect-lehenga-wedding-2026",
       "destination": "/lehengas",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/neeta-lulla-designer-profile-national-award-costume-bridal",
       "destination": "/about",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/attires",

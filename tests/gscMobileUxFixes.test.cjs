@@ -21,11 +21,7 @@ test('GSC legacy blog URLs receive their requested permanent Vercel redirects', 
     const matches = config.redirects.filter(rule => rule.source === source);
     assert.equal(matches.length, 1, `${source} should have exactly one rule`);
     assert.equal(matches[0].destination, destination, source);
-    if (source !== '/blog/what-to-pack-indian-wedding-from-usa-nri-guide') {
-      assert.equal(matches[0].permanent, true, `${source} must use a permanent redirect`);
-    } else {
-      assert.equal(matches[0].statusCode, 301, source);
-    }
+    assert.equal(matches[0].statusCode, 301, `${source} must return a permanent 301`);
   }
 });
 

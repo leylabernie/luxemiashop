@@ -22,7 +22,7 @@ test('the six legacy blog redirects are unique, permanent, and retain the approv
     const matches = vercel.redirects.filter(redirect => redirect.source === source);
     assert.equal(matches.length, 1, `${source} should have exactly one redirect`);
     assert.equal(matches[0].destination, destination, source);
-    assert.equal(matches[0].permanent, true, `${source} must be a permanent redirect`);
+    assert.equal(matches[0].statusCode, 301, `${source} must return a permanent 301`);
   }
 });
 
