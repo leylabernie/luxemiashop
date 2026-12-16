@@ -7,9 +7,9 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const redirects = [
   ['/blog/kanchipuram-silk-saree-south-indian-wedding-guide', '/sarees'],
-  ['/blog/indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry', '/indian-wedding-glossary'],
-  ['/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka', '/collections/jewelry'],
-  ['/blog/indian-wedding-dress-complete-guide', '/wedding-guest-outfits'],
+  ['/blog/indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry', '/collections'],
+  ['/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka', '/jewelry'],
+  ['/blog/indian-wedding-dress-complete-guide', '/collections/wedding-guest-outfits'],
   ['/blog/how-to-choose-perfect-lehenga-wedding-2026', '/lehengas'],
   ['/blog/neeta-lulla-designer-profile-national-award-costume-bridal', '/about'],
   ['/blog/what-to-pack-indian-wedding-from-usa-nri-guide', '/wedding-guest-outfits'],
@@ -18,7 +18,10 @@ const redirects = [
 test('GSC legacy blog URLs receive their requested permanent Vercel redirects', () => {
   const config = JSON.parse(read('vercel.json'));
   for (const [source, destination] of redirects) {
-    assert.ok(config.redirects.some(rule => rule.source === source && rule.destination === destination && rule.statusCode === 301), source);
+    const matches = config.redirects.filter(rule => rule.source === source);
+    assert.equal(matches.length, 1, `${source} should have exactly one rule`);
+    assert.equal(matches[0].destination, destination, source);
+    assert.equal(matches[0].statusCode, 301, `${source} must return a permanent 301`);
   }
 });
 
