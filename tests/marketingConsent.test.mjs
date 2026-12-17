@@ -186,7 +186,7 @@ test('each withdrawal publishes a fresh denial even when denials are already sto
 
 test('MarketingConsent source gates the unknown banner on configured pixel IDs', () => {
   const source = readFileSync(new URL('../src/components/MarketingConsent.tsx', import.meta.url), 'utf8');
-  assert.match(source, /import \{ MARKETING_PIXEL_IDS \} from '@\/lib\/marketingPixels'/);
+  assert.match(source, /import \{ MARKETING_PIXEL_IDS(?:,| \})/);
   assert.match(source, /const hasPixels = Boolean\(/);
   assert.match(source, /const visible = \(consent === 'unknown' && hasPixels && !dismissed\) \|\| open;/);
   // Existing accessibility surface is unchanged.

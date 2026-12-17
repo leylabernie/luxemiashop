@@ -42,8 +42,8 @@ export const MARKETING_PIXEL_IDS: MarketingPixelIds = {
   tiktok: viteEnv.VITE_TIKTOK_PIXEL_ID,
 };
 export interface MarketingTracker {
-  init: () => void;
-  pageView: () => void;
+  init: (customerEmail?: string) => void;
+  pageView: (customerEmail?: string) => void;
   viewContent: (contentId: string, value?: number, currency?: string) => void;
   addToCart: (contentId: string, value?: number, currency?: string, quantity?: number) => void;
   initiateCheckout: (value?: number, currency?: string, contentIds?: string[]) => void;
@@ -52,6 +52,7 @@ export interface MarketingTracker {
 
 export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = hasMarketingConsent): MarketingTracker {
   let initialized = false;
+  let normalizedCustomerEmail: string | undefined;
   const allowed = () => typeof window !== 'undefined' && window.luxemiaAnalyticsEnabled === true && consentAllowed();
   const safely = (call: () => void) => { try { call(); } catch { /* Never break shopping. */ } };
   function loadScript(src: string) {
@@ -82,7 +83,8 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
       if (allowed()) pintrk.queue.push(args);
     }, { queue: [] as unknown[][], version: '3.0' });
     window.pintrk = pintrk;
-    pintrk('load', ids.pinterest);
+    if (normalizedCustomerEmail) pintrk('load', ids.pinterest, { em: normalizedCustomerEmail });
+    else pintrk('load', ids.pinterest);
     loadScript('https://s.pinimg.com/ct/core.js');
   }
   function initTikTok() {
@@ -120,13 +122,14 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
     window.ttq = ttq;
     ttq.load(ids.tiktok);
   }
-  function init() {
+  function init(customerEmail?: string) {
+    if (customerEmail) normalizedCustomerEmail = customerEmail.trim().toLowerCase() || undefined;
     if (initialized || !allowed() || (!ids.meta && !ids.pinterest && !ids.tiktok)) return;
     initialized = true;
     safely(initMeta); safely(initPinterest); safely(initTikTok);
   }
-  function pageView() {
-    init();
+  function pageView(customerEmail?: string) {
+    init(customerEmail);
     if (!initialized || !allowed()) return;
     if (ids.meta) safely(() => window.fbq?.('track', 'PageView'));
     if (ids.pinterest) safely(() => window.pintrk?.('track', 'pagevisit'));
@@ -184,8 +187,7 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
 }
 const defaultTracker = createMarketingTracker(MARKETING_PIXEL_IDS);
 subscribeMarketingConsent(consent => {
-  if (consent === 'granted') defaultTracker.pageView();
-  else {
+  if (consent !== 'granted') {
     defaultTracker.revoke();
     if (typeof window !== 'undefined' && (window.fbq || window.pintrk || window.ttq)) reloadWithMarketingDenied();
   }

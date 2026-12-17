@@ -444,7 +444,7 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
 
           </div>
           <p className={`text-xs font-medium ${isMadeToOrder ? 'text-amber-700 dark:text-amber-400' : 'text-green-700 dark:text-green-400'}`}>
-            {hasStitchingChoices ? 'Stitching options available' : product.node.tags?.includes('construction:Saree with stitched blouse') ? 'Stitched blouse included' : product.node.tags?.includes('construction:Unstitched') ? 'Unstitched' : isMadeToOrder ? 'Fit confirmation required' : 'Available to order'}
+            {hasStitchingChoices ? 'Stitching options available' : product.node.tags?.includes('construction:Saree with stitched blouse') ? 'Stitched blouse included' : product.node.tags?.includes('construction:Unstitched') ? 'Fabric only' : isMadeToOrder ? 'Fit confirmation required' : 'Available to order'}
           </p>
           {product.node.compareAtPriceRange?.minVariantPrice?.amount &&
             parseFloat(product.node.compareAtPriceRange.minVariantPrice.amount) >

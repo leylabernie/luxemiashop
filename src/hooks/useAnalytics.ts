@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { trackMarketingPageView } from '../lib/marketingPixels';
 import { useLocation } from 'react-router-dom';
+import { useOptionalAuth } from './useAuth';
 
 const GA_MEASUREMENT_ID = 'G-D1NN0TC3Y0';
 
@@ -190,6 +191,7 @@ const cartValue = (items: AnalyticsItem[]) => items.reduce(
 // Track page views for SPA navigation.
 export const usePageTracking = () => {
   const location = useLocation();
+  const { user, loading } = useOptionalAuth();
 
   useEffect(() => {
     if (window.luxemiaAnalyticsEnabled !== false && typeof window.gtag === 'function') {
@@ -200,8 +202,8 @@ export const usePageTracking = () => {
         page_title: document.title,
       });
     }
-    trackMarketingPageView();
-  }, [location]);
+    if (!loading) trackMarketingPageView(user?.email || undefined);
+  }, [location, loading, user?.email]);
 };
 
 export const trackViewItemList = (

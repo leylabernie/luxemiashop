@@ -32,6 +32,12 @@ function getSupabase(): Promise<SupabaseClient> {
   return _supabasePromise;
 }
 
+/** Optional auth state for global UI that must also render outside AuthProvider (e.g. static previews). */
+export const useOptionalAuth = () => {
+  const auth = useContext(AuthContext);
+  return { user: auth?.user ?? null, loading: auth?.loading ?? false };
+};
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);

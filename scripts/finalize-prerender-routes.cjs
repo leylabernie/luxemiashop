@@ -65,7 +65,7 @@ const shippingBlock = `  {
     description: 'Shop LuxeMia ready-to-ship sarees, lehengas, suits, menswear and jewelry. Review the selected construction and allow extra processing for requested alterations or finishing.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: \`
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. \${escapeHtml(SHIPPING_TIMING_NOTICE)} Each listing states whether the garment is stitched, semi-stitched or unstitched; unstitched pieces need assembly and any tailoring separately.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. \${escapeHtml(SHIPPING_TIMING_NOTICE)} Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
       <h2>Stocked and custom selections are different</h2>
       <p>Some stocked products also offer Custom Size, Custom Stitching or Made-to-Measure selections. Standard stocked selections remain Ready to Ship, while a custom selection requires the additional processing stated on the product page.</p>
       <h2>Shipping rates and timing</h2>
@@ -117,7 +117,7 @@ updateFile(PRERENDER, (source) => {
       "text: 'LuxeMia ships to seven supported countries. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout; other destinations use route-based rates.'",
     )
     .replace(
-      "text: 'All sales are final and exchanges are not accepted, subject to applicable law. Report shipping damage, a defective or incorrect item, or a missing item within 48 hours of delivery with clear photos and a continuous unboxing video.'",
+      "text: 'All sales are final and exchanges are not accepted, subject to applicable law. Report shipping damage, a defective or incorrect item, or a missing item within 7 calendar days of delivery with clear photos and a continuous unboxing video.'",
       "text: RETURN_POLICY_FAQ_ANSWER",
     );
 

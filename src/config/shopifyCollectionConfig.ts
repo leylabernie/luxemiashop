@@ -26,15 +26,15 @@ const collectionConfigs: Record<string, ShopifyCollectionPageConfig> = {
     title: 'Banarasi Sarees Online USA | Silk & Zari Styles | LuxeMia',
     description: 'Banarasi silk-blend & georgette sarees with zari borders. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
     canonical: 'https://luxemia.shop/collections/banarasi-sarees',
-    intro: 'Shop satin silk blends, Mashru silk blends and other clearly labelled fabrics, with zari work and matching unstitched blouse pieces. Open each design to compare its color, current price and woven details.',
+    intro: 'Shop satin silk blends, Mashru silk blends and other clearly labelled fabrics, with zari work and matching blouse fabric supplied for separate tailoring. Open each design to compare its color, current price and woven details.',
     editorialTitle: 'Choosing Your Banarasi Saree',
     editorial: [
       'Compare the drape, color and zari details across the collection, then review the stated fabric composition and weaving method on your chosen product page.',
-      'Each saree includes matching unstitched blouse fabric for separate tailoring. If you need blouse stitching, contact LuxeMia before ordering to confirm fabric suitability for your measurements and chosen design.',
+      'Each saree includes matching blouse fabric supplied for separate tailoring. If you need blouse stitching, contact LuxeMia before ordering to confirm fabric suitability for your measurements and chosen design.',
     ],
     faqs: [
       { question: 'Which fabrics are available?', answer: 'The selection includes satin silk blends, Mashru silk blends and other clearly labelled fabrics. Each listing gives its supplied fabric composition and weaving details.' },
-      { question: 'What is included with the saree?', answer: 'Each saree includes a matching unstitched blouse piece. Review the product page for the exact saree and blouse-fabric lengths; the blouse fabric needs separate tailoring.' },
+      { question: 'What is included with the saree?', answer: 'Each saree includes a matching blouse fabric piece for separate tailoring. Review the product page for the exact saree and blouse-fabric lengths; the blouse fabric needs separate tailoring.' },
       { question: 'Can I request blouse stitching?', answer: 'Contact LuxeMia before ordering to confirm fabric suitability, your measurements, blouse design and timing.' },
     ],
   },
@@ -54,7 +54,7 @@ const collectionConfigs: Record<string, ShopifyCollectionPageConfig> = {
     ],
     faqs: [
       { question: 'What is included in these palazzo sets?', answer: 'Each reviewed listing in this selection includes a stitched top, palazzo trousers and dupatta. Styling accessories are not included unless the product description says otherwise.' },
-      { question: 'Are these outfits unstitched?', answer: 'No. These selected sets are listed as stitched and ready to wear. Choose a listed size after checking the exact product measurements.' },
+      { question: 'Does this selection require tailoring?', answer: 'These selected sets are listed in a ready-to-wear construction. Choose a listed size after checking the exact product measurements.' },
       { question: 'Does ready to wear mean immediate delivery?', answer: 'No. Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Custom Fit or finishing requests add up to 3 business days of handling before dispatch after complete details are confirmed; count it once per outfit.' },
     ],
   },
@@ -69,11 +69,11 @@ const collectionConfigs: Record<string, ShopifyCollectionPageConfig> = {
     intro: 'Browse silk sarees listed for weddings, receptions, pujas and festive celebrations. Each product page states the supplied fabric details so you can compare drape, finish, work and blouse options before ordering.',
     editorialTitle: 'Choosing a Silk Saree Online',
     editorial: [
-      'Silk sarees vary by weave, fiber composition, weight and finish. Use the exact fabric information on each product page when comparing styles; “silk” may describe pure silk, blended silk or an art-silk fabric depending on the individual listing.',
+      'Silk sarees vary by weave, fiber composition, weight and finish. Use the exact fabric information on each product page when comparing styles; fiber composition varies by listing; check the exact product page for its stated material.',
       'For wedding ceremonies, shoppers often prefer structured drapes and richer borders. Lighter silk blends can be easier for receptions, destination events and longer celebrations. Contact LuxeMia before ordering if you need help comparing current listings.',
     ],
     faqs: [
-      { question: 'Are all sarees in this collection pure silk?', answer: 'Not necessarily. Fabric composition varies by product. Check the fabric details on the individual listing, and contact LuxeMia if you want confirmation before ordering.' },
+      { question: 'What fiber composition is used in each saree?', answer: 'Fabric composition varies by product. Check the material details on the individual listing, and contact LuxeMia if you want confirmation before ordering.' },
       { question: 'Do silk sarees include a blouse piece?', answer: 'Inclusions vary by design. The product description states whether a blouse piece or stitched blouse is included.' },
       { question: 'Can you help me choose a silk saree for a wedding?', answer: 'Share the ceremony, season, preferred color, blouse requirements and budget with LuxeMia. We can help you compare current listings; the product page controls the exact fabric, included pieces, price and availability.' },
     ],
@@ -88,12 +88,12 @@ const collectionConfigs: Record<string, ShopifyCollectionPageConfig> = {
     intro: 'This collection shows sarees whose current product information identifies them as Kanchipuram, Kanjivaram or Kanjeevaram. Review the exact listing before ordering.',
     editorialTitle: 'How We Describe Kanchipuram Sarees',
     editorial: [
-      'Kanchipuram and Kanjivaram are commonly used names for the celebrated saree tradition associated with Kanchipuram, Tamil Nadu. Because authenticity and fiber content matter, LuxeMia does not label a product as pure silk, handwoven or genuine zari unless the supplied product information supports that statement.',
+      'Kanchipuram and Kanjivaram are commonly used names for the celebrated saree tradition associated with Kanchipuram, Tamil Nadu. Because authenticity and fiber content matter, LuxeMia only describes a product’s fiber, weaving and embellishment details when the supplied product information supports those statements.',
       'Each current listing states the product information available to LuxeMia, including known fabric composition, blouse inclusion, work details and care information. Contact LuxeMia before ordering if an important detail is unclear.',
     ],
     faqs: [
       { question: 'Are Kanchipuram and Kanjivaram the same?', answer: 'The terms are commonly used for the same saree tradition associated with Kanchipuram in Tamil Nadu; spellings vary in English.' },
-      { question: 'How can I verify whether a saree is pure silk?', answer: 'Review the exact fiber and weave information in the product listing. LuxeMia will not assume pure silk or genuine zari when that detail has not been supplied.' },
+      { question: 'How can I verify a saree’s fiber composition?', answer: 'Review the exact fiber and weave information in the product listing. LuxeMia will not make an unsupported fiber or embellishment claim.' },
       { question: 'Are Kanchipuram sarees currently available?', answer: 'Current availability appears on this page and the individual product listing. If no qualifying product is shown, browse all sarees or contact LuxeMia before ordering.' },
     ],
   },

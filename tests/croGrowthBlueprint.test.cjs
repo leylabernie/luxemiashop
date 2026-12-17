@@ -52,7 +52,7 @@ test('Task 1: /alterations page, policy redirects, and Footer policy/contact lin
 
   assert.match(html, /2-inch.*internal seam allowance|2-Inch Internal Seam Allowance/i);
   assert.match(html, /\$20.*Local Alteration Credit/i);
-  assert.match(html, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(html, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.match(html, /Other shipping methods and rates, if available/);
   assert.match(html, /up to 3 business days of handling before dispatch/);
   assert.doesNotMatch(html, /ships? (?:within )?1–2 business days|6–9 business days|8–12 business days/);
@@ -101,15 +101,15 @@ test('Task 2: EstimatedDeliveryBadge uses approved route-based timing without in
 
   const readyModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: false });
   assert.equal(readyModel.headline, 'Ready-to-Ship ready-made sizes dispatch promptly');
-  assert.match(readyModel.subline, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(readyModel.subline, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.match(readyModel.subline, /Other shipping methods and rates, if available/);
   assert.doesNotMatch(readyModel.subline, /1–2 business days|6–9 business days|8–12 business days/);
 
   const customModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: true });
   assert.equal(customModel.headline, 'Custom or finishing requests add handling before dispatch');
   assert.match(customModel.subline, /up to 3 business days of handling before dispatch/);
-  assert.match(customModel.subline, /up to 17 days from order via USPS Standard/);
-  assert.match(customModel.subline, /up to 17 days from order (?:with|via) USPS Standard/);
+  assert.match(customModel.subline, /8–17 days total via USPS Standard/);
+  assert.match(customModel.subline, /8–17 days total (?:with|via) USPS Standard/);
   assert.match(customModel.subline, /Dates are estimates, not guarantees/);
   assert.doesNotMatch(customModel.subline, /6–9 business days|8–12 business days total/);
 
@@ -118,7 +118,7 @@ test('Task 2: EstimatedDeliveryBadge uses approved route-based timing without in
   );
   assert.match(badgeHtml, /data-testid="estimated-delivery-badge"/);
   assert.match(badgeHtml, /Ready-to-Ship ready-made sizes dispatch promptly/);
-  assert.match(badgeHtml, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(badgeHtml, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.doesNotMatch(badgeHtml, /Oct 26|Oct 29|Nov 3|6–9 business days/);
 
   // Verify EstimatedDeliveryBadge sits directly inside #product-add-to-bag in ProductInfo.tsx

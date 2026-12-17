@@ -18,6 +18,7 @@ interface SizeGuideModalProps {
 
 export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
   const [open, setOpen] = useState(false);
+  const [unit, setUnit] = useState<'in' | 'cm'>('in');
 
   const getDefaultTab = () => {
     if (category?.toLowerCase().includes('saree')) return 'sarees';
@@ -42,6 +43,24 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
           <DialogDescription>Fit varies by design. Use the selected product’s size options and verified measurements, not a universal chart.</DialogDescription>
         </DialogHeader>
 
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-medium">Standard US Sizes</h3>
+          <div className="inline-flex rounded-md border border-border p-0.5" role="group" aria-label="Measurement units">
+            <Button type="button" size="sm" variant={unit === 'in' ? 'default' : 'ghost'} onClick={() => setUnit('in')} aria-pressed={unit === 'in'}>Inches</Button>
+            <Button type="button" size="sm" variant={unit === 'cm' ? 'default' : 'ghost'} onClick={() => setUnit('cm')} aria-pressed={unit === 'cm'}>Centimeters</Button>
+          </div>
+        </div>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <caption className="sr-only">Standard US size reference with bust measurement</caption>
+            <thead><tr className="border-b text-left"><th className="p-2">Size</th><th className="p-2">Bust</th></tr></thead>
+            <tbody>{[['XS', 34], ['S', 36], ['M', 38], ['L', 40], ['XL', 42], ['XXL', 44]].map(([size, bust]) => (
+              <tr key={size} className="border-b border-border/60"><th scope="row" className="p-2 font-medium">{size} - {bust}</th><td className="p-2">{unit === 'in' ? `${bust} in` : `${(Number(bust) * 2.54).toFixed(1)} cm`}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground">Reference only. Product-specific fit and measurements vary by design; compare the exact listing. Custom Fit is also available.</p>
+
         <Tabs defaultValue={defaultTab} className="mt-4">
           <TabsList className={`grid w-full ${defaultTab === 'general' ? 'h-auto grid-cols-2 sm:grid-cols-5' : 'grid-cols-4'}`}>
             {defaultTab === 'general' && <TabsTrigger value="general">Fit guidance</TabsTrigger>}
@@ -64,7 +83,7 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Take measurements over the undergarments you plan to wear and note the desired skirt length with your planned shoes.</li>
               <li>• Compare your measurements with the exact listing’s verified garment measurements. If details are missing or you are between sizes, ask LuxeMia before ordering.</li>
-              <li>• Check the listing for supplied construction, included pieces and available alteration options; a stitched or semi-stitched choli is not implied by the category.</li>
+              <li>• Check the listing for supplied construction, included pieces and available alteration options; a particular choli finish is not implied by the category.</li>
               <li>• Use the selected product and service’s processing estimate when planning for an event.</li>
             </ul>
           </TabsContent>
@@ -75,7 +94,7 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
               
               <div className="bg-card/50 border border-border/50 rounded-sm p-4 space-y-4">
                 <div>
-                  <h4 className="font-medium mb-2">Standard Saree (Unstitched)</h4>
+                  <h4 className="font-medium mb-2">Standard Saree</h4>
                   <p className="text-sm text-muted-foreground">
                     Saree length, width and draping requirements vary by product. Use dimensions explicitly provided on the selected listing; if they are missing, confirm them before ordering. Do not assume one size will fit every wearer.
                   </p>
@@ -117,7 +136,7 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
                 <ul className="text-sm text-muted-foreground space-y-2">
                   <li>• Measure your bust, waist and hips, and note your preferred top and trouser lengths.</li>
                   <li>• Ask LuxeMia for the design-specific size chart or garment measurements, including XS when offered.</li>
-                  <li>• Check the listing for ready-to-wear, semi-stitched or unstitched construction.</li>
+                  <li>• Check the listing for the stated garment construction.</li>
                   <li>• Waistband style, sleeve length, dupatta dimensions and alteration options vary by product.</li>
                 </ul>
                 <a href="https://wa.me/12153419990" className="inline-block text-sm font-medium text-link hover:text-link/80 underline underline-offset-2">

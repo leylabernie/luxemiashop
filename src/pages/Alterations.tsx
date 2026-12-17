@@ -119,7 +119,7 @@ const Alterations = () => {
                   This built-in tailor margin allows a neighborhood dry cleaner or bridal seamstress in the US, UK, Canada, or Australia to loosen or cinch the bust and waist cleanly in minutes — without disturbing outer embroidery or side zippers.
                 </p>
                 <p className="text-xs border-l-2 border-border pl-3">
-                  Note: Unstitched fabric sets, pre-draped/unstitched sarees ordered without blouse stitching, and jewelry/accessories are supplied in their stated catalog construction without custom bodice seams. Check each product page’s <em>Sizing &amp; Alteration</em> details before checkout.
+                  Note: Fabric-only sets, pre-draped sarees ordered without blouse stitching, and jewelry/accessories are supplied in their stated catalog construction without custom bodice seams. Check each product page’s <em>Sizing &amp; Alteration</em> details before checkout.
                 </p>
               </div>
             </div>

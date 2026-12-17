@@ -263,7 +263,7 @@ const Collections = () => {
               Explore the dedicated style and occasion collections above, then check each product’s included pieces, fabric, sizes and current availability.
             </p>
             <p>
-              Product names can describe a fabric, weave, embroidery style, or regional tradition. Check the exact listing before ordering; LuxeMia does not assume origin, fiber content, handwork, or authenticity when the product information does not support that claim.
+              Product names can describe a fabric, weave, embroidery style, or regional tradition. Check the exact listing before ordering; LuxeMia does not claim a specific origin, fiber content, embellishment method or authenticity unless the product information supports it.
             </p>
             <p>
               Compare the available product images, selected options, measurements, current price, and delivery information. LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius, with U.S. standard shipping at $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.

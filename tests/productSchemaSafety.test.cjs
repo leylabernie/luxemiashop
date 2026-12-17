@@ -99,7 +99,7 @@ test('build policy rewriters use the safe serializer and keep legal/return guard
     assert.match(source, /serializeJsonLd\(cleaned, 2\)/);
     assert.doesNotMatch(source, /JSON\.stringify\(cleaned/);
     assert.match(source, /Glamour Indian Wear/);
-    assert.match(source, /hasMerchantReturnPolicy/);
+    assert.doesNotMatch(source, /delete[^\n]*hasMerchantReturnPolicy/);
   }
 });
 
@@ -112,7 +112,7 @@ test('incomplete optional product shipping and global return overrides remain ab
     assert.deepEqual(Object.keys(reference.hasShippingService), ['@id']);
   }
   assert.equal('merchantReturnLink' in product.offers, false);
-  assert.equal(generateReturnPolicySchema(), null);
+  assert.equal(generateReturnPolicySchema()['@type'], 'MerchantReturnPolicy');
 });
 
 

@@ -71,19 +71,19 @@ const Returns = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Return request &amp; dispatch deadlines</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  <strong className="text-foreground font-medium">Notify us within {RETURN_REQUEST_WINDOW} after delivery</strong> and dispatch an approved return within <strong className="text-foreground font-medium">{RETURN_SHIP_BACK_WINDOW} after delivery</strong>. The 14 days is not the request window. Eligible non-defective items must be unworn, unwashed, unaltered and complete, with tags and packaging.
+                  <strong className="text-foreground font-medium">Notify us within {RETURN_REQUEST_WINDOW} after delivery</strong> and dispatch an approved return within <strong className="text-foreground font-medium">{RETURN_SHIP_BACK_WINDOW} after delivery</strong>. These are separate deadlines. For preference returns, items must be in original unworn condition with tags and packaging.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">U.S. return method &amp; cost</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  By mail after written approval. For preference returns, you pay tracked return postage and a 10% restocking fee on the returned item’s invoice value. Original delivery, express shipping and completed tailoring charges are not refundable. Choose an original-payment refund or store credit, issued within 15 calendar days of receipt after inspection.
+                  By mail after written approval. For preference returns, you pay tracked return postage. Size or style exchanges and store credit have a 0% restocking fee (the usual 10% fee is waived); cash refunds have a 10% restocking fee. Refunds are processed within 15 calendar days of receipt and inspection.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">Custom items &amp; other destinations</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  Custom-stitched or personalized items, jewelry, cut-to-specification fabrics, bulk or wholesale purchases, and items explicitly marked final sale before purchase are excluded from preference returns, not from covered-issue protection. The voluntary non-defective return offer applies to U.S. deliveries only. Mandatory consumer rights remain unaffected.
+                  Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. Other exclusions and the voluntary U.S.-only preference return rules are detailed below. Mandatory consumer rights remain unaffected.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
@@ -196,7 +196,7 @@ const Returns = () => {
                   Because Indian occasionwear fits best when contoured to your posture, custom-stitched blouses, cholis, and suit tops include a <strong className="text-foreground font-medium">2-inch (5 cm) internal seam allowance on both side seams</strong> where garment construction permits so any local tailor can easily let out or take in the fit.
                 </p>
                 <p>
-                  If your custom-stitched blouse or suit needs a minor local tweak after arrival, LuxeMia provides up to <strong className="text-foreground font-medium">$20 USD in Local Alteration Credit</strong> (issued as store credit) when you email a photo of your local tailor’s receipt within 14 days of delivery to{' '}
+                  If your custom-stitched blouse or suit needs a minor local tweak after arrival, LuxeMia provides up to <strong className="text-foreground font-medium">$20 USD in Local Alteration Credit</strong> (issued as store credit) when you email a photo of your local tailor’s receipt within 14 calendar days of delivery to{' '}
                   <a href="mailto:hello@luxemia.shop" className="text-primary underline underline-offset-4">hello@luxemia.shop</a>. Read full eligibility details in our{' '}
                   <a href="/alterations" className="text-primary underline underline-offset-4">Alterations &amp; Fit Guarantee</a>.
                 </p>

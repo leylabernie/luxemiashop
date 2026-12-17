@@ -70,19 +70,25 @@ export function getSchemaPrices(priceData: PriceData) {
 // ─── Return Policy Schema ──────────────────────────────────────────────────
 
 export function generateReturnPolicySchema() {
-  // Country-specific statutory rights and voluntary return rules cannot be
-  // represented accurately by one global MerchantReturnPolicy object.
-  // Merchant Center remains the source of truth for country-level settings.
-  return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'US',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 14,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/ReturnShippingFeesCustomerResponsibility',
+    description: 'Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. See the return policy for full eligibility and exclusions.',
+    merchantReturnLink: `${SITE_URL}/returns`,
+  };
 }
 
 // Shipping terms are defined once at the Organization level.
 // Offers reference these policies rather than copying rates or delivery estimates.
 //
-// The published U.S. Standard method is USPS: up to 14 days in transit after
-// dispatch. Ready-to-Ship has no fixed numeric handling promise; custom handling
-// is option-dependent and described on-page. Checkout confirms any other
-// available methods and rates. Other destinations have no verified delivery window here.
+// U.S. Standard transit is 5–14 business days after dispatch. Handling is 0–3
+// business days, with requested custom services adding handling as disclosed
+// on-page. Other destinations have no verified delivery window here.
 export const PUBLISHED_TRANSIT_COUNTRIES = ['US'];
 
 export function hasPublishedTransitWindow(countries: string | string[]) {
@@ -495,6 +501,7 @@ export function generateOrganizationSchema() {
       'Custom Tailoring Indian Wear',
     ],
     hasShippingService: generateUsShippingServiceSchema(),
+    hasMerchantReturnPolicy: generateReturnPolicySchema(),
   };
 }
 

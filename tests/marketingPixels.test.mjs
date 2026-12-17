@@ -64,6 +64,19 @@ test('Pinterest page tracking uses the track command, never a bare event name', 
   );
 });
 
+test('Pinterest load receives normalized email only when a logged-in email exists under consent', () => {
+  installBrowserHost();
+  const withEmail = createMarketingTracker({ pinterest: '2612345678901' });
+  withEmail.pageView('  Shopper.Name+tag@Example.COM  ');
+  assert.deepEqual(window.pintrk.queue[0], ['load', '2612345678901', { em: 'shopper.name+tag@example.com' }]);
+
+  installBrowserHost();
+  const anonymous = createMarketingTracker({ pinterest: '2612345678901' });
+  anonymous.pageView();
+  assert.deepEqual(window.pintrk.queue[0], ['load', '2612345678901']);
+  assert.equal(window.pintrk.queue[0].length, 2);
+});
+
 test('TikTok product events fired while the library loads are queued, not lost', () => {
   const { scripts } = installBrowserHost();
   const tracker = createMarketingTracker({ tiktok: 'TT_PIXEL_1' });

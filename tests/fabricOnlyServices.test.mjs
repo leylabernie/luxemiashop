@@ -217,7 +217,7 @@ test('rendered native tailoring notice ignores inherited dispatch metadata', () 
     assert.equal(html, baseline);
     assert.match(html, /Alterations \/ finishing selected/);
     assert.match(html, /up to 3 business days of handling before dispatch/);
-    assert.match(html, /up to 17 days from order/);
+    assert.match(html, /8–17 days total/);
     assert.doesNotMatch(html, /4–5 business days before dispatch|9–12 business days total|6–9 business days|8–12 business days total/);
     assert.doesNotMatch(html, /Ready to ship|Estimated dispatch|4–5 weeks|Unstitched fabric set/);
   }
@@ -225,15 +225,15 @@ test('rendered native tailoring notice ignores inherited dispatch metadata', () 
 
 test('rendered fabric-only and ready-stock timing stays aligned with the shared policy', () => {
   const fabric = renderDelivery({ hasStitching: false, isUnstitched: true });
-  assert.match(fabric, /Unstitched fabric set/);
+  assert.match(fabric, /Fabric-only set/);
   assert.doesNotMatch(fabric, /Alterations \/ finishing selected/);
   const readyStock = renderDelivery({ hasStitching: false });
   assert.match(readyStock, /Ready-to-Ship — stocked and ready-made sizes dispatch promptly/);
-  assert.match(readyStock, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(readyStock, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.doesNotMatch(readyStock, /6–9 business days|1–2 business days/);
   const madeToOrder = renderDelivery({ hasStitching: false, isMadeToOrder: true });
   assert.match(madeToOrder, /up to 3 business days of handling before dispatch/);
-  assert.match(madeToOrder, /up to 17 days from order/);
+  assert.match(madeToOrder, /8–17 days total/);
   assert.doesNotMatch(madeToOrder, /8–12 business days total/);
 });
 
@@ -249,12 +249,12 @@ test('mixed-offer catalog tags use the actual selected Fabric Only variant in de
       requiresTailoringTimingConfirmation: requiresNativeStitchingTimingConfirmation(product, node.selectedOptions),
     });
     if (node.id === '0') {
-      assert.match(html, /Unstitched fabric set/);
-      assert.match(html, /Supplied as the listed fabric-only \/ unstitched selection; it is not a finished garment/);
+      assert.match(html, /Fabric-only set/);
+      assert.match(html, /Supplied as fabric only; it is not a finished garment/);
       assert.doesNotMatch(html, /Ready to ship|Tailored to order/);
     } else {
       assert.match(html, /Alterations \/ finishing selected/);
-      assert.doesNotMatch(html, /Unstitched fabric set/);
+      assert.doesNotMatch(html, /Fabric-only set/);
     }
   }
   const unrelated = { title: 'Fabric suit', description: '', tags: ['construction:Unstitched'] };
@@ -314,7 +314,7 @@ test('32–42 offers resolve every sparse transition at its unchanged native pri
       requiresTailoringTimingConfirmation: requiresNativeStitchingTimingConfirmation(product, current.selectedOptions),
       shipsWithinDays: 4,
     });
-    assert.match(html, current.id === '0' ? /Unstitched fabric set/ : /Alterations \/ finishing selected/);
+    assert.match(html, current.id === '0' ? /Fabric-only set/ : /Alterations \/ finishing selected/);
     assert.doesNotMatch(html, /Ready to ship|Estimated dispatch/);
   }
   assert.equal(checked, 88);
@@ -407,7 +407,7 @@ test('Made to Fit delivery renders tailoring timing while Standard Fit stays rea
       assert.doesNotMatch(html, /Ready to ship|6–9 business days|8–12 business days/);
     } else {
       assert.match(html, /Ready-to-Ship — stocked and ready-made sizes dispatch promptly/);
-      assert.match(html, /USPS Standard transit can take up to 14 days after dispatch/);
+      assert.match(html, /USPS Standard transit takes 5–14 business days after dispatch/);
       assert.doesNotMatch(html, /1–2 business days|6–9 business days/);
     }
   }

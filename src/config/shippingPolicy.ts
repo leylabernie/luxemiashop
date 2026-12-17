@@ -82,7 +82,7 @@ export const DELIVERY_WINDOW_TIERS: DeliveryWindowTier[] = [
   },
   {
     id: 'custom-tailored',
-    category: 'Semi-stitched, Custom Fit, blouse stitching, pico & fall, or other finishing',
+    category: 'Custom Fit, blouse stitching, pico & fall, or other finishing',
     processingWindow: 'Up to 3 business days of handling before dispatch after complete measurements and service details are confirmed',
     transitWindow: 'U.S. USPS Standard: up to 14 days after dispatch',
     totalWindow: 'Up to 17 days from order via USPS Standard with the full handling window',
@@ -171,7 +171,7 @@ export const SHIPPING_DESTINATION_NAMES =
 export const SUPPORTED_DESTINATION_LIST = SHIPPING_DESTINATION_NAMES;
 
 export const SHIPPING_POLICY_SUMMARY =
-  'Tracked shipping is available to seven countries. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. Requested Custom Fit, semi-stitched selections, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count handling once per outfit, not once per service. With the full handling window, allow up to 17 days from order via USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. U.S. Standard shipping is $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.';
+  'Tracked shipping is available to seven countries. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. Requested Custom Fit, requested finishing, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count handling once per outfit, not once per service. With the full handling window, allow 8–17 days total via USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. U.S. Standard shipping is $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.';
 
 export const SHIPPING_ORIGIN_NOTICE = 'Orders ship from India.';
 
