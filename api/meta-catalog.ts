@@ -70,7 +70,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const pilots = new Map<string, PilotProduct>();
     for (const family of META_PILOT_PRODUCTS) {
       const payload = await read(pilotQuery, {handle:family.handle}) as PilotPayload;
-      if (payload.errors || !payload.data?.product || payload.data.product.handle !== family.handle) throw new Error('Meta pilot source unavailable');
+      if (payload.errors) throw new Error('Meta pilot source unavailable');
+      if (!payload.data?.product) {
+        // Pilot family retired/archived in Shopify: Storefront returns null.
+        // Skip that family instead of 503-ing the whole feed — Meta would
+        // otherwise keep serving its last stale import indefinitely.
+        console.error('[meta-catalog] pilot product not in Shopify, skipping family', family.handle);
+        continue;
+      }
+      if (payload.data.product.handle !== family.handle) throw new Error('Meta pilot source unavailable');
       pilots.set(family.handle,payload.data.product);
     }
     const rows: string[][] = [];
@@ -85,13 +93,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           if (seenPilots.has(product.handle)) throw new Error('Duplicate Meta pilot product');
           seenPilots.add(product.handle);
         }
-        rows.push(...metaCatalogRows(product,pilots.get(product.handle)));
+        try {
+          rows.push(...metaCatalogRows(product,pilots.get(product.handle)));
+        } catch (err) {
+          // A pilot mismatch still fails closed (exact-variant validation),
+          // but one invalid ordinary product must not kill the whole feed.
+          if (getMetaPilotProduct(product.handle)) throw err;
+          console.error('[meta-catalog] skipping invalid product', product.handle, err instanceof Error ? err.message : '');
+        }
       }
       if (!products.pageInfo.hasNextPage) break;
       if (page === 99 || !products.pageInfo.endCursor || products.pageInfo.endCursor === after) throw new Error('Catalog pagination incomplete');
       after = products.pageInfo.endCursor;
     }
-    if (!rows.length || seenPilots.size !== META_PILOT_PRODUCTS.length) throw new Error('Catalog incomplete');
+    if (!rows.length || seenPilots.size !== pilots.size) throw new Error('Catalog incomplete');
     res.setHeader('Content-Type','text/csv; charset=utf-8');
     // Meta's checkout validator compares the imported item title with Shopify's
     // checkout line item. Never let Vercel serve a previous catalog title while
