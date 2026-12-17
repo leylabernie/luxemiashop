@@ -18,6 +18,10 @@ interface SizeGuideModalProps {
 
 export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
   const [open, setOpen] = useState(false);
+  const [unit, setUnit] = useState<'in' | 'cm'>('in');
+
+  const formatMeasurement = (inches: number) =>
+    unit === 'in' ? `${inches}"` : `${Math.round(inches * 2.54 * 10) / 10} cm`;
 
   const getDefaultTab = () => {
     if (category?.toLowerCase().includes('saree')) return 'sarees';
@@ -38,9 +42,40 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
       </DialogTrigger>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl">{SIZING_GUIDANCE_LABEL}</DialogTitle>
+          <div className="flex items-center justify-between gap-4 pr-6">
+            <DialogTitle className="font-serif text-2xl">{SIZING_GUIDANCE_LABEL}</DialogTitle>
+            <div
+              className="inline-flex items-center rounded-sm border border-border bg-secondary/40 p-0.5 text-xs"
+              role="group"
+              aria-label="Measurement unit"
+            >
+              <button
+                type="button"
+                onClick={() => setUnit('in')}
+                aria-pressed={unit === 'in'}
+                className={`px-2.5 py-1 rounded-sm font-medium transition-colors ${unit === 'in' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+              >
+                in
+              </button>
+              <button
+                type="button"
+                onClick={() => setUnit('cm')}
+                aria-pressed={unit === 'cm'}
+                className={`px-2.5 py-1 rounded-sm font-medium transition-colors ${unit === 'cm' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+              >
+                cm
+              </button>
+            </div>
+          </div>
           <DialogDescription>Fit varies by design. Use the selected product’s size options and verified measurements, not a universal chart.</DialogDescription>
         </DialogHeader>
+
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-sm border border-border/60 bg-secondary/30 px-3 py-2 text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">Unit Reference ({unit === 'in' ? 'Inches' : 'Centimeters'}):</span>
+          <span>
+            Seam allowance {formatMeasurement(2)} · Reference scale: {[28, 32, 36, 40, 44].map((v) => formatMeasurement(v)).join(' / ')}
+          </span>
+        </div>
 
         <Tabs defaultValue={defaultTab} className="mt-4">
           <TabsList className={`grid w-full ${defaultTab === 'general' ? 'h-auto grid-cols-2 sm:grid-cols-5' : 'grid-cols-4'}`}>
