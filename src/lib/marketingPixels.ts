@@ -42,7 +42,7 @@ export const MARKETING_PIXEL_IDS: MarketingPixelIds = {
   tiktok: viteEnv.VITE_TIKTOK_PIXEL_ID,
 };
 export interface MarketingTracker {
-  init: () => void;
+  init: (customerEmail?: string) => void;
   pageView: () => void;
   viewContent: (contentId: string, value?: number, currency?: string) => void;
   addToCart: (contentId: string, value?: number, currency?: string, quantity?: number) => void;
@@ -76,13 +76,13 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
     fbq('init', ids.meta);
     loadScript('https://connect.facebook.net/en_US/fbevents.js');
   }
-  function initPinterest() {
+  function initPinterest(customerEmail?: string) {
     if (!ids.pinterest || window.pintrk) return;
     const pintrk: PinterestTag = Object.assign(function (...args: unknown[]) {
       if (allowed()) pintrk.queue.push(args);
     }, { queue: [] as unknown[][], version: '3.0' });
     window.pintrk = pintrk;
-    pintrk('load', ids.pinterest);
+    const normalizedEmail = typeof customerEmail === 'string' ? customerEmail.trim().toLowerCase() : ''; if (normalizedEmail && allowed()) pintrk('load', ids.pinterest, { em: normalizedEmail }); else pintrk('load', ids.pinterest);
     loadScript('https://s.pinimg.com/ct/core.js');
   }
   function initTikTok() {
@@ -120,10 +120,10 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
     window.ttq = ttq;
     ttq.load(ids.tiktok);
   }
-  function init() {
+  function init(customerEmail?: string) {
     if (initialized || !allowed() || (!ids.meta && !ids.pinterest && !ids.tiktok)) return;
     initialized = true;
-    safely(initMeta); safely(initPinterest); safely(initTikTok);
+    safely(initMeta); safely(() => initPinterest(customerEmail)); safely(initTikTok);
   }
   function pageView() {
     init();
