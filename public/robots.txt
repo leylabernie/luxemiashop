@@ -18,13 +18,11 @@ Disallow: /_prerender/
 # redirects to the current /product and /collections URLs.
 # Public query URLs remain crawlable so middleware can return clean canonicals
 # and noindex directives for filter/search noise. Product ?variant= selections
-# are the exception: they are not separate indexable URLs and use a clean canonical.
-Disallow: /*?*variant=
+# are the exception: they are not separate indexable URLs and use a clean canonical; they remain crawlable so bots can read that canonical.
 
 # ─── Googlebot ───────────────────────────────────────────────────────────────
 User-agent: Googlebot
 Allow: /
-Disallow: /*?*variant=
 Allow: /product/
 Allow: /collections/
 Allow: /blog/

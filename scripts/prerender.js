@@ -4,6 +4,7 @@ import { renderReviewedShoppingLinks } from '../src/lib/reviewedShoppingLinks.cj
 import { stripPausedCustomizationLinks } from '../src/lib/pausedCollectionLinks.cjs';
 import { guides as BUYING_GUIDES, renderIndowesternBuyingGuideHtml, renderShararaBuyingGuideHtml } from '../src/lib/collectionBuyingGuide.cjs';
 import { serializeJsonLd } from '../src/lib/serializeJsonLd.cjs';
+import prerenderPayloadPolicy from '../src/lib/prerenderPayloadPolicy.cjs';
 /**
  * Build-time prerender script
  *
@@ -25,6 +26,7 @@ import catalogSource from './storefront-catalog.cjs';
 import reviewedLehengaCatalog from '../src/lib/reviewedLehengaCollections.cjs';
 const { reviewedLehengaCollections, isReviewedLehengaCollection, filterReviewedLehengaProducts } = reviewedLehengaCatalog;
 const { fetchCompleteStorefrontCatalog, retainLiveProductRoutes } = catalogSource;
+const { getPrerenderProductLimit, getPrerenderOverflowLinkLimit } = prerenderPayloadPolicy;
 import { getPrimaryCategory, getCatalogDisplayCategory, NEW_ARRIVALS_PER_CATEGORY, selectLatestArrivalsAcrossCategories } from '../src/lib/catalogCategories.mjs';
 import { hasReviewedProductCopy, renderReviewedProductHtml } from '../src/lib/reviewedProductCopy.mjs';
 import { appendReviewedFitCopy, renderReviewedFitCopy } from '../src/lib/reviewedFitCopy.mjs';
@@ -1224,7 +1226,7 @@ function generateCollectionProductHtml(products) {
   return `<div style="margin:24px 0">${cards}</div>`;
 }
 
-function generateApprovedOverflowProductLinks(allProducts, displayedProducts) {
+function generateApprovedOverflowProductLinks(allProducts, displayedProducts, maxLinks = Number.POSITIVE_INFINITY) {
   const displayedHandles = new Set((displayedProducts || []).map((product) => product.handle));
   const overflowProducts = (allProducts || [])
     .filter((product) => APPROVED_SITEMAP_PATHS.has(`/product/${product.handle}`))
@@ -1232,6 +1234,7 @@ function generateApprovedOverflowProductLinks(allProducts, displayedProducts) {
   if (overflowProducts.length === 0) return '';
 
   const links = overflowProducts
+    .slice(0, maxLinks)
     .map((product) => `<li><a href="/product/${escapeHtml(product.handle)}">${escapeHtml(sanitizeProductTitle(product.title || product.handle))}</a></li>`)
     .join('');
   return `<nav aria-label="More products in this category"><h2>More Products in This Category</h2><ul>${links}</ul></nav>`;
@@ -3218,7 +3221,7 @@ function generateHtml(template, route, allShopifyProducts) {
     const matchedProducts = filterProductsForCollectionRoute(
       allProducts,
       route,
-      isNewArrivalsRoute ? Number.POSITIVE_INFINITY : MAX_COLLECTION_PRODUCTS,
+      Number.POSITIVE_INFINITY,
     );
     // New Arrivals is already category-balanced and newest-first. Preserve its
     // complete selected set; commercial merchandising and the ordinary cap
@@ -3226,9 +3229,10 @@ function generateHtml(template, route, allShopifyProducts) {
     const allCollectionProducts = isNewArrivalsRoute
       ? matchedProducts
       : rankCommercialProducts(matchedProducts);
+    const productLimit = getPrerenderProductLimit(route.path, MAX_COLLECTION_PRODUCTS);
     const collectionProducts = isNewArrivalsRoute
       ? allCollectionProducts
-      : allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);
+      : allCollectionProducts.slice(0, productLimit);
     const matchLabel = route.prerenderSubcategory
       ? `${route.category}:${route.prerenderSubcategory.slug}`
       : route.category;
@@ -3272,6 +3276,7 @@ function generateHtml(template, route, allShopifyProducts) {
     const overflowProductLinksHtml = generateApprovedOverflowProductLinks(
       allCollectionProducts,
       collectionProducts,
+      getPrerenderOverflowLinkLimit(route.path),
     );
     mainBodyContent = `
       <h1>${escapeHtml(route.h1)}</h1>

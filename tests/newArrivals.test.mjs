@@ -74,9 +74,9 @@ test('a newer product replaces only the oldest product in its own category', () 
 
 test('prerender preserves all category-selected New Arrivals without commercial reorder or global cap', () => {
   const source = fs.readFileSync(new URL('../scripts/prerender.js', import.meta.url), 'utf8');
-  assert.match(source, /route\.path === '\/new-arrivals' \? Number\.POSITIVE_INFINITY : maxProducts/);
+  assert.match(source, /filterProductsForCollectionRoute\([\s\S]{0,120}Number\.POSITIVE_INFINITY/);
   assert.match(source, /const allCollectionProducts = isNewArrivalsRoute\s*\? matchedProducts\s*:\s*rankCommercialProducts\(matchedProducts\)/);
-  assert.match(source, /const collectionProducts = isNewArrivalsRoute\s*\? allCollectionProducts\s*:\s*allCollectionProducts\.slice\(0, MAX_COLLECTION_PRODUCTS\)/);
+  assert.match(source, /const collectionProducts = isNewArrivalsRoute\s*\? allCollectionProducts\s*:\s*allCollectionProducts\.slice\(0, productLimit\)/);
 });
 
 test('the combined grid is newest-first and falls back to publishedAt', () => {
