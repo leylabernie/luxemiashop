@@ -77,8 +77,24 @@ if (!prerender.includes("Shared commercial-quality ranking loaded for collection
   prerender = prerender.replace(mainAnchor, mainWithRanking);
 }
 
-const legacyCollectionOrdering = `    const allCollectionProducts = filterProductsForCollectionRoute(\n      allProducts,\n      route,\n      Number.POSITIVE_INFINITY,\n    );`;
-const rankedCollectionOrdering = `    const allCollectionProducts = rankCommercialProducts(filterProductsForCollectionRoute(\n      allProducts,\n      route,\n      Number.POSITIVE_INFINITY,\n    ));`;
+const legacyCollectionOrdering = `    const allCollectionProducts = filterProductsForCollectionRoute(\n      allProducts,\n      route,\n      Number.POSITIVE_INFINITY,\n    );\n    const collectionProducts = allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);`;
+const rankedCollectionOrdering = `    const selectedProducts = filterProductsForCollectionRoute(
+      allProducts,
+      route,
+      Number.POSITIVE_INFINITY,
+    );
+    // Arrivals are already category-balanced and newest-first (up to 60).
+    const allCollectionProducts = route.path === '/new-arrivals'
+      ? selectedProducts
+      : rankCommercialProducts(selectedProducts);
+    const collectionProducts = route.path === '/new-arrivals'
+      ? allCollectionProducts
+      : allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);`;
+
+const previousRankedCollectionOrdering = legacyCollectionOrdering
+  .replace('= filterProductsForCollectionRoute(', '= rankCommercialProducts(filterProductsForCollectionRoute(')
+  .replace('\n    );', '\n    ));');
+prerender = prerender.replace(previousRankedCollectionOrdering, rankedCollectionOrdering);
 
 if (prerender.includes(legacyCollectionOrdering)) {
   prerender = prerender.replace(legacyCollectionOrdering, rankedCollectionOrdering);

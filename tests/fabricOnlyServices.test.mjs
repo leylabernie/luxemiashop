@@ -217,7 +217,7 @@ test('rendered native tailoring notice ignores inherited dispatch metadata', () 
     assert.equal(html, baseline);
     assert.match(html, /Alterations \/ finishing selected/);
     assert.match(html, /up to 3 business days of handling before dispatch/);
-    assert.match(html, /8–17 days total/);
+    assert.match(html, /8–17 business days total/);
     assert.doesNotMatch(html, /4–5 business days before dispatch|9–12 business days total|6–9 business days|8–12 business days total/);
     assert.doesNotMatch(html, /Ready to ship|Estimated dispatch|4–5 weeks|Unstitched fabric set/);
   }
@@ -233,7 +233,7 @@ test('rendered fabric-only and ready-stock timing stays aligned with the shared 
   assert.doesNotMatch(readyStock, /6–9 business days|1–2 business days/);
   const madeToOrder = renderDelivery({ hasStitching: false, isMadeToOrder: true });
   assert.match(madeToOrder, /up to 3 business days of handling before dispatch/);
-  assert.match(madeToOrder, /8–17 days total/);
+  assert.match(madeToOrder, /8–17 business days total/);
   assert.doesNotMatch(madeToOrder, /8–12 business days total/);
 });
 

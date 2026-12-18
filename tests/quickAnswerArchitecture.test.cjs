@@ -21,7 +21,7 @@ test('seven targeted collection landings expose answer-first sizing, handling an
     assert.match(answer, /\$14\.99 under \$150/);
     assert.match(answer, /may qualify for free shipping, confirmed at checkout/);
     assert.match(answer, /5–14 business days after dispatch/);
-    assert.match(answer, /8–17 days total with full handling/);
+    assert.match(answer, /8–17 business days total with full handling/);
     assert.doesNotMatch(answer, /bespoke|handwork|unstitched|semi-stitched|pure silk/i);
   }
   const listing = fs.readFileSync(path.join(root, 'src/components/collections/CategoryListing.tsx'), 'utf8');

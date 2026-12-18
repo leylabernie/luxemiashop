@@ -132,8 +132,8 @@ test('social classification uses explicit fulfillment state and ignores unverifi
   const custom = pinCopy.DELIVERY_SENTENCES['custom-tailored'];
   assert.match(custom, /complete measurements and service details are confirmed/);
   assert.match(custom, /once per outfit/);
-  assert.match(custom, /8–17 days total/);
-  assert.match(custom, /8–17 days total/);
+  assert.match(custom, /8–17 business days total/);
+  assert.match(custom, /8–17 business days total/);
   assert.doesNotMatch(
     pinCopy.buildPinDescription({ title: 'X', url: 'https://luxemia.shop/product/x', fulfillment: 'custom-tailored' }),
     /Ready-to-Ship/,

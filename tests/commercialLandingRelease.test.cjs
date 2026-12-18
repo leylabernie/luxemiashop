@@ -50,8 +50,8 @@ test('USA buyer terms share one source across browser and prerender', () => {
   assert.match(usa.buyerDetails[1].copy, /Other shipping methods and rates, if available/);
   assert.match(usa.buyerDetails[1].copy, /up to 3 business days of handling before dispatch/);
   assert.match(usa.buyerDetails[1].copy, /count handling once per outfit/);
-  assert.match(usa.buyerDetails[1].copy, /8–17 days total via USPS Standard/);
-  assert.match(usa.buyerDetails[1].copy, /8–17 days total via USPS Standard/);
+  assert.match(usa.buyerDetails[1].copy, /8–17 business days total via USPS Standard/);
+  assert.match(usa.buyerDetails[1].copy, /8–17 business days total via USPS Standard/);
   assert.match(usa.buyerDetails[1].copy, /Estimates are not guarantees/);
   assert.doesNotMatch(usa.buyerDetails[1].copy, /6–9 business days|8–12 business days total|1–2 business days/);
   assert.match(usa.buyerDetails[3].copy, /request written authorization within 7 calendar days after delivery/);

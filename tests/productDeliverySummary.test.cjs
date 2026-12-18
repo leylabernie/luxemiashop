@@ -29,8 +29,8 @@ test('custom handling is stated once and listing metadata does not create delive
  const custom=render({hasAlterations:true});
  assert.match(custom,/up to 3 business days of handling before dispatch/);
  assert.match(custom,/counted once per outfit, not per service/);
- assert.match(custom,/8–17 days total/);
- assert.match(custom,/8–17 days total/);
+ assert.match(custom,/8–17 business days total/);
+ assert.match(custom,/8–17 business days total/);
  assert.match(custom,/Dates are estimates, not guarantees/);
  assert.doesNotMatch(custom,/8–12 business days total|11–13 business days/);
  const withMetadata=render({shipsWithinDays:6});

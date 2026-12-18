@@ -136,10 +136,24 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
   function rememberCustomerEmail(customerEmail?: string | null) {
     if (customerEmail === undefined) return;
     normalizedCustomerEmail = allowed() ? normalizeEmail(customerEmail) : undefined;
+    if (customerEmail === null && pinterestIdentityEmail) {
+      // Drop queued events as well as load/set commands: they were created in
+      // the previous customer's session. Reset the loaded vendor before any
+      // anonymous event can run (including when core.js has not loaded yet).
+      safely(() => {
+        const tag = window.pintrk;
+        if (!tag) return;
+        const pendingLoad = tag.queue?.some(command => command[0] === 'load');
+        if (tag.queue) tag.queue.length = 0;
+        if (pendingLoad) tag('load', ids.pinterest);
+        tag('set', { em: '' });
+      });
+      pinterestIdentityEmail = undefined;
+    }
     if (!normalizedCustomerEmail || normalizedCustomerEmail === pinterestIdentityEmail) return;
     if (!initialized || !allowed() || !ids.pinterest || !window.pintrk) return;
     // Identity learned after load (SPA sign-in) still matches: Pinterest
-    // accepts later `set` commands; a cleared email is simply never re-sent.
+    // accepts later `set` commands; sign-out clears that vendor state above.
     safely(() => window.pintrk?.('set', { em: normalizedCustomerEmail }));
     pinterestIdentityEmail = normalizedCustomerEmail;
   }

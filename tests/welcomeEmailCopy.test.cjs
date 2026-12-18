@@ -37,8 +37,8 @@ test('the email distinguishes prompt dispatch, USPS Standard transit, checkout-c
   assert.match(delivery, /USPS Standard transit can take 5–14 business days after dispatch/);
   assert.match(delivery, /Other shipping methods and rates, if available/);
   assert.match(delivery, /Requested Custom Fit, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit/);
-  assert.match(delivery, /8–17 days total via USPS Standard/);
-  assert.match(delivery, /8–17 days total via USPS Standard/);
+  assert.match(delivery, /8–17 business days total via USPS Standard/);
+  assert.match(delivery, /8–17 business days total via USPS Standard/);
   assert.match(delivery, /Orders ship from India/);
   assert.match(delivery, /3-Point Quality Assurance Check/);
   assert.match(delivery, /tracking is sent after dispatch/);

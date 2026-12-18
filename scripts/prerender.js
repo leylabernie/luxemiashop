@@ -1,3 +1,4 @@
+import { STANDARD_TRANSIT_NOTICE } from '../src/config/shippingTiming.cjs';
 import { setProductSocialMetadata } from '../src/lib/productSocialMetadata.cjs';
 import { getFulfillmentGuidanceRoutes } from '../src/lib/fulfillmentGuidance.cjs';
 import { renderReviewedShoppingLinks } from '../src/lib/reviewedShoppingLinks.cjs';
@@ -2238,7 +2239,7 @@ const routes = [
       <p>${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
       <h2>Carriers and order consolidation</h2>
-      <p>U.S. Standard shipping uses USPS, with transit of 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
+      <p>${escapeHtml(STANDARD_TRANSIT_NOTICE)} Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
     `,
@@ -2247,14 +2248,12 @@ const routes = [
     path: '/ready-to-ship',
     category: 'ready-to-ship',
     title: 'Ready-to-Ship Indian Ethnic Wear | LuxeMia',
-    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout.',
+    description: 'Shop LuxeMia ready-to-ship sarees, lehengas, suits, menswear and jewelry. Review the selected construction and allow extra processing for requested alterations or finishing.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: `
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Custom Fit, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow 8–17 days total with USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
-      <h2>Stocked selections and custom selections</h2>
-      <p>Some stocked products also offer a Custom Size, Custom Stitching or Made-to-Measure selection. Requested fit changes require additional processing and use the timing stated on the product page; no new garment production is promised.</p>
-      <h2>Processing and carrier transit are separate</h2>
-      <p>Order processing happens before dispatch. Carrier transit begins after the parcel is accepted by the carrier. Confirm the selected size, included pieces and any custom option before ordering for a fixed event date.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. ${escapeHtml(SHIPPING_TIMING_NOTICE)} Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
+      <h2>Stocked and custom selections are different</h2>
+      <p>Some stocked products also offer Custom Size, Custom Stitching or Made-to-Measure selections. Standard stocked selections remain Ready to Ship, while a custom selection requires the additional processing stated on the product page.</p>
       <h2>Shipping rates and timing</h2>
       <p><a href="/shipping">View route-based rates</a> for the United States, Canada, United Kingdom, Australia, New Zealand, South Africa and Mauritius.</p>
     `,
@@ -3214,12 +3213,18 @@ function generateHtml(template, route, allShopifyProducts) {
     // first byte instead of an empty marketing shell. This is the SEO fix for the
     // 100 -> 7 impression drop on collection pages.
     const allProducts = Array.from(allShopifyProducts.values());
-    const allCollectionProducts = rankCommercialProducts(filterProductsForCollectionRoute(
+    const selectedProducts = filterProductsForCollectionRoute(
       allProducts,
       route,
       Number.POSITIVE_INFINITY,
-    ));
-    const collectionProducts = allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);
+    );
+    // Arrivals are already category-balanced and newest-first (up to 60).
+    const allCollectionProducts = route.path === '/new-arrivals'
+      ? selectedProducts
+      : rankCommercialProducts(selectedProducts);
+    const collectionProducts = route.path === '/new-arrivals'
+      ? allCollectionProducts
+      : allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);
     const matchLabel = route.prerenderSubcategory
       ? `${route.category}:${route.prerenderSubcategory.slug}`
       : route.category;

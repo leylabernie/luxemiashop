@@ -101,7 +101,7 @@ const WELCOME_EMAIL_BLOCKS = [
       + `For U.S. orders, USPS Standard transit can take ${TRANSIT_WINDOW}. Requested Custom Fit, blouse stitching, `
       + `pico & fall, or other finishing add ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements `
       + `and service details are confirmed; count this handling once per outfit. With the full handling window, `
-      + `allow 8–17 days total via USPS Standard. Other shipping methods and rates, if available, are confirmed at checkout. Every listing `
+      + `allow 8–17 business days total via USPS Standard. Other shipping methods and rates, if available, are confirmed at checkout. Every listing `
       + 'states the supplied construction and the selected option; tracking is sent after dispatch. '
       + `${DELIVERY_NOT_GUARANTEED_SENTENCE}`,
   },
