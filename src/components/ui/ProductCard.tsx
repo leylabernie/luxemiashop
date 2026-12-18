@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import { isMadeToOrderProduct } from '@/lib/customizableProducts';
 import { hasNativeStitchingChoices } from '@/lib/serviceAddOns';
 import { getDirectCardVariant, requiresProductPageSelection } from '@/lib/purchaseOptions';
-import { NEW_ARRIVAL_WINDOW_DAYS } from '@/lib/catalogCategories.mjs';
+import { NEW_ARRIVAL_WINDOW_DAYS, getArrivalTimestamp } from '@/lib/catalogCategories.mjs';
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -262,10 +262,12 @@ export const ProductCard = memo(forwardRef<HTMLDivElement, ProductCardProps>(({
   const isAvailable = product.node.variants.edges.some((edge) => edge.node.availableForSale !== false);
   const requiresOptionSelection = requiresProductPageSelection(product.node);
 
-  // "New" badge shares the rolling window used by the New Arrivals page.
+  // The badge keeps its rolling window; the New Arrivals grid itself is capped
+  // by category rather than by age.
   const isNew = (() => {
-    if (!product.node.createdAt) return false;
-    const daysSince = (Date.now() - new Date(product.node.createdAt).getTime()) / 86400000;
+    const timestamp = getArrivalTimestamp(product);
+    if (!Number.isFinite(timestamp)) return false;
+    const daysSince = (Date.now() - timestamp) / 86400000;
     return daysSince <= NEW_ARRIVAL_WINDOW_DAYS;
   })();
 

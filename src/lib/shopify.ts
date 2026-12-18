@@ -7,6 +7,7 @@ import { assertCheckoutCartMatches, assertCheckoutCartPrices, CheckoutCartChange
 import { isHiddenBillingProductHandle } from './serviceAddOns';
 import { appendGaLinkerParams } from './gaLinker';
 import { normalizeLegacyReturnCopy } from './returnPolicyCopy';
+import { compareArrivalsNewestFirst } from './catalogCategories.mjs';
 
 // Shopify API Configuration
 const SHOPIFY_API_VERSION = '2025-10';
@@ -124,6 +125,8 @@ export interface ShopifyProduct {
     id: string;
     title: string;
     createdAt: string;
+    publishedAt?: string;
+    status?: string;
     description: string;
     descriptionHtml?: string;
     handle: string;
@@ -249,6 +252,7 @@ const STOREFRONT_LISTING_QUERY = `
           id
           title
           createdAt
+          publishedAt
           description
           seo { title description }
           handle
@@ -331,6 +335,8 @@ const PRODUCT_BY_HANDLE_QUERY = `
     product(handle: $handle) {
       id
       title
+      createdAt
+      publishedAt
       description
       descriptionHtml
       seo { title description }
@@ -450,6 +456,7 @@ const COLLECTION_BY_HANDLE_QUERY = `
             id
             title
             createdAt
+            publishedAt
             description
             seo { title description }
             handle
@@ -702,7 +709,8 @@ export async function fetchProducts(first: number = 12, query?: string): Promise
     if (!data) return [];
     return (data.data.products.edges || [])
       .map(sanitizeProductEdge)
-      .filter((product: ShopifyProduct) => !isHiddenBillingProductHandle(product.node.handle));
+      .filter((product: ShopifyProduct) => !isHiddenBillingProductHandle(product.node.handle))
+      .sort(compareArrivalsNewestFirst);
   } catch (error) {
     console.error('Error fetching products:', error);
     return [];
@@ -714,7 +722,7 @@ export async function fetchAllProducts(
   onPage?: (products: ShopifyProduct[]) => void,
 ): Promise<ShopifyProduct[]> {
   try {
-    return await loadCatalogPages(async (first, after) => {
+    const products = await loadCatalogPages(async (first, after) => {
       const data = await storefrontApiRequest<StorefrontProductsData>(STOREFRONT_LISTING_QUERY, { first, query, ...(after ? { after } : {}) });
       if (!data) throw new Error('Shopify catalog is unavailable');
       const connection = data.data.products;
@@ -725,6 +733,9 @@ export async function fetchAllProducts(
         endCursor: connection.pageInfo?.endCursor,
       };
     }, onPage);
+    // The API orders by createdAt; this also covers records that only have a
+    // publishedAt timestamp and keeps every catalog consumer newest-first.
+    return products.sort(compareArrivalsNewestFirst);
   } catch (error) {
     // Progressive callers must distinguish a failed refresh from a complete
     // catalog; legacy callers retain their existing empty-result fallback.

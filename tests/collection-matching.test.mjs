@@ -73,8 +73,9 @@ test('product search descriptions preserve identity and end with complete copy',
 const {
   getPrimaryCategory,
   getCatalogDisplayCategory,
+  getNewArrivalCategory,
   selectLatestArrivals,
-  NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+  NEW_ARRIVALS_PER_CATEGORY,
   selectLatestArrivalsByCategory,
   selectLatestArrivalsAcrossCategories,
 } = await import('../src/lib/catalogCategories.mjs');
@@ -130,10 +131,11 @@ test('New Arrivals keeps a fixed recent cap per category and replaces older item
   const grouped = selectLatestArrivalsByCategory(products, now, 2);
   const defaultGroups = selectLatestArrivalsByCategory(products, now);
   for (const productType of types) {
-    const category = getCatalogDisplayCategory(productType);
+    const category = getNewArrivalCategory({ node: { productType } });
     const items = grouped.get(category);
     assert.equal(items.length, 2, `${category} should show no more than two newest arrivals`);
-    assert.equal(defaultGroups.get(category).length, NEW_ARRIVALS_PER_CATEGORY_LIMIT);
+    const activeCount = productType === 'Suit' ? 8 : 7; // the old Suit is still active
+    assert.equal(defaultGroups.get(category).length, Math.min(activeCount, NEW_ARRIVALS_PER_CATEGORY));
     assert.deepEqual(items.map(item => item.node.id), [`${productType}-0`, `${productType}-1`]);
   }
   assert.equal(grouped.has('Service Add-On'), false);
@@ -141,14 +143,17 @@ test('New Arrivals keeps a fixed recent cap per category and replaces older item
   const freshLehenga = {node: {
     ...products[0].node, id: 'fresh-lehenga', createdAt: new Date(now - 1000).toISOString(),
   }};
-  const replaced = selectLatestArrivalsByCategory([...products, freshLehenga], now, 2).get('Lehengas');
+  const replaced = selectLatestArrivalsByCategory([...products, freshLehenga], now, 2).get('Lehenga Choli');
   assert.deepEqual(replaced.map(item => item.node.id), ['fresh-lehenga', 'Lehenga-0']);
 
-  const all = selectLatestArrivalsAcrossCategories(products, now, 12, 2);
-  const represented = new Set(all.map(item => getCatalogDisplayCategory(item.node.productType)));
-  assert.equal(all.length, 12);
+  const all = selectLatestArrivalsAcrossCategories(products, now, 120, 2);
+  const represented = new Set(all.map(item => getNewArrivalCategory(item)));
+  assert.equal(all.length, 18);
   assert.equal(selectLatestArrivals(products, now).length, 12);
-  for (const productType of types) assert.ok(represented.has(getCatalogDisplayCategory(productType)));
+  for (const productType of types) assert.ok(represented.has(getNewArrivalCategory({ node: { productType } })));
+  for (let index = 1; index < all.length; index += 1) {
+    assert.ok(new Date(all[index - 1].node.createdAt) >= new Date(all[index].node.createdAt));
+  }
   assert.equal(filterByCategory(products, 'suits').length, 8, 'regular category browsing remains uncapped');
   assert.equal(selectLatestArrivals([{node: {...products[0].node, createdAt: '2026-01-01T00:00:00Z'}}], now).length, 0);
 });

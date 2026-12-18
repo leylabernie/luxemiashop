@@ -14,27 +14,19 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
-  NEW_ARRIVAL_WINDOW_DAYS,
-  NEW_ARRIVALS_LIMIT,
-  NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+  NEW_ARRIVALS_PER_CATEGORY,
   selectLatestArrivalsAcrossCategories,
   selectLatestArrivalsByCategory,
 } from '@/lib/catalogCategories.mjs';
 import { useShopifyProducts } from '@/hooks/useShopifyProducts';
 import { sortProducts } from '@/lib/productFilters';
 
-// Arrivals stay within a rolling 30-day window. Each category is capped, so
-// newer products replace older ones instead of making this page grow forever.
-const RECENT_PRODUCT_QUERY = `created_at:>='${new Date(
-  Date.now() - NEW_ARRIVAL_WINDOW_DAYS * 86400000,
-).toISOString().slice(0, 10)}'`;
-
-// Keys must match getDisplayCategory output so every recent product lands in a
-// visible pill (previously Kids, Indo-Western, Blouses and Couple Sets were
-// grouped but unreachable — they only appeared in "All").
+// Fetch the published/active Storefront catalog without a tag or date filter.
+// The selector below caps each category, so older products remain available in
+// their normal collections without requiring manual New Arrivals tag cleanup.
 const CATEGORIES = [
   { key: 'all', label: 'All' },
-  { key: 'Lehengas', label: 'Lehengas' },
+  { key: 'Lehenga Choli', label: 'Lehengas' },
   { key: 'Sarees', label: 'Sarees' },
   { key: 'Salwar Kameez', label: 'Suits' },
   { key: 'Menswear', label: 'Menswear' },
@@ -55,23 +47,23 @@ const sortOptions = [
 ];
 
 const NewArrivals = () => {
-  const { products, isLoading } = useShopifyProducts(undefined, false, RECENT_PRODUCT_QUERY);
+  const { products, isLoading } = useShopifyProducts(undefined);
   const [activeCategory, setActiveCategory] = useState<CategoryKey>('all');
   const [sortBy, setSortBy] = useState('newest');
 
   // Each category keeps only its configured number of newest arrivals.
   const recentByCategory = useMemo(
-    () => selectLatestArrivalsByCategory(products, Date.now(), NEW_ARRIVALS_PER_CATEGORY_LIMIT),
+    () => selectLatestArrivalsByCategory(products, Date.now(), NEW_ARRIVALS_PER_CATEGORY),
     [products],
   );
 
-  // The default All view rotates through categories before filling its 12 slots.
+  // No second/global cap: combine every capped list, then sort newest-first.
   const allOrdered = useMemo(
     () => selectLatestArrivalsAcrossCategories(
       products,
       Date.now(),
-      NEW_ARRIVALS_LIMIT,
-      NEW_ARRIVALS_PER_CATEGORY_LIMIT,
+      undefined,
+      NEW_ARRIVALS_PER_CATEGORY,
     ),
     [products],
   );
@@ -85,7 +77,7 @@ const NewArrivals = () => {
     return [...CATEGORIES, ...additionalCategories];
   }, [recentByCategory]);
 
-  // Apply the category filter and requested sort to the fixed rolling selection.
+  // Apply the category filter and requested sort to the capped selection.
   const filteredProducts = useMemo(() => {
     const source = activeCategory === 'all'
       ? allOrdered
@@ -177,7 +169,7 @@ const NewArrivals = () => {
         <section id="new-arrivals-products" className="container mx-auto px-4 lg:px-8 py-8 lg:py-12">
           {isLoading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-              {Array.from({ length: 12 }).map((_, i) => (
+              {Array.from({ length: NEW_ARRIVALS_PER_CATEGORY }).map((_, i) => (
                 <div key={i} className="animate-pulse">
                   <div className="aspect-[3/4] bg-muted rounded-sm mb-4" />
                   <div className="h-3 bg-muted rounded w-1/3 mb-2" />
@@ -216,7 +208,7 @@ const NewArrivals = () => {
           <h2 className="font-serif text-xl mb-4">Latest Indian Ethnic Wear — Freshly Arrived at LuxeMia</h2>
           <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
             <p>
-              This page shows products added to LuxeMia's online catalog during the past 30 days. Browse current <strong>lehengas</strong>, <strong>sarees</strong>, <strong>salwar kameez sets</strong>, <strong>menswear</strong> and <strong>jewelry</strong>, then open the exact listing for fabric, work, sizing, included pieces and availability.
+              This page automatically keeps a balanced selection of the newest products in each category. Browse current <strong>lehengas</strong>, <strong>sarees</strong>, <strong>salwar kameez sets</strong>, <strong>menswear</strong> and <strong>jewelry</strong>, then open the exact listing for fabric, work, sizing, included pieces and availability.
             </p>
             <p>
               Whether you are shopping for a <strong>festival outfit</strong>, a <strong>wedding guest look</strong> or a <strong>bridal outfit</strong>, compare the exact listing before ordering. <strong>Free U.S. standard shipping applies at $150 and above</strong>; shipping is $14.99 below that.
