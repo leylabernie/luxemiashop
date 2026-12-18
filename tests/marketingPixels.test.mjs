@@ -421,3 +421,32 @@ test('no pixel IDs means no conversion events fire', () => {
   assert.equal(window.pintrk, undefined);
   assert.equal(window.ttq, undefined);
 });
+
+test('sign-out discards email-bearing Pinterest queue before anonymous events', () => {
+  installBrowserHost();
+  const tracker = createMarketingTracker({ pinterest: '2612345678901' });
+  tracker.pageView('shopper@example.test');
+  tracker.setCustomer(null);
+  tracker.pageView();
+  tracker.addToCart('anonymous-product', 42);
+  assert.deepEqual(window.pintrk.queue, [
+    ['load', '2612345678901'],
+    ['set', { em: '' }],
+    ['track', 'pagevisit'],
+    ['track', 'addtocart', { content_ids: ['anonymous-product'], value: 42, currency: 'USD' }],
+  ]);
+  assert.equal(JSON.stringify(window.pintrk.queue).includes('shopper@example.test'), false);
+});
+
+test('sign-out resets an already-loaded Pinterest vendor before anonymous events', () => {
+  installBrowserHost();
+  const tracker = createMarketingTracker({ pinterest: '2612345678901' });
+  tracker.init('shopper@example.test');
+  const delivered = [];
+  const loaded = (...args) => delivered.push(args);
+  loaded.queue = [];
+  window.pintrk = loaded;
+  tracker.setCustomer(null);
+  tracker.pageView();
+  assert.deepEqual(delivered, [['set', { em: '' }], ['track', 'pagevisit']]);
+});

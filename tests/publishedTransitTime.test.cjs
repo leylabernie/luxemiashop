@@ -48,6 +48,10 @@ test('published USPS transit window is emitted only for the U.S. Standard servic
       for (const transit of expectations) {
         assert.deepEqual(transit, {
           '@type': 'ServicePeriod',
+          businessDays: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['https://schema.org/Monday', 'https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday', 'https://schema.org/Friday'],
+          },
           duration: {
             '@type': 'QuantitativeValue',
             minValue: USPS_STANDARD_TRANSIT_MIN_DAYS,
@@ -110,4 +114,10 @@ test('homepage Organization graph matches the schema module exactly', () => {
   const homepageServices = shippingServicesFrom(read('index.html'));
   assert.equal(homepageServices.length, 5);
   assert.deepEqual(sortById(homepageServices), sortById(generateUsShippingServiceSchema()));
+});
+
+ test('excluded products never inherit a blanket preference-return window', () => {
+  const { generateOrganizationSchema } = loadSchema();
+  assert.equal(generateOrganizationSchema().hasMerchantReturnPolicy, undefined);
+  assert.doesNotMatch(read('index.html'), /hasMerchantReturnPolicy|merchantReturnDays/);
 });

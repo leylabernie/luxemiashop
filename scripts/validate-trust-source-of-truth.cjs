@@ -120,7 +120,7 @@ requireAll('src/config/shippingTiming.cjs', [
   'Other shipping methods and rates, if available for your address and order, are shown at checkout.',
   'add up to 3 business days of handling before dispatch',
   'count this handling once per outfit, not once per service',
-  'allow 8–17 days total',
+  'allow 8–17 business days total',
   'Timing is an estimate, not a guarantee',
 ]);
 requireAll('src/lib/productFilters.ts', [

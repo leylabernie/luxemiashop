@@ -13,7 +13,7 @@ function loadTypeScript(file) {
   const module = { exports: {} };
   vm.runInNewContext(code, { module, exports: module.exports, require(name) {
     if (name === './reviewedLehengaCollections.json') return require('../src/config/reviewedLehengaCollections.json');
-    if (name === '../config/shippingTiming.cjs') return require('../src/config/shippingTiming.cjs');
+    if (['../config/shippingTiming.cjs', './shippingTiming.cjs'].includes(name)) return require('../src/config/shippingTiming.cjs');
     throw new Error(`Unexpected module dependency: ${name}`);
   } });
   return module.exports;

@@ -103,6 +103,10 @@ export function hasPublishedTransitWindow(countries: string | string[]) {
 export function generatePublishedTransitTime() {
   return {
     '@type': 'ServicePeriod',
+    businessDays: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['https://schema.org/Monday', 'https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday', 'https://schema.org/Friday'],
+    },
     duration: {
       '@type': 'QuantitativeValue',
       minValue: USPS_STANDARD_TRANSIT_MIN_DAYS,
@@ -505,7 +509,7 @@ export function generateOrganizationSchema() {
       'Custom Tailoring Indian Wear',
     ],
     hasShippingService: generateUsShippingServiceSchema(),
-    hasMerchantReturnPolicy: generateReturnPolicySchema(),
+    // No inherited preference-return window: jewelry, Custom Fit and final sale are excluded.
   };
 }
 

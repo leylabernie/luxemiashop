@@ -176,7 +176,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-xl">Planning for a wedding or event deadline?</h2>
               </div>
               <p className="mb-4">
-                For a fixed event date, review the exact product option and current shipping methods at checkout before ordering. Requested Custom Fit, blouse stitching, pico &amp; fall, requested finishing, or other alterations can add up to 3 business days before dispatch; allow 8–17 days total via USPS Standard with the full handling window. Dates are estimates, not guarantees.
+                For a fixed event date, review the exact product option and current shipping methods at checkout before ordering. Requested Custom Fit, blouse stitching, pico &amp; fall, requested finishing, or other alterations can add up to 3 business days before dispatch; allow 8–17 business days total via USPS Standard with the full handling window. Dates are estimates, not guarantees.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild variant="luxury" size="sm">

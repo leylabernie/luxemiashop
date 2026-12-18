@@ -101,7 +101,7 @@ test('all five collection intros and shopping links render identically in React 
     assert.ok(server.indexOf(client) < server.indexOf('<h2>Products in this Collection</h2>'), pathname);
     assert.match(client, /orders at \$150\+ after discounts may qualify for free standard shipping/);
     assert.match(client, /up to 3 business days of handling before dispatch/);
-    assert.match(client, /allow 8–17 days total with USPS Standard/);
+    assert.match(client, /allow 8–17 business days total with USPS Standard/);
     assert.match(client, /tel:\+12153419990/);
     assert.match(client, /mailto:hello@luxemia\.shop/);
     assert.ok(copy.intro.length > 70 && copy.intro.length < 260);
@@ -144,7 +144,7 @@ test('size-conversion article has exact metadata, illustrative U.S. references, 
   assert.match(cta, /bg-primary/);
   assert.match(cta, /orders at \$150\+ after discounts may qualify for free standard shipping/);
   assert.match(cta, /Custom Fit, blouse stitching, pico &amp; fall, and other finishing add up to 3 business days of handling before dispatch/);
-  assert.match(cta, /allow 8–17 days total via USPS Standard/);
+  assert.match(cta, /allow 8–17 business days total via USPS Standard/);
   assert.match(cta, /These are estimates, not guarantees/);
   const { generateHtml } = await renderer();
   const initial = generateHtml(template, { path: `/blog/${post.slug}`, title: post.seoTitle, description: post.seoDescription, h1: post.title, content: post.content }, new Map());

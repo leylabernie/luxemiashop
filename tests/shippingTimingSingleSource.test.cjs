@@ -20,8 +20,8 @@ test('shippingTiming.cjs separates handling from method-specific transit', () =>
   assert.match(timing.SHIPPING_TIMING_NOTICE, /Other shipping methods and rates, if available/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /8–17 days total/);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /8–17 days total/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /8–17 business days total/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /8–17 business days total/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 });
 

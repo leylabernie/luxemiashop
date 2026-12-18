@@ -90,8 +90,8 @@ test('guides state the approved handling and route-based transit timing without 
     assert.match(delivery, /count handling once per outfit/, slug);
     assert.match(delivery, /USPS Standard transit takes 5–14 business days after dispatch/, slug);
     assert.match(delivery, /Other shipping methods and rates, if available/, slug);
-    assert.match(delivery, /8–17 days total via USPS Standard/, slug);
-    assert.match(delivery, /8–17 days total via USPS Standard/, slug);
+    assert.match(delivery, /8–17 business days total via USPS Standard/, slug);
+    assert.match(delivery, /8–17 business days total via USPS Standard/, slug);
     assert.match(delivery, /estimates are not guarantees/i, slug);
     assert.doesNotMatch(delivery, /1–2 business days|3–5 business days|6–9 business days|8–12 business days/);
   }

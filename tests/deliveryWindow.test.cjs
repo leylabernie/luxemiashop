@@ -41,8 +41,8 @@ test('U.S. handling and method-specific transit notices follow the approved mode
   assert.match(SHIPPING_TIMING_NOTICE, /Other shipping methods and rates, if available/);
   assert.match(SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
   assert.match(SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
-  assert.match(SHIPPING_TIMING_NOTICE, /8–17 days total/);
-  assert.match(SHIPPING_TIMING_NOTICE, /8–17 days total/);
+  assert.match(SHIPPING_TIMING_NOTICE, /8–17 business days total/);
+  assert.match(SHIPPING_TIMING_NOTICE, /8–17 business days total/);
   assert.match(SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 
   // Listing-level ships-within metadata is deliberately not published as a
@@ -58,8 +58,8 @@ test('U.S. handling and method-specific transit notices follow the approved mode
   const custom = alterationShippingTimingNotice();
   assert.match(custom, /up to 3 business days of handling before dispatch/);
   assert.match(custom, /counted once per outfit, not per service/);
-  assert.match(custom, /8–17 days total/);
-  assert.match(custom, /8–17 days total/);
+  assert.match(custom, /8–17 business days total/);
+  assert.match(custom, /8–17 business days total/);
   assert.match(custom, /Dates are estimates, not guarantees/);
 
   const confirmFirst = usDeliveryWindowNotice({ confirmAvailability: true });

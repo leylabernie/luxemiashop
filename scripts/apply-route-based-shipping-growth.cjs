@@ -222,6 +222,10 @@ function patchHomepageJsonLd() {
   // 5–14 business days after dispatch. Other destinations carry no invented estimate.
   const publishedTransitTime = () => ({
     '@type': 'ServicePeriod',
+    businessDays: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['https://schema.org/Monday', 'https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday', 'https://schema.org/Friday'],
+    },
     duration: {
       '@type': 'QuantitativeValue',
       minValue: STANDARD_TRANSIT_MIN_DAYS,

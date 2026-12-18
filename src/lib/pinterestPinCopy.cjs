@@ -95,7 +95,7 @@ const DELIVERY_SENTENCES = {
     `Ready-to-Ship means stocked; ready-made sizes dispatch ${READY_TO_SHIP_WINDOW}. U.S. USPS Standard transit takes ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
   'custom-tailored':
     `Custom Fit/finishing adds ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements and service details are confirmed, once per outfit. `
-    + `U.S. USPS Standard transit takes ${TRANSIT_WINDOW}; with full handling, allow 8–17 days total. ${CHECKOUT_METHODS}`,
+    + `U.S. USPS Standard transit takes ${TRANSIT_WINDOW}; with full handling, allow 8–17 business days total. ${CHECKOUT_METHODS}`,
   unstitched:
     `Fabric-only selection — the listing states the included pieces and separate local tailoring is required. U.S. USPS Standard transit takes ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
   // When the current variant is uncertain, state only published method and

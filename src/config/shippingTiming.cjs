@@ -37,7 +37,7 @@ const CUSTOM_HANDLING_NOTICE =
   'Custom Fit, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service.';
 
 const BASE_SHIPPING_TIMING_NOTICE =
-  `Orders ship from India. ${READY_TO_SHIP_DISPATCH_NOTICE} ${STANDARD_TRANSIT_NOTICE} ${CUSTOM_HANDLING_NOTICE} With the full custom-handling window, allow 8–17 days total with USPS Standard. ${OTHER_SHIPPING_METHODS_NOTICE} Timing is an estimate, not a guarantee.`;
+  `Orders ship from India. ${READY_TO_SHIP_DISPATCH_NOTICE} ${STANDARD_TRANSIT_NOTICE} ${CUSTOM_HANDLING_NOTICE} With the full custom-handling window, allow 8–17 business days total with USPS Standard. ${OTHER_SHIPPING_METHODS_NOTICE} Timing is an estimate, not a guarantee.`;
 
 const SHIPPING_TIMING_NOTICE = BASE_SHIPPING_TIMING_NOTICE;
 
@@ -45,7 +45,7 @@ const SHIPPING_PROCESSING_NOTICE =
   `Each listing states the included pieces and supplied construction. ${READY_TO_SHIP_DISPATCH_NOTICE} Custom Fit, blouse stitching, pico & fall, or other requested finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed. The handling allowance is counted once per outfit, not stacked for each service.`;
 
 const ALTERATION_TIMING_NOTICE =
-  `For requested Custom Fit, blouse stitching, pico & fall, or other finishing, allow up to 3 business days of handling before dispatch once complete measurements and service details are confirmed (counted once per outfit, not per service). For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. With the full handling window, allow 8–17 days total via USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Dates are estimates, not guarantees.`;
+  `For requested Custom Fit, blouse stitching, pico & fall, or other finishing, allow up to 3 business days of handling before dispatch once complete measurements and service details are confirmed (counted once per outfit, not per service). For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. With the full handling window, allow 8–17 business days total via USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Dates are estimates, not guarantees.`;
 
 const getDispatchBusinessDayRange = ({ hasAlterations = false } = {}) => (
   hasAlterations

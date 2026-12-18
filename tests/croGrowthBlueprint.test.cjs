@@ -108,8 +108,8 @@ test('Task 2: EstimatedDeliveryBadge uses approved route-based timing without in
   const customModel = buildEstimatedDeliveryBadgeModel({ isCustomTailored: true });
   assert.equal(customModel.headline, 'Custom or finishing requests add handling before dispatch');
   assert.match(customModel.subline, /up to 3 business days of handling before dispatch/);
-  assert.match(customModel.subline, /8–17 days total via USPS Standard/);
-  assert.match(customModel.subline, /8–17 days total (?:with|via) USPS Standard/);
+  assert.match(customModel.subline, /8–17 business days total via USPS Standard/);
+  assert.match(customModel.subline, /8–17 business days total (?:with|via) USPS Standard/);
   assert.match(customModel.subline, /Dates are estimates, not guarantees/);
   assert.doesNotMatch(customModel.subline, /6–9 business days|8–12 business days total/);
 

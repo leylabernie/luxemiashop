@@ -20,10 +20,13 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
   const [open, setOpen] = useState(false);
   const [unit, setUnit] = useState<'in' | 'cm'>('in');
 
+  const excludedAdultChart = /\b(kids?|children|boys?|girls?|baby|toddler|menswear|men|mens|sherwani)\b/i.test(category);
+  const showAdultBustChart = !excludedAdultChart && /\b(sarees?|blouses?|suits?|salwar|sharara|anarkali|lehengas?)\b/i.test(category);
   const getDefaultTab = () => {
+    if (/\b(kids?|children|boys?|girls?|baby|toddler)\b/i.test(category)) return 'general';
     if (category?.toLowerCase().includes('saree')) return 'sarees';
     if (category?.toLowerCase().includes('suit') || category?.toLowerCase().includes('sharara') || category?.toLowerCase().includes('anarkali')) return 'suits';
-    if (category?.toLowerCase().includes('men') || category?.toLowerCase().includes('sherwani') || category?.toLowerCase().includes('kurta')) return 'menswear';
+    if (/\b(men|mens|menswear)\b/i.test(category) || category?.toLowerCase().includes('sherwani') || category?.toLowerCase().includes('kurta')) return 'menswear';
     if (category?.toLowerCase().includes('lehenga')) return 'lehengas';
     return 'general';
   };
@@ -43,23 +46,26 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
           <DialogDescription>Fit varies by design. Use the selected product’s size options and verified measurements, not a universal chart.</DialogDescription>
         </DialogHeader>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-medium">Standard US Sizes</h3>
-          <div className="inline-flex rounded-md border border-border p-0.5" role="group" aria-label="Measurement units">
-            <Button type="button" size="sm" variant={unit === 'in' ? 'default' : 'ghost'} onClick={() => setUnit('in')} aria-pressed={unit === 'in'}>Inches</Button>
-            <Button type="button" size="sm" variant={unit === 'cm' ? 'default' : 'ghost'} onClick={() => setUnit('cm')} aria-pressed={unit === 'cm'}>Centimeters</Button>
+        {showAdultBustChart && <>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-medium">Adult women’s size reference</h3>
+            <div className="inline-flex rounded-md border border-border p-0.5" role="group" aria-label="Measurement units">
+              <Button type="button" size="sm" variant={unit === 'in' ? 'default' : 'ghost'} onClick={() => setUnit('in')} aria-pressed={unit === 'in'}>Inches</Button>
+              <Button type="button" size="sm" variant={unit === 'cm' ? 'default' : 'ghost'} onClick={() => setUnit('cm')} aria-pressed={unit === 'cm'}>Centimeters</Button>
+            </div>
           </div>
-        </div>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <caption className="sr-only">Standard US size reference with bust measurement</caption>
-            <thead><tr className="border-b text-left"><th className="p-2">Size</th><th className="p-2">Bust</th></tr></thead>
-            <tbody>{[['XS', 34], ['S', 36], ['M', 38], ['L', 40], ['XL', 42], ['XXL', 44]].map(([size, bust]) => (
-              <tr key={size} className="border-b border-border/60"><th scope="row" className="p-2 font-medium">{size} - {bust}</th><td className="p-2">{unit === 'in' ? `${bust} in` : `${(Number(bust) * 2.54).toFixed(1)} cm`}</td></tr>
-            ))}</tbody>
-          </table>
-        </div>
-        <p className="text-xs text-muted-foreground">Reference only. Product-specific fit and measurements vary by design; compare the exact listing. Custom Fit is also available.</p>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <caption className="sr-only">Adult women’s size reference with bust measurement</caption>
+              <thead><tr className="border-b text-left"><th className="p-2">Size</th><th className="p-2">Bust</th></tr></thead>
+              <tbody>{[['XS', 34], ['S', 36], ['M', 38], ['L', 40], ['XL', 42], ['XXL', 44]].map(([size, bust]) => (
+                <tr key={size} className="border-b border-border/60"><th scope="row" className="p-2 font-medium">{size} - {bust}</th><td className="p-2">{unit === 'in' ? `${bust} in` : `${(Number(bust) * 2.54).toFixed(1)} cm`}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p className="text-xs text-muted-foreground">Reference only. Product-specific fit and measurements vary by design; compare the exact listing. Custom Fit is also available.</p>
+
+        </>}
 
         <Tabs defaultValue={defaultTab} className="mt-4">
           <TabsList className={`grid w-full ${defaultTab === 'general' ? 'h-auto grid-cols-2 sm:grid-cols-5' : 'grid-cols-4'}`}>
