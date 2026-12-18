@@ -69,6 +69,10 @@ export function getSchemaPrices(priceData: PriceData) {
 
 // ─── Return Policy Schema ──────────────────────────────────────────────────
 
+// Published once on the Organization rather than per Offer: the fee is
+// method-dependent (0% for exchanges/store credit, 10% for preference cash
+// refunds), so a single numeric `restockingFee` would misstate one path; the
+// exclusions and both fee rates are stated in the description instead.
 export function generateReturnPolicySchema() {
   return {
     '@context': 'https://schema.org',
@@ -78,7 +82,7 @@ export function generateReturnPolicySchema() {
     merchantReturnDays: 14,
     returnMethod: 'https://schema.org/ReturnByMail',
     returnFees: 'https://schema.org/ReturnShippingFeesCustomerResponsibility',
-    description: 'Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. See the return policy for full eligibility and exclusions.',
+    description: 'U.S. orders only. Eligible non-custom items: request written authorization within 7 calendar days after delivery and dispatch the return within 14 calendar days after delivery. Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. Custom Fit, custom blouse-stitched and altered items, jewelry, cut-to-specification fabric, bulk purchases and items marked final sale are excluded from preference returns; verified defects and LuxeMia errors remain covered. See the return policy for full terms.',
     merchantReturnLink: `${SITE_URL}/returns`,
   };
 }

@@ -77,7 +77,22 @@ export function extractGaClientParams(context?: GaLinkerContext): {
     }
   }
 
-  if (!epik && cookieSource) { const match = cookieSource.match(/(?:^|;\s*)_epik=([^;]+)/); if (match && match[1]) { let decoded = match[1].trim(); try { decoded = decodeURIComponent(decoded); } catch {} if (SAFE_EPIK_VALUE.test(decoded)) { epik = decoded; } } } return { ga, gl, epik };
+  if (!epik && cookieSource) {
+    const match = cookieSource.match(/(?:^|;\s*)_epik=([^;]+)/);
+    if (match && match[1]) {
+      let decoded = match[1].trim();
+      try {
+        decoded = decodeURIComponent(decoded);
+      } catch {
+        // Keep raw cookie value if not URI-encoded.
+      }
+      if (SAFE_EPIK_VALUE.test(decoded)) {
+        epik = decoded;
+      }
+    }
+  }
+
+  return { ga, gl, epik };
 }
 
 /**

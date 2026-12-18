@@ -34,7 +34,7 @@ const Shipping = () => {
               Shipping Rates, Delivery Windows &amp; Policy
             </h1>
             <p className="text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. For U.S. orders, <strong className="text-foreground font-medium">USPS Standard transit can take up to 14 days after dispatch</strong>. Ready-to-Ship ready-made sizes dispatch promptly; customization or finishing can add up to 3 business days before dispatch. Checkout confirms currently available shipping methods and rates.
+              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. For U.S. orders, <strong className="text-foreground font-medium">USPS Standard transit takes 5–14 business days after dispatch</strong>. Ready-to-Ship ready-made sizes dispatch promptly; customization or finishing can add up to 3 business days before dispatch. Checkout confirms currently available shipping methods and rates.
             </p>
           </div>
         </section>
@@ -45,7 +45,7 @@ const Shipping = () => {
             <div className="mb-6 rounded-sm border border-primary/30 bg-primary/5 p-5" aria-label="Checkout shipping options">
               <h2 className="font-serif text-xl text-foreground">Ordering for an event date?</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Check the selected product details and available shipping methods at checkout before ordering. Requested requested finishing, Custom Fit, blouse stitching, pico &amp; fall, or other alterations can add up to 3 business days of handling before dispatch. USPS Standard transit takes 5–14 business days after dispatch.
+                Check the selected product details and available shipping methods at checkout before ordering. Requested finishing, Custom Fit, blouse stitching, pico &amp; fall, or other alterations can add up to 3 business days of handling before dispatch. USPS Standard transit takes 5–14 business days after dispatch.
               </p>
             </div>
             <h2 className="font-serif text-2xl mb-2">U.S. delivery timing</h2>

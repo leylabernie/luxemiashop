@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MARKETING_PIXEL_IDS, trackMarketingPageView } from '@/lib/marketingPixels';
-import { useOptionalAuth } from '@/hooks/useAuth';
+import { MARKETING_PIXEL_IDS } from '@/lib/marketingPixels';
 import {
   getMarketingConsent,
   reloadWithMarketingDenied,
@@ -12,7 +11,6 @@ import {
 /** Marketing-only controls; this does not change analytics or checkout consent. */
 export default function MarketingConsent() {
   const [consent, setConsent] = useState(getMarketingConsent);
-  const { user, loading } = useOptionalAuth();
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [isProductRoute, setIsProductRoute] = useState(false);
@@ -38,9 +36,6 @@ export default function MarketingConsent() {
   }, []);
   useEffect(() => subscribeMarketingConsent(setConsent), []);
   useEffect(() => { if (open) title.current?.focus(); }, [open]);
-  useEffect(() => {
-    if (consent === 'granted' && !loading) trackMarketingPageView(user?.email || undefined);
-  }, [consent, loading, user?.email]);
 
   const choose = (choice: MarketingConsentChoice) => {
     setMarketingConsent(choice);

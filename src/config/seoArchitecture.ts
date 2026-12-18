@@ -2,8 +2,7 @@
 // validator parses the marked block and fails the build if either copy drifts.
 // Runtime code intentionally avoids importing JSON because Vercel compiles
 // middleware with NodeNext and then bundles it through a separate pipeline.
-const architecture = /* seo-architecture-json:start */
-{
+const architecture = /* seo-architecture-json:start */ {
   "routes": {
     "/": {
       "title": "Indian Ethnic Wear Online USA | LuxeMia",
@@ -54,7 +53,7 @@ const architecture = /* seo-architecture-json:start */
     },
     "/collections/wedding-sarees": {
       "title": "Wedding Guest Sarees & Reception Sarees USA | LuxeMia",
-      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: up to 14 days; other rates confirmed at checkout.",
+      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: 5–14 business days after dispatch; other rates confirmed at checkout.",
       "h1": "Indian Wedding Guest & Reception Sarees in the USA",
       "quickAnswer": "Check the selected saree listing for fabric, included blouse pieces, dimensions and available options. Standard US sizes are XS - 34 through XXL - 44 where offered, plus Custom Fit. All items are Ready to Ship; blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
@@ -143,8 +142,7 @@ const architecture = /* seo-architecture-json:start */
       "nri-wedding": "/collections/wedding-guest-outfits"
     }
   }
-}
-/* seo-architecture-json:end */;
+} /* seo-architecture-json:end */;
 
 export interface IndexableRouteSeo {
   title: string;

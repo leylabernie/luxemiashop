@@ -127,9 +127,16 @@ test('every operative return paragraph is identical in the React page and actual
       assert.ok(policyBlock, 'return-policy JSON-LD is present');
       assert.equal(policyBlock.applicableCountry, 'US');
       assert.equal(policyBlock.merchantReturnDays, 14);
+      // A single numeric restockingFee cannot express the 0% exchange/credit
+      // path beside the 10% cash-refund path; both rates and the exclusions
+      // live in the description instead.
       assert.equal('restockingFee' in policyBlock, false);
       assert.match(policyBlock.description, /cash refunds have a 10% restocking fee/);
       assert.match(policyBlock.description, /exchanges and store credit have a 0% fee/);
+      assert.match(policyBlock.description, /request written authorization within 7 calendar days after delivery/);
+      assert.match(policyBlock.description, /Custom Fit, custom blouse-stitched and altered items/);
+      assert.match(policyBlock.description, /jewelry/);
+      assert.match(policyBlock.description, /excluded from preference returns/);
       assert.equal(policyBlock.merchantReturnLink, 'https://luxemia.shop/returns');
     }
     assert.doesNotMatch(html, /MerchantReturnNotPermitted|14-day free|14-day request window|all sales are final/i);

@@ -16,7 +16,7 @@
  * 1. Any expedited-carrier delivery claim. The published model separates
  *    handling from transit: Ready-to-Ship means
  *    stocked, ready-made sizes dispatch promptly after the 3-Point Quality
- *    Assurance Check; U.S. USPS Standard can take up to 14 days after dispatch.
+ *    Assurance Check; U.S. USPS Standard transit takes 5–14 business days after dispatch.
  *    Custom Fit and requested finishing can add up to 3 business days of handling
  *    after complete details
  *    are confirmed. All dates are estimates, not guarantees.

@@ -243,7 +243,7 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
               <CommercialCollectionIntro pathname={collectionIntroPath} showDescription={Boolean(activeSubcategory)} />
             </div>
           )}
-          {quickAnswer && !activeSubcategory && (
+          {quickAnswer && (!activeSubcategory || activeSubcategory.slug === defaultSubcategory) && (
             <section className="mx-auto mt-6 max-w-3xl rounded-lg border border-border/50 bg-background/80 p-4 text-left text-sm leading-relaxed text-muted-foreground" aria-label="Quick answer">
               <h2 className="mb-1 font-medium text-foreground">Quick Answer</h2>
               <p>{quickAnswer}</p>

@@ -24,6 +24,8 @@ test('seven targeted collection landings expose answer-first sizing, handling an
     assert.match(answer, /8–17 days total with full handling/);
     assert.doesNotMatch(answer, /bespoke|handwork|unstitched|semi-stitched|pure silk/i);
   }
+  const listing = fs.readFileSync(path.join(root, 'src/components/collections/CategoryListing.tsx'), 'utf8');
+  assert.match(listing, /quickAnswer && \(!activeSubcategory \|\| activeSubcategory\.slug === defaultSubcategory\)/);
   const runtime = fs.readFileSync(path.join(root, 'src/config/seoArchitecture.ts'), 'utf8');
   const match = runtime.match(/\/\* seo-architecture-json:start \*\/\s*([\s\S]*?)\s*\/\* seo-architecture-json:end \*\//);
   assert.ok(match);

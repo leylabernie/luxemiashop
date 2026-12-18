@@ -77,6 +77,48 @@ test('Pinterest load receives normalized email only when a logged-in email exist
   assert.equal(window.pintrk.queue[0].length, 2);
 });
 
+test('customer email is never cached before consent and is cleared by an anonymous call', () => {
+  installBrowserHost();
+  let consent = false;
+  const tracker = makeTracker({ pinterest: '2612345678901' }, () => consent);
+  // Pre-consent identity must not be retained.
+  tracker.init('shopper@example.com');
+  assert.equal(window.pintrk, undefined);
+  consent = true;
+  tracker.pageView();
+  assert.deepEqual(window.pintrk.queue[0], ['load', '2612345678901']);
+  assert.equal(window.pintrk.queue[0].length, 2, 'pre-consent email must not be sent');
+
+  // After load, identity becomes available and then disappears on sign-out.
+  installBrowserHost();
+  const signedIn = makeTracker({ pinterest: '2612345678901' }, () => consent);
+  signedIn.pageView();
+  assert.deepEqual(window.pintrk.queue[0], ['load', '2612345678901']);
+  signedIn.setCustomer('Shopper@Example.com');
+  assert.deepEqual(window.pintrk.queue.filter((args) => args[0] === 'set'), [['set', { em: 'shopper@example.com' }]]);
+  signedIn.setCustomer('shopper@example.com');
+  assert.equal(window.pintrk.queue.filter((args) => args[0] === 'set').length, 1, 'duplicate set skipped');
+  signedIn.setCustomer(null);
+  signedIn.setCustomer('other@example.com');
+  // A later account receives its own identity, never the previous one.
+  assert.deepEqual(window.pintrk.queue.filter((args) => args[0] === 'set').at(-1), ['set', { em: 'other@example.com' }]);
+});
+
+test('revocation clears the cached marketing identity', () => {
+  installBrowserHost();
+  let consent = true;
+  const tracker = makeTracker({ pinterest: '2612345678901' }, () => consent);
+  tracker.pageView('shopper@example.com');
+  assert.deepEqual(window.pintrk.queue[0], ['load', '2612345678901', { em: 'shopper@example.com' }]);
+  consent = false;
+  tracker.revoke();
+  consent = true;
+  // No cached identity survives revocation, so a fresh init sends no email.
+  tracker.pageView();
+  const sets = window.pintrk.queue.filter((args) => args[0] === 'set');
+  assert.equal(sets.length, 0, 'revocation drops the cached email');
+});
+
 test('TikTok product events fired while the library loads are queued, not lost', () => {
   const { scripts } = installBrowserHost();
   const tracker = createMarketingTracker({ tiktok: 'TT_PIXEL_1' });

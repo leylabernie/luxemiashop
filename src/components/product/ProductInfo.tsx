@@ -6,7 +6,7 @@ import {
   productShippingTimingNotice,
 } from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
-import { CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
+import { CUSTOM_RETURN_SUMMARY, RETURN_REQUEST_WINDOW, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
 import { getCatalogMaterial } from '@/lib/catalogMaterial';
 import { occasionFromTags, resolvePinFulfillment } from '@/lib/pinterestPin';
 import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
@@ -1729,8 +1729,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               className="hidden sm:flex gap-2"
             />
 
-          <p className="text-xs leading-relaxed text-muted-foreground">7-day return notice · Free exchanges &amp; store credit (0% restocking) · Up to $20 local alteration credit · No unboxing video</p>
-          <p className="text-xs leading-relaxed text-muted-foreground">FIRST10 saves 10% · <a href="https://wa.me/12153419990" className="font-medium text-link underline underline-offset-2">10-min styling on WhatsApp: +1-215-341-9990</a> · <a href="mailto:hello@luxemia.shop" className="font-medium text-link underline underline-offset-2">hello@luxemia.shop</a></p>
+          <p className="text-xs leading-relaxed text-muted-foreground">Eligible non-custom U.S. items: request a return within {RETURN_REQUEST_WINDOW} after delivery; exchanges or store credit have a 0% restocking fee, cash refunds 10%. Custom items and exclusions apply. <Link to="/returns" className="text-link underline underline-offset-2">Return policy</Link></p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{WELCOME_OFFER.enabled ? <>{WELCOME_OFFER.code} saves {WELCOME_OFFER.discountPercent}% on an eligible first order · </> : null}<a href="https://wa.me/12153419990" className="font-medium text-link underline underline-offset-2">10-min styling on WhatsApp: +1-215-341-9990</a> · <a href="mailto:hello@luxemia.shop" className="font-medium text-link underline underline-offset-2">hello@luxemia.shop</a></p>
 
           {/* Dynamic Estimated Delivery Badge directly under Add to Cart */}
           <EstimatedDeliveryBadge

@@ -49,7 +49,7 @@ lines.push('- U.S. Standard shipping: $14.99 below $150; orders at $150+ may qua
 lines.push(`- U.S. delivery timeline: ${shippingTiming.SHIPPING_TIMING_NOTICE}`);
 lines.push('- Canada & UK: $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia & New Zealand: $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa: $49.99. Mauritius: $59.99');
 lines.push('- Product pages are the controlling source for price, availability, fabric, sizes, stitching options and included pieces. Variant choices can affect price and availability.');
-lines.push('- Returns: Eligible non-custom U.S. returns: request written authorization within 7 calendar days after delivery and dispatch the authorized return within 14 calendar days after delivery. Preference returns require customer-paid tracked postage; size or style exchanges and store credit have a 0% restocking fee, while cash refunds have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. No unboxing video is required. See /returns for full terms. Verified defects or LuxeMia errors have no restocking fee and approved return postage is reimbursed against a receipt. Read /shipping for delivery terms.
+lines.push('- Returns: Eligible non-custom U.S. returns: request written authorization within 7 calendar days after delivery and dispatch the authorized return within 14 calendar days after delivery. Preference returns require customer-paid tracked postage; size or style exchanges and store credit have a 0% restocking fee, while cash refunds have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. No unboxing video is required. See /returns for full terms. Verified defects or LuxeMia errors have no restocking fee and approved return postage is reimbursed against a receipt. Read /shipping for delivery terms.');
 lines.push('');
 lines.push('## Shopping pages');
 lines.push('');
@@ -94,7 +94,7 @@ lines.push('- [Frequently Asked Questions | LuxeMia](https://luxemia.shop/faq) â
 lines.push('');
 lines.push('## Quick Buyer Answers');
 lines.push('');
-lines.push(`- **How long does custom stitching take?** ${shippingTiming.CUSTOM_HANDLING_NOTICE} USPS Standard transit can take up to ${shippingTiming.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch, so a customized order may take 8â€“17 days total. Other shipping methods and rates, if available, are confirmed at checkout.`);
+lines.push(`- **How long does custom stitching take?** ${shippingTiming.ALTERATION_TIMING_NOTICE}`);
 lines.push('- **What is included with a saree or lehenga?** The individual product page states the supplied pieces and whether blouse fabric or stitching is included.');
 lines.push('- **How can I check delivery before a fixed wedding date?** Share the product link and event date with LuxeMia support, and review the shipping methods shown at checkout.');
 lines.push('');

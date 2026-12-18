@@ -33,9 +33,9 @@ SITE_URL = "https://luxemia.shop"
 COLLECTION_NAME = "Royal Bridal Silk Edit"
 SHIPPING_TIMING_NOTICE = (
     "Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. "
-    "For U.S. orders, USPS Standard transit can take up to 14 days after dispatch. "
+    "For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. "
     "Custom Fit, semi-stitched selections, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. "
-    "With the full custom-handling window, allow up to 17 days from order via USPS Standard. Other shipping methods and rates, if available, are confirmed at checkout. Timing is an estimate, not a guarantee."
+    "With the full custom-handling window, allow 8–17 days total via USPS Standard. Other shipping methods and rates, if available, are confirmed at checkout. Timing is an estimate, not a guarantee."
 )
 PUBLISHED_AT = "2026-11-18T12:00:00Z"
 

@@ -59,7 +59,7 @@ const ReadyToShip = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Ready-to-Ship Indian Ethnic Wear | LuxeMia"
-        description="Shop Ready-to-Ship sarees, lehengas and suits. Ready-made sizes dispatch promptly; USPS Standard transit can take up to 14 days after dispatch. Check available shipping methods and rates at checkout."
+        description="Shop Ready-to-Ship sarees, lehengas and suits. Ready-made sizes dispatch promptly; USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout."
         canonical="https://luxemia.shop/ready-to-ship"
         breadcrumbs={[
           { name: 'Home', url: '/' },
