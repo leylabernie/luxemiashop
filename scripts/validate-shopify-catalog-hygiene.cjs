@@ -136,7 +136,19 @@ const STALE_COPY_PATTERNS = [
   },
   {
     label: 'legacy 14/15/30-day return promise',
-    pattern: /(?:(?:14|15|30)[- ]day\s+(?:return|returns|refund)|returns?\s+(?:are\s+)?accepted\s+within\s+(?:14|15|30)\s+days)/i,
+    // Distinguish an obsolete return allowance from the current fulfillment
+    // term: customers must dispatch an authorized return within 14 days.
+    // Shipping transit language (e.g. USPS takes up to 14 days after dispatch)
+    // is not a return promise and does not match this policy-specific rule.
+    pattern: /(?:\b(?:30|15)[- ]day\s+(?:return|returns|refunds?)\b|\b14[- ]day\s+(?:free\s+)?returns?\b(?!\s+dispatch)|\b(?:free|easy|hassle[- ]free)\s+14[- ]day\s+returns?\b|\breturns?\s+(?:are\s+)?accepted\s+within\s+(?:14|15|30)\s+days\b|\b(?:return|refund)\s+(?:requests?|authorization)\s+(?:within|up\s+to)\s+(?:14|15|30)\s+days\b)/i,
+  },
+  {
+    label: 'legacy 48-hour return notice promise',
+    pattern: /\b(?:48\s*hours?|two\s+days?)\b[^.!?\n]{0,50}\b(?:return|refund|notice|report|notify)\b|\b(?:return|refund)\b[^.!?\n]{0,50}\b(?:within|in)\s+48\s*hours?\b/i,
+  },
+  {
+    label: 'required unboxing video',
+    pattern: /(?:(?<!no\s)(?:unboxing|un-packaging)\s+video\b[^.!?\n]{0,60}\b(?:is\s+)?(?:required|must|need(?:ed)?|mandatory)\b|\b(?:required|must|need(?:ed)?|mandatory)\b[^.!?\n]{0,60}\b(?:unboxing|un-packaging)\s+video\b)/i,
   },
   {
     label: 'blanket no-returns-or-exchanges product claim',
