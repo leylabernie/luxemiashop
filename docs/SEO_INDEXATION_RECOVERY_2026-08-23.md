@@ -9,7 +9,7 @@ Production domain: `https://luxemia.shop`
 1. **HTTP-level query consolidation for every public HTML route**
    - All public URLs with a query string receive an HTTP `Link` header pointing to the clean, parameter-free canonical URL.
    - Known sorting, filtering, grid, internal-search, and collection-facet parameters receive `X-Robots-Tag: noindex, follow` in addition to the clean canonical.
-   - Product `?variant=` URLs remain crawlable and canonical-only. They are not robots-blocked or noindexed because they can be legitimate product-variant and Merchant landing URLs.
+   - Product `?variant=` URLs remain crawlable and canonical-only. Neither the default nor Googlebot robots group disallows them, and `variant` is excluded from `INDEXATION_NOISE_PARAMS`, because they can be legitimate product-variant and Merchant landing URLs. A separate filter/search noise parameter can still trigger noindex.
    - Tracking parameters remain usable for attribution while consolidating to the clean canonical.
 
 2. **Permanent release guard**
