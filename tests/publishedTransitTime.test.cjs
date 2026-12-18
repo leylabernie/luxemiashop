@@ -6,10 +6,6 @@ const { buildSync } = require('esbuild');
 
 const root = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
-const {
-  USPS_STANDARD_TRANSIT_MIN_DAYS,
-  USPS_STANDARD_TRANSIT_MAX_DAYS,
-} = require('../src/config/shippingTiming.cjs');
 
 function loadSchema() {
   const { outputFiles } = buildSync({
@@ -34,52 +30,28 @@ function shippingServicesFrom(html) {
 
 const sortById = list => [...list].sort((a, b) => String(a['@id']).localeCompare(String(b['@id'])));
 
-test('published USPS transit window is emitted only for the U.S. Standard service', () => {
+test('numeric transit estimates are omitted until business-day schedules are represented', () => {
   const { generateUsShippingServiceSchema, PUBLISHED_TRANSIT_COUNTRIES } = loadSchema();
   const services = generateUsShippingServiceSchema();
   assert.deepEqual(PUBLISHED_TRANSIT_COUNTRIES, ['US']);
 
-  const withTransit = [];
   for (const service of services) {
-    const destinations = [].concat(service.shippingConditions[0].shippingDestination.addressCountry);
-    const expectations = service.shippingConditions.map(condition => condition.transitTime);
-    if (destinations.every(code => PUBLISHED_TRANSIT_COUNTRIES.includes(code))) {
-      withTransit.push(service['@id'].split('#').pop());
-      for (const transit of expectations) {
-        assert.deepEqual(transit, {
-          '@type': 'ServicePeriod',
-          duration: {
-            '@type': 'QuantitativeValue',
-            minValue: USPS_STANDARD_TRANSIT_MIN_DAYS,
-            maxValue: USPS_STANDARD_TRANSIT_MAX_DAYS,
-            unitCode: 'DAY',
-          },
-        });
-      }
-    } else {
-      // No published transit window exists for these destinations, so none is
-      // emitted rather than an inferred number.
-      for (const transit of expectations) assert.equal(transit, undefined);
+    for (const condition of service.shippingConditions) {
+      assert.equal(condition.transitTime, undefined,
+        'do not serialize an ambiguous calendar-day range as business days');
     }
   }
-  assert.deepEqual(withTransit.sort(), ['us-standard-shipping']);
 });
 
-test('transit estimates restate the single timing source instead of a literal', () => {
+test('structured data omits the transit estimate unless business-day schedule data is available', () => {
   const schema = read('src/lib/schema.ts');
-  assert.match(schema, /from '\.\.\/config\/shippingTiming\.cjs'/);
-  assert.match(schema, /minValue: USPS_STANDARD_TRANSIT_MIN_DAYS/);
-  assert.match(schema, /maxValue: USPS_STANDARD_TRANSIT_MAX_DAYS/);
-  assert.doesNotMatch(schema, /minValue: 5|maxValue: 7/);
+  assert.match(schema, /Omit numeric transit estimates from schema/);
+  assert.doesNotMatch(schema, /minValue: USPS_STANDARD_TRANSIT_MIN_DAYS/);
 
   const script = read('scripts/apply-route-based-shipping-growth.cjs');
-  assert.match(
-    script,
-    /require\('\.\.\/src\/config\/shippingTiming\.cjs'\)/,
-    'build rewriter must read the shared timing constants',
-  );
-  assert.match(script, /transitTime: generatePublishedTransitTime\(\)/, 'build rewriter must keep schema transit wiring');
-  assert.match(script, /transitTime: publishedTransitTime\(\)/, 'build rewriter must keep homepage transit wiring');
+  assert.match(script, /structured data omits numeric durations/);
+  assert.match(script, /No weekday schedule is currently serialized/);
+  assert.doesNotMatch(script, /transitTime: (?:generatePublishedTransitTime|publishedTransitTime)\(/);
   assert.doesNotMatch(script, /minValue: 5,\n\s*maxValue: 7/, 'build rewriter must not hardcode the transit window');
 });
 

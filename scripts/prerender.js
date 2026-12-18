@@ -1089,7 +1089,7 @@ function filterProductsForCollectionRoute(allProducts, route, maxProducts = MAX_
     candidates,
     route.category,
     route.path === '/new-arrivals',
-    maxProducts,
+    route.path === '/new-arrivals' ? Number.POSITIVE_INFINITY : maxProducts,
   );
 
   if (route.prerenderSubcategory) {
@@ -3214,12 +3214,21 @@ function generateHtml(template, route, allShopifyProducts) {
     // first byte instead of an empty marketing shell. This is the SEO fix for the
     // 100 -> 7 impression drop on collection pages.
     const allProducts = Array.from(allShopifyProducts.values());
-    const allCollectionProducts = rankCommercialProducts(filterProductsForCollectionRoute(
+    const isNewArrivalsRoute = route.path === '/new-arrivals';
+    const matchedProducts = filterProductsForCollectionRoute(
       allProducts,
       route,
-      Number.POSITIVE_INFINITY,
-    ));
-    const collectionProducts = allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);
+      isNewArrivalsRoute ? Number.POSITIVE_INFINITY : MAX_COLLECTION_PRODUCTS,
+    );
+    // New Arrivals is already category-balanced and newest-first. Preserve its
+    // complete selected set; commercial merchandising and the ordinary cap
+    // apply only to standard collection pages.
+    const allCollectionProducts = isNewArrivalsRoute
+      ? matchedProducts
+      : rankCommercialProducts(matchedProducts);
+    const collectionProducts = isNewArrivalsRoute
+      ? allCollectionProducts
+      : allCollectionProducts.slice(0, MAX_COLLECTION_PRODUCTS);
     const matchLabel = route.prerenderSubcategory
       ? `${route.category}:${route.prerenderSubcategory.slug}`
       : route.category;

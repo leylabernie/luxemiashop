@@ -1,8 +1,4 @@
 import { getMerchantGoogleProductCategory } from './merchantTaxonomy.js';
-import {
-  USPS_STANDARD_TRANSIT_MIN_DAYS,
-  USPS_STANDARD_TRANSIT_MAX_DAYS,
-} from '../config/shippingTiming.cjs';
 
 /**
  * Shared Schema.org Module — Single source of truth for structured data generation.
@@ -78,8 +74,8 @@ export function generateReturnPolicySchema() {
     '@context': 'https://schema.org',
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'US',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: 14,
+    // The preference window has item-level exclusions, so do not publish a
+    // universal numeric return deadline at Organization scope.
     returnMethod: 'https://schema.org/ReturnByMail',
     returnFees: 'https://schema.org/ReturnShippingFeesCustomerResponsibility',
     description: 'U.S. orders only. Eligible non-custom items: request written authorization within 7 calendar days after delivery and dispatch the return within 14 calendar days after delivery. Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. Custom Fit, custom blouse-stitched and altered items, jewelry, cut-to-specification fabric, bulk purchases and items marked final sale are excluded from preference returns; verified defects and LuxeMia errors remain covered. See the return policy for full terms.',
@@ -100,23 +96,16 @@ export function hasPublishedTransitWindow(countries: string | string[]) {
     .every(country => PUBLISHED_TRANSIT_COUNTRIES.includes(country));
 }
 
+// Omit numeric transit estimates from schema until they can be serialized with
+// an explicit Monday–Friday business-day schedule. Storefront copy remains the
+// authoritative 5–14 business-day USPS Standard estimate.
 export function generatePublishedTransitTime() {
-  return {
-    '@type': 'ServicePeriod',
-    duration: {
-      '@type': 'QuantitativeValue',
-      minValue: USPS_STANDARD_TRANSIT_MIN_DAYS,
-      maxValue: USPS_STANDARD_TRANSIT_MAX_DAYS,
-      unitCode: 'DAY',
-    },
-  };
+  return undefined;
 }
 
 export function generateUsShippingServiceSchema() {
   const createService = (id: string, name: string, countries: string | string[], rate: number, freeThreshold?: number) => {
-    const transitCondition = hasPublishedTransitWindow(countries)
-      ? { transitTime: generatePublishedTransitTime() }
-      : {};
+    const transitCondition = {}; // No weekday schedule is currently serialized.
     return {
       '@type': 'ShippingService',
       '@id': `${SITE_URL}/#${id}`,

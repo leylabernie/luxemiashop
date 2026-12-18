@@ -47,7 +47,7 @@ test('Product offers reference global policies without incomplete shipping and i
   const returnPolicy = generateReturnPolicySchema();
   assert.equal(returnPolicy['@type'], 'MerchantReturnPolicy');
   assert.equal(returnPolicy.applicableCountry, 'US');
-  assert.equal(returnPolicy.merchantReturnDays, 14);
+  assert.equal(returnPolicy.merchantReturnDays, undefined);
   assert.equal(returnPolicy.returnFees, 'https://schema.org/ReturnShippingFeesCustomerResponsibility');
   assert.match(returnPolicy.description, /cash refunds have a 10% restocking fee/);
   assert.match(returnPolicy.description, /exchanges and store credit have a 0% fee/);

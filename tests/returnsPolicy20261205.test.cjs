@@ -126,7 +126,7 @@ test('every operative return paragraph is identical in the React page and actual
         .map(match => JSON.parse(match[1])).find(schema => schema['@type'] === 'MerchantReturnPolicy');
       assert.ok(policyBlock, 'return-policy JSON-LD is present');
       assert.equal(policyBlock.applicableCountry, 'US');
-      assert.equal(policyBlock.merchantReturnDays, 14);
+      assert.equal(policyBlock.merchantReturnDays, undefined, 'do not publish one return window for excluded products');
       // A single numeric restockingFee cannot express the 0% exchange/credit
       // path beside the 10% cash-refund path; both rates and the exclusions
       // live in the description instead.

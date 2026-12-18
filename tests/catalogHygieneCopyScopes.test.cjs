@@ -38,6 +38,9 @@ test('current return dispatch and shipping transit wording is allowed', () => {
     'dispatch within 14 days after authorization',
     'No unboxing video required.',
     'No unboxing video is required.',
+    'An unboxing video is not required.',
+    'You do not need an unboxing video.',
+    'Photos are required; no unboxing video is required.',
     'USPS Standard takes up to 14 days after dispatch.',
   ]) assert.deepEqual(matchesFor(phrase), [], phrase);
 });
@@ -46,10 +49,20 @@ test('legacy return, notice, and unboxing-video promises are blocked', () => {
   const cases = [
     ['30-day return policy', 'legacy 14/15/30-day return promise'],
     ['48 hours notice is required for a return.', 'legacy 48-hour return notice promise'],
+    ['48-hour return notice is required.', 'legacy 48-hour return notice promise'],
+    ['Returns require a 48-hour notice.', 'legacy 48-hour return notice promise'],
+    ['14-day refund policy.', 'legacy 14/15/30-day return promise'],
+    ['14-day refund.', 'legacy 14/15/30-day return promise'],
+    ['Photos are required; an unboxing video is not required.', 'NOT_MATCH'],
+    ['You do not need an unboxing video.', 'NOT_MATCH'],
+    ['No unboxing video is required.', 'NOT_MATCH'],
+
     ['Free 14-day returns.', 'legacy 14/15/30-day return promise'],
     ['Easy 14-day returns.', 'legacy 14/15/30-day return promise'],
     ['An unboxing video is required for all returns.', 'required unboxing video'],
     ['You must submit an unboxing video.', 'required unboxing video'],
   ];
-  for (const [phrase, expected] of cases) assert.deepEqual(matchesFor(phrase), [expected], phrase);
+  for (const [phrase, expected] of cases) {
+    assert.deepEqual(matchesFor(phrase), expected === 'NOT_MATCH' ? [] : [expected], phrase);
+  }
 });

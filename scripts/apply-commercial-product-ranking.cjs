@@ -84,13 +84,14 @@ if (prerender.includes(legacyCollectionOrdering)) {
   prerender = prerender.replace(legacyCollectionOrdering, rankedCollectionOrdering);
 }
 
-if (!prerender.includes(rankedCollectionOrdering)) {
+const rankedWithNewArrivalsException = "      : rankCommercialProducts(matchedProducts);";
+if (!prerender.includes(rankedCollectionOrdering) && !prerender.includes(rankedWithNewArrivalsException)) {
   throw new Error('[commercial-ranking] Failed to wire ranking into collection prerenders.');
 }
 if (count(prerender, "loadTsModule('src/lib/commercialProductRanking.ts')") !== 1) {
   throw new Error('[commercial-ranking] Shared prerender ranking module must load exactly once.');
 }
-if (count(prerender, rankedCollectionOrdering) !== 1) {
+if (count(prerender, rankedCollectionOrdering) !== 1 && count(prerender, rankedWithNewArrivalsException) !== 1) {
   throw new Error('[commercial-ranking] Ranked collection ordering must appear exactly once.');
 }
 writeIfChanged(PRERENDER_PATH, prerenderBefore, prerender);

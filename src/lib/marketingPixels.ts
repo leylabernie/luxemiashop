@@ -135,8 +135,22 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
   // leaves the current identity untouched for callers that have no identity.
   function rememberCustomerEmail(customerEmail?: string | null) {
     if (customerEmail === undefined) return;
+    const previousEmail = normalizedCustomerEmail;
     normalizedCustomerEmail = allowed() ? normalizeEmail(customerEmail) : undefined;
-    if (!normalizedCustomerEmail || normalizedCustomerEmail === pinterestIdentityEmail) return;
+    if (!normalizedCustomerEmail) {
+      if (customerEmail === null && previousEmail && ids.pinterest && window.pintrk) {
+        // Remove queued commands that could still associate a future anonymous
+        // event with this account, then explicitly clear Pinterest's identity.
+        window.pintrk.queue = window.pintrk.queue.filter((command) =>
+          !command.some((argument) => argument && typeof argument === 'object'
+            && 'em' in argument && (argument as { em?: unknown }).em === previousEmail),
+        );
+        safely(() => window.pintrk?.('set', { em: '' }));
+      }
+      pinterestIdentityEmail = undefined;
+      return;
+    }
+    if (normalizedCustomerEmail === pinterestIdentityEmail) return;
     if (!initialized || !allowed() || !ids.pinterest || !window.pintrk) return;
     // Identity learned after load (SPA sign-in) still matches: Pinterest
     // accepts later `set` commands; a cleared email is simply never re-sent.

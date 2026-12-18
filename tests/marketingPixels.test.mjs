@@ -99,8 +99,11 @@ test('customer email is never cached before consent and is cleared by an anonymo
   signedIn.setCustomer('shopper@example.com');
   assert.equal(window.pintrk.queue.filter((args) => args[0] === 'set').length, 1, 'duplicate set skipped');
   signedIn.setCustomer(null);
+  assert.equal(window.pintrk.queue.some((args) => JSON.stringify(args).includes('shopper@example.com')), false,
+    'sign-out purges queued commands carrying the former identity');
+  assert.deepEqual(window.pintrk.queue.find((args) => args[0] === 'set'), ['set', { em: '' }],
+    'sign-out explicitly clears Pinterest identity');
   signedIn.setCustomer('other@example.com');
-  // A later account receives its own identity, never the previous one.
   assert.deepEqual(window.pintrk.queue.filter((args) => args[0] === 'set').at(-1), ['set', { em: 'other@example.com' }]);
 });
 
