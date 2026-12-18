@@ -140,15 +140,20 @@ const STALE_COPY_PATTERNS = [
     // term: customers must dispatch an authorized return within 14 days.
     // Shipping transit language (e.g. USPS takes up to 14 days after dispatch)
     // is not a return promise and does not match this policy-specific rule.
-    pattern: /(?:\b(?:30|15)[- ]day\s+(?:return|returns|refunds?)\b|\b14[- ]day\s+(?:free\s+)?returns?\b(?!\s+dispatch)|\b(?:free|easy|hassle[- ]free)\s+14[- ]day\s+returns?\b|\breturns?\s+(?:are\s+)?accepted\s+within\s+(?:14|15|30)\s+days\b|\b(?:return|refund)\s+(?:requests?|authorization)\s+(?:within|up\s+to)\s+(?:14|15|30)\s+days\b)/i,
+    pattern: /(?:\b(?:30|15)[- ]day\s+(?:return|returns|refunds?)\b|\b14[- ]day\s+(?:free\s+)?returns?\b(?!\s+dispatch)|\b(?:free|easy|hassle[- ]free)\s+14[- ]day\s+returns?\b|\b(?:14|15|30)[- ]day\s+refunds?\b|\breturns?\s+(?:are\s+)?accepted\s+within\s+(?:14|15|30)\s+days\b|\b(?:return|refund)\s+(?:requests?|authorization)\s+(?:within|up\s+to)\s+(?:14|15|30)\s+days\b)/i,
   },
   {
     label: 'legacy 48-hour return notice promise',
-    pattern: /\b(?:48\s*hours?|two\s+days?)\b[^.!?\n]{0,50}\b(?:return|refund|notice|report|notify)\b|\b(?:return|refund)\b[^.!?\n]{0,50}\b(?:within|in)\s+48\s*hours?\b/i,
+    pattern: /\b(?:48[ -]?hours?|two\s+days?)\b[^.!?;\n]{0,50}\b(?:return|refund|notice|report|notify)\b|\b(?:return|refund)\b[^.!?;\n]{0,50}\b(?:within|in)\s+48[ -]?hours?\b|\b(?:return|refund)s?\s+(?:require|requires|must have)\s+(?:a\s+)?48[ -]?hours?\s+notice\b/i,
   },
   {
     label: 'required unboxing video',
-    pattern: /(?:(?<!no\s)(?:unboxing|un-packaging)\s+video\b[^.!?\n]{0,60}\b(?:is\s+)?(?:required|must|need(?:ed)?|mandatory)\b|\b(?:required|must|need(?:ed)?|mandatory)\b[^.!?\n]{0,60}\b(?:unboxing|un-packaging)\s+video\b)/i,
+    matches: (text) => text.split(/[.!?;\n]+/).some((clause) => {
+      const video = /\b(?:unboxing|un-packaging)\s+video\b/i.test(clause);
+      const required = /\b(?:required|mandatory)\b|\bmust\s+(?:provide|submit|include)\b|\bneed(?:s|ed)?\s+(?:to\s+)?(?:provide|submit|include)\b/i.test(clause);
+      const negated = /\b(?:no|not)\b[^.!?;\n]{0,45}\b(?:unboxing|un-packaging)\s+video\b|\b(?:unboxing|un-packaging)\s+video\b[^.!?;\n]{0,35}\b(?:not\s+required|isn['’]?t\s+required|not\s+needed|isn['’]?t\s+needed)\b|\bdo\s+not\s+need\b[^.!?;\n]{0,35}\b(?:unboxing|un-packaging)\s+video\b/i.test(clause);
+      return video && required && !negated;
+    }),
   },
   {
     label: 'blanket no-returns-or-exchanges product claim',
@@ -204,11 +209,11 @@ function sourceText(product) {
 
 function findStaleCopyMatches(product) {
   return STALE_COPY_PATTERNS
-    .filter(({ pattern, fields }) => {
+    .filter(({ pattern, fields, matches }) => {
       const text = fields
         ? normalize(fields.map((field) => product[field]).filter(Boolean).join(' '))
         : sourceText(product);
-      return pattern.test(text);
+      return matches ? matches(text) : pattern.test(text);
     })
     .map(({ label }) => label);
 }

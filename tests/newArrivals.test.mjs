@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs';
 import {
   NEW_ARRIVALS_PER_CATEGORY,
   getNewArrivalCategory,
@@ -60,7 +61,8 @@ test('a newer product replaces only the oldest product in its own category', () 
   const sareeIds = after.get('Sarees').map(item => item.node.id);
   assert.equal(sareeIds.length, NEW_ARRIVALS_PER_CATEGORY);
   assert.equal(sareeIds[0], 'newest-saree');
-  assert.equal(sareeIds.includes('Sarees-0'), false, 'the oldest Saree should drop out');
+  const expectedSareeIds = ['newest-saree', ...before.get('Sarees').slice(0, -1).map(item => item.node.id)];
+  assert.deepEqual(sareeIds, expectedSareeIds, 'retain exactly the previous set minus its oldest item, plus the newest');
   assert.deepEqual(
     after.get('Salwar Kameez').map(item => item.node.id),
     suitIdsBefore,
@@ -68,6 +70,13 @@ test('a newer product replaces only the oldest product in its own category', () 
   );
   assert.equal(isActiveArrival(sarees[0]), true, 'the dropped arrival stays active in its source catalog');
   assert.equal(products.length, NEW_ARRIVALS_PER_CATEGORY * 2 + 2, 'selection must not mutate the catalog');
+});
+
+test('prerender preserves all category-selected New Arrivals without commercial reorder or global cap', () => {
+  const source = fs.readFileSync(new URL('../scripts/prerender.js', import.meta.url), 'utf8');
+  assert.match(source, /route\.path === '\/new-arrivals' \? Number\.POSITIVE_INFINITY : maxProducts/);
+  assert.match(source, /const allCollectionProducts = isNewArrivalsRoute\s*\? matchedProducts\s*:\s*rankCommercialProducts\(matchedProducts\)/);
+  assert.match(source, /const collectionProducts = isNewArrivalsRoute\s*\? allCollectionProducts\s*:\s*allCollectionProducts\.slice\(0, MAX_COLLECTION_PRODUCTS\)/);
 });
 
 test('the combined grid is newest-first and falls back to publishedAt', () => {

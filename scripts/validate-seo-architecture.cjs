@@ -175,7 +175,7 @@ requireText(schema, 'shippingDetails: generateOfferShippingReferences()', 'share
 // Transit is published only for U.S. USPS Standard (5–14 business days after
 // dispatch). No DHL or non-U.S. delivery estimate is represented in schema.
 // The window must come from src/config/shippingTiming.cjs, not a local literal.
-requireText(schema, "from '../config/shippingTiming.cjs'", 'published transit window source');
+requireText(schema, 'Omit numeric transit estimates from schema', 'explicit omission of ambiguous transit units');
 forbidText(schema, 'minValue: 5', 'hardcoded transit day count');
 forbidText(schema, 'maxValue: 7', 'hardcoded transit day count');
 
@@ -204,37 +204,12 @@ if (services.length !== 5 || services[0].shippingConditions[1].orderValue.minVal
   failures.push('Organization shipping policies must preserve the U.S. order-total threshold.');
 }
 
-// Delivery estimates may only restate the transit window the site publishes
-// (src/config/shippingTiming.cjs: 5–7 business days after dispatch, stated for
-// the US, UK and Canada). Destinations without a published window must stay
-// free of any delivery estimate.
-const {
-  STANDARD_TRANSIT_MIN_DAYS,
-  STANDARD_TRANSIT_MAX_DAYS,
-} = require('../src/config/shippingTiming.cjs');
-const transitServiceIds = services
-  .filter(service => service.shippingConditions.some(condition => condition.transitTime))
-  .map(service => service['@id'].split('#').pop())
-  .sort();
-const expectedTransitServiceIds = ['us-standard-shipping'];
-if (JSON.stringify(transitServiceIds) !== JSON.stringify(expectedTransitServiceIds)) {
-  failures.push(
-    `Transit estimates must stay limited to the published U.S. USPS window: found ${transitServiceIds.join(', ') || 'none'}`,
-  );
-}
+// Numeric transit estimates are intentionally omitted from structured data
+// until a weekday schedule can accompany the 5–14 business-day storefront copy.
 for (const service of services) {
   for (const condition of service.shippingConditions || []) {
-    if (!condition.transitTime) continue;
-    const duration = condition.transitTime.duration || {};
-    if (
-      condition.transitTime['@type'] !== 'ServicePeriod'
-      || duration.minValue !== STANDARD_TRANSIT_MIN_DAYS
-      || duration.maxValue !== STANDARD_TRANSIT_MAX_DAYS
-      || duration.unitCode !== 'DAY'
-    ) {
-      failures.push(
-        `Transit estimate on ${service['@id']} must restate the published ${STANDARD_TRANSIT_MIN_DAYS}–${STANDARD_TRANSIT_MAX_DAYS} business-day ServicePeriod.`,
-      );
+    if ('transitTime' in condition || 'deliveryTime' in condition) {
+      failures.push(`Ambiguous numeric delivery estimate must be omitted from ${service['@id']}.`);
     }
   }
 }

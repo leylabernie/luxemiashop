@@ -23,11 +23,14 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
   const getDefaultTab = () => {
     if (category?.toLowerCase().includes('saree')) return 'sarees';
     if (category?.toLowerCase().includes('suit') || category?.toLowerCase().includes('sharara') || category?.toLowerCase().includes('anarkali')) return 'suits';
-    if (category?.toLowerCase().includes('men') || category?.toLowerCase().includes('sherwani') || category?.toLowerCase().includes('kurta')) return 'menswear';
+    if (/\bmen\b|menswear|sherwani|kurta/i.test(category)) return 'menswear';
     if (category?.toLowerCase().includes('lehenga')) return 'lehengas';
     return 'general';
   };
   const defaultTab = getDefaultTab();
+  const categoryText = category.toLowerCase();
+  const isAdultWomenCategory = /saree|sari|lehenga|salwar|women'?s? suit|women'?s? wear|anarkali|sharara|women/.test(categoryText)
+    && !/kid|child|toddler|baby|boy|girl|\bmen\b|\bmenswear\b|sherwani/.test(categoryText);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -43,8 +46,9 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
           <DialogDescription>Fit varies by design. Use the selected product’s size options and verified measurements, not a universal chart.</DialogDescription>
         </DialogHeader>
 
+        {isAdultWomenCategory && <>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-medium">Standard US Sizes</h3>
+          <h3 className="font-medium">Adult Women’s Standard US Size Reference</h3>
           <div className="inline-flex rounded-md border border-border p-0.5" role="group" aria-label="Measurement units">
             <Button type="button" size="sm" variant={unit === 'in' ? 'default' : 'ghost'} onClick={() => setUnit('in')} aria-pressed={unit === 'in'}>Inches</Button>
             <Button type="button" size="sm" variant={unit === 'cm' ? 'default' : 'ghost'} onClick={() => setUnit('cm')} aria-pressed={unit === 'cm'}>Centimeters</Button>
@@ -59,7 +63,8 @@ export const SizeGuideModal = ({ category = '' }: SizeGuideModalProps) => {
             ))}</tbody>
           </table>
         </div>
-        <p className="text-xs text-muted-foreground">Reference only. Product-specific fit and measurements vary by design; compare the exact listing. Custom Fit is also available.</p>
+        <p className="text-xs text-muted-foreground">Adult women’s reference only. Product-specific fit and measurements vary by design; compare the exact listing. Custom Fit is also available.</p>
+        </>}
 
         <Tabs defaultValue={defaultTab} className="mt-4">
           <TabsList className={`grid w-full ${defaultTab === 'general' ? 'h-auto grid-cols-2 sm:grid-cols-5' : 'grid-cols-4'}`}>

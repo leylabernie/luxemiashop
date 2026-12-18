@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 
 const fs = require('fs');
-const { STANDARD_TRANSIT_MIN_DAYS, STANDARD_TRANSIT_MAX_DAYS } = require('../src/config/shippingTiming.cjs');
-const PUBLISHED_TRANSIT_COUNTRIES = ['US'];
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -129,9 +127,7 @@ function patchTextSurfaces() {
 
 const shippingServicesFunction = `export function generateUsShippingServiceSchema() {
   const createService = (id: string, name: string, countries: string | string[], rate: number, freeThreshold?: number) => {
-    const transitCondition = hasPublishedTransitWindow(countries)
-      ? { transitTime: generatePublishedTransitTime() }
-      : {};
+    const transitCondition = {}; // No weekday schedule is currently serialized.
     return {
       '@type': 'ShippingService',
       '@id': \`${'${SITE_URL}'}/#${'${id}'}\`,
@@ -218,21 +214,10 @@ function patchHomepageJsonLd() {
     returnPolicy.returnPolicyCountry = ALL_COUNTRIES;
   }
 
-  // Published U.S. Standard USPS transit window (src/config/shippingTiming.cjs):
-  // 5–14 business days after dispatch. Other destinations carry no invented estimate.
-  const publishedTransitTime = () => ({
-    '@type': 'ServicePeriod',
-    duration: {
-      '@type': 'QuantitativeValue',
-      minValue: STANDARD_TRANSIT_MIN_DAYS,
-      maxValue: STANDARD_TRANSIT_MAX_DAYS,
-      unitCode: 'DAY',
-    },
-  });
+  // Visible U.S. transit copy retains the verified 5–14 business-day window;
+  // structured data omits numeric durations until it can include weekdays.
   const makeService = (id, name, countries, rate, threshold) => {
-    const transitCondition = [].concat(countries).every(code => PUBLISHED_TRANSIT_COUNTRIES.includes(code))
-      ? { transitTime: publishedTransitTime() }
-      : {};
+    const transitCondition = {};
     return {
       '@type': 'ShippingService',
       '@id': `https://luxemia.shop/#${id}`,

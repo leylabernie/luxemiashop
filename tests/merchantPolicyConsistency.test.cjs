@@ -373,7 +373,7 @@ test('generic size modal gives product-specific guidance and an accurate interac
     .replace(/<\/DialogContent>/g, '</div>');
   const { outputFiles } = buildSync({stdin:{contents:source,loader:'tsx',resolveDir:root},bundle:true,write:false,format:'cjs',platform:'node',packages:'external',jsx:'automatic',alias:{'@':path.join(root,'src')}});
   const m={exports:{}};new Function('require','module','exports',outputFiles[0].text)(require,m,m.exports);
-  for (const [category, heading] of [['lehenga','Lehenga &amp; Choli Fit Guide'],['saree','Saree Sizing Information'],['sharara suit','Salwar Suits, Sharara &amp; Palazzo Fit Guide'],['sherwani','Men’s Ethnic Wear Fit Guide'], ...['Kids Boy Set','Blouse','Palazzo Set','Couple Set',''].map(category => [category,'Product-specific Fit Guidance'])]) {
+  for (const [category, heading] of [['lehenga','Lehenga &amp; Choli Fit Guide'],['saree','Saree Sizing Information'],['sharara suit','Salwar Suits, Sharara &amp; Palazzo Fit Guide'],['sherwani','Men’s Ethnic Wear Fit Guide'], ...['Kids Boy Set','Blouse','Palazzo Set','Couple Set',''].map(category => [category,'Product-specific Fit Guidance']), ['Women’s Palazzo','Product-specific Fit Guidance']]) {
     const html=renderToStaticMarkup(React.createElement(m.exports.SizeGuideModal,{category}));
     assert(html.includes(heading),category);
     if (heading === 'Product-specific Fit Guidance') assert.doesNotMatch(html, /Lehenga &amp; Choli Fit Guide|Men’s Ethnic Wear Fit Guide/);
@@ -382,11 +382,16 @@ test('generic size modal gives product-specific guidance and an accurate interac
     assert.match(html,/role="tab"[^>]*aria-selected="true"/);
     assert.match(html,/role="tabpanel"/);
     assert.match(html,/aria-haspopup="dialog"/);
-    assert.match(html,/<table/);
-    assert.match(html,/Standard US Sizes/);
-    assert.match(html,/XS - 34/);
-    assert.match(html,/XXL - 44/);
-    assert.match(html,/Centimeters/);
+    const adultWomenCategory = /lehenga|saree|sharara suit|women/i.test(category);
+    if (adultWomenCategory) {
+      assert.match(html,/<table/);
+      assert.match(html,/Adult Women’s Standard US Size Reference/);
+      assert.match(html,/XS - 34/);
+      assert.match(html,/XXL - 44/);
+      assert.match(html,/Centimeters/);
+    } else {
+      assert.doesNotMatch(html,/<table|XS - 34|XXL - 44/);
+    }
     assert.doesNotMatch(html,/one-size-fits-all|5\.5 meters|0\.8 meter|0\.8m|run true to size|pants are stretchable|4-6 weeks|32-34|36-38/);
     assert.match(html,/hello@luxemia.shop/);
   }

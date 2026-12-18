@@ -17,6 +17,14 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const { StaticRouter } = require('react-router-dom');
 
+test('adult women’s numeric size chart is hidden on kids, menswear and unknown categories', () => {
+  const source = fs.readFileSync(path.join(root, 'src/components/product/SizeGuideModal.tsx'), 'utf8');
+  assert.match(source, /isAdultWomenCategory = \/saree\|sari\|lehenga\|salwar/);
+  assert.match(source, /!\/kid\|child\|toddler\|baby\|boy\|girl\|\\bmen\\b\|\\bmenswear\\b\|sherwani/);
+  assert.match(source, /\{isAdultWomenCategory && <>/);
+  assert.match(source, /Adult women’s reference only/);
+});
+
 test('sizing callouts only make claims backed by the published policies', () => {
   const copy = load('src/data/sizingCalloutCopy.ts');
   const all = [copy.SIZING_CALLOUT_TOP, copy.SIZING_CALLOUT_FIT, copy.SIZING_CALLOUT_END].map(c => c.text).join(' ');
