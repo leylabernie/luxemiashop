@@ -85,7 +85,7 @@ const FAQ = () => {
         },
         {
           question: 'Does the $10 alteration option include full lehenga and choli stitching?',
-          answer: 'No. Garment alteration is a request to adjust an existing stitched garment; it does not cover making a complete lehenga and choli from unstitched material. For an unstitched listing, ask LuxeMia to confirm whether full stitching is available for that design, the total charge and the additional processing time before ordering. Carrier transit is separate from stitching and dispatch.',
+          answer: 'No. Garment alteration is a request to adjust an existing stitched garment; it does not cover making a complete outfit. Check the selected product listing for included pieces and available stitching services, then contact LuxeMia to confirm charges and processing time before ordering. Carrier transit is separate from stitching and dispatch.',
         },
         {
           question: 'Do you offer custom sizing?',
@@ -135,7 +135,7 @@ const FAQ = () => {
         },
         {
           question: 'Can I exchange for a different size or color?',
-          answer: 'We do not offer direct size or color exchanges. For an eligible non-custom U.S. item, notify us within 48 hours after delivery, wait for written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Choose an original-payment refund or store credit and place a separate order for another size or color, subject to availability. Item exclusions and mandatory consumer rights remain unaffected.',
+          answer: 'For eligible non-custom U.S. returns, request written authorization by email or WhatsApp within 7 calendar days after delivery and dispatch the return within 14 calendar days. Customer-paid tracked postage applies to preference returns. Size or style exchanges and store credit have a 0% restocking fee; cash refunds for preference returns have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. See the full Returns Policy for exclusions and details.',
         },
       ],
     },
@@ -208,8 +208,8 @@ const FAQ = () => {
           answer: 'Banarasi silk sarees originate from Varanasi and are known for their intricate Mughal-inspired motifs, heavy zari work, and brocade weaving. Kanchipuram (Kanjivaram) silk sarees come from Tamil Nadu and feature bold, temple-inspired designs with thick silk and contrast borders. Both are associated with wedding traditions, but the exact fiber, weave and origin claims must be checked on the selected product listing.',
         },
         {
-          question: 'What does semi-stitched mean for lehengas and suits?',
-          answer: 'Semi-stitched means part of the garment is assembled while final fitting may still be required. Check the exact listing for stitching status and available options; a local tailor may be needed.',
+          question: 'How do I confirm fit and stitching options?',
+          answer: 'Check the exact listing for supplied construction, included pieces and available sizes or services. Contact LuxeMia if you need clarification or a local alteration.',
         },
         {
           question: 'How do I choose the right fabric for my Indian wedding outfit?',
@@ -224,8 +224,8 @@ const FAQ = () => {
           answer: 'Zardozi refers to raised decorative embroidery often associated with metallic-looking thread and additional embellishment. Materials and technique vary, so use only the work and composition stated on the exact product listing.',
         },
         {
-          question: 'Do you sell unstitched fabric or only ready-made outfits?',
-          answer: 'The catalog can include readymade, semi-stitched or unstitched items. Check the exact product page for stitching status, included pieces and any tailoring option available for that style.',
+          question: 'How do I check what is included with an outfit?',
+          answer: 'Check the exact product page for supplied construction, included pieces, size information and any tailoring option available for that style.',
         },
       ],
     },

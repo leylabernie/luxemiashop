@@ -42,18 +42,18 @@ function generator() {
 }
 const template = '<html><head><title>Fixture</title><meta name="description" content="fixture" /></head><body><div id="root"></div></body></html>';
 
-test('the policy separates the 48-hour notification window from the 14-day dispatch deadline and discloses costs', () => {
-  assert.equal(policy.RETURN_REQUEST_WINDOW_HOURS, 48);
+test('the policy separates the 7-day notification window from the 14-day dispatch deadline and discloses costs', () => {
+  assert.equal(policy.RETURN_REQUEST_WINDOW_DAYS, 7);
   assert.equal(policy.RETURN_CLAIM_WINDOW, policy.RETURN_REQUEST_WINDOW);
   assert.equal(policy.RETURN_SHIP_BACK_WINDOW_DAYS, 14);
   assert.equal(policy.PREFERENCE_RETURN_RESTOCKING_PERCENT, 10);
   const text = visibleText(shopperHtml);
   assert.match(text, /whether defective or non-defective/);
   assert.match(text, /change of mind, color preference or standard-size fit/);
-  assert.match(text, /Notify us within 48 hours after delivery and dispatch an approved return within 14 calendar days after delivery/);
-  assert.match(text, /The 14 days is the send-back deadline, not the time allowed to request a return/);
+  assert.match(text, /Notify us within 7 calendar days after delivery and dispatch an approved return within 14 calendar days after delivery/);
+  assert.match(text, /The dispatch deadline applies to eligible non-custom returns/);
   assert.match(text, /you arrange and pay for tracked return postage; we do not provide a prepaid label/);
-  assert.match(text, /A 10% restocking fee is deducted from the returned item's invoice value after discounts/);
+  assert.match(text, /cash refund for a preference return has a 10% restocking fee/);
   assert.doesNotMatch(text, /14[- ]day free|14-day request window|all sales are final|standard orders are final sale/i);
 });
 
@@ -68,14 +68,13 @@ test('condition requirements allow trying on and do not defeat defect remedies o
 });
 
 test('custom exclusions are customer-specific and preserve covered errors, while ordinary standard sizes stay returnable', () => {
-  assert.match(policy.CUSTOM_RETURN_EXCLUSION, /made or altered to your supplied measurements or requested design/);
-  assert.match(policy.CUSTOM_RETURN_EXCLUSION, /Selecting an ordinary stocked or standard-size option does not by itself make an item custom/);
-  assert.match(policy.CUSTOM_RETURN_EXCLUSION, /damage, defects, materially misdescribed or incorrect items, missing pieces, or a failure to follow your confirmed measurements/);
+  assert.match(policy.CUSTOM_RETURN_EXCLUSION, /Custom Fit, custom blouse-stitched and altered items are final sale for preference returns/);
+  assert.match(policy.CUSTOM_RETURN_EXCLUSION, /damage, defects, materially misdescribed or incorrect items, missing pieces, or work that does not follow confirmed measurements/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /including on custom-stitched or personalized items and other excluded categories/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /full refund or expedited replacement, your choice/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /No restocking fee applies/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /we reimburse the approved return postage against your receipt/);
-  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /within 48 hours after delivery/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /within 7 calendar days after delivery/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /These reporting steps do not remove rights that cannot legally be excluded/);
   assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /non-defective return offer applies to U\.S\. deliveries only/);
   assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /covered-order-issue protection and mandatory consumer rights remain unaffected/);
@@ -101,7 +100,7 @@ test('authorization, tracked dispatch, refund deductions and processing time are
   assert.match(text, /further 5–10 business days to post a payment-method refund/);
   assert.match(text, /Original delivery, express shipping and completed tailoring charges are not refundable for preference returns/);
   assert.match(text, /without a restocking fee, including applicable original shipping and tailoring charges for the affected item/);
-  assert.match(text, /do not offer direct size or color exchanges/);
+  assert.match(text, /Size or style exchanges and store credit have a 0% restocking fee/);
   assert.match(text, /up to \$20 USD in Local Alteration Credit/);
   assert.match(text, /Within 24 hours of ordering: Full refund/);
 });
@@ -119,10 +118,21 @@ test('every operative return paragraph is identical in the React page and actual
     }
     assert(text.includes(policy.RETURN_POLICY_UPDATED));
     assert(text.includes(policy.COVERED_ORDER_ISSUE_ANSWER));
-    assert.match(text, /within 48 hours after delivery/);
+    assert.match(text, /within 7 calendar days after delivery/);
     assert.match(text, /within 14 calendar days after delivery/);
     assert.match(text, /10% restocking fee/);
-    assert.doesNotMatch(html, /MerchantReturnNotPermitted|"@type":"MerchantReturnPolicy"|14-day free|14-day request window|all sales are final/i);
+    if (html === initialHtml) {
+      const policyBlock = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)]
+        .map(match => JSON.parse(match[1])).find(schema => schema['@type'] === 'MerchantReturnPolicy');
+      assert.ok(policyBlock, 'return-policy JSON-LD is present');
+      assert.equal(policyBlock.applicableCountry, 'US');
+      assert.equal(policyBlock.merchantReturnDays, 14);
+      assert.equal('restockingFee' in policyBlock, false);
+      assert.match(policyBlock.description, /cash refunds have a 10% restocking fee/);
+      assert.match(policyBlock.description, /exchanges and store credit have a 0% fee/);
+      assert.equal(policyBlock.merchantReturnLink, 'https://luxemia.shop/returns');
+    }
+    assert.doesNotMatch(html, /MerchantReturnNotPermitted|14-day free|14-day request window|all sales are final/i);
   }
   assert.equal(load('src/lib/seoMetadata.ts').STATIC_PAGE_METADATA['/returns'].description, route.description);
 });
@@ -130,19 +140,19 @@ test('every operative return paragraph is identical in the React page and actual
 test('Terms use the same eligibility, return costs, deadlines and item exclusions as the canonical page', () => {
   const text = visibleText(renderPage('src/pages/Terms.tsx'));
   for (const copy of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_CONDITION, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION, policy.OTHER_RETURN_EXCLUSIONS, policy.RETURN_EVIDENCE_REQUIREMENT]) assert(text.includes(copy));
-  assert.match(text, /15 calendar days of receipt, after inspection/);
+  assert.match(text, /within 15 calendar days of receipt and inspection/);
   assert.match(text, /within 14 calendar days after delivery, not 14 days after approval/);
   assert.match(text, /Cancellations within 24 hours of ordering receive a full refund/);
   assert.match(text, /Approved return postage is reimbursed against your receipt/);
   assert.doesNotMatch(text, /all sales are final|14-day free|returns and exchanges are not accepted/i);
 });
 
-test('catalog normalization retires both obsolete final-sale and abandoned free-return drafts, preserving facts and the actual 48-hour deadline', () => {
-  const input = '<p>Fabric: Georgette. Price: $125.00.</p><p>All sales are final except where applicable law provides otherwise.</p><p>Change-of-mind returns are not accepted.</p><p>For damage, contact us within 48 hours of delivery.</p><p>Eligible non-custom U.S. items have 14-day free returns by mail with a prepaid label and no restocking fee.</p><p>Request your return within 14 calendar days after delivery.</p>';
+test('catalog normalization retires both obsolete final-sale and abandoned free-return drafts, preserving facts and the actual 7-day deadline', () => {
+  const input = '<p>Fabric: Georgette. Price: $125.00.</p><p>All sales are final except where applicable law provides otherwise.</p><p>Change-of-mind returns are not accepted.</p><p>For damage, contact us within 7 calendar days of delivery.</p><p>Eligible non-custom U.S. items have 14-day free returns by mail with a prepaid label and no restocking fee.</p><p>Request your return within 14 calendar days after delivery.</p>';
   const clean = policy.normalizeLegacyReturnCopy(input);
   assert(clean.includes('<p>Fabric: Georgette. Price: $125.00.</p>'));
   assert(clean.includes(policy.RETURN_POLICY_REFERENCE));
-  assert.match(clean, /within 48 hours of delivery/);
+  assert.match(clean, /within 7 calendar days of delivery/);
   assert.doesNotMatch(clean, /All sales are final|Change-of-mind returns are not accepted|14-day free|prepaid label|Request your return within 14/i);
   assert.equal(policy.normalizeLegacyReturnCopy(clean), clean);
   for (const current of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION, policy.OTHER_RETURN_EXCLUSIONS, policy.INTERNATIONAL_RETURN_NOTICE, policy.RETURN_POLICY_FAQ_ANSWER]) assert.equal(policy.normalizeLegacyReturnCopy(current), current);
@@ -155,7 +165,7 @@ test('catalog normalization retires both obsolete final-sale and abandoned free-
   const gmc = load('api/gmc-feed.ts');
   const feedText = gmc.sanitizeGmcText(input);
   assert.doesNotMatch(feedText, /all sales are final|14-day free|<p>/i);
-  assert.match(feedText, /48 hours/);
+  assert.match(feedText, /7 calendar days/);
   const tabs = read('src/components/product/ProductTabs.tsx');
   assert.match(tabs, /normalizeLegacyReturnCopy\(descriptionHtml/);
   assert.match(tabs, /DOMPurify\.sanitize\(descriptionHtmlForDisplay/);
@@ -256,7 +266,7 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
     run();
     watched.forEach((file, index) => assert.equal(fs.readFileSync(path.join(fixture, file), 'utf8'), once[index], file));
     assert.match(fs.readFileSync(metaPath, 'utf8'), /import \{ RETURN_POLICY_SEO_DESCRIPTION \}/);
-    assert(fs.readFileSync(indexPath, 'utf8').includes(policy.US_RETURNS_SHORT_SUMMARY));
+    assert.match(fs.readFileSync(indexPath, 'utf8'), /request written authorization within 7 calendar days/);
     assert.doesNotMatch(fs.readFileSync(faqPath, 'utf8'), /all sales are final|14-day free|14-day request window/i);
     transformSync(fs.readFileSync(faqPath, 'utf8'), { loader: 'tsx' });
     assert.equal(fs.readFileSync(path.join(fixture, 'src/lib/returnPolicyCopy.ts'), 'utf8'), read('src/lib/returnPolicyCopy.ts'));

@@ -155,7 +155,7 @@ const { measurementTitle, measurementDescription, sizeGuideTitle, sizeGuideDescr
 const { getCatalogMaterial } = await loadTsModule('src/lib/catalogMaterial.ts');
 const { getCanonicalUrl } = await loadTsModule('src/lib/canonicalUrl.ts');
 const { default: CommercialCollectionIntro } = await loadTsModule('src/components/collections/CommercialCollectionIntro.tsx', true);
-const { generateOfferShippingReferences } = await loadTsModule('src/lib/schema.ts');
+const { generateOfferShippingReferences, generateReturnPolicySchema } = await loadTsModule('src/lib/schema.ts');
 const { US_IMPORT_COVERAGE_NOTICE, DESTINATION_IMPORT_NOTICE, SHIPPING_ORIGIN_NOTICE, SHIPPING_TIMING_NOTICE, SHIPPING_PROCESSING_NOTICE, ALTERATION_TIMING_NOTICE, productShippingTimingNotice, alterationShippingTimingNotice } = await loadTsModule('src/config/shippingPolicy.ts');
 const { RETURN_POLICY_FAQ_ANSWER, RETURN_POLICY_SECTIONS, RETURN_POLICY_SEO_DESCRIPTION, RETURN_POLICY_UPDATED, QUALITY_ASSURANCE_SUMMARY, ALTERATION_CREDIT_SUMMARY, COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY, SUPPORT_CLAIM_SUMMARY, normalizeLegacyReturnCopy } = await loadTsModule('src/lib/returnPolicyCopy.ts');
 const { HOMEPAGE_HEADLINE, HOMEPAGE_VALUE_PROPOSITION, HOMEPAGE_TRUST_ITEMS, HOMEPAGE_WEDDING_COPY, HOMEPAGE_WEDDING_LINK } = await loadTsModule('src/lib/homepageValueProposition.ts');
@@ -1799,9 +1799,9 @@ const routes = [
     path: '/collections/banarasi-sarees',
     category: 'collection:banarasi-sarees',
     title: 'Banarasi Sarees Online USA | Silk & Zari Styles | LuxeMia',
-    description: 'Shop Banarasi sarees in silk blends & georgette with woven zari borders and unstitched blouse fabric. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
+    description: 'Shop Banarasi sarees in silk blends & georgette with woven zari borders and blouse fabric for separate tailoring. U.S. orders at $150+ may qualify for free standard shipping; checkout confirms eligibility.',
     h1: 'Banarasi Sarees',
-    content: '<p>Shop satin silk blends, Mashru silk blends and other clearly labelled fabrics, with zari work and matching unstitched blouse pieces. Open each design to compare its color, current price and woven details.</p><h2>Choosing Your Banarasi Saree</h2><p>Compare the drape, color and zari details across the collection, then review the stated fabric composition and weaving method on your chosen product page.</p><p>Each saree includes matching unstitched blouse fabric for separate tailoring. If you need blouse stitching, contact LuxeMia before ordering to confirm fabric suitability for your measurements and chosen design.</p><p><a href="/sarees">Browse all sarees</a> · <a href="/contact">Ask about blouse tailoring</a> · <a href="/shipping">Shipping rates and timing</a></p>',
+    content: '<p>Shop satin silk blends, Mashru silk blends and other clearly labelled fabrics, with zari work and matching blouse fabric supplied for separate tailoring. Open each design to compare its color, current price and woven details.</p><h2>Choosing Your Banarasi Saree</h2><p>Compare the drape, color and zari details across the collection, then review the stated fabric composition and weaving method on your chosen product page.</p><p>Each saree includes matching blouse fabric supplied for separate tailoring. If you need blouse stitching, contact LuxeMia before ordering to confirm fabric suitability for your measurements and chosen design.</p><p><a href="/sarees">Browse all sarees</a> · <a href="/contact">Ask about blouse tailoring</a> · <a href="/shipping">Shipping rates and timing</a></p>',
   },
   {
     path: '/collections/ready-to-wear-palazzo-suits',
@@ -1810,7 +1810,7 @@ const routes = [
     title: 'Ready-to-Wear Palazzo Suits | Stitched 3-Piece | LuxeMia',
     description: 'Shop ready-to-wear palazzo suit sets: stitched 3-piece with embroidered top, trousers and dupatta. Ready-made sizes dispatch promptly after quality checks; review U.S. transit options at checkout.',
     h1: 'Ready-to-Wear Palazzo Suits',
-    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit can take up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
+    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit takes 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
   },
   {
     path: '/collections/silk-sarees',
@@ -1821,7 +1821,7 @@ const routes = [
     content: `
       <p>Browse silk sarees listed for weddings, receptions, pujas and festive celebrations. Each product page states the supplied fabric details so you can compare drape, finish, work and blouse options before ordering.</p>
       <h2>How should I choose a silk saree online?</h2>
-      <p>Compare the exact fabric composition, weight, border, embellishment and blouse details on each listing. Silk sarees can use pure silk, blended silk or art-silk fabrics, so LuxeMia states the information supplied for each product.</p>
+      <p>Compare the exact fabric composition, weight, border, embellishment and blouse details on each listing. Silk sarees vary in fiber composition, so LuxeMia states the information supplied for each product.</p>
       <p><a href="/sarees">Browse all sarees</a> or <a href="/contact">contact LuxeMia</a> for help choosing a wedding saree.</p>
     `,
   },
@@ -1834,7 +1834,7 @@ const routes = [
     content: `
       <p>This collection shows sarees whose current product information identifies them as Kanchipuram, Kanjivaram or Kanjeevaram. Review the exact listing before ordering.</p>
       <h2>How does LuxeMia describe Kanchipuram sarees?</h2>
-      <p>We do not label a product as pure silk, handwoven or genuine zari unless the supplied product information supports that statement. Each listing will state the known fabric, blouse inclusion and work details.</p>
+      <p>We only describe fiber, weaving or embellishment details when the supplied product information supports those statements. Each listing will state the known fabric, blouse inclusion and work details.</p>
       <p><a href="/sarees">Browse all sarees</a> or <a href="/contact">tell us what you need</a>.</p>
     `,
   },
@@ -2232,12 +2232,12 @@ const routes = [
       <ul><li>$29.99 below $349</li><li>Orders at $349+ may qualify for free standard shipping; checkout confirms eligibility</li></ul>
       <h3>South Africa</h3><p>$49.99 per order.</p>
       <h3>Mauritius</h3><p>$59.99 per order.</p>
-      <h2>U.S. delivery timing by shipping method</h2>
+      <h2>U.S. delivery timing</h2>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)}</p>
       <h2>Processing and carrier transit</h2>
       <p>${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
-      <h2>Carriers, consolidation and express service</h2>
+      <h2>Carriers and order consolidation</h2>
       <p>U.S. Standard shipping uses USPS, with transit up to 14 days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
@@ -2247,10 +2247,10 @@ const routes = [
     path: '/ready-to-ship',
     category: 'ready-to-ship',
     title: 'Ready-to-Ship Indian Ethnic Wear | LuxeMia',
-    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit can take up to 14 days after dispatch. Check available shipping methods and rates at checkout.',
+    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: `
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit can take up to 14 days after dispatch (up to two weeks in transit). Other shipping methods and rates, if available, are confirmed at checkout. Semi-stitched, Custom Fit, blouse-stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow up to 17 days from order with USPS Standard. Timing is an estimate, not a guarantee. Each listing states whether the garment is stitched, semi-stitched or unstitched, and unstitched pieces need assembly and any tailoring separately.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Custom Fit, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow 8–17 days total with USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
       <h2>Stocked selections and custom selections</h2>
       <p>Some stocked products also offer a Custom Size, Custom Stitching or Made-to-Measure selection. Requested fit changes require additional processing and use the timing stated on the product page; no new garment production is promised.</p>
       <h2>Processing and carrier transit are separate</h2>
@@ -2278,6 +2278,7 @@ const routes = [
   },
   {
     path: '/returns',
+    schemas: [generateReturnPolicySchema()],
     title: 'Returns, Quality Guarantee & Cancellations | LuxeMia',
     description: RETURN_POLICY_SEO_DESCRIPTION,
     h1: 'Returns, Quality Guarantee & Cancellations',
@@ -2630,6 +2631,15 @@ const routes = [
  */
 function generateHtml(template, route, allShopifyProducts) {
   route = { ...route, ...(INDEXABLE_ROUTE_SEO[route.path] || {}) };
+  // Reviewed collection landing pages become noindex/follow when their current
+  // catalog result is empty, sold out, or mismatched. This avoids publishing a
+  // thin/empty crawl result while keeping the canonical and navigation links.
+  if (route.category && isReviewedLehengaCollection(route.category.replace(/^collection:/, '')) && allShopifyProducts) {
+    const liveCollectionProducts = filterProductsForCollectionRoute(
+      Array.from(allShopifyProducts.values()), route, Number.POSITIVE_INFINITY,
+    );
+    if (liveCollectionProducts.length === 0) route.noIndexFollow = true;
+  }
   if (EMPTY_CATALOG_ROUTES.has(route.path)) {
     route.image = `${SITE_URL}/images/social/luxemia-brand-preview-2026.jpg`;
     route.noIndexFollow = true;
@@ -2639,6 +2649,7 @@ function generateHtml(template, route, allShopifyProducts) {
   const seoTitle = clampTitle(route.title, undefined, route.path.startsWith('/product/') ? Infinity : route.titleMaxLength);
   const seoDescription = clampDescription(route.description);
   const routeContent = renderToStaticMarkup(createElement(CommercialCollectionIntro, { pathname: route.path })) +
+    (route.quickAnswer ? `<section aria-label="Quick answer"><h2>Quick Answer</h2><p>${escapeHtml(route.quickAnswer)}</p></section>` : '') +
     normalizeInternalNavigationHtml(route.content) +
     (['/lehengas', '/collections'].includes(route.path)
       ? '<nav aria-label="Lehenga fabrics and details">' + Object.values(reviewedLehengaCollections)
@@ -3078,9 +3089,9 @@ function generateHtml(template, route, allShopifyProducts) {
     const shippingEstimate = (customTimingApplies
       ? alterationShippingTimingNotice()
       : productShippingTimingNotice()) + (nativeStitching
-      ? ' The Fabric Only selection retains its listed semi-stitched / unstitched pieces and requires finishing before wearing. The handling allowance is counted once per outfit.'
+      ? ' The Fabric Only selection is supplied as fabric for separate tailoring before wearing. The handling allowance is counted once per outfit.'
       : p.tags?.includes('construction:Unstitched')
-      ? ' This listing is supplied unstitched, not as a ready-to-wear garment. Any separate local stitching before wearing is outside this shipping estimate.'
+      ? ' This listing requires separate local tailoring before wearing. That work is outside this shipping estimate.'
       : '') + (p.tags?.includes('availability:Confirm before ordering')
       ? ' Confirm the selected size and current availability before ordering.'
       : '');
@@ -3140,7 +3151,7 @@ function generateHtml(template, route, allShopifyProducts) {
       },
       ...(!productAttributes.jewelry ? [{
         question: 'Does this outfit include inner lining and alteration seam margin?',
-        answer: 'Lined bodices and embroidered panels pair with breathable soft cotton or crepe inner lining where applicable (unstitched pieces are supplied in their listed fabric construction). Custom-stitched blouses, cholis, and suit tops include a 2-inch (5 cm) internal seam allowance on both side seams where construction permits, backed by up to $20 USD in Local Alteration Credit.',
+        answer: 'Lined bodices and embroidered panels pair with breathable soft cotton or crepe inner lining where applicable (fabric pieces are supplied in their listed construction). Custom-stitched blouses, cholis, and suit tops include a 2-inch (5 cm) internal seam allowance on both side seams where construction permits, backed by up to $20 USD in Local Alteration Credit.',
       }] : []),
       {
         question: 'What is the return policy?',
@@ -3214,12 +3225,8 @@ function generateHtml(template, route, allShopifyProducts) {
       : route.category;
     console.log(`[prerender] ${route.path}: matched ${collectionProducts.length} products for '${matchLabel}'`);
 
-    if (collectionProducts.length === 0) {
-      html = html.replace(
-        /<meta name="(robots|googlebot|bingbot)" content="[^"]*" \/>/g,
-        '<meta name="$1" content="noindex, follow" />'
-      );
-    }
+    // Do not change canonical indexation based on a transient empty collection/API response.
+    // Intentionally empty collection routes are governed solely by emptyCatalogRoutes.json.
 
     if (collectionProducts.length > 0) {
       // ItemList JSON-LD — Google Merchant Center reads this for collection rich results.

@@ -29,7 +29,7 @@ const Terms = () => {
                 <span className="text-sm font-medium">Legal Agreement</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-serif mb-6">Terms of Service</h1>
-              <p className="text-muted-foreground">Last updated: December 5, 2026</p>
+              <p className="text-muted-foreground">Last updated: December 17, 2026</p>
               <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
                 Please read these terms carefully before making a purchase. By using our services, 
                 you agree to be legally bound by these terms.
@@ -181,7 +181,7 @@ const Terms = () => {
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">5.2 Measurement Disclaimer</h3>
                       <ul className="list-disc pl-6 space-y-2">
-                        <li><strong>Custom-item fit issues caused solely by incorrect measurements supplied by the customer are not eligible for voluntary returns, exchanges or refunds. This does not exclude work that differs from confirmed measurements or mandatory rights.</strong></li>
+                        <li><strong>Custom Fit, custom blouse-stitched and altered items are final sale for preference returns except for verified defects or LuxeMia errors. Mandatory consumer rights remain unaffected.</strong></li>
                         <li>We are not responsible for garments that do not fit due to customer-provided measurements.</li>
                         <li>Local alterations are the customer’s responsibility, subject to the up to $20 USD Local Alteration Credit for eligible blouses, cholis and suit tops described in our Alterations Policy.</li>
                         <li>By submitting your measurements, you acknowledge and accept full responsibility for their accuracy.</li>
@@ -233,11 +233,11 @@ const Terms = () => {
                       <ul className="list-disc pl-6 space-y-2">
                         <li>{US_RETURN_CONDITION}</li>
                         <li>{US_RETURN_COST}</li>
-                        <li>Wait for written authorization and the return address before mailing. Notify us within 48 hours after delivery and hand the approved return to a tracked postal service within 14 calendar days after delivery, not 14 days after approval. Include your order number, item identifiers and return reference. If our authorization delay prevents timely dispatch, we confirm an extended deadline.</li>
+                        <li>Email hello@luxemia.shop or WhatsApp +1-215-341-9990 within 7 calendar days after delivery to request written authorization. Wait for approval and the return address before mailing. Dispatch an eligible non-custom U.S. return by tracked mail within 14 calendar days after delivery, not 14 days after approval. Include your order number, item identifiers and return reference. If our authorization delay prevents timely dispatch, we confirm an extended deadline.</li>
                         <li>{OTHER_RETURN_EXCLUSIONS}</li>
                         <li>{CUSTOM_RETURN_EXCLUSION}</li>
                         <li>The voluntary non-defective return offer applies to U.S. deliveries only. Other destinations retain covered-issue protection and mandatory consumer rights.</li>
-                        <li>Choose a refund to the original payment method or optional store credit. Approved refunds are issued within 15 calendar days of receipt, after inspection; bank posting can take a further 5–10 business days. Preference refunds are based on the returned item’s invoice value after discounts, less a 10% restocking fee, with applicable sales tax adjusted as required. Original delivery, express shipping and completed tailoring charges are not refundable for preference returns. For another size or color, return an eligible item under these terms and place a separate order; direct exchanges are not offered.</li>
+                        <li>Approved refunds are processed within 15 calendar days of receipt and inspection; bank posting can take a further 5–10 business days. Cash refunds for preference returns are based on the returned item’s invoice value after discounts, less a 10% restocking fee, with applicable sales tax adjusted as required. Size or style exchanges and store credit have a 0% restocking fee (the usual 10% fee is waived). Original delivery, express shipping and completed tailoring charges are not refundable for preference returns. Contact LuxeMia to request an exchange subject to availability.</li>
                       </ul>
                     </div>
                     <div>

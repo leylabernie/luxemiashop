@@ -28,7 +28,7 @@ export function buildEstimatedDeliveryBadgeModel({
   const timing = isCustomTailored
     ? alterationShippingTimingNotice()
     : productShippingTimingNotice();
-  const subline = `${timing}${isUnstitched ? ' Listed unstitched pieces are not finished garments.' : ''} U.S. Standard: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; orders at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.`;
+  const subline = `${timing}${isUnstitched ? ' Listed fabric-only pieces are not finished garments.' : ''} U.S. Standard: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; orders at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.`;
 
   return { headline, subline };
 }

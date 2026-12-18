@@ -44,7 +44,13 @@ test('Product offers reference global policies without incomplete shipping and i
       }
     }
   }
-  assert.equal(generateReturnPolicySchema(), null);
+  const returnPolicy = generateReturnPolicySchema();
+  assert.equal(returnPolicy['@type'], 'MerchantReturnPolicy');
+  assert.equal(returnPolicy.applicableCountry, 'US');
+  assert.equal(returnPolicy.merchantReturnDays, 14);
+  assert.equal(returnPolicy.returnFees, 'https://schema.org/ReturnShippingFeesCustomerResponsibility');
+  assert.match(returnPolicy.description, /cash refunds have a 10% restocking fee/);
+  assert.match(returnPolicy.description, /exchanges and store credit have a 0% fee/);
   const policies = generateUsShippingServiceSchema();
   assert.equal(policies.length, 5);
   assert.deepEqual(policies[0].shippingConditions.map(x => [x.shippingRate.value, x.orderValue]), [
@@ -93,7 +99,7 @@ test('the real schema rewriter cannot reintroduce invalid offer properties after
       const prerenderSource = fs.readFileSync(path.join(fixture, 'scripts/prerender.js'), 'utf8');
       assertOfferSafe(loadSchema(schemaSource).generateProductSchema(product).offers);
       for (const source of [schemaSource, prerenderSource]) {
-        assert.doesNotMatch(source, /^\s*merchantReturnLink:/m);
+        assert.match(source, /generateReturnPolicySchema/);
         assert.match(source, /shippingDetails: generateOfferShippingReferences\(\)/);
       }
       const current = { schemaSource, prerenderSource };

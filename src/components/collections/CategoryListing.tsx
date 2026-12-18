@@ -38,6 +38,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SEOHead from '@/components/seo/SEOHead';
+import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 import { Button } from '@/components/ui/button';
 import {
   Accordion,
@@ -87,6 +88,7 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
   const location = useLocation();
   const collectionIntroPath = new URL(config.canonical).pathname;
   const hasCollectionIntro = collectionIntroPath in collectionIntros;
+  const quickAnswer = getIndexableRouteSeo(collectionIntroPath).quickAnswer;
   // Fetch products from Shopify Storefront API (via the shared hook).
   // Note: useShopifyPaginatedProducts is currently stubbed (returns all
   // products in one fetch) — the "Load More" button below does real
@@ -240,6 +242,12 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
             <div className="mt-4 max-w-5xl">
               <CommercialCollectionIntro pathname={collectionIntroPath} showDescription={Boolean(activeSubcategory)} />
             </div>
+          )}
+          {quickAnswer && !activeSubcategory && (
+            <section className="mx-auto mt-6 max-w-3xl rounded-lg border border-border/50 bg-background/80 p-4 text-left text-sm leading-relaxed text-muted-foreground" aria-label="Quick answer">
+              <h2 className="mb-1 font-medium text-foreground">Quick Answer</h2>
+              <p>{quickAnswer}</p>
+            </section>
           )}
         </div>
 

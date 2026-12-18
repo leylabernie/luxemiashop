@@ -297,11 +297,11 @@ const ProductDetail = () => {
     },
     {
       question: `What is the delivery time for the ${product.title}?`,
-      answer: productShippingTimingNotice() + ' The selected variant and listing describe the supplied construction; explicit fabric-only or unstitched pieces are not ready-to-wear garments.'
+      answer: productShippingTimingNotice() + ' The selected variant and listing describe the supplied construction; fabric-only selections require separate tailoring before wear.'
     },
     ...(!isJewelryProduct ? [{
       question: `Does the ${product.title} include inner lining and alteration seam margin?`,
-      answer: 'Lined bodices and embroidered panels pair with breathable soft cotton or crepe inner lining where applicable (unstitched pieces are supplied in their listed fabric construction). Custom-stitched blouses, cholis, and suit tops include a 2-inch (5 cm) internal seam allowance on both side seams where construction permits, backed by up to $20 USD in Local Alteration Credit.',
+      answer: 'Lined bodices and embroidered panels pair with breathable soft cotton or crepe inner lining where applicable (fabric pieces are supplied in their listed construction). Custom-stitched blouses, cholis, and suit tops include a 2-inch (5 cm) internal seam allowance on both side seams where construction permits, backed by up to $20 USD in Local Alteration Credit.',
     }] : []),
     ...(customizableProduct ? [{
       question: `Can I request another color for the ${product.title}?`,

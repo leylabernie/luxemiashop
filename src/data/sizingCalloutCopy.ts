@@ -7,7 +7,7 @@ import { SHIPPING_TIMING_NOTICE } from '../config/shippingPolicy.js';
  * Every claim is taken from the existing shipping / returns policy copy:
  * Ready-to-Ship timing is an estimate, the alteration credit and seam allowance
  * apply only to eligible custom-stitched blouses, cholis and suit tops, and the
- * 48-hour notification window covers return requests and damage / defect reports without excluding mandatory rights.
+ * 7-day notification window covers return requests and damage / defect reports without excluding mandatory rights.
  */
 export const SIZING_CALLOUT_TOP = {
   text: `Found your measurements? Shop authentic Ready-to-Ship sarees, lehengas and suits. ${SHIPPING_TIMING_NOTICE}`,

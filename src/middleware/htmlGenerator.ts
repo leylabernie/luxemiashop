@@ -386,9 +386,9 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   const shippingEstimate = (requiresCustomHandling || nativeStitching
     ? alterationShippingTimingNotice()
     : productShippingTimingNotice()) + (nativeStitching
-    ? ' The Fabric Only selection retains its listed semi-stitched / unstitched pieces and requires finishing before wearing; the selected stitching option determines whether handling applies.'
+    ? ' The Fabric Only selection is supplied as fabric for separate tailoring before wearing; the selected stitching option determines whether handling applies.'
     : product.tags?.includes('construction:Unstitched')
-    ? ' This listing is supplied unstitched, not as a ready-to-wear garment. Separate local stitching before wearing is outside this shipping estimate.'
+    ? ' This listing requires separate local tailoring before wearing. That work is outside this shipping estimate.'
     : '') + (product.tags?.includes('availability:Confirm before ordering')
     ? ' Confirm the selected size and current availability before ordering.' : '');
 

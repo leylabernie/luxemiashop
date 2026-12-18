@@ -568,7 +568,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
               <span className="text-sm font-medium text-green-600 dark:text-green-400">Review the selected listing</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Where this option is shown on the selected listing, the garment is supplied in its stated semi-stitched condition. Review the listing’s size choices and included-piece details before ordering.
+              Where this option is shown on the selected listing, the garment is supplied in its listed construction. Review the listing’s size choices and included-piece details before ordering.
             </p>
             <ul className="text-sm text-muted-foreground space-y-1.5 ml-1">
               <li className="flex items-start gap-2">

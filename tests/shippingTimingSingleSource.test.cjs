@@ -7,21 +7,21 @@ const root = path.resolve(__dirname, '..');
 
 // Approved model (owner-confirmed 2026-12-08): stocked ready-made sizes dispatch
 // promptly after QA without a fixed numeric handling promise; custom handling is
-// up to 3 business days; U.S. USPS transit can take up to 14 days after dispatch.
+// up to 3 business days; U.S. USPS transit can take 5–14 business days after dispatch.
 // Any additional method and rate must be confirmed by checkout.
 test('shippingTiming.cjs separates handling from method-specific transit', () => {
   assert.deepEqual([timing.HANDLING_MIN_DAYS, timing.HANDLING_MAX_DAYS], [0, 3]);
   assert.deepEqual([timing.READY_TO_SHIP_HANDLING_MIN_DAYS, timing.READY_TO_SHIP_HANDLING_MAX_DAYS], [0, 0]);
   assert.deepEqual([timing.CUSTOM_DISPATCH_MIN_DAYS, timing.CUSTOM_DISPATCH_MAX_DAYS], [0, 3]);
-  assert.deepEqual([timing.USPS_STANDARD_TRANSIT_MIN_DAYS, timing.USPS_STANDARD_TRANSIT_MAX_DAYS], [0, 14]);
+  assert.deepEqual([timing.USPS_STANDARD_TRANSIT_MIN_DAYS, timing.USPS_STANDARD_TRANSIT_MAX_DAYS], [5, 14]);
   assert.match(timing.READY_TO_SHIP_DISPATCH_NOTICE, /stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
   assert.doesNotMatch(timing.READY_TO_SHIP_DISPATCH_NOTICE, /\d+\s+(?:business\s+)?days?/i);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /Other shipping methods and rates, if available/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /up to 17 days from order/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /8–17 days total/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /8–17 days total/);
   assert.match(timing.SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 });
 

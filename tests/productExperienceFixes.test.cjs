@@ -29,7 +29,7 @@ test('homepage privacy panel moves away from the trust ribbon on desktop', () =>
   const consent = read('src/components/MarketingConsent.tsx');
   const homepage = read('src/lib/homepageValueProposition.ts');
   assert.match(homepage, /Custom-Stitched to Your Fit/);
-  assert.match(consent, /isHomepageRoute \? 'lg:bottom-auto lg:top-24 lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'/);
+  assert.ok(consent.includes("isHomepageRoute ? 'lg:bottom-auto lg:top-[9.5rem] lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'"));
   assert.match(consent, /id="marketing-privacy-choices"/);
 });
 

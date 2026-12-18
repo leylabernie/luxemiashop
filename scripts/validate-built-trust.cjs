@@ -50,7 +50,6 @@ function inspectJsonLd(label, source, required = false) {
     try {
       const parsed = JSON.parse(match[1].trim());
       const serialized = JSON.stringify(parsed);
-      if (serialized.includes('MerchantReturnPolicy')) failures.push(`${label} JSON-LD block ${index + 1} contains MerchantReturnPolicy`);
       if (serialized.includes('MerchantReturnNotPermitted')) failures.push(`${label} JSON-LD block ${index + 1} contains MerchantReturnNotPermitted`);
       if (serialized.includes('Glamour Indian Wear')) failures.push(`${label} JSON-LD block ${index + 1} contains unverified legal name`);
       if (serialized.includes('priceValidUntil')) failures.push(`${label} JSON-LD block ${index + 1} contains unsupported priceValidUntil`);
@@ -74,7 +73,6 @@ const blocked = [
   /14[- ]day free (?:U\.S\. )?returns|free U\.S\. returns|14-day request window|Eligible U\.S\. returns are by mail and free/i,
   /with a prepaid label and no restocking fee/i,
   /MerchantReturnNotPermitted/i,
-  /['"]@type['"]\s*:\s*['"]MerchantReturnPolicy['"]/i,
   /Glamour Indian Wear/i,
   /United States addresses only/i,
   /U\.S\. delivery only/i,
@@ -117,13 +115,15 @@ inspectJsonLd('shipping', shipping, true);
 const returns = readPrerender('/returns');
 requireAll('returns', returns, [
   'accepts authorized returns of eligible non-custom items, whether defective or non-defective',
-  'Notify us within 48 hours after delivery and dispatch an approved return within 14 calendar days after delivery',
-  'The 14 days is the send-back deadline, not the time allowed to request a return',
+  'request written authorization within 7 calendar days after delivery',
+  'dispatch an approved return within 14 calendar days after delivery',
+  'The dispatch deadline applies to eligible non-custom returns',
   'you arrange and pay for tracked return postage',
   '10% restocking fee',
   'we reimburse the approved return postage against your shipping receipt',
   'Jewelry (for hygiene reasons)',
   'Custom items remain covered for damage, defects',
+  'size or style exchanges and store credit have a 0% restocking fee',
   '15 calendar days of receipt',
   'original payment method or LuxeMia store credit',
   'voluntary change-of-mind returns are not offered',

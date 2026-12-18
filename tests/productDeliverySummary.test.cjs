@@ -15,7 +15,7 @@ test('compact initial view retains method-specific transit, cost, origin and exp
  const html=render({});
  assert.match(html,/Ready-to-Ship means the item is stocked/);
  assert.match(html,/ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
- assert.match(html,/USPS Standard transit can take up to 14 days after dispatch/);
+ assert.match(html,/USPS Standard transit takes 5–14 business days after dispatch/);
  assert.match(html,/Other shipping methods and rates, if available/);
  assert.doesNotMatch(html,/6–9 business days|8–12 business days/);
  assert.match(html,/\$14.99 below \$150; orders at \$150\+ after discounts may qualify for free standard shipping/);
@@ -29,8 +29,8 @@ test('custom handling is stated once and listing metadata does not create delive
  const custom=render({hasAlterations:true});
  assert.match(custom,/up to 3 business days of handling before dispatch/);
  assert.match(custom,/counted once per outfit, not per service/);
- assert.match(custom,/up to 17 days from order/);
- assert.match(custom,/up to 17 days from order/);
+ assert.match(custom,/8–17 days total/);
+ assert.match(custom,/8–17 days total/);
  assert.match(custom,/Dates are estimates, not guarantees/);
  assert.doesNotMatch(custom,/8–12 business days total|11–13 business days/);
  const withMetadata=render({shipsWithinDays:6});

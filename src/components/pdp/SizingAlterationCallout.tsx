@@ -99,7 +99,7 @@ export function buildSizingAlterationDetails(
   const innerLiningCopy = explicitLining
     ? `${explicitLining} inner lining as listed in Product Details, paired for comfortable multi-hour event wear.`
     : input.isUnstitched
-      ? 'Supplied in its listed unstitched fabric construction; when custom blouse or suit stitching is added, bodices are lined with breathable soft cotton or crepe.'
+      ? 'Supplied as the listed fabric-only selection; when custom blouse or suit stitching is added, bodices are lined with breathable soft cotton or crepe.'
       : 'Breathable soft cotton or crepe inner lining on lined bodices and embroidered panels to prevent scratchiness during multi-hour wedding and festive wear.';
 
   const bulletSummary = input.includedBulletItems?.filter(Boolean).join(', ');

@@ -89,7 +89,7 @@ const BrandStory = () => {
                   We went back to India to shop, and this time I saw the trip through the bride and groom&rsquo;s eyes. They had very specific demands &mdash; certain colors they wanted, certain styles, and a fixed budget. Nothing in the standard U.S. Indian boutiques was right. Everything in India was either too traditional, too expensive, or too custom to ship.
                 </p>
                 <p>
-                  So we built it ourselves. I went to Kanchipuram for pure silk sarees for my son&rsquo;s wedding. I went to Banaras for my niece. I went to Bombay for bridal jewelry. I walked through Vadodara and Ahmedabad for ready-made outfits, and the pieces that weren&rsquo;t ready-made, I bought the fabric, had it dyed, and got it custom-stitched through my family&rsquo;s manufacturing connections.
+                  So we built it ourselves. I went to Kanchipuram for sarees for my son&rsquo;s wedding. I went to Banaras for my niece. I went to Bombay for bridal jewelry. I walked through Vadodara and Ahmedabad for ready-made outfits, and the pieces that weren&rsquo;t ready-made, I bought the fabric, had it dyed, and got it custom-stitched through my family&rsquo;s manufacturing connections.
                 </p>
                 <p>
                   It happened again when my second son got married &mdash; this time in Mexico. Same trip, same sourcing, same challenge.

@@ -16,9 +16,9 @@ const routeDescriptions = {
   '/jewelry': 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.',
   '/lehengas': 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
   '/sarees': 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
-  '/collections/designer-sarees': 'Designer wedding sarees. USPS Standard transit can take up to 14 days after dispatch; other methods and rates confirmed at checkout.',
+  '/collections/designer-sarees': 'Designer wedding sarees. USPS Standard transit takes 5–14 business days after dispatch; other methods and rates confirmed at checkout.',
   '/collections/sharara-suits': 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
-  '/collections/wedding-guest-outfits': 'Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit can take up to 14 days; other rates confirmed at checkout.',
+  '/collections/wedding-guest-outfits': 'Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit takes 5–14 business days; other rates confirmed at checkout.',
 };
 
 function read(relative) {
@@ -78,9 +78,9 @@ function normalizeCustomerShippingCopy(relative) {
     .split('LuxeMia ships to United States addresses only').join(`LuxeMia ships to ${DESTINATIONS}`)
     .split('United States addresses only').join(DESTINATIONS)
     .split('Only products with a published 1–3 business-day processing window.')
-      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Other shipping methods and rates, if available, are confirmed at checkout. Estimates are not guarantees.')
+      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Other shipping methods and rates, if available, are confirmed at checkout. Estimates are not guarantees.')
     .split('Only products with a published 1-3 business-day processing window.')
-      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard can take up to 14 days after dispatch. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Other shipping methods and rates, if available, are confirmed at checkout. Estimates are not guarantees.')
+      .join('Ready-to-Ship means stocked; ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check, with no fixed numeric handling promise. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Requested Custom Fit/finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed, once per outfit. Other shipping methods and rates, if available, are confirmed at checkout. Estimates are not guarantees.')
     .replace(
       /answer: 'No\. LuxeMia (?:currently )?ships to [^']*'/g,
       `answer: 'Yes. LuxeMia ships to ${DESTINATIONS}. Review the Shipping page for destination-based rates, duties and processing guidance.'`,
@@ -90,12 +90,12 @@ function normalizeCustomerShippingCopy(relative) {
       "answer: RETURN_POLICY_FAQ_ANSWER",
     )
     .replace(
-      /answer: 'All sales are final\. Genuine shipping damage or defect, an incorrect item, or a missing item must be reported within 48 hours using the covered-order-issue process\.'/g,
+      /answer: 'All sales are final\. Genuine shipping damage or defect, an incorrect item, or a missing item must be reported within 7 calendar days using the covered-order-issue process\.'/g,
       "answer: RETURN_POLICY_FAQ_ANSWER",
     )
     .replace(
       /answer: 'Exchanges are not accepted\. Review the Size Guide and contact LuxeMia before ordering if sizing or color details are unclear\.'/g,
-      "answer: 'We do not offer direct size or color exchanges. For an eligible non-custom U.S. item, notify us within 48 hours after delivery, wait for written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Choose an original-payment refund or store credit and place a separate order for another size or color, subject to availability. Item exclusions and mandatory consumer rights remain unaffected.'",
+      "answer: 'Size or style exchanges and store credit have a 0% restocking fee; the usual 10% fee is waived. For an eligible non-custom U.S. item, notify us within 7 calendar days after delivery, wait for written approval and dispatch within 14 calendar days after delivery. Preference returns require customer-paid tracked postage; exchanges and store credit have a 0% restocking fee, while cash refunds have a 10% fee. Choose an original-payment refund or store credit and place a separate order for another size or color, subject to availability. Item exclusions and mandatory consumer rights remain unaffected.'",
     );
   write(relative, source);
 }

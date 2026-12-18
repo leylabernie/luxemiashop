@@ -554,7 +554,7 @@ const SAREES: CategoryConfig = {
       </p>
       <h3>Compare Fabric and Weave Details</h3>
       <p>
-        Silk sarees can use pure silk, blended silk or art-silk fabrics. Review the exact composition and
+        Silk-fabric sarees vary in fiber composition. Review the exact material details and
         product wording on each listing rather than assuming every saree uses the same fiber, zari or weaving method.
       </p>
       <h3>Explore Banarasi Sarees</h3>

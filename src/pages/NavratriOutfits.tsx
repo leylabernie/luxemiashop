@@ -6,6 +6,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import RelatedOccasions from '@/components/seo/RelatedOccasions';
 import SEOHead from '@/components/seo/SEOHead';
+import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -65,6 +66,7 @@ const NavratriOutfits = () => {
     [products, sortBy],
   );
   const currentSort = sortOptions.find(o => o.value === sortBy)?.label || 'Featured';
+  const quickAnswer = getIndexableRouteSeo('/collections/navratri-outfits').quickAnswer;
 
   return (
     <div className="min-h-screen bg-background">
@@ -114,6 +116,8 @@ const NavratriOutfits = () => {
             </div>
           </div>
         </div>
+
+        {quickAnswer && <section className="container mx-auto max-w-3xl px-4 py-5 text-sm leading-relaxed text-muted-foreground" aria-label="Quick answer"><h2 className="mb-1 font-medium text-foreground">Quick Answer</h2><p>{quickAnswer}</p></section>}
 
         {/* Keyword intro */}
         <div className="bg-background border-b border-border/20 py-5">

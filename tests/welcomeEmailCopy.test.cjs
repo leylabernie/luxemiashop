@@ -26,7 +26,7 @@ const withoutAllowedDenial = ALL_COPY.split(copy.DELIVERY_NOT_GUARANTEED_SENTENC
 test('the delivery numbers are read from shippingTiming.cjs, not retyped', () => {
   assert.equal(copy.READY_TO_SHIP_WINDOW, timing.READY_TO_SHIP_DISPATCH_NOTICE);
   assert.equal(copy.DISPATCH_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`);
-  assert.equal(copy.TRANSIT_WINDOW, `up to ${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} days after dispatch`);
+  assert.equal(copy.TRANSIT_WINDOW, `${timing.USPS_STANDARD_TRANSIT_MIN_DAYS}–${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} business days after dispatch`);
   assert.equal(copy.CUSTOM_TAILORED_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`);
   assert.doesNotMatch(copy.TRANSIT_WINDOW, /DHL|Express/);
 });
@@ -34,11 +34,11 @@ test('the delivery numbers are read from shippingTiming.cjs, not retyped', () =>
 test('the email distinguishes prompt dispatch, USPS Standard transit, checkout-confirmed shipping methods and customization handling', () => {
   const delivery = email.blocks.find((block) => block.id === 'delivery').body;
   assert.match(delivery, /Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly/);
-  assert.match(delivery, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(delivery, /USPS Standard transit can take 5–14 business days after dispatch/);
   assert.match(delivery, /Other shipping methods and rates, if available/);
-  assert.match(delivery, /Semi-stitched selections and requested Custom Fit, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit/);
-  assert.match(delivery, /up to 17 days from order via USPS Standard/);
-  assert.match(delivery, /up to 17 days from order via USPS Standard/);
+  assert.match(delivery, /Requested Custom Fit, blouse stitching, pico & fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit/);
+  assert.match(delivery, /8–17 days total via USPS Standard/);
+  assert.match(delivery, /8–17 days total via USPS Standard/);
   assert.match(delivery, /Orders ship from India/);
   assert.match(delivery, /3-Point Quality Assurance Check/);
   assert.match(delivery, /tracking is sent after dispatch/);
@@ -67,25 +67,25 @@ test('the alteration credit stays a conditional credit, matching returnPolicyCop
   assert.match(fit, /2-inch internal seam allowance on both side seams where garment construction permits/);
   assert.match(fit, /custom-stitched blouses, cholis and suit tops/i);
   assert.match(fit, /hello@luxemia\.shop/);
-  assert.match(fit, /Eligible non-custom U\.S\. returns must be requested within 48 hours after delivery/);
-  assert.match(fit, /dispatched within 14 calendar days after delivery, with written approval/);
-  assert.match(fit, /customer-paid tracked postage and a 10% restocking fee/);
-  assert.match(fit, /Custom-stitched and personalized items, jewelry and other excluded items are not eligible for preference returns/);
+  assert.match(fit, /Eligible non-custom U\.S\. returns must be requested within 7 calendar days after delivery/);
+  assert.match(fit, /dispatched within 14 calendar days/);
+  assert.match(fit, /tracked postage applies to preference returns/);
+  assert.match(fit, /Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors/);
   assert.match(fit, /no restocking fee and approved return postage reimbursed against your receipt/);
   assert.match(fit, /Mandatory consumer rights remain unaffected/);
   assert.doesNotMatch(fit, /All sales are final|14-day free|prepaid label/i);
-  assert.match(fit, /within 48 hours after delivery with photos/);
+  assert.match(fit, /within 7 calendar days after delivery with photos/);
   assert.match(fit, /full refund or replacement/);
   assert.doesNotMatch(fit, /saree|lehenga/i, 'the credit is not a saree/lehenga alteration service');
 
   // Parity with the published policy source: if /returns changes, this fails.
   const policy = read('src/lib/returnPolicyCopy.ts');
   assert.match(policy, /up to \$20 USD in Local Alteration Credit/);
-  assert.match(policy, /within 14 days of delivery/);
-  assert.match(policy, /RETURN_REQUEST_WINDOW = '48 hours'/);
+  assert.match(policy, /within 14 calendar days of delivery/);
+  assert.match(policy, /RETURN_REQUEST_WINDOW = '7 calendar days'/);
   assert.match(policy, /RETURN_SHIP_BACK_WINDOW = '14 calendar days'/);
   assert.match(policy, /RETURN_CLAIM_WINDOW = RETURN_REQUEST_WINDOW/);
-  assert.equal(copy.RETURN_CLAIM_WINDOW, '48 hours');
+  assert.equal(copy.RETURN_CLAIM_WINDOW, '7 calendar days');
 });
 
 test('the discount copy carries every qualifier the storefront requires', () => {

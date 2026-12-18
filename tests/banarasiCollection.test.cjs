@@ -72,7 +72,7 @@ test('Banarasi collection resolves through the existing dynamic collection route
   assert.equal(config.canonical, `https://luxemia.shop${route}`);
   assert.ok(config.title.length <= 70);
   assert.ok(config.description.length <= 160);
-  assert.match(config.editorial.join(' '), /unstitched blouse fabric for separate tailoring/);
+  assert.match(config.editorial.join(' '), /blouse fabric supplied for separate tailoring/);
   assert.match(config.faqs.map(item => item.answer).join(' '), /confirm fabric suitability/);
   assert.match(read('src/App.tsx'), /path="\/collections\/:handle"/);
   const vercel = JSON.parse(read('vercel.json'));

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { MARKETING_PIXEL_IDS } from '@/lib/marketingPixels';
+import { MARKETING_PIXEL_IDS, trackMarketingPageView } from '@/lib/marketingPixels';
+import { useOptionalAuth } from '@/hooks/useAuth';
 import {
   getMarketingConsent,
   reloadWithMarketingDenied,
@@ -11,6 +12,7 @@ import {
 /** Marketing-only controls; this does not change analytics or checkout consent. */
 export default function MarketingConsent() {
   const [consent, setConsent] = useState(getMarketingConsent);
+  const { user, loading } = useOptionalAuth();
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [isProductRoute, setIsProductRoute] = useState(false);
@@ -36,6 +38,9 @@ export default function MarketingConsent() {
   }, []);
   useEffect(() => subscribeMarketingConsent(setConsent), []);
   useEffect(() => { if (open) title.current?.focus(); }, [open]);
+  useEffect(() => {
+    if (consent === 'granted' && !loading) trackMarketingPageView(user?.email || undefined);
+  }, [consent, loading, user?.email]);
 
   const choose = (choice: MarketingConsentChoice) => {
     setMarketingConsent(choice);
@@ -56,7 +61,7 @@ export default function MarketingConsent() {
         className={
           visible
             ? 'sr-only focus:not-sr-only focus:fixed focus:bottom-16 focus:left-2 focus:z-50 focus:rounded-md focus:border focus:border-foreground/30 focus:bg-background focus:px-2.5 focus:py-1.5 focus:text-[11px] focus:text-foreground focus:shadow-md'
-            : `fixed ${isProductRoute ? 'bottom-[calc(8rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 z-40 rounded-full border border-foreground/25 bg-background/95 px-2.5 py-1 text-[10px] leading-none text-foreground/85 shadow-sm backdrop-blur-sm transition-colors hover:bg-card hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${isHomepageRoute ? 'lg:bottom-auto lg:top-24 lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'}`
+            : `fixed ${isProductRoute ? 'bottom-[calc(8rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 z-40 rounded-full border border-foreground/25 bg-background/95 px-2.5 py-1 text-[10px] leading-none text-foreground/85 shadow-sm backdrop-blur-sm transition-colors hover:bg-card hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${isHomepageRoute ? 'lg:bottom-auto lg:top-[9.5rem] lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'}`
         }
       >
         Privacy choices
@@ -65,7 +70,7 @@ export default function MarketingConsent() {
         <section
           id="marketing-privacy-choices"
           aria-labelledby="marketing-privacy-title"
-          className={`fixed ${isProductRoute ? 'bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 right-2 z-50 isolate max-h-[40dvh] overflow-y-auto rounded-lg border border-foreground/25 bg-background/95 p-2.5 text-foreground shadow-xl backdrop-blur-sm sm:left-3 sm:right-auto sm:max-w-[280px] sm:p-3 ${isHomepageRoute ? 'lg:bottom-auto lg:top-24 lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'}`}
+          className={`fixed ${isProductRoute ? 'bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))]'} left-2 right-2 z-50 isolate max-h-[40dvh] overflow-y-auto rounded-lg border border-foreground/25 bg-background/95 p-2.5 text-foreground shadow-xl backdrop-blur-sm sm:left-3 sm:right-auto sm:max-w-[280px] sm:p-3 ${isHomepageRoute ? 'lg:bottom-auto lg:top-[9.5rem] lg:left-auto lg:right-3' : 'lg:bottom-2 lg:left-2'}`}
         >
           <div className="flex items-start justify-between gap-2">
             <h2 ref={title} tabIndex={-1} id="marketing-privacy-title" className="text-xs font-medium leading-snug">
