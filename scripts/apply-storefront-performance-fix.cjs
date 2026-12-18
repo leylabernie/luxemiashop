@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Keep the storefront's critical path aligned with the current homepage hero
- * and prevent small merchandising sections from downloading the complete
- * Shopify catalog. The same script runs before Vite and after prerendering:
- * source patches are idempotent, and built homepage product schema is reduced
- * to a compact discovery list instead of repeating full shipping policy data
- * for every featured product.
+ * Keep the storefront's critical path aligned with the current homepage hero.
+ * The same script runs before Vite and after prerendering: source patches are
+ * idempotent, and built homepage product schema is reduced to a compact
+ * discovery list instead of repeating full shipping policy data for every
+ * featured product.
  */
 const fs = require('fs');
 const path = require('path');
@@ -48,30 +47,6 @@ function patchSource() {
     'export const useShopifyProducts = (category?: string, revalidate = false, storefrontQuery?: string) => {',
     'query-aware product hook signature',
   ));
-
-  for (const relativePath of [
-    'src/components/home/NewArrivals.tsx',
-    'src/pages/NewArrivals.tsx',
-  ]) {
-    // The RECENT_PRODUCT_QUERY insertion is satisfied as soon as the constant
-    // exists; files that legitimately customized the surrounding cap values
-    // are treated as already-patched so routine edits never break the prebuild.
-    if (read(relativePath).includes('RECENT_PRODUCT_QUERY')) continue;
-
-    changes += Number(replaceOnce(
-      relativePath,
-      'const MAX_PER_CATEGORY = 5;',
-      `const MAX_PER_CATEGORY = 5;\nconst RECENT_PRODUCT_QUERY = \`created_at:>='\${new Date(\n  Date.now() - NEW_ARRIVAL_WINDOW_DAYS * 86400000,\n).toISOString().slice(0, 10)}'\`;`,
-      'recent-product Storefront query',
-    ));
-
-    changes += Number(replaceOnce(
-      relativePath,
-      'useShopifyProducts(undefined, true)',
-      'useShopifyProducts(undefined, false, RECENT_PRODUCT_QUERY)',
-      'full-catalog revalidation removal',
-    ));
-  }
 
   return changes;
 }

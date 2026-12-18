@@ -3,6 +3,7 @@ import type { Subcategory, FilterSection } from '@/config/categoryConfig';
 import { isProductSizeOptionName } from '@/lib/productOptionNames';
 import { rankCommercialProducts } from '@/lib/commercialProductRanking';
 import { isMadeToOrderProduct } from '@/lib/customizableProducts';
+import { compareArrivalsNewestFirst } from '@/lib/catalogCategories.mjs';
 
 /**
  * Product filter + sort + subcategory matching utilities.
@@ -446,9 +447,7 @@ export const sortProducts = (
       );
       break;
     case 'newest':
-      sorted.sort((a, b) =>
-        new Date(b.node.createdAt).getTime() - new Date(a.node.createdAt).getTime()
-      );
+      sorted.sort(compareArrivalsNewestFirst);
       break;
     case 'featured':
     default:

@@ -184,6 +184,7 @@ function toShopifyProduct(item: CatalogEntry): ShopifyProduct {
       id: `${PREVIEW_GID_PREFIX}${item.skuBase}`,
       title: item.title,
       createdAt: item.publishedAt,
+      publishedAt: item.publishedAt,
       description: item.description,
       descriptionHtml: item.bodyHtml,
       handle: item.handle,

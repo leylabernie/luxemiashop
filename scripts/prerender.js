@@ -25,7 +25,7 @@ import catalogSource from './storefront-catalog.cjs';
 import reviewedLehengaCatalog from '../src/lib/reviewedLehengaCollections.cjs';
 const { reviewedLehengaCollections, isReviewedLehengaCollection, filterReviewedLehengaProducts } = reviewedLehengaCatalog;
 const { fetchCompleteStorefrontCatalog, retainLiveProductRoutes } = catalogSource;
-import { getPrimaryCategory, getCatalogDisplayCategory, selectLatestArrivalsAcrossCategories } from '../src/lib/catalogCategories.mjs';
+import { getPrimaryCategory, getCatalogDisplayCategory, NEW_ARRIVALS_PER_CATEGORY, selectLatestArrivalsAcrossCategories } from '../src/lib/catalogCategories.mjs';
 import { hasReviewedProductCopy, renderReviewedProductHtml } from '../src/lib/reviewedProductCopy.mjs';
 import { appendReviewedFitCopy, renderReviewedFitCopy } from '../src/lib/reviewedFitCopy.mjs';
 
@@ -655,6 +655,7 @@ query GetAllProducts($first: Int!, $after: String) {
         id
         title
         createdAt
+        publishedAt
         description
         descriptionHtml
         media(first: 20) { edges { node { id mediaContentType alt previewImage { url altText } ... on Video { sources { url mimeType format width height } } } } }
@@ -950,7 +951,7 @@ function filterProductsForCategory(allProducts, category, newestFirst = false, m
     return true;
   });
 
-  if (newestFirst) return selectLatestArrivalsAcrossCategories(allowed, Date.now(), Math.min(12, maxProducts));
+  if (newestFirst) return selectLatestArrivalsAcrossCategories(allowed, Date.now(), maxProducts, NEW_ARRIVALS_PER_CATEGORY);
 
   if (category === 'all') return allowed.slice(0, maxProducts);
 
@@ -1124,6 +1125,8 @@ function buildHydrationProductNode(product) {
     id: product.id,
     title: sanitizeProductTitle(product.title),
     createdAt: product.createdAt,
+    publishedAt: product.publishedAt,
+    status: product.status,
     description: buildVerifiedProductCopy(product),
     handle: product.handle,
     vendor: product.vendor,

@@ -20,6 +20,8 @@ export type ShopifyProductNode = {
   tags?: string[];
   availableForSale?: boolean;
   createdAt?: string;
+  publishedAt?: string;
+  status?: string;
   priceRange: {
     minVariantPrice: {
       amount: string;

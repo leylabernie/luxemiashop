@@ -28,18 +28,25 @@ assert(
   'The Shopify product hook does not support a scoped Storefront query.',
 );
 
-for (const relativePath of [
-  'src/components/home/NewArrivals.tsx',
-  'src/pages/NewArrivals.tsx',
-]) {
-  const source = read(relativePath);
-  assert(!source.includes('useShopifyProducts(undefined, true)'), `${relativePath} still forces a complete catalog refresh.`);
-  assert(source.includes("created_at:>='"), `${relativePath} does not limit its request to recent products.`);
-  assert(
-    source.includes('useShopifyProducts(undefined, false, RECENT_PRODUCT_QUERY)'),
-    `${relativePath} is not using the recent-product query.`,
-  );
-}
+const homeArrivals = read('src/components/home/NewArrivals.tsx');
+assert(!homeArrivals.includes('useShopifyProducts(undefined, true)'), 'The homepage still forces a complete catalog refresh.');
+assert(homeArrivals.includes("created_at:>='"), 'The homepage should retain its scoped recent-product request.');
+assert(
+  homeArrivals.includes('useShopifyProducts(undefined, false, RECENT_PRODUCT_QUERY)'),
+  'The homepage is not using its recent-product query.',
+);
+
+const pageArrivals = read('src/pages/NewArrivals.tsx');
+assert(!pageArrivals.includes('useShopifyProducts(undefined, true)'), 'The New Arrivals page still forces a complete catalog refresh.');
+assert(!pageArrivals.includes("created_at:>='"), 'The New Arrivals page must not hide older products with a date query.');
+assert(
+  pageArrivals.includes('useShopifyProducts(undefined)'),
+  'The New Arrivals page is not using the published/active catalog.',
+);
+assert(
+  pageArrivals.includes('NEW_ARRIVALS_PER_CATEGORY'),
+  'The New Arrivals page is not using the shared per-category arrival cap.',
+);
 
 const builtFiles = ['dist/index.html', 'dist/_prerender/index.html'].filter((relativePath) =>
   fs.existsSync(path.join(ROOT, relativePath)),
@@ -86,5 +93,5 @@ for (const relativePath of builtFiles) {
 }
 
 console.log(
-  '[storefront-performance] OK — active-hero preload, scoped recent-product requests, deferred below-fold media, and compact homepage schema are enforced.',
+  '[storefront-performance] OK — active-hero preload, active-catalog arrival requests, deferred below-fold media, and compact homepage schema are enforced.',
 );
