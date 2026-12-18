@@ -21,7 +21,7 @@ for(const codes of [[],['matching-petticoat']]) test(`base delivery for ${codes.
  const html=render(codes);
  assert.match(html,/Ready-to-Ship means the item is stocked/);
  assert.match(html,/ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
- assert.match(html,/USPS Standard transit can take up to 14 days after dispatch/);
+ assert.match(html,/USPS Standard transit takes 5–14 business days after dispatch/);
  assert.match(html,/Other shipping methods and rates, if available/);
  assert.doesNotMatch(html,/6–9 business days|8–12 business days total|DHL\/FedEx/);
 });
@@ -30,8 +30,8 @@ for(const codes of [['garment-alteration'],['blouse-stitching'],['pico-fall'],['
  const html=render(codes);
  assert.match(html,/counted once per outfit, not per service/);
  assert.match(html,/up to 3 business days of handling before dispatch/);
- assert.match(html,/up to 17 days from order/);
- assert.match(html,/up to 17 days from order/);
+ assert.match(html,/8–17 days total/);
+ assert.match(html,/8–17 days total/);
  assert.doesNotMatch(html,/Tailored to order|Made to Order|4–5 weeks|8–12 business days total|11–13 business days total/);
  assert.match(html,/once complete measurements and service details are confirmed/);
 });
@@ -46,12 +46,12 @@ test('three optional saree fees remain $26; fabricated construction is not intro
 test('public timing keeps handling separate from carrier transit and ignores unverified listing metadata',()=>{
  assert.match(timing.SHIPPING_TIMING_NOTICE,/Ready-to-Ship means the item is stocked/);
  assert.match(timing.SHIPPING_TIMING_NOTICE,/dispatch promptly after our 3-Point Quality Assurance Check/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/USPS Standard transit can take up to 14 days after dispatch/);
+ assert.match(timing.SHIPPING_TIMING_NOTICE,/USPS Standard transit takes 5–14 business days after dispatch/);
  assert.match(timing.SHIPPING_TIMING_NOTICE,/Other shipping methods and rates, if available/);
  assert.match(timing.SHIPPING_TIMING_NOTICE,/add up to 3 business days of handling before dispatch/);
  assert.match(timing.SHIPPING_TIMING_NOTICE,/count this handling once per outfit, not once per service/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/up to 17 days from order/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/up to 17 days from order/);
+ assert.match(timing.SHIPPING_TIMING_NOTICE,/8–17 days total/);
+ assert.match(timing.SHIPPING_TIMING_NOTICE,/8–17 days total/);
  assert.doesNotMatch(timing.SHIPPING_TIMING_NOTICE,/made.to.order|production|1–2 business days|6–9 business days|DHL\/FedEx/);
  assert.equal(timing.productShippingTimingNotice(6),timing.productShippingTimingNotice());
  assert.equal(timing.alterationShippingTimingNotice(6),timing.alterationShippingTimingNotice());
@@ -71,7 +71,7 @@ test('unverified product timing metadata does not change base, confirmation or f
   const withoutMetadata=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,...extra}));
   const withMetadata=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,shipsWithinDays:6,...extra}));
   assert.equal(withMetadata,withoutMetadata);
-  assert.match(withMetadata,/USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(withMetadata,/USPS Standard transit takes 5–14 business days after dispatch/);
   assert.doesNotMatch(withMetadata,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch|6–9 business days/);
  }
  const info=readFileSync(new URL('../src/components/product/ProductInfo.tsx',import.meta.url),'utf8');
@@ -85,8 +85,8 @@ test('unverified product timing metadata does not change base, confirmation or f
 for (const flag of ['hasSelectedAlterations', 'requiresTailoringTimingConfirmation', 'isMadeToOrder']) test(`custom handling uses the approved timing regardless of legacy metadata for ${flag}`, () => {
  const html=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,shipsWithinDays:6,[flag]:true}));
  assert.match(html,/up to 3 business days of handling before dispatch/);
- assert.match(html,/up to 17 days from order/);
- assert.match(html,/up to 17 days from order/);
+ assert.match(html,/8–17 days total/);
+ assert.match(html,/8–17 days total/);
  assert.doesNotMatch(html,/6 business days before dispatch|11–13 business days total|8–12 business days total|6–9 business days/);
 });
 
@@ -131,7 +131,7 @@ test('actual PDP handler keeps optional timing on removable processing-service l
       assert.equal(notices.length,1);
       assert.match(notices[0].value,/counted once per outfit/);
       assert.match(notices[0].value,/up to 3 business days of handling before dispatch/);
-      assert.match(notices[0].value,/up to 17 days from order/);
+      assert.match(notices[0].value,/8–17 days total/);
       assert.doesNotMatch(notices[0].value,/6 business days before dispatch|11–13 business days total|8–12 business days total/);
     } else assert.equal(notices.length,0);
     assert.equal(added.length,1+codes.length);
@@ -142,7 +142,7 @@ test('actual PDP handler keeps optional timing on removable processing-service l
       if(serviceNotices.length) {
         assert.match(serviceNotices[0].value,/counted once per outfit,? not per service/);
         assert.match(serviceNotices[0].value,/up to 3 business days of handling before dispatch/);
-        assert.match(serviceNotices[0].value,/up to 17 days from order/);
+        assert.match(serviceNotices[0].value,/8–17 days total/);
         assert.doesNotMatch(serviceNotices[0].value,/6 business days before dispatch|11–13 business days total|8–12 business days total/);
       }
     }
@@ -213,7 +213,7 @@ test('designer native tailoring matrix requires handoff without inventing sizes,
       if(notices.length) {
         assert.match(notices[0].value,/up to 3 business days of handling before dispatch/);
         assert.match(notices[0].value,/counted once per outfit, not per service/);
-        assert.match(notices[0].value,/up to 17 days from order/);
+        assert.match(notices[0].value,/8–17 days total/);
         assert.doesNotMatch(notices[0].value,/8–12 business days total|11–13 business days total/);
       }
     }
@@ -240,13 +240,13 @@ test('listed native blouse timing renders once for MTM, MTF or both and ignores 
     assert.equal(processing,Boolean(blouse||alteration));
     for(const days of [undefined,6]) {
       const html=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,requiresTailoringTimingConfirmation:processing,shipsWithinDays:days}));
-      assert.match(html,/USPS Standard transit can take up to 14 days after dispatch/);
+      assert.match(html,/USPS Standard transit takes 5–14 business days after dispatch/);
       assert.match(html,/Other shipping methods and rates, if available/);
       if(processing) {
         assert.match(html,/counted once per outfit,? not per service/);
         assert.match(html,/up to 3 business days of handling before dispatch/);
-        assert.match(html,/up to 17 days from order/);
-        assert.match(html,/up to 17 days from order/);
+        assert.match(html,/8–17 days total/);
+        assert.match(html,/8–17 days total/);
       } else {
         assert.match(html,/Ready-to-Ship means the item is stocked/);
         assert.match(html,/dispatch promptly after our 3-Point Quality Assurance Check/);

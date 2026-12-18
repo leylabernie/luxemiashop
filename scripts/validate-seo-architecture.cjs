@@ -166,9 +166,13 @@ if (brandedLogoCount !== 2) {
 const schema = read('src/lib/schema.ts');
 requireText(schema, "BRAND_LOGO_URL = `${SITE_URL}/og-image.jpg`", 'shared existing brand logo URL');
 forbidText(schema, "logo: `${SITE_URL}/favicon.ico`", 'Lovable favicon as Organization logo');
-forbidText(schema, 'merchantReturnLink:', 'misplaced return link on Offer');
+const offerBuilder = schema.match(/function generateOfferSchema\([\s\S]*?\n}\n/)
+  ?. [0] || '';
+forbidText(offerBuilder, 'merchantReturnLink:', 'misplaced return link on Offer');
+requireText(schema, "'@type': 'MerchantReturnPolicy'", 'U.S. MerchantReturnPolicy schema');
+requireText(schema, 'merchantReturnLink: `${SITE_URL}/returns`', 'returns policy destination');
 requireText(schema, 'shippingDetails: generateOfferShippingReferences()', 'shared product shipping policy references');
-// Transit is published only for U.S. USPS Standard (up to 14 days after
+// Transit is published only for U.S. USPS Standard (5–14 business days after
 // dispatch). No DHL or non-U.S. delivery estimate is represented in schema.
 // The window must come from src/config/shippingTiming.cjs, not a local literal.
 requireText(schema, "from '../config/shippingTiming.cjs'", 'published transit window source');

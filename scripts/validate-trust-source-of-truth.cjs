@@ -76,18 +76,18 @@ requireAll('src/lib/seoMetadata.ts', [
   "import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js'",
 ]);
 requireAll('src/lib/returnPolicyCopy.ts', [
-  'RETURN_REQUEST_WINDOW_HOURS = 48',
-  "RETURN_REQUEST_WINDOW = '48 hours'",
+  'RETURN_REQUEST_WINDOW_DAYS = 7',
+  "RETURN_REQUEST_WINDOW = '7 calendar days'",
   'RETURN_SHIP_BACK_WINDOW_DAYS = 14',
   "RETURN_SHIP_BACK_WINDOW = '14 calendar days'",
   'RETURN_CLAIM_WINDOW = RETURN_REQUEST_WINDOW',
   'PREFERENCE_RETURN_RESTOCKING_PERCENT = 10',
   'accepts authorized returns of eligible non-custom items, whether defective or non-defective',
-  'The 14 days is the send-back deadline, not the time allowed to request a return',
+  'Custom Fit, custom blouse-stitched and altered items are final sale for preference returns',
+  '0% restocking fee',
   'you arrange and pay for tracked return postage',
   'we reimburse the approved return postage against your shipping receipt',
   'Jewelry (for hygiene reasons)',
-  'Selecting an ordinary stocked or standard-size option does not by itself make an item custom',
   'Custom items remain covered for damage, defects',
   '15 calendar days of receipt',
   'original payment method or LuxeMia store credit',
@@ -116,11 +116,11 @@ requireAll('src/pages/ReadyToShip.tsx', [
 ]);
 requireAll('src/config/shippingTiming.cjs', [
   'ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check',
-  'USPS Standard transit can take up to 14 days after dispatch',
+  'USPS Standard transit takes 5–14 business days after dispatch',
   'Other shipping methods and rates, if available for your address and order, are shown at checkout.',
   'add up to 3 business days of handling before dispatch',
   'count this handling once per outfit, not once per service',
-  'allow up to 17 days from order',
+  'allow 8–17 days total',
   'Timing is an estimate, not a guarantee',
 ]);
 requireAll('src/lib/productFilters.ts', [
@@ -169,7 +169,6 @@ const blockedReturnPolicyPatterns = [
 const blockedRuntimePatterns = [
   ...blockedReturnPolicyPatterns,
   /MerchantReturnNotPermitted/i,
-  /['"]@type['"]\s*:\s*['"]MerchantReturnPolicy['"]/i,
   /Glamour Indian Wear/i,
   /United States addresses only/i,
   /U\.S\. delivery only/i,
@@ -254,7 +253,7 @@ try {
     try {
       const parsed = JSON.parse(match[1].trim());
       const serialized = JSON.stringify(parsed);
-      if (serialized.includes('MerchantReturnPolicy')) failures.push(`index.html JSON-LD block ${index + 1} contains MerchantReturnPolicy`);
+      if (serialized.includes('MerchantReturnNotPermitted')) failures.push(`index.html JSON-LD block ${index + 1} contains MerchantReturnNotPermitted`);
       if (serialized.includes('Glamour Indian Wear')) failures.push(`index.html JSON-LD block ${index + 1} contains an unverified legal name`);
     } catch (error) {
       failures.push(`index.html JSON-LD block ${index + 1} is invalid JSON: ${error.message}`);

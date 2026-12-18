@@ -4,6 +4,7 @@ import { US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
 import {
   US_FREE_SHIPPING_THRESHOLD,
   US_STANDARD_SHIPPING_RATE,
+  US_STANDARD_TRANSIT_MIN_DAYS,
   US_STANDARD_TRANSIT_MAX_DAYS,
   OTHER_SHIPPING_METHODS_NOTICE,
 } from '@/config/shippingPolicy';
@@ -21,7 +22,7 @@ export const WhyBuyFromLuxeMia = () => (
       <li className="flex gap-2">
         <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         <span>
-          <strong className="text-foreground">Tracked delivery:</strong> Ready-to-Ship ready-made sizes dispatch promptly. U.S. USPS Standard transit can take up to {US_STANDARD_TRANSIT_MAX_DAYS} days after dispatch. {OTHER_SHIPPING_METHODS_NOTICE} U.S. Standard shipping is ${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $150; orders at ${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.
+          <strong className="text-foreground">Tracked delivery:</strong> Ready-to-Ship ready-made sizes dispatch promptly. U.S. USPS Standard transit takes {US_STANDARD_TRANSIT_MIN_DAYS}–{US_STANDARD_TRANSIT_MAX_DAYS} business days after dispatch. {OTHER_SHIPPING_METHODS_NOTICE} U.S. Standard shipping is ${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $150; orders at ${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.
         </span>
       </li>
       <li className="flex gap-2">

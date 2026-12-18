@@ -219,7 +219,7 @@ function patchHomepageJsonLd() {
   }
 
   // Published U.S. Standard USPS transit window (src/config/shippingTiming.cjs):
-  // up to 14 days after dispatch. Other destinations carry no invented estimate.
+  // 5–14 business days after dispatch. Other destinations carry no invented estimate.
   const publishedTransitTime = () => ({
     '@type': 'ServicePeriod',
     duration: {

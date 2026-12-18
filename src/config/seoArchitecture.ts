@@ -42,37 +42,44 @@ const architecture = /* seo-architecture-json:start */ {
     "/collections/bridal-lehengas": {
       "title": "Bridal Lehenga Online USA | Silk & Embroidered | LuxeMia",
       "description": "Silk bridal lehengas in red, rani pink & saffron. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
-      "h1": "Bridal Lehengas Online in the USA"
+      "h1": "Bridal Lehengas Online in the USA",
+      "quickAnswer": "For a bridal lehenga, check the exact listing’s included pieces, fabric, measurements and available sizes. Standard US sizes are XS - 34 through XXL - 44, plus Custom Fit. All items are Ready to Ship; Custom Fit, blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/party-wear-lehengas": {
       "title": "Party Wear Lehengas Online USA | Wedding Guest | LuxeMia",
-      "description": "Party-wear lehengas for weddings & receptions. U.S. USPS Standard: up to 14 days after dispatch; other rates confirmed at checkout.",
-      "h1": "Party-Wear Lehengas Online in the USA"
+      "description": "Party-wear lehengas for weddings and receptions. U.S. USPS Standard transit takes 5–14 business days after dispatch.",
+      "h1": "Party-Wear Lehengas Online in the USA",
+      "quickAnswer": "Compare the party lehenga’s listed pieces, measurements and available size before ordering. Standard US sizes are XS - 34 through XXL - 44, plus Custom Fit. All items are Ready to Ship; Custom Fit, blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/wedding-sarees": {
       "title": "Wedding Guest Sarees & Reception Sarees USA | LuxeMia",
-      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: up to 14 days; other rates confirmed at checkout.",
-      "h1": "Indian Wedding Guest & Reception Sarees in the USA"
+      "description": "Wedding guest sarees in Banarasi, silk, satin & georgette. U.S. USPS Standard: 5–14 business days after dispatch; other rates confirmed at checkout.",
+      "h1": "Indian Wedding Guest & Reception Sarees in the USA",
+      "quickAnswer": "Check the selected saree listing for fabric, included blouse pieces, dimensions and available options. Standard US sizes are XS - 34 through XXL - 44 where offered, plus Custom Fit. All items are Ready to Ship; blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/designer-sarees": {
       "title": "Designer Wedding & Party Sarees Online USA | LuxeMia",
-      "description": "Designer wedding sarees. USPS Standard transit can take up to 14 days after dispatch; other methods and rates confirmed at checkout.",
-      "h1": "Designer & Party-Wear Sarees Online in the USA"
+      "description": "Designer wedding sarees. USPS Standard transit takes 5–14 business days after dispatch; other methods and rates confirmed at checkout.",
+      "h1": "Designer & Party-Wear Sarees Online in the USA",
+      "quickAnswer": "Compare designer sarees by the exact listing’s fabric, work, blouse details, dimensions and options. Standard US sizes are XS - 34 through XXL - 44 where offered, plus Custom Fit. All items are Ready to Ship; blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/sharara-suits": {
       "title": "Sharara Suits & Festive Sets Online USA | LuxeMia",
       "description": "Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
-      "h1": "Sharara Suits Online in the USA"
+      "h1": "Sharara Suits Online in the USA",
+      "quickAnswer": "Check each sharara listing for included pieces, measurements and available sizes. Standard US sizes are XS - 34 through XXL - 44, plus Custom Fit. All items are Ready to Ship; Custom Fit, blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/gharara-suits": {
       "title": "Gharara Suit Sets Online USA | Wedding Wear | LuxeMia",
       "description": "Embroidered gharara suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
-      "h1": "Gharara Suit Sets Online in the USA"
+      "h1": "Gharara Suit Sets Online in the USA",
+      "quickAnswer": "Check each gharara listing for included pieces, measurements and available sizes. Standard US sizes are XS - 34 through XXL - 44, plus Custom Fit. All items are Ready to Ship; Custom Fit, blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/anarkali-suits": {
       "title": "Anarkali Suits Online USA | Wedding & Party Wear | LuxeMia",
       "description": "Anarkali suits & gowns for weddings, sangeet & receptions. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
-      "h1": "Anarkali Suits Online in the USA"
+      "h1": "Anarkali Suits Online in the USA",
+      "quickAnswer": "Compare the Anarkali listing’s included pieces, measurements and available sizes. Standard US sizes are XS - 34 through XXL - 44, plus Custom Fit. All items are Ready to Ship; Custom Fit, blouse stitching or pico & fall can add up to 3 business days of handling before dispatch. U.S. Standard is $14.99 under $150; orders at $150+ after discounts may qualify for free shipping, confirmed at checkout. USPS transit is 5–14 business days after dispatch; allow 8–17 days total with full handling."
     },
     "/collections/navratri-outfits": {
       "title": "Navratri Chaniya Choli for Garba USA | LuxeMia",
@@ -81,7 +88,7 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/collections/wedding-guest-outfits": {
       "title": "Indian Wedding Guest Outfits Online USA | LuxeMia",
-      "description": "Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit can take up to 14 days; other rates confirmed at checkout.",
+      "description": "Wedding guest outfits. Finishing adds up to 3 business days; USPS Standard transit takes 5–14 business days; other rates confirmed at checkout.",
       "h1": "Indian Wedding Guest Outfits Online in the USA"
     },
     "/kids": {
@@ -141,6 +148,7 @@ export interface IndexableRouteSeo {
   title: string;
   description: string;
   h1: string;
+  quickAnswer?: string;
 }
 
 export const INDEXABLE_ROUTE_SEO = architecture.routes as Record<string, IndexableRouteSeo>;

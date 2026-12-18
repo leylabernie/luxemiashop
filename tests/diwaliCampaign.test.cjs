@@ -27,7 +27,7 @@ test('homepage and New Arrivals use evergreen current-product copy with working 
  assert.match(html,/href="\/new-arrivals"/);
  assert.match(html,/<h2>New Arrivals<\/h2>/);
  assert.match(html,/grey-georgette-embroidered-wedding-lehenga-choli/);
- assert.match(html,/unstitched/);
+ assert.match(html,/fabric-only|tailoring/i);
  assert.doesNotMatch(html,/Diwali|Dussehra|luxemia-new-arrivals-2026|luxemia-diwali|Next banner|Previous banner/);
  const C=await component('src/components/home/NewArrivalsEditorial.tsx');const page=render(C,{pageHero:true});
  assert.match(page,/<h1>New Arrivals<\/h1>/);assert.match(page,/href="#new-arrivals-products"/);

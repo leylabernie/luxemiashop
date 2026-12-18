@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
-import { trackMarketingPageView } from '../lib/marketingPixels';
+import { useEffect, useState } from 'react';
+import { setMarketingCustomer, trackMarketingPageView } from '../lib/marketingPixels';
+import { getMarketingConsent, subscribeMarketingConsent } from '../lib/marketingConsent';
 import { useLocation } from 'react-router-dom';
+import { useOptionalAuth } from './useAuth';
 
 const GA_MEASUREMENT_ID = 'G-D1NN0TC3Y0';
 
@@ -190,7 +192,13 @@ const cartValue = (items: AnalyticsItem[]) => items.reduce(
 // Track page views for SPA navigation.
 export const usePageTracking = () => {
   const location = useLocation();
+  const { user, loading } = useOptionalAuth();
+  const [marketingConsent, setMarketingConsentState] = useState(getMarketingConsent);
 
+  useEffect(() => subscribeMarketingConsent(setMarketingConsentState), []);
+
+  // GA4 page_view belongs to route changes only; resolving auth must not emit
+  // a second page_view for the same location.
   useEffect(() => {
     if (window.luxemiaAnalyticsEnabled !== false && typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
@@ -200,8 +208,21 @@ export const usePageTracking = () => {
         page_title: document.title,
       });
     }
-    trackMarketingPageView();
   }, [location]);
+
+  // Enhanced-match identity follows the signed-in shopper. An explicit null
+  // clears it on sign-out so the next account cannot match a stale email.
+  useEffect(() => {
+    if (loading) return;
+    setMarketingCustomer(user?.email ?? null);
+  }, [location, loading, user?.email, marketingConsent]);
+
+  // Single owner for marketing page views: fires on route change and when
+  // consent is granted, never merely because auth finished loading.
+  useEffect(() => {
+    if (marketingConsent !== 'granted') return;
+    trackMarketingPageView();
+  }, [location, marketingConsent]);
 };
 
 export const trackViewItemList = (

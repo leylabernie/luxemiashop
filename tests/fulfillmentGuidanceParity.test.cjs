@@ -65,8 +65,8 @@ test('legacy fit guidance preserves approved timing and does not promise garment
   assert.match(page.answer, /not new garment production/);
   assert.match(page.answer, /up to 3 business days of handling before dispatch after complete measurements and service details are confirmed/);
   assert.match(page.answer, /count handling once per outfit, not once per service/);
-  assert.match(page.answer, /up to 17 days from order/);
-  assert.match(page.answer, /up to 17 days from order/);
+  assert.match(page.answer, /8–17 days total/);
+  assert.match(page.answer, /8–17 days total/);
   assert.match(page.answer, /estimates, not guarantees/);
 });
 

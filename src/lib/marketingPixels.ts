@@ -42,8 +42,9 @@ export const MARKETING_PIXEL_IDS: MarketingPixelIds = {
   tiktok: viteEnv.VITE_TIKTOK_PIXEL_ID,
 };
 export interface MarketingTracker {
-  init: () => void;
-  pageView: () => void;
+  init: (customerEmail?: string | null) => void;
+  pageView: (customerEmail?: string | null) => void;
+  setCustomer: (customerEmail?: string | null) => void;
   viewContent: (contentId: string, value?: number, currency?: string) => void;
   addToCart: (contentId: string, value?: number, currency?: string, quantity?: number) => void;
   initiateCheckout: (value?: number, currency?: string, contentIds?: string[]) => void;
@@ -52,7 +53,11 @@ export interface MarketingTracker {
 
 export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = hasMarketingConsent): MarketingTracker {
   let initialized = false;
+  let normalizedCustomerEmail: string | undefined;
+  let pinterestIdentityEmail: string | undefined;
   const allowed = () => typeof window !== 'undefined' && window.luxemiaAnalyticsEnabled === true && consentAllowed();
+  const normalizeEmail = (customerEmail?: string | null) =>
+    customerEmail ? (customerEmail.trim().toLowerCase() || undefined) : undefined;
   const safely = (call: () => void) => { try { call(); } catch { /* Never break shopping. */ } };
   function loadScript(src: string) {
     const script = document.createElement('script');
@@ -82,7 +87,12 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
       if (allowed()) pintrk.queue.push(args);
     }, { queue: [] as unknown[][], version: '3.0' });
     window.pintrk = pintrk;
-    pintrk('load', ids.pinterest);
+    if (normalizedCustomerEmail) {
+      pintrk('load', ids.pinterest, { em: normalizedCustomerEmail });
+      pinterestIdentityEmail = normalizedCustomerEmail;
+    } else {
+      pintrk('load', ids.pinterest);
+    }
     loadScript('https://s.pinimg.com/ct/core.js');
   }
   function initTikTok() {
@@ -120,13 +130,30 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
     window.ttq = ttq;
     ttq.load(ids.tiktok);
   }
-  function init() {
+  // Enhanced-match identity is only retained while marketing consent is
+  // granted. `null` explicitly clears it (signed-out shopper); `undefined`
+  // leaves the current identity untouched for callers that have no identity.
+  function rememberCustomerEmail(customerEmail?: string | null) {
+    if (customerEmail === undefined) return;
+    normalizedCustomerEmail = allowed() ? normalizeEmail(customerEmail) : undefined;
+    if (!normalizedCustomerEmail || normalizedCustomerEmail === pinterestIdentityEmail) return;
+    if (!initialized || !allowed() || !ids.pinterest || !window.pintrk) return;
+    // Identity learned after load (SPA sign-in) still matches: Pinterest
+    // accepts later `set` commands; a cleared email is simply never re-sent.
+    safely(() => window.pintrk?.('set', { em: normalizedCustomerEmail }));
+    pinterestIdentityEmail = normalizedCustomerEmail;
+  }
+  function setCustomer(customerEmail?: string | null) {
+    rememberCustomerEmail(customerEmail);
+  }
+  function init(customerEmail?: string | null) {
+    rememberCustomerEmail(customerEmail);
     if (initialized || !allowed() || (!ids.meta && !ids.pinterest && !ids.tiktok)) return;
     initialized = true;
     safely(initMeta); safely(initPinterest); safely(initTikTok);
   }
-  function pageView() {
-    init();
+  function pageView(customerEmail?: string | null) {
+    init(customerEmail);
     if (!initialized || !allowed()) return;
     if (ids.meta) safely(() => window.fbq?.('track', 'PageView'));
     if (ids.pinterest) safely(() => window.pintrk?.('track', 'pagevisit'));
@@ -167,6 +194,8 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
     if (ids.tiktok) safely(() => window.ttq?.track('InitiateCheckout', payload));
   }
   function revoke() {
+    normalizedCustomerEmail = undefined;
+    pinterestIdentityEmail = undefined;
     // Clear not-yet-delivered work before the consent controller reloads denied.
     // Already-started requests cannot be undone by JavaScript.
     if (ids.meta) safely(() => { if (window.fbq?.queue) window.fbq.queue.length = 0; window.fbq?.('consent', 'revoke'); });
@@ -180,17 +209,17 @@ export function createMarketingTracker(ids: MarketingPixelIds, consentAllowed = 
       ttq.disableCookie?.();
     });
   }
-  return { init, pageView, viewContent, addToCart, initiateCheckout, revoke };
+  return { init, pageView, setCustomer, viewContent, addToCart, initiateCheckout, revoke };
 }
 const defaultTracker = createMarketingTracker(MARKETING_PIXEL_IDS);
 subscribeMarketingConsent(consent => {
-  if (consent === 'granted') defaultTracker.pageView();
-  else {
+  if (consent !== 'granted') {
     defaultTracker.revoke();
     if (typeof window !== 'undefined' && (window.fbq || window.pintrk || window.ttq)) reloadWithMarketingDenied();
   }
 });
 export const initMarketingPixels = defaultTracker.init;
+export const setMarketingCustomer = defaultTracker.setCustomer;
 export const trackMarketingPageView = defaultTracker.pageView;
 export const trackMarketingViewContent = defaultTracker.viewContent;
 export const trackMarketingAddToCart = defaultTracker.addToCart;

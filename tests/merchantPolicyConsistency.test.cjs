@@ -44,7 +44,7 @@ function requireStandardTiming(text) {
   assert.match(text, /Orders ship from India/);
   assert.match(text, /Ready-to-Ship means the item is stocked/);
   assert.match(text, /ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
-  assert.match(text, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(text, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.match(text, /Other shipping methods and rates, if available/);
   assert.match(text, /add up to 3 business days of handling before dispatch/);
   assert.match(text, /once per outfit, not once per service/);
@@ -52,17 +52,16 @@ function requireStandardTiming(text) {
   assert.doesNotMatch(text, /1–2 business days|6–9 business days|8–12 business days|DHL\/FedEx/);
 }
 function requireReturnPolicy(text) {
-  assert.match(text, /within 48 hours/);
-  assert.doesNotMatch(text, /14-day free|14-day request window|All sales are final/i);
+  assert.match(text, /within 7 calendar days/);
+  assert.doesNotMatch(text, /48 hours|14-day free|14-day request window|All sales are final/i);
   assert.match(text, /3-Point Quality Assurance Check/);
   assert.match(text, /2–3 clear photos/);
-  assert.doesNotMatch(text, /\b7 days|\b7-day|continuous unboxing\/opening video/);
+  assert.match(text, /within 7 calendar days/);
 }
 
 test('shared shipping estimates and every rate/threshold remain unchanged except confirmed India origin', () => {
   requireStandardTiming(shipping.SHIPPING_TIMING_NOTICE);
-  assert.match(shipping.SHIPPING_TIMING_NOTICE, /up to 17 days from order with USPS Standard/);
-  assert.match(shipping.SHIPPING_TIMING_NOTICE, /up to 17 days from order with USPS Standard/);
+  assert.match(shipping.SHIPPING_TIMING_NOTICE, /allow 8–17 days total with USPS Standard/);
   assert.doesNotMatch(shipping.SHIPPING_TIMING_NOTICE, /8–12 business days total|DHL\/FedEx/);
   assert.equal(shipping.US_STANDARD_SHIPPING_RATE, 14.99);
   assert.equal(shipping.US_FREE_SHIPPING_THRESHOLD, 150);
@@ -70,7 +69,7 @@ test('shared shipping estimates and every rate/threshold remain unchanged except
 });
 
 test('shared claim copy retains the photo-verified 3-Point QA evidence definition', () => {
-  assert.equal(returns.RETURN_CLAIM_WINDOW, '48 hours');
+  assert.equal(returns.RETURN_CLAIM_WINDOW, '7 calendar days');
   assert.equal(returns.RETURN_CLAIM_WINDOW, returns.RETURN_REQUEST_WINDOW);
   assert.equal(returns.RETURN_SHIP_BACK_WINDOW_DAYS, 14);
   assert.equal(returns.RETURN_EVIDENCE_REQUIREMENT, '2–3 clear photos showing the issue, item tags and available outer courier packaging/shipping label');
@@ -110,7 +109,7 @@ test('DeliveryEstimate preserves custom/tailoring exceptions while disclosing In
     assert.doesNotMatch(html,/6–9 business days/);
   }
   assert.match(render({hasStitching:true}),/add up to 3 business days of handling before dispatch/);
-  assert.match(render({hasStitching:true}),/up to 17 days from order/);
+  assert.match(render({hasStitching:true}),/8–17 days total/);
 });
 
 test('real crawler shipping, customs, FAQ and return pages agree with shared shopper policy', async () => {
@@ -151,7 +150,7 @@ test('product-specific dispatch and made-to-order branches do not inherit the st
     }
     if (overrides.tags) {
       assert.match(html,/up to 3 business days of handling before dispatch/);
-      assert.match(html,/up to 17 days from order/);
+      assert.match(html,/8–17 days total/);
       assert.doesNotMatch(html,/Made to order. Confirm production/);
     }
     assert.match(html,/Ships from/);requireReturnPolicy(html);
@@ -168,13 +167,13 @@ test('crawler confirmation and unstitched guards override default and explicit p
       const faq = schemas.find(s=>s['@type']==='FAQPage');
       const answer = faq.mainEntity.find(q=>q.name==='How is this product shipped?').acceptedAnswer.text;
       for (const text of [html,answer]) {
-        assert.match(text,/USPS Standard transit can take up to 14 days after dispatch/);
+        assert.match(text,/USPS Standard transit takes 5–14 business days after dispatch/);
         assert.match(text,/Other shipping methods and rates, if available/);
         assert.match(text,/up to 3 business days of handling before dispatch/);
-        assert.match(text,/up to 17 days from order/);
+        assert.match(text,/8–17 days total/);
         if (shipsWithinMetafield) assert.doesNotMatch(text,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch/);
         if (tag==='availability:Confirm before ordering') assert.match(text,/Confirm .*availability/);
-        if(tag==='construction:Unstitched') assert.match(text,/supplied unstitched/);
+        if(tag==='construction:Unstitched') assert.match(text,/separate local tailoring before wearing/);
       }
       assert.match(html,/Ships from/);requireReturnPolicy(html);
     }
@@ -193,11 +192,11 @@ test('runtime crawler HTML uses shared timing and return terms with product-spec
   requireStandardTiming(render(product({variants:{edges:[{node:{...product().variants.edges[0].node,selectedOptions:undefined}}]}})));
   const mapped = loadTs('src/middleware/htmlGenerator.ts', [{handle:'policy-fixture',sku:'fixture',title:'Custom fixture',etsyUrl:'',imageId:''}]).generateProductHtml(product(),'https://luxemia.shop/product/policy-fixture');
   assert.doesNotMatch(mapped,/4–5 week total order window/);
-  assert.match(mapped,/up to 17 days from order/);requireReturnPolicy(mapped);
+  assert.match(mapped,/8–17 days total/);requireReturnPolicy(mapped);
   assert.doesNotMatch(render(product({shipsWithinMetafield:{value:'6'}})),/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch/);
   for (const p of [native,product({tags:['made to order']}), ...['availability:Confirm before ordering','construction:Unstitched'].flatMap(tag=>[product({tags:[tag]}),product({tags:[tag],shipsWithinMetafield:{value:'6'}})])]) {
     const html = render(p);
-    assert.match(html,/up to 17 days from order/);
+    assert.match(html,/8–17 days total/);
     assert.doesNotMatch(html,/Made to order\. Confirm production/);
     assert.match(html,/<dt>Ships from<\/dt><dd>India/);
     assert.match(html,/79.08/);requireReturnPolicy(html);
@@ -224,7 +223,7 @@ test('build-time route rewriting retains shared timing expressions on repeated r
 
 test('shipping processing clarification is identical in rendered shopper and initial HTML', async () => {
   const expected = shipping.SHIPPING_PROCESSING_NOTICE;
-  assert.match(expected, /Each listing states the construction supplied/);
+  assert.match(expected, /Each listing states the included pieces and supplied construction/);
   assert.match(expected, /counted once per outfit, not stacked for each service/);
   assert.doesNotMatch(expected, /made-to-order/);
   assert.equal(shipping.SHIPPING_PROCESSING_NOTICE, expected);
@@ -367,7 +366,7 @@ test('hydrated ProductInfo derives included pieces from raw catalog HTML despite
   assert.equal(m.exports.specs({title:'Green Anarkali',productType:'Anarkali',description:fixtures[0].html}).includedPieces,fixtures[0].expected);
 });
 
-test('generic size modal gives product-specific guidance for every category without universal measurements', () => {
+test('generic size modal gives product-specific guidance and an accurate interactive US sizing reference', () => {
   // Only bypass the portal for server snapshots; real Radix tabs/title/trigger remain.
   const source = read('src/components/product/SizeGuideModal.tsx')
     .replace(/<DialogContent className=/g, '<div className=')
@@ -383,7 +382,12 @@ test('generic size modal gives product-specific guidance for every category with
     assert.match(html,/role="tab"[^>]*aria-selected="true"/);
     assert.match(html,/role="tabpanel"/);
     assert.match(html,/aria-haspopup="dialog"/);
-    assert.doesNotMatch(html,/<table|one-size-fits-all|5\.5 meters|0\.8 meter|0\.8m|run true to size|pants are stretchable|4-6 weeks|32-34|36-38/);
+    assert.match(html,/<table/);
+    assert.match(html,/Standard US Sizes/);
+    assert.match(html,/XS - 34/);
+    assert.match(html,/XXL - 44/);
+    assert.match(html,/Centimeters/);
+    assert.doesNotMatch(html,/one-size-fits-all|5\.5 meters|0\.8 meter|0\.8m|run true to size|pants are stretchable|4-6 weeks|32-34|36-38/);
     assert.match(html,/hello@luxemia.shop/);
   }
   const original=read('src/components/product/SizeGuideModal.tsx');

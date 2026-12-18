@@ -119,7 +119,7 @@ const Alterations = () => {
                   This built-in tailor margin allows a neighborhood dry cleaner or bridal seamstress in the US, UK, Canada, or Australia to loosen or cinch the bust and waist cleanly in minutes — without disturbing outer embroidery or side zippers.
                 </p>
                 <p className="text-xs border-l-2 border-border pl-3">
-                  Note: Unstitched fabric sets, pre-draped/unstitched sarees ordered without blouse stitching, and jewelry/accessories are supplied in their stated catalog construction without custom bodice seams. Check each product page’s <em>Sizing &amp; Alteration</em> details before checkout.
+                  Note: Fabric-only sets, pre-draped sarees ordered without blouse stitching, and jewelry/accessories are supplied in their stated catalog construction without custom bodice seams. Check each product page’s <em>Sizing &amp; Alteration</em> details before checkout.
                 </p>
               </div>
             </div>
@@ -161,7 +161,7 @@ const Alterations = () => {
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <p>{SHIPPING_TIMING_NOTICE}</p>
                 <p>
-                  For an event date, review the selected product’s handling and the shipping methods shown at checkout before ordering. USPS Standard transit can take up to 14 days after dispatch; timing is an estimate, not a guarantee.
+                  For an event date, review the selected product’s handling and the shipping methods shown at checkout before ordering. USPS Standard transit takes 5–14 business days after dispatch; timing is an estimate, not a guarantee.
                 </p>
                 <p>
                   Review route-based shipping rates and free-shipping thresholds on our{' '}

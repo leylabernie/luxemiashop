@@ -27,7 +27,7 @@ const sortOptions = [
 const customizableFaqs = [
   {
     question: 'What is customizable in this collection?',
-    answer: 'The listed semi-stitched or ready-stitched construction is unchanged. Fit adjustments and any different color are requests requiring confirmation; no unlisted design change or custom color is guaranteed.',
+    answer: 'The listed garment construction is unchanged. Fit adjustments and any different color are requests requiring confirmation; no unlisted design change or custom color is guaranteed.',
   },
   {
     question: 'How do I request a custom color?',
@@ -124,7 +124,7 @@ const CustomizableOutfits = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Customizable Indian Outfits & Custom Colors | LuxeMia"
-        description="Review fit and color options. Semi-stitched, Custom Fit, blouse stitching, pico & fall, and finishing may add up to 3 business days before dispatch; available shipping methods and rates are confirmed at checkout."
+        description="Review fit and color options. Custom Fit, blouse stitching, pico & fall, and other finishing may add up to 3 business days before dispatch; available shipping methods and rates are confirmed at checkout."
         canonical="https://luxemia.shop/collections/customizable-indian-outfits"
         type="collection"
         breadcrumbs={[

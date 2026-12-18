@@ -59,7 +59,7 @@ const ReadyToShip = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Ready-to-Ship Indian Ethnic Wear | LuxeMia"
-        description="Shop Ready-to-Ship sarees, lehengas and suits. Ready-made sizes dispatch promptly; USPS Standard transit can take up to 14 days after dispatch. Check available shipping methods and rates at checkout."
+        description="Shop Ready-to-Ship sarees, lehengas and suits. Ready-made sizes dispatch promptly; USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout."
         canonical="https://luxemia.shop/ready-to-ship"
         breadcrumbs={[
           { name: 'Home', url: '/' },
@@ -76,7 +76,7 @@ const ReadyToShip = () => {
             </span>
             <h1 className="mb-4 font-serif text-3xl lg:text-5xl">Ready-to-Ship Indian Ethnic Wear</h1>
             <p className="mx-auto max-w-3xl text-sm font-light leading-relaxed text-muted-foreground lg:text-base">
-              Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. {SHIPPING_TIMING_NOTICE} Each listing states whether the garment is stitched, semi-stitched or unstitched; unstitched pieces need assembly and any tailoring separately.
+              Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. {SHIPPING_TIMING_NOTICE} Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.
             </p>
             <p className="mt-4 text-sm">
               <Link className="text-primary underline underline-offset-4" to="/collections/ready-to-wear-palazzo-suits">Shop ready-to-wear palazzo sets</Link>

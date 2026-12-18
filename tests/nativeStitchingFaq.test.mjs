@@ -33,9 +33,9 @@ test('native FAQs use shared timing and construction cautions for 32–42, 32–
       product.tags = tags;
       const answer = delivery(product);
       assert.ok(answer.startsWith(productShippingTimingNotice()));
-      assert.match(answer, /explicit fabric-only or unstitched pieces are not ready-to-wear garments/);
+      assert.match(answer, /fabric-only selections require separate tailoring before wear/);
       assert.match(answer, /up to 3 business days of handling before dispatch/);
-      assert.match(answer, /USPS Standard transit can take up to 14 days after dispatch/);
+      assert.match(answer, /USPS Standard transit takes 5–14 business days after dispatch/);
       assert.match(answer, /Other shipping methods and rates, if available/);
       assert.match(answer, /Dates are estimates, not guarantees/);
       assert.doesNotMatch(answer, /1–2 business|6–9 business|8–12 business|3–4 business|4–5 week/);
@@ -52,7 +52,7 @@ test('product FAQ ignores legacy listing metadata and care remains product-speci
   assert.equal(delivery({ ...product, shipsWithinDays: 4 }), delivery(product));
   assert.doesNotMatch(delivery(product), /1–2 business|6–9 business|8–12 business/);
   product.tags = ['construction:Unstitched'];
-  assert.match(delivery(product), /unstitched pieces are not ready-to-wear garments/);
+  assert.match(delivery(product), /fabric-only selections require separate tailoring before wear/);
   assert.match(care(product, null, hasNativeFullStitchingOptions, false), /Dry cleaning is recommended/);
   assert.match(care(product, null, hasNativeFullStitchingOptions, true), /Keep jewelry away/);
   assert.match(source, /faqs=\{productFaqs\}/);
@@ -104,9 +104,9 @@ test('crawler delivery and FAQ JSON-LD retain shared timing plus native construc
   assert.ok(serverDelivery.startsWith(alterationShippingTimingNotice()));
   assert.ok(delivery(product).startsWith(productShippingTimingNotice()));
   assert.equal(serverDelivery, evalStatic('shippingEstimate', product, true));
-  assert.match(serverDelivery, /requires finishing before wearing/);
+  assert.match(serverDelivery, /supplied as fabric for separate tailoring before wearing/);
   assert.match(serverDelivery, /up to 3 business days of handling before dispatch/);
-  assert.match(serverDelivery, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(serverDelivery, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.doesNotMatch(serverDelivery, /6–9 business days|8–12 business days total/);
   assert.equal(evalStatic('careAnswer', product, true), care(product, null, hasNativeFullStitchingOptions, false));
   product.careInstructionsMetafield = { value: 'Verified care.' };

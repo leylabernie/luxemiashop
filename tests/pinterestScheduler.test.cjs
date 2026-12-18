@@ -120,7 +120,7 @@ test('pin copy stays inside Pinterest limits and keeps the delivery truth', () =
     // listing-level dispatch or delivery promise.
     assert.match(description, /Ready-to-Ship means stocked; dispatch follows the 3-Point QA Check/,
       `${pin['Pin ID']}: missing stocked/QA qualification`);
-    assert.match(description, /U.S. USPS Standard: up to 14 days after dispatch/,
+    assert.match(description, /U\.S\. USPS Standard transit: 5–14 business days after dispatch/,
       `${pin['Pin ID']}: missing standard-transit route`);
     assert.match(description, /Requested finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit/,
       `${pin['Pin ID']}: missing confirmed-handling qualification`);

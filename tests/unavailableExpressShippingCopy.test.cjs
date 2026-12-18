@@ -58,5 +58,5 @@ test('published shipping and product-page copy no longer promises DHL Express', 
   for (const file of publishedSources) assert.doesNotMatch(read(file), /DHL Express/i, file);
   const timing = require('../src/config/shippingTiming.cjs');
   assert.doesNotMatch(timing.SHIPPING_TIMING_NOTICE, /DHL|Express/i);
-  assert.match(timing.SHIPPING_TIMING_NOTICE, /USPS Standard transit can take up to 14 days/);
+  assert.match(timing.SHIPPING_TIMING_NOTICE, /USPS Standard transit takes 5–14 business days/);
 });

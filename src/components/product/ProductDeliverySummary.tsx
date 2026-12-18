@@ -38,7 +38,7 @@ export const ProductDeliverySummary = ({
     )}
     {isUnstitched && (
       <p className="font-medium">
-        Listed fabric-only / unstitched pieces are not finished garments. Separate local stitching is outside this shipping estimate.
+        Fabric-only selections are not finished garments. Separate local tailoring is outside this shipping estimate.
       </p>
     )}
     <p className="text-muted-foreground">

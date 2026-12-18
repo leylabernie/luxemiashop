@@ -117,7 +117,7 @@ test('all analytics helpers, including SPA page views, respect QA guard even wit
   const code=buildSync({entryPoints:[path.join(root,'src/hooks/useAnalytics.ts')],bundle:true,write:false,platform:'node',format:'cjs',external:['react','react-router-dom']}).outputFiles[0].text;
   const events=[];const window={addEventListener() {},luxemiaAnalyticsEnabled:false,location:{href:'https://luxemia.shop/'},gtag:(...x)=>events.push(x)};
   const module={exports:{}};
-  const req=name=>name==='react'?{useEffect:cb=>cb()}:{useLocation:()=>({pathname:'/',search:''})};
+  const req=name=>name==='react'?{useEffect:cb=>cb(),useState:initial=>[typeof initial==='function'?initial():initial,()=>{}],createContext:()=>({Provider:()=>null}),useContext:()=>({user:null,loading:false})}:{useLocation:()=>({pathname:'/',search:''})};
   new Function('require','module','exports','window','document',code)(req,module,module.exports,window,{title:'Test'});
   const api=module.exports;const item={id:'1',name:'Public product',price:10};
   const exercise=()=>{

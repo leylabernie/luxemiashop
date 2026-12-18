@@ -21,7 +21,7 @@ test('sizing callouts only make claims backed by the published policies', () => 
   const copy = load('src/data/sizingCalloutCopy.ts');
   const all = [copy.SIZING_CALLOUT_TOP, copy.SIZING_CALLOUT_FIT, copy.SIZING_CALLOUT_END].map(c => c.text).join(' ');
   assert.match(copy.SIZING_CALLOUT_TOP.text, /Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly/);
-  assert.match(copy.SIZING_CALLOUT_TOP.text, /USPS Standard transit can take up to 14 days after dispatch/);
+  assert.match(copy.SIZING_CALLOUT_TOP.text, /USPS Standard transit takes 5–14 business days after dispatch/);
   assert.match(copy.SIZING_CALLOUT_TOP.text, /Other shipping methods and rates, if available/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /Custom-stitched blouses, cholis, and suit tops/);
   assert.match(copy.SIZING_CALLOUT_FIT.text, /up to \$20 USD in Local Alteration Credit/);
@@ -55,10 +55,10 @@ test('product pages show the trust block under Add to Bag with policy-accurate w
   const html = renderToStaticMarkup(React.createElement(StaticRouter, { location: '/' }, React.createElement(WhyBuyFromLuxeMia)));
   assert.match(html, /Why Buy From LuxeMia\?/);
   assert.match(html, /Return deadlines &amp; costs/);
-  assert.match(html, /notify us within 48 hours after delivery/);
-  assert.match(html, /dispatch within 14 calendar days after delivery/);
-  assert.match(html, /customer-paid tracked postage and a 10% restocking fee/);
-  assert.match(html, /Custom items, jewelry and other exclusions apply; covered issues and mandatory rights remain protected/);
+  assert.match(html, /request written authorization within 7 calendar days after delivery/);
+  assert.match(html, /dispatch the authorized return within 14 calendar days after delivery/);
+  assert.match(html, /customer-paid tracked postage/);
+  assert.match(html, /Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors/);
   assert.doesNotMatch(html, /14-day free|14-day request window|All sales are final/i);
   assert.match(html, /No unboxing video required/);
   assert.match(html, /\+1-215-341-9990/);

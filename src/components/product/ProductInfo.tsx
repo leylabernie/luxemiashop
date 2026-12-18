@@ -6,7 +6,7 @@ import {
   productShippingTimingNotice,
 } from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
-import { CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
+import { CUSTOM_RETURN_SUMMARY, RETURN_REQUEST_WINDOW, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
 import { getCatalogMaterial } from '@/lib/catalogMaterial';
 import { occasionFromTags, resolvePinFulfillment } from '@/lib/pinterestPin';
 import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
@@ -22,6 +22,7 @@ import { readMetaContext, saveMetaConfiguration, metaReturnPath } from '@/lib/me
 import { useWishlistStore } from '@/stores/wishlistStore';
 import { toast } from 'sonner';
 import { SizeGuideModal } from './SizeGuideModal';
+import { HowToMeasureModal } from '@/components/HowToMeasureModal';
 import { MeasurementRequestForm } from './MeasurementRequestForm';
 import { emptyMeasurementDraft, measurementError, measurementAttributes, type MeasurementDraft } from '@/lib/measurementRequest';
 import { StitchingSizeSelector } from '@/components/StitchingSizeSelector';
@@ -96,8 +97,8 @@ interface StitchingTypeOption {
 const STITCHING_TYPE_OPTIONS: StitchingTypeOption[] = [
   {
     id: 'semi-stitched',
-    label: 'Semi Stitched',
-    description: 'Pre-constructed with adjustable side seams. Select only a size offered on this listing and plan local alterations if needed.',
+    label: 'Standard Fit',
+    description: 'Select a size offered on this listing; contact LuxeMia if you need help confirming fit or local alteration options.',
     requiresMeasurement: false,
   },
   {
@@ -431,6 +432,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     isStitchable ? 'semi-stitched' : null
   );
   const [showStitchingInfo, setShowStitchingInfo] = useState<string | null>(null);
+  const [howToMeasureOpen, setHowToMeasureOpen] = useState(false);
   const [selectedServiceAddOnCodes, setSelectedServiceAddOnCodes] = useState<ServiceAddOnCode[]>(presentation.alteration ? ['garment-alteration'] : []);
   const legacySelectionApplied = useRef(false);
   const blouseConfirmationRef = useRef<HTMLDivElement>(null);
@@ -1291,7 +1293,10 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                     </button>
                   );
                 })}
-              </div> 
+              </div>
+              {option.kind === 'size' && isCustomSizeSelected && (
+                <button type="button" onClick={() => setHowToMeasureOpen(true)} className="text-xs font-medium text-link underline underline-offset-4">How to Measure</button>
+              )}
             {option.kind === 'size' && option.values.some((value) => !isVariantOptionValueAvailable(variantNodes, option.name, value)) && (<p className="text-xs text-muted-foreground">Need size 44+? Select Custom Tailored (MTM) above — includes 2&quot; seam allowance + $20 fit credit.</p>)}
             </div>
           ))}
@@ -1328,7 +1333,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
             {showStitchingInfo && (
               <div className="bg-secondary/50 border border-border rounded-sm p-4 text-sm text-muted-foreground space-y-3">
-                <p><strong className="text-foreground">Semi Stitched:</strong> Pre-constructed with adjustable side seams. Select only a size offered on this listing and plan local alterations if needed.</p>
+                <p><strong className="text-foreground">Standard Fit:</strong> Select a size offered on this listing; contact LuxeMia if you need help confirming fit or local alteration options.</p>
                 <p><strong className="text-foreground">Ready to Wear:</strong> A listing-specific request that requires LuxeMia to confirm the stated size, availability, timing, and any charge.</p>
                 <p><strong className="text-foreground">Made to Measure (UDesign):</strong> The design choices, measurements, timing, and charge require LuxeMia confirmation before alterations.</p>
               </div>
@@ -1405,7 +1410,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             </div>
             <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
               <li>Request a color only if LuxeMia confirms availability in writing; a custom color is not guaranteed.</li>
-              <li>The listed semi-stitched or ready-stitched item may be altered to confirmed measurements; the supplied construction remains as described.</li>
+              <li>The listed item may be altered to confirmed measurements; the supplied construction remains as described.</li>
               <li>{alterationShippingTimingNotice()}</li>
               <li>Other design changes are not included unless LuxeMia confirms them in writing.</li>
               <li>For deliveries outside the United States, import-charge treatment must be confirmed in writing before the order is accepted; do not assume duty-free delivery.</li>
@@ -1523,7 +1528,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                 <div ref={blouseConfirmationRef} className="space-y-2 rounded-sm border border-primary/30 bg-background p-3">
                   <p className="text-sm font-medium">Blouse measurements and design confirmation</p>
                   <p className="text-xs leading-relaxed text-muted-foreground">
-                    The included blouse piece is unstitched. No finished blouse size is guaranteed by this listing.
+                    The included blouse is supplied as fabric. No finished blouse size is guaranteed by this listing.
                     LuxeMia will confirm what can be made from the supplied fabric before stitching starts.
                     Contact us before ordering if you need to confirm a particular fit, design or event date.
                   </p>
@@ -1643,6 +1648,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
           </details>
         )}
 
+        <HowToMeasureModal open={howToMeasureOpen} onOpenChange={setHowToMeasureOpen} />
+
         {/* Quantity + Add to Cart — inline so Add to Bag stays high in view */}
         <div id="product-add-to-bag" className="space-y-2.5 pt-1">
           <div className="flex items-center gap-2.5">
@@ -1722,6 +1729,9 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               className="hidden sm:flex gap-2"
             />
 
+          <p className="text-xs leading-relaxed text-muted-foreground">Eligible non-custom U.S. items: request a return within {RETURN_REQUEST_WINDOW} after delivery; exchanges or store credit have a 0% restocking fee, cash refunds 10%. Custom items and exclusions apply. <Link to="/returns" className="text-link underline underline-offset-2">Return policy</Link></p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{WELCOME_OFFER.enabled ? <>{WELCOME_OFFER.code} saves {WELCOME_OFFER.discountPercent}% on an eligible first order · </> : null}<a href="https://wa.me/12153419990" className="font-medium text-link underline underline-offset-2">10-min styling on WhatsApp: +1-215-341-9990</a> · <a href="mailto:hello@luxemia.shop" className="font-medium text-link underline underline-offset-2">hello@luxemia.shop</a></p>
+
           {/* Dynamic Estimated Delivery Badge directly under Add to Cart */}
           <EstimatedDeliveryBadge
             isCustomTailored={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
@@ -1745,18 +1755,18 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               {isReadyToWearSaree
                 ? 'Supplied ready to wear — how sizing works'
                 : isSareeListing
-                ? 'One-size saree with unstitched blouse — how sizing & stitching work'
+                ? 'One-size saree with blouse piece — how sizing & stitching work'
                 : 'How sizing & stitching work'}
             </summary>
             <div className="mt-2 space-y-2 text-muted-foreground leading-relaxed">
               {isReadyToWearSaree ? (
                 <>
-                  <p>This saree is supplied <strong className="text-foreground">ready to wear</strong>, as described in Included Pieces. The size options record your preferred fit; they do not add a separate unstitched blouse.</p>
+                  <p>This saree is supplied <strong className="text-foreground">ready to wear</strong>, as described in Included Pieces. The size options record your preferred fit; they do not add a separate blouse piece.</p>
                   <p>Confirm blouse inclusion with LuxeMia if it is not listed. Alterations, if needed, are charged separately.</p>
                 </>
               ) : isSareeListing ? (
                 <>
-                  <p>The saree is one size and comes with an <strong className="text-foreground">unstitched blouse piece</strong>. The <strong className="text-foreground">Blouse Size</strong> you choose is the size the blouse will be stitched to if you add blouse stitching; the saree itself is not sized. Choose the <strong className="text-foreground">Petticoat Size</strong> separately if you are adding a stitched petticoat.</p>
+                  <p>The saree is one size and comes with a <strong className="text-foreground">blouse piece</strong>. The <strong className="text-foreground">Blouse Size</strong> you choose is the size the blouse will be stitched to if you add blouse stitching; the saree itself is not sized. Choose the <strong className="text-foreground">Petticoat Size</strong> separately if you are adding a stitched petticoat.</p>
                   <p><strong className="text-foreground">Blouse stitching is not included in the saree price.</strong> Stitching and any petticoat are separate services; add them from the options on this page or confirm the charge with LuxeMia before ordering.</p>
                 </>
               ) : (

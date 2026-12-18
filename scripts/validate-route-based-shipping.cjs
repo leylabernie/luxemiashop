@@ -78,7 +78,6 @@ requireAll('index.html', [
 ]);
 
 const blocked = [
-  /MerchantReturnPolicy/i,
   /MerchantReturnNotPermitted/i,
   /Glamour Indian Wear/i,
   /United States addresses only/i,
