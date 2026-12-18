@@ -25,9 +25,13 @@ test('GSC legacy blog URLs receive their requested permanent Vercel redirects', 
   }
 });
 
-test('variant query URLs are disallowed for default and Googlebot crawls while canonical logic stays query-free', () => {
+test('variant query URLs remain crawlable while canonical logic stays query-free', () => {
   const robots = read('public/robots.txt');
-  assert.ok((robots.match(/Disallow: \/\*\?\*variant=/g) || []).length >= 2);
+  assert.match(robots, /\?variant=/);
+  assert.doesNotMatch(robots, /^\s*Disallow:\s*[^\r\n]*\?/im);
+  const noiseParams = read('middleware.ts').match(/const INDEXATION_NOISE_PARAMS[^=]*=\s*new Set(?:<string>)?\(\[([\s\S]*?)\]\);/);
+  assert.ok(noiseParams, 'indexation-noise parameter registry exists');
+  assert.doesNotMatch(noiseParams[1], /['"]variant['"]/);
   assert.match(read('src/lib/canonicalUrl.ts'), /const \{ pathname \} = new URL\(pathOrUrl/);
   assert.doesNotMatch(read('src/lib/canonicalUrl.ts'), /searchParams/);
 });

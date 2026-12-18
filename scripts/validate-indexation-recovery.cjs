@@ -122,15 +122,10 @@ const queryDisallows = robots
   .split(/\r?\n/)
   .map((line) => line.trim())
   .filter((line) => /^Disallow:/i.test(line) && line.includes('?'));
-const allowedVariantDisallow = 'Disallow: /*?*variant=';
-const otherQueryDisallows = queryDisallows.filter((line) => line !== allowedVariantDisallow);
-if (otherQueryDisallows.length > 0) {
+if (queryDisallows.length > 0) {
   failures.push(
-    `robots.txt blocks public query URLs before crawlers can read canonical/noindex signals: ${otherQueryDisallows.join(', ')}`,
+    `robots.txt blocks public query URLs before crawlers can read canonical/noindex signals: ${queryDisallows.join(', ')}`,
   );
-}
-if (queryDisallows.filter((line) => line === allowedVariantDisallow).length < 2) {
-  failures.push('robots.txt must disallow product variant queries for both the default and Googlebot groups.');
 }
 
 requireText(robots, '?variant=', 'variant crawl/canonical safeguard comment');
@@ -157,5 +152,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay out of the 404/cache path, product variant query URLs are robots-disallowed and keep clean canonicals, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
+  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay out of the 404/cache path, product variant query URLs remain crawlable and canonical-only, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
 );

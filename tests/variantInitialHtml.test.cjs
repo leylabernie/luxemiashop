@@ -301,6 +301,7 @@ test('middleware preserves bare static routing and isolates sequential variant r
     assert.equal(response.headers.get('Content-Length'), null);
     assert.equal(response.headers.get('x-middleware-rewrite'), null);
     assert.match(response.headers.get('Link') || '', new RegExp(canonical));
+    assert.doesNotMatch(response.headers.get('X-Robots-Tag') || '', /noindex/i);
     responses.push(await response.text());
   }
   assert.equal(fetchCount, 4);
@@ -310,6 +311,18 @@ test('middleware preserves bare static routing and isolates sequential variant r
   assert.doesNotMatch(region(responses[1], 'price'), /59\.99|79\.99|<s\b/);
   assert.deepEqual(scripts(responses[1]), scripts(source));
   assert.equal(lookupState.calls, previousLookups, 'Valid prerenders never require live Shopify');
+});
+
+test('a variant URL with a filter parameter retains the canonical and receives noindex', async t => {
+  const source = await render();
+  const run = await middleware();
+  t.mock.method(globalThis, 'fetch', async () => new Response(source, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  }));
+  const response = await run(new Request(`${canonical}?variant=200&color=red`));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Link'), `<${canonical}>; rel="canonical"`);
+  assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, follow');
 });
 
 test('preview static fetch forwards only the established protection credentials to the same origin', async t => {
