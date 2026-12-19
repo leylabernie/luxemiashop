@@ -14,6 +14,7 @@ const middleware = fs.readFileSync(middlewarePath, 'utf8');
 const robots = fs.readFileSync(robotsPath, 'utf8');
 const productHook = fs.readFileSync(productHookPath, 'utf8');
 const prerender = fs.readFileSync(prerenderPath, 'utf8');
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const shopifyProxy = fs.readFileSync(shopifyProxyPath, 'utf8');
 
 const failures = [];
@@ -122,21 +123,19 @@ const queryDisallows = robots
   .split(/\r?\n/)
   .map((line) => line.trim())
   .filter((line) => /^Disallow:/i.test(line) && line.includes('?'));
-const allowedVariantDisallow = 'Disallow: /*?*variant=';
-const otherQueryDisallows = queryDisallows.filter((line) => line !== allowedVariantDisallow);
-if (otherQueryDisallows.length > 0) {
+if (queryDisallows.length > 0) {
   failures.push(
-    `robots.txt blocks public query URLs before crawlers can read canonical/noindex signals: ${otherQueryDisallows.join(', ')}`,
+    `robots.txt blocks public query URLs before crawlers can read canonical/noindex signals: ${queryDisallows.join(', ')}`,
   );
-}
-if (queryDisallows.filter((line) => line === allowedVariantDisallow).length < 2) {
-  failures.push('robots.txt must disallow product variant queries for both the default and Googlebot groups.');
 }
 
 requireText(robots, '?variant=', 'variant crawl/canonical safeguard comment');
 requireText(robots, 'Sitemap: https://luxemia.shop/sitemap.xml', 'authoritative sitemap declaration');
 
 requireText(prerender, 'const MAX_COLLECTION_PRODUCTS = 50;', 'bounded first-paint collection payload');
+requireText(prerender, 'getPrerenderProductLimit(route.path, MAX_COLLECTION_PRODUCTS)', 'route-specific compact HTML payload cap');
+requireText(prerender, 'getPrerenderOverflowLinkLimit(route.path)', 'bounded duplicate overflow product links');
+requireText(packageJson.scripts.build, 'validate-prerender-payload-size.cjs', 'hard 150 KiB prerender budget check');
 requireText(prerender, 'generateApprovedProductDirectoryHtml', 'complete product directory generator');
 requireText(prerender, 'aria-label="Complete product directory"', 'crawlable complete product directory');
 
@@ -157,5 +156,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay out of the 404/cache path, product variant query URLs are robots-disallowed and keep clean canonicals, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
+  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay out of the 404/cache path, product variant query URLs remain crawlable with clean canonicals, oversized category prerenders are capped, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
 );

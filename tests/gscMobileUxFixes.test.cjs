@@ -6,6 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const redirects = [
+  ['/lehenga-for-bridesmaid', '/lehengas'],
   ['/blog/kanchipuram-silk-saree-south-indian-wedding-guide', '/sarees'],
   ['/blog/indian-fashion-glossary-50-terms-garments-fabrics-embroidery-jewelry', '/collections'],
   ['/blog/indian-jewelry-glossary-40-terms-kundan-polki-jhumka-maang-tikka', '/jewelry'],
@@ -25,11 +26,22 @@ test('GSC legacy blog URLs receive their requested permanent Vercel redirects', 
   }
 });
 
-test('variant query URLs are disallowed for default and Googlebot crawls while canonical logic stays query-free', () => {
+test('variant query URLs stay crawlable so Google can read clean product canonicals', () => {
   const robots = read('public/robots.txt');
-  assert.ok((robots.match(/Disallow: \/\*\?\*variant=/g) || []).length >= 2);
+  assert.doesNotMatch(robots, /^Disallow: \/\*\?\*variant=/m);
+  assert.match(robots, /Product \?variant= selections[\s\S]{0,180}canonical/);
   assert.match(read('src/lib/canonicalUrl.ts'), /const \{ pathname \} = new URL\(pathOrUrl/);
   assert.doesNotMatch(read('src/lib/canonicalUrl.ts'), /searchParams/);
+});
+
+test('bridesmaid redirect lands on the live indexable lehenga category', () => {
+  const config = JSON.parse(read('vercel.json'));
+  const rule = config.redirects.find(item => item.source === '/lehenga-for-bridesmaid');
+  assert.equal(rule?.destination, '/lehengas');
+  assert.equal(rule?.statusCode, 301);
+  const architecture = JSON.parse(read('src/config/seoArchitecture.json'));
+  assert.ok(architecture.routes['/lehengas'], 'lehengas must be an indexable route');
+  assert.doesNotMatch(read('scripts/prerender.js'), /path: '\/lehengas'[\s\S]{0,400}noIndexFollow: true/);
 });
 
 test('redirect destinations exist as app routes and retired article is absent from published blog inventory', () => {
