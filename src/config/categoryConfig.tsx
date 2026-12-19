@@ -176,6 +176,7 @@ function occasionSub(
   matchTags: string[],
   opts: {
     matchProductType?: string[];
+    matchExactTags?: string[];
     descriptionKeywords?: string[];
     seoTitle?: string;
     seoDescription?: string;
