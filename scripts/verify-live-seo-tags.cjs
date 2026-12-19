@@ -44,6 +44,9 @@ const PRIORITY_PATHS = [
   '/product/ready-to-wear-embroidered-saree-light-pink',
 ];
 
+const EMPTY_CATALOG_ROUTES = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'emptyCatalogRoutes.json'), 'utf8')).map((r) => String(r).replace(/\/$/, '') || '/'));
+function isEmptyCatalogRoute(url) { try { return EMPTY_CATALOG_ROUTES.has(new URL(url).pathname.replace(/\/$/, '') || '/'); } catch { return EMPTY_CATALOG_ROUTES.has(String(url).replace(/\/$/, '') || '/'); } }
+
 function normalizeUrl(value) {
   if (!value) return '';
   // Ignore a single trailing slash so "/" and "" compare equal, but never
@@ -103,9 +106,9 @@ function inspectHtml(html, expectedUrl) {
     }
   }
 
-  if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(String(html))) {
-    issues.push('indexable page carries noindex');
-  }
+ const hasNoIndex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(String(html));
+  const hasNoIndexFollow = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex\s*,\s*follow/i.test(String(html));
+  if (isEmptyCatalogRoute(expectedUrl)) { if (!hasNoIndexFollow) issues.push('empty catalog route must carry noindex, follow'); } else if (hasNoIndex) { issues.push('indexable page carries noindex'); }
 
   return {
     ok: issues.length === 0,
