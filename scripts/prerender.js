@@ -1303,7 +1303,7 @@ function formatDirectoryPathLabel(routePath) {
 
 function generateApprovedStaticDirectoryHtml() {
   const nonProductPaths = [...APPROVED_SITEMAP_PATHS]
-    .filter((routePath) => routePath !== '/' && routePath !== '/sitemap' && !routePath.startsWith('/product/'))
+    .filter((routePath) => routePath !== '/' && routePath !== '/sitemap' && !routePath.startsWith('/product/') && !EMPTY_CATALOG_ROUTES.has(routePath))
     .sort((left, right) => formatDirectoryPathLabel(left).localeCompare(formatDirectoryPathLabel(right), 'en', { sensitivity: 'base' }));
   const links = nonProductPaths
     .map((routePath) => `<li><a href="${escapeHtml(routePath)}">${escapeHtml(formatDirectoryPathLabel(routePath))}</a></li>`)

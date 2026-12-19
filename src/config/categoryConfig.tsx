@@ -51,6 +51,8 @@ export interface Subcategory {
    * than tags or titles.
    */
   matchProductType?: string[];
+  /** Exact, case-insensitive tag values used as curated occasion/category evidence. */
+  matchExactTags?: string[];
   /**
    * Optional keywords to match against product description (left word-boundary,
    * so 'reception' matches 'receptions'). Used by occasion subcategories where
@@ -439,13 +441,15 @@ const SAREES: CategoryConfig = {
     // Wedding is intentionally labelled "Ceremony Sarees" to avoid title fallback:
     // an old catalog import added the word "wedding" to many unrelated saree titles.
     occasionSub('wedding', 'Ceremony Sarees', ['occasion:wedding', 'occasion:bridal', 'role:bride'], {
-      matchProductType: ['Wedding Saree', 'Bridal Saree'],
+      matchProductType: ['Wedding Saree', 'Wedding Sarees', 'Bridal Saree', 'Bridal Sarees'],
+      matchExactTags: ['wedding saree', 'wedding sarees', 'bridal saree', 'bridal sarees'],
       seoTitle: 'Wedding Sarees Online USA | Indian Wedding Sarees | LuxeMia',
       seoDescription: 'Shop wedding sarees online in the USA. Compare each listing’s stated fabric, work, blouse details, price and current availability.',
       seoCanonical: 'https://luxemia.shop/collections/wedding-sarees',
     }),
     occasionSub('designer', 'Designer', ['occasion:designer'], {
-      matchProductType: ['Designer Saree'],
+      matchProductType: ['Designer Saree', 'Designer Sarees'],
+      matchExactTags: ['designer saree', 'designer sarees'],
       seoTitle: 'Designer Sarees Online USA | Embroidered & Party-Wear Styles | LuxeMia',
       seoDescription: 'Shop designer sarees online in the USA. Compare stated fabric, work, blouse details, price and availability on each listing.',
       seoCanonical: 'https://luxemia.shop/collections/designer-sarees',

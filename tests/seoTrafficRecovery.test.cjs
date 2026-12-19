@@ -280,13 +280,15 @@ test('Merchant feed prioritizes wedding inventory without injecting synthetic Na
   assert.match(desc, /Size: 38/);
 });
 
-test('stocked blouses & couple-outfits collections are indexable and enrolled in sitemap', () => {
+test('stocked blouses remain indexable while the retired couple-sets route is paused', () => {
   const prerenderSource = fs.readFileSync(path.join(root, 'scripts/prerender.js'), 'utf8');
   const sitemapSource = fs.readFileSync(path.join(root, 'scripts/generate-sitemap.cjs'), 'utf8');
+  const emptyRoutes = JSON.parse(fs.readFileSync(path.join(root, 'src/config/emptyCatalogRoutes.json'), 'utf8'));
   assert.doesNotMatch(prerenderSource, /path:\s*'\/collections\/blouses'[^\n]*noIndexFollow:\s*true/);
-  assert.doesNotMatch(prerenderSource, /path:\s*'\/collections\/couple-outfits'[^\n]*noIndexFollow:\s*true/);
-  assert.match(sitemapSource, /loc:\s*'\/collections\/blouses'/);
+  assert.ok(emptyRoutes.includes('/collections/couple-outfits'));
+  assert.match(prerenderSource, /if \(EMPTY_CATALOG_ROUTES\.has\(route\.path\)\)/);
   assert.match(sitemapSource, /loc:\s*'\/collections\/couple-outfits'/);
+  assert.match(sitemapSource, /!emptyCatalogRoutes\.has\(page\.loc\)/);
 });
 
 test('dangling product hyphens redirect permanently while preserving variants and attribution', async () => {

@@ -27,6 +27,7 @@ const { canPromoteCollection } = await loadSource('src/lib/collectionPromotion.t
 const { getCategoryConfig, MEGA_MENUS } = await loadSource('src/config/categoryConfig.tsx');
 const { getCommercialLandingConfig, getCommercialLandingSubcategory } =
   await loadSource('src/config/commercialLandingPages.tsx');
+const { applySubcategory } = await loadSource('src/lib/productFilters.ts');
 const { FilterSidebar } = await loadSource('src/components/collections/FilterSidebar.tsx');
 const { default: SEOFooterContent } = await loadSource('src/components/seo/SEOFooterContent.tsx');
 const { default: SEOHead } = await loadSource('src/components/seo/SEOHead.tsx');
@@ -40,6 +41,7 @@ const restoredRoutes = [
   '/jewelry',
 ];
 const intentionallyEmptyRoutes = [
+  '/collections/couple-outfits',
   '/collections/blouses',
   '/collections/customizable-indian-outfits',
   '/collections/mirror-work-lehengas',
@@ -106,6 +108,7 @@ test('explicit noIndexFollow and noIndex retain their existing behavior and prec
 });
 
 test('empty collection promotion follows the existing empty-route registry', () => {
+  assert.equal(canPromoteCollection('/collections/couple-outfits'), false);
   assert.equal(canPromoteCollection('/collections/wedding-sarees'), true);
   assert.equal(canPromoteCollection('/sarees'), true);
   assert.equal(canPromoteCollection('/collections/designer-sarees'), true);
@@ -145,9 +148,32 @@ test('the dedicated route and restrictive product selection are preserved', () =
   assert.equal(config.canonical, 'https://luxemia.shop/collections/wedding-sarees');
   assert.equal(slug, 'wedding');
   assert.deepEqual(subcategory.matchTags, ['occasion:wedding', 'occasion:bridal', 'role:bride']);
-  assert.deepEqual(subcategory.matchProductType, ['Wedding Saree', 'Bridal Saree']);
+  assert.deepEqual(subcategory.matchProductType, ['Wedding Saree', 'Wedding Sarees', 'Bridal Saree', 'Bridal Sarees']);
+  assert.deepEqual(subcategory.matchExactTags, ['wedding saree', 'wedding sarees', 'bridal saree', 'bridal sarees']);
   const emptyRoutes = JSON.parse(fs.readFileSync(path.join(root, 'src/config/emptyCatalogRoutes.json'), 'utf8'));
   assert.ok(!emptyRoutes.includes('/collections/wedding-sarees'));
+});
+
+test('saree collection matching includes explicit singular/plural product types and curated exact tags', () => {
+  const wedding = getCommercialLandingConfig('wedding-sarees');
+  const weddingSubcategory = wedding.subcategories.find(sub => sub.slug === getCommercialLandingSubcategory('wedding-sarees'));
+  const designer = getCommercialLandingConfig('designer-sarees');
+  const designerSubcategory = designer.subcategories.find(sub => sub.slug === getCommercialLandingSubcategory('designer-sarees'));
+  const matches = (product, subcategory) => applySubcategory([{ node: product }], subcategory).length === 1;
+
+  assert.equal(matches({ title: 'Occasional Saree', productType: 'Wedding Sarees', tags: [] }, weddingSubcategory), true);
+  assert.equal(matches({ title: 'Occasional Saree', productType: 'Designer Sarees', tags: [] }, designerSubcategory), true);
+  assert.equal(matches({ title: 'Occasional Saree', productType: 'Saree', tags: ['Wedding Saree'] }, weddingSubcategory), true);
+  assert.equal(matches({ title: 'Occasional Saree', productType: 'Saree', tags: ['Designer Saree'] }, designerSubcategory), true);
+  assert.equal(matches({ title: 'Occasional Saree', productType: 'Saree', tags: ['wedding wear'] }, weddingSubcategory), false,
+    'generic wedding mentions must not inflate the dedicated collection');
+
+  const catalogFixture = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/catalog-included-pieces-20261028.json'), 'utf8'));
+  const fixtureNodes = catalogFixture.products.map(node => ({ node }));
+  assert.ok(applySubcategory(fixtureNodes, weddingSubcategory).length > 0,
+    'explicit wedding/bridal catalogue tags should populate the wedding collection');
+  assert.ok(applySubcategory(fixtureNodes, designerSubcategory).length > 0,
+    'explicit designer catalogue tags should populate the designer collection');
 });
 
 test('prerender preserves primary navigation and the dedicated wedding route', () => {
