@@ -14,11 +14,11 @@ test('saree shopping shortcuts use existing price filters without changing price
   assert.match(source, /config\.slug === 'sarees' && \([\s\S]*Sarees under \$100/);
 });
 
-test('designer shortcut uses the existing indexable collection, not a new page', () => {
+test('designer shortcut keeps its existing route but stays hidden while the current catalog is empty', () => {
   assert.match(source, /to="\/collections\/designer-sarees"/);
   assert.ok(source.includes("canPromoteCollection('/collections/designer-sarees') && ("));
   const paused = require('../src/config/emptyCatalogRoutes.json');
-  assert.ok(!paused.includes('/collections/designer-sarees'));
+  assert.ok(paused.includes('/collections/designer-sarees'));
 });
 
 test('existing filter pages remain noindex with clean canonical and normal selection logic', () => {

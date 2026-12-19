@@ -1,5 +1,6 @@
 import collectionIntros from '@/config/commercialCollectionIntros.json';
 import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
+import { canPromoteCollection } from '@/lib/collectionPromotion';
 
 type CollectionIntro = {
   intro: string;
@@ -23,7 +24,7 @@ export default function CommercialCollectionIntro({
     <section aria-label="Collection shopping guide" data-collection-intro={pathname} className="space-y-3 text-sm leading-relaxed text-muted-foreground">
       {showDescription && <p>{collection.intro}</p>}
       <nav aria-label="Related collections" className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-        {collection.links.map(({ href, label }) => (
+        {collection.links.filter(({ href }) => canPromoteCollection(href)).map(({ href, label }) => (
           <a key={href} href={href} className="font-medium text-primary underline underline-offset-4 hover:no-underline">{label}</a>
         ))}
       </nav>

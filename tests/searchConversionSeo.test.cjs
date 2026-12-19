@@ -14,6 +14,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const architecture = JSON.parse(read('src/config/seoArchitecture.json'));
 const intros = JSON.parse(read('src/config/commercialCollectionIntros.json'));
+const emptyCatalogRoutes = JSON.parse(read('src/config/emptyCatalogRoutes.json'));
 const pageLocations = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc);
 
 async function load(entry, plugins = [], extra = {}) {
@@ -108,7 +109,11 @@ test('all five collection intros and shopping links render identically in React 
     for (const link of copy.links) {
       assert.match(link.href, /^\/(?!\/)[^?#]+$/);
       assert.notEqual(link.href, pathname);
-      assert.ok(client.includes(`href="${link.href}"`));
+      if (emptyCatalogRoutes.includes(link.href)) {
+        assert.ok(!client.includes(`href="${link.href}"`), `${pathname}: empty destination must not be promoted`);
+      } else {
+        assert.ok(client.includes(`href="${link.href}"`));
+      }
     }
   }
   assert.match(read('src/components/collections/CategoryListing.tsx'), /<CommercialCollectionIntro/);

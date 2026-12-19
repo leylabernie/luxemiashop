@@ -181,7 +181,6 @@ test('existing total-count floor warns and preserves the approved inventory with
 
 const restoredCollectionRoutes = [
   '/collections/wedding-sarees',
-  '/collections/designer-sarees',
   '/collections/mehendi-outfits',
   '/collections/eid-outfits',
   '/collections/haldi-outfits',

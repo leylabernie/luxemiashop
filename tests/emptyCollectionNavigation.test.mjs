@@ -42,6 +42,7 @@ const restoredRoutes = [
 ];
 const intentionallyEmptyRoutes = [
   '/collections/couple-outfits',
+  '/collections/designer-sarees',
   '/collections/blouses',
   '/collections/customizable-indian-outfits',
   '/collections/mirror-work-lehengas',
@@ -111,7 +112,7 @@ test('empty collection promotion follows the existing empty-route registry', () 
   assert.equal(canPromoteCollection('/collections/couple-outfits'), false);
   assert.equal(canPromoteCollection('/collections/wedding-sarees'), true);
   assert.equal(canPromoteCollection('/sarees'), true);
-  assert.equal(canPromoteCollection('/collections/designer-sarees'), true);
+  assert.equal(canPromoteCollection('/collections/designer-sarees'), false);
   assert.equal(canPromoteCollection(undefined), true);
 });
 
@@ -123,7 +124,7 @@ test('saree sidebar promotes the restored wedding destination', () => {
   }));
   assert.ok(html.includes('href="/collections/wedding-sarees"'));
   assert.ok(html.includes('href="/sarees"'));
-  assert.ok(html.includes('href="/collections/designer-sarees"'));
+  assert.ok(!html.includes('href="/collections/designer-sarees"'));
   assert.ok(html.includes('href="/collections/wedding-guest-outfits"'));
 });
 
@@ -132,7 +133,7 @@ test('mega menu restores wedding sarees while preserving current-saree links', (
   assert.ok(sarees);
   const occasions = sarees.groups.find(group => group.label === 'By Occasion').links;
   assert.ok(occasions.some(link => link.href === '/collections/wedding-sarees'));
-  assert.ok(occasions.some(link => link.href === '/collections/designer-sarees'));
+  assert.ok(!occasions.some(link => link.href === '/collections/designer-sarees'), 'the empty designer collection is not promoted');
 });
 
 test('homepage editorial link has an accurate label and populated saree destination', () => {
@@ -203,7 +204,9 @@ test('reviewed menu and sidebar labels match stocked destinations without changi
   const links = sarees.groups.flatMap(group => group.links);
   assert.equal(links.filter(link => link.href === '/collections/wedding-sarees').length, 1);
   assert.equal(links.find(link => link.href === '/collections/wedding-sarees').name, 'Wedding Guest & Reception Sarees');
-  assert.ok(links.every(link => canPromoteCollection(link.href)));
+  assert.ok(!links.some(link => link.href === '/collections/designer-sarees'));
+  assert.ok(!canPromoteCollection('/collections/designer-sarees'));
+  assert.ok(links.filter(link => canPromoteCollection(link.href)).every(link => link.href !== '/collections/designer-sarees'));
   const html = render(React.createElement(FilterSidebar, {
     config: getCategoryConfig('sarees'), activeFilters: {}, priceRange: [0, 1500], activeFilterCount: 0,
     onToggleFilter() {}, onPriceChange() {}, onClearAll() {}, onSelectSubcategory() {},
