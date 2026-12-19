@@ -115,6 +115,9 @@ export function matchSubcategory(p: ProductNode, sub: Subcategory): boolean {
       const tagLower = tag.toLowerCase();
       if (tagLower.includes(':') && tags.includes(tagLower)) return true;
     }
+    // Curated exact tags are safe occasion evidence; do not broaden these
+    // collections to generic description/title mentions like "wedding wear".
+    if (sub.matchExactTags?.some((tag) => tags.includes(tag.toLowerCase()))) return true;
 
     // 2. productType match (optional — controlled by sub.matchProductType)
     if (sub.matchProductType && sub.matchProductType.length > 0) {
