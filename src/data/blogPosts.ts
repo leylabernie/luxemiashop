@@ -60,7 +60,6 @@ export const PUBLISHED_BLOG_SLUGS = [
   'ready-to-ship-versus-made-to-order',
   'what-does-semi-stitched-lehenga-mean',
   'how-to-measure-for-a-lehenga-ordered-online',
-  'chaniya-choli-versus-lehenga',
   'how-early-to-order-for-a-fixed-wedding-date',
   'indian-to-us-clothing-size-conversion-guide',
   'wedding-guest-outfit-ideas',
@@ -76,7 +75,6 @@ export const PUBLISHED_BLOG_SLUGS = [
   'bindi-meaning-history-indian-women',
   'tarun-tahiliani-designer-profile-india-modern-couture',
   'rahul-mishra-designer-profile-paris-haute-couture-sustainable',
-  'navratri-9-day-color-guide-2026',
   'sabyasachi-mukherjee-designer-profile-handloom-revival',
   'custom-bridesmaid-wedding-guest-lehenga-online-usa',
   'custom-deep-neckline-elbow-sleeve-saree-blouse-online-usa',
@@ -135,21 +133,6 @@ const SOURCES = {
     'https://www.rom.on.ca/magazine/sherwani',
     'Royal Ontario Museum',
   ),
-  incredibleIndiaNavratri: source(
-    'Navratri: Nine Nights of Divine Celebration',
-    'https://www.incredibleindia.gov.in/en/festivals-and-events/navratri',
-    'Incredible India, Ministry of Tourism',
-  ),
-  navratri2026: source(
-    '2026 Shardiya Navratri Calendar',
-    'https://www.drikpanchang.com/navratri/ashwin-shardiya-navratri-dates.html',
-    'Drik Panchang',
-  ),
-  timeAndDateNavratri2026: source(
-    'Navaratri 2026 in the United States',
-    'https://www.timeanddate.com/holidays/us/hindu-navaratri',
-    'Timeanddate.com',
-  ),
   bindi: source(
     'The Purpose of the Bindi',
     'https://www.hinduamerican.org/blog/the-purpose-of-the-bindi/',
@@ -193,11 +176,6 @@ const SOURCES = {
   luxemiaShipping: source(
     'Shipping and Delivery',
     'https://luxemia.shop/shipping',
-    'LuxeMia',
-  ),
-  luxemiaNavratriCollection: source(
-    'Navratri Outfits for Garba in the USA',
-    'https://luxemia.shop/collections/navratri-outfits',
     'LuxeMia',
   ),
   luxemiaCustomizableCollection: source(
@@ -640,13 +618,13 @@ export const blogPosts: BlogPost[] = [
     content: `
       ${growthEditorialNote}
       <h2>Festival names do not create one dress code</h2>
-      <p>Diwali, Eid, Navratri and other celebrations are observed by diverse communities. A temple program, family dinner, community garba and formal fundraiser can require different clothing even when held for the same festival. Use the invitation or organizer's instructions as the authority.</p>
+      <p>Diwali, Eid and other celebrations are observed by diverse communities. A temple program, family dinner and formal fundraiser can require different clothing even when held for the same festival. Use the invitation or organizer's instructions as the authority.</p>
       <p>For an Eid celebration, browse <a href="/collections/eid-outfits">current Eid outfit ideas</a> and confirm the selected listing's included pieces, sizes and availability.</p>
 
       <h2>Plan for the actual event</h2>
       <ul>
         <li><strong>Venue:</strong> Confirm footwear, head-covering and modesty expectations directly with the venue or host.</li>
-        <li><strong>Movement:</strong> For garba, dancing or children's activities, check hem length, closures and whether jewelry can snag fabric.</li>
+        <li><strong>Movement:</strong> For dancing or children's activities, check hem length, closures and whether jewelry can snag fabric.</li>
         <li><strong>Weather:</strong> U.S. climates differ widely. Plan layers and outerwear for the city and date rather than relying on the season in India.</li>
         <li><strong>Transit:</strong> Consider stairs, public transportation, parking and garment storage.</li>
       </ul>
@@ -662,10 +640,10 @@ export const blogPosts: BlogPost[] = [
     updatedAt: GROWTH_CONTENT_REVIEWED_AT,
     factCheckedAt: GROWTH_CONTENT_REVIEWED_AT,
     category: 'Festival Guide',
-    tags: ['festival outfits usa', 'indian ethnic wear usa', 'diwali outfit', 'navratri outfit', 'event planning'],
+    tags: ['festival outfits usa', 'indian ethnic wear usa', 'diwali outfit', 'event planning'],
     image: '/images/blog/gdrive/bride-blue-lehenga-festive.webp',
     readTime: 4,
-    sources: [SOURCES.incredibleIndiaNavratri, SOURCES.luxemiaShipping],
+    sources: [SOURCES.luxemiaShipping],
   },
   {
     id: '18',
@@ -966,61 +944,6 @@ export const blogPosts: BlogPost[] = [
     imagePresentation: 'editorial',
     readTime: 4,
     sources: [SOURCES.rahulOfficial, SOURCES.rahulWoolmark],
-  },
-  {
-    id: '63',
-    slug: 'navratri-9-day-color-guide-2026',
-    title: 'Navratri 2026 USA: Garba & Chaniya Choli Guide',
-    excerpt: 'Plan a Navratri or Garba outfit for a U.S. event with 2026 dates, fit checks, chaniya choli comparisons, and current U.S. shipping guidance.',
-    content: `
-      ${growthEditorialNote}
-      <p><strong>Shopping for a U.S. celebration?</strong> <a href="/collections/navratri-outfits">Browse current LuxeMia Navratri and Garba outfits</a>, then use the exact product page to verify size, stitching, included pieces, price and availability.</p>
-
-      <h2>When is Navratri in 2026?</h2>
-      <p>The cited United States holiday calendar lists Navratri beginning Sunday, October 11, 2026. The cited New Delhi panchang also places the start of Sharad Navratri on October 11, followed by Maha Navami on October 19 and Vijayadashami on October 20. Religious-calendar observances can vary by location, tithi and community, so confirm the schedule with your temple or event organizer.</p>
-
-      <h2>Chaniya choli, lehenga or another Garba outfit?</h2>
-      <p>Retailers and communities may use clothing terms differently. A chaniya choli generally describes a skirt-and-blouse combination, often styled with a dupatta. A lehenga listing may describe a similar set, while an anarkali, kurta set or another festive outfit may suit an event with a different dress code. The product page—not the category name—is the source of truth for what is included.</p>
-      <table>
-        <thead><tr><th>Style to compare</th><th>Questions to check before ordering</th></tr></thead>
-        <tbody>
-          <tr><td>Chaniya choli or lehenga</td><td>Skirt length, waistband and closure, blouse or choli measurements, dupatta, lining and stitching status</td></tr>
-          <tr><td>Anarkali or salwar suit</td><td>Bust, waist, shoulder, sleeve and garment length; included bottom and dupatta; ease for movement</td></tr>
-          <tr><td>Kurta or men's Garba style</td><td>Chest, shoulder, sleeve and kurta length; included bottom or jacket; footwear and event guidance</td></tr>
-        </tbody>
-      </table>
-
-      <h2>How to choose an outfit for Garba and Dandiya</h2>
-      <ul>
-        <li><strong>Movement:</strong> Check skirt or garment length, closures, sleeve shape and whether the outfit allows the range of movement you expect.</li>
-        <li><strong>Fit:</strong> Compare your current body measurements with the exact listing. Do not rely only on a familiar letter size.</li>
-        <li><strong>Embellishment:</strong> Mirrors, sequins, tassels and jewelry can add visual detail, but also check their placement, weight and snag risk for a crowded dance floor.</li>
-        <li><strong>Venue:</strong> Confirm footwear, modesty and dress guidance with the host, temple or community organization.</li>
-        <li><strong>Included pieces:</strong> Do not assume that photographed jewelry, accessories or a second dupatta are part of the purchase unless the listing states that they are.</li>
-      </ul>
-
-      <h2>Are the nine colors universal?</h2>
-      <p>No single nine-color list should be presented as a rule followed by every Navratri observer. Published color calendars can depend on the year and source, while families and organizations may use different themes or no daily color schedule. Follow the guidance used by your own organizer or community.</p>
-
-      <h2>When should a U.S. shopper order?</h2>
-      <p>Start with the exact product's current availability and options. If your event date is fixed, contact LuxeMia before ordering to discuss the selected listing and timing. Preparation and carrier transit can vary, and delivery by a particular event is not guaranteed.</p>
-      <p>LuxeMia offers tracked shipping to seven countries; use the <a href="/shipping">current shipping page</a> for route-based rates and thresholds. Tracking is provided after dispatch. Use <strong>FIRST10</strong> for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.</p>
-
-      <h2>Compare current Garba outfit listings</h2>
-      <p>For skirt-and-top options, browse the <a href="/lehengas">current lehenga selection</a>. Compare the listed measurements, set contents and selected variant before ordering; confirm timing with LuxeMia for a fixed event date.</p>
-
-      <h2>Shop current Navratri outfits</h2>
-      <p><a href="/collections/navratri-outfits"><strong>Shop current Navratri, Garba and chaniya choli listings</strong></a>, compare measurements with the <a href="/sizing-measurements-guide">LuxeMia sizing guide</a>, or <a href="/contact">contact LuxeMia</a> before ordering when a product detail or event deadline is unclear.</p>
-    `,
-    author: EDITORIAL_TEAM,
-    publishedAt: '2026-07-15',
-    updatedAt: GROWTH_CONTENT_REVIEWED_AT,
-    factCheckedAt: GROWTH_CONTENT_REVIEWED_AT,
-    category: 'Festival Guide',
-    tags: ['navratri outfits usa 2026', 'navratri dates', 'garba outfit usa', 'navratri colors', 'chaniya choli usa', 'dandiya outfit'],
-    image: '/images/blog/blog-006-teal-green-net.webp',
-    readTime: 6,
-    sources: [SOURCES.incredibleIndiaNavratri, SOURCES.navratri2026, SOURCES.timeAndDateNavratri2026, SOURCES.luxemiaNavratriCollection, SOURCES.luxemiaShipping],
   },
   {
     id: 'fc1',

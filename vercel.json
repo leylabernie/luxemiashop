@@ -2,7 +2,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "redirects": [
+  "redirects": [{"source": "/collections/navratri-outfits", "destination": "/lehengas", "statusCode": 301},
+    {"source": "/collections/navratri-garba-outfits-2026", "destination": "/lehengas", "statusCode": 301},
+    {"source": "/blog/navratri-9-day-color-guide-2026", "destination": "/blog", "statusCode": 301},
+    {"source": "/blog/chaniya-choli-versus-lehenga", "destination": "/blog", "statusCode": 301},
+    {"source": "/:path*", "has": [{"type": "host", "value": "www.luxemia.shop"}], "destination": "https://luxemia.shop/:path*", "statusCode": 301},
     {
       "source": "/blog/kanchipuram-silk-saree-south-indian-wedding-guide",
       "destination": "/sarees",

@@ -349,6 +349,17 @@ async function routeRequest(request: Request): Promise<Response> {
     return Response.redirect(canonical.toString(), 301);
   }
 
+  // Retired seasonal destinations must redirect before blog and 404 fallbacks.
+  const retiredSeasonalRedirects: Record<string, string> = {
+    '/collections/navratri-outfits': '/lehengas',
+    '/collections/navratri-garba-outfits-2026': '/lehengas',
+    '/blog/navratri-9-day-color-guide-2026': '/blog',
+    '/blog/chaniya-choli-versus-lehenga': '/blog',
+  };
+  if (retiredSeasonalRedirects[pathname]) {
+    return Response.redirect(new URL(retiredSeasonalRedirects[pathname], request.url).toString(), 301);
+  }
+
   // Shopify handles are canonical without dangling hyphens. Normalize only a
   // single nonempty product segment and preserve variant/attribution queries.
   const trailingProductHyphen = pathname.match(/^\/product\/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)-+$/i);

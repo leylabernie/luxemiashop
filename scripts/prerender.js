@@ -1557,8 +1557,8 @@ const semanticCommerceRoutes = [
   })),
   {
     path: '/festive-wear', title: 'Indian Festive Wear | LuxeMia', h1: 'Indian Festive Wear',
-    description: 'Shop Indian festive outfits for Navratri, Garba, Diwali and other celebrations.',
-    content: '<p>Browse celebration-focused outfits separately from bridal shopping, then confirm each item’s included pieces, stitching, size, processing and availability.</p><h2>Shop by celebration</h2><p><a href="/collections/navratri-outfits">Navratri and Garba outfits</a>, <a href="/collections/diwali-outfits">Diwali outfits</a>, and <a href="/menswear">festive menswear</a>.</p>',
+    description: 'Shop Indian festive outfits for Diwali and other celebrations.',
+    content: '<p>Browse celebration-focused outfits separately from bridal shopping. Use the inventory-backed Diwali and menswear destinations, then confirm each item’s exact included pieces, stitching, size, processing and availability.</p><p><a href="/collections/diwali-outfits">Diwali outfits</a> and <a href="/menswear">Festive menswear</a>.</p>',
   },
   {
     path: '/indian-wedding-guest-outfits', title: 'Indian Wedding Guest Outfits | LuxeMia', h1: 'Indian Wedding Guest Outfits',
@@ -1656,7 +1656,7 @@ const routes = [
       <ul>
         <li><a href="/suits?sub=wedding">Wedding Suits</a> — Elegant salwar kameez for wedding celebrations</li>
         <li><a href="/suits?sub=party-wear">Party Wear Suits</a> — Stunning suits for festive occasions</li>
-        <li><a href="/suits?sub=festive">Festive Suits</a> — Vibrant suits for Diwali, Eid & Navratri</li>
+        <li><a href="/suits?sub=festive">Festive Suits</a> — Vibrant suits for Diwali & Eid</li>
         <li><a href="/suits?sub=casual">Casual Suits</a> — Everyday ethnic wear for women</li>
       </ul>
       <h2>Shop Suits by Style</h2>
@@ -1731,7 +1731,7 @@ const routes = [
       <ul>
         <li><a href="/sarees?sub=reception">Reception Sarees</a> — Glamorous sarees for the reception</li>
         <li><a href="/sarees?sub=party-wear">Party Wear Sarees</a> — Statement sarees for parties</li>
-        <li><a href="/sarees?sub=festive">Festive Sarees</a> — Vibrant sarees for Diwali, Eid & Navratri</li>
+        <li><a href="/sarees?sub=festive">Festive Sarees</a> — Vibrant sarees for Diwali & Eid</li>
       </ul>
       <h2>Shop Sarees by Fabric</h2>
       <ul>
@@ -1979,7 +1979,7 @@ const routes = [
       </ul>
       <h2>Shop Kids by Occasion</h2>
       <ul>
-        <li><a href="/kids?sub=festive">Festive Outfits</a> — Navratri, Diwali and celebration wear</li>
+        <li><a href="/kids?sub=festive">Festive Outfits</a> — Diwali and celebration wear</li>
         <li><a href="/kids?sub=wedding">Wedding Outfits</a> — Ceremonies and wedding-guest looks for kids</li>
       </ul>
       <h2>Kids' Sizing and Fit</h2>
@@ -2171,9 +2171,9 @@ const routes = [
   {
     path: '/collections/festive-wear',
     title: 'Festive Wear | Diwali, Eid & Celebration Outfits | LuxeMia',
-    description: 'Shop festive wear at LuxeMia. Beautiful Indian outfits for Diwali, Eid, Navratri & celebrations. Sarees, lehengas, suits & more.',
+    description: 'Shop festive wear at LuxeMia. Beautiful Indian outfits for Diwali, Eid & celebrations. Sarees, lehengas, suits & more.',
     h1: 'Festive Wear Collection',
-    content: '<p>Celebrate every occasion in style with our festive wear collection. Beautiful sarees, lehengas, and suits perfect for Diwali, Eid, Navratri, and all your special celebrations.</p>',
+    content: '<p>Celebrate every occasion in style with our festive wear collection. Beautiful sarees, lehengas, and suits perfect for Diwali, Eid, and all your special celebrations.</p>',
   },
 
   {
@@ -2482,27 +2482,6 @@ const routes = [
         <li><a href="/collections/wedding-guest-outfits">Wedding Guest Outfits</a></li>
       </ul>
       <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Confirm timing before ordering for a fixed date.</p>
-    `,
-  },
-  {
-    path: '/collections/navratri-outfits',
-    category: 'occasion:navratri',
-    title: 'Navratri Outfits USA 2026 | Garba Styles | LuxeMia',
-    description: 'Shop Navratri outfits in the USA for Garba and Dandiya, including chaniya choli and festive styles. Tracked U.S. shipping; FIRST10 for eligible first orders.',
-    h1: 'Navratri Outfits for Garba in the USA',
-    content: `
-      <p>Shop current Navratri lehenga, chaniya choli and festive styles for Garba and Dandiya events in the United States. This collection includes available products whose catalog details explicitly mention Navratri, Garba, chaniya, or dandiya.</p>
-      <p>United States calendars list Navratri beginning Sunday, October 11, 2026. Confirm religious dates and event schedules with your temple or organizer because practices can vary by location and community.</p>
-      <h2>Choose a Navratri Outfit</h2>
-      <p>For Garba and Dandiya, compare skirt or garment length, closures, measurements, stitching status, included pieces, and embellishment placement. Open the exact listing to confirm fabric, work, size options, price, and availability.</p>
-      <ul>
-        <li><a href="/blog/navratri-9-day-color-guide-2026">Navratri Outfits USA 2026 Buying Guide</a></li>
-        <li><a href="/lehengas">Shop Lehengas and Chaniya Choli</a></li>
-        <li><a href="/suits">Shop Anarkali and Salwar Suits</a></li>
-        <li><a href="/sizing-measurements-guide">Sizing and Measurement Guide</a></li>
-      </ul>
-      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch. Use FIRST10 for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.</p>
-      <p>Contact LuxeMia before ordering when your celebration date is fixed. Delivery by a particular event is not guaranteed.</p>
     `,
   },
   {

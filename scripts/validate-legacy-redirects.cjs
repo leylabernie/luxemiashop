@@ -45,6 +45,11 @@ const legacyHubRedirects = new Map([
   ['/blog/motifs-embroideries', '/blog/indian-textiles-and-embroidery'],
   ['/blog/how-to-care', '/blog/fit-sizing-and-garment-care'],
 ]);
+// These two retired seasonal articles are intentionally redirected to the blog index.
+const retiredSeasonalBlogRedirects = new Set([
+  '/blog/navratri-9-day-color-guide-2026',
+  '/blog/chaniya-choli-versus-lehenga',
+]);
 const exactRedirects = redirects.filter(redirect => !isParameterized(redirect.source));
 const exactSources = new Set(exactRedirects.map(redirect => redirect.source));
 // The GSC-approved jewelry glossary destination is explicitly /collections/jewelry.
@@ -122,7 +127,7 @@ for (const redirect of redirects) {
 
   if (source.startsWith('/blog/') && !isParameterized(source)) {
     const isApprovedHubRename = legacyHubRedirects.get(source) === destination && activeHubPaths.has(destination);
-    if (!isApprovedHubRename && (destination === '/blog' || activeHubPaths.has(destination))) {
+    if (!isApprovedHubRename && !(destination === '/blog' && retiredSeasonalBlogRedirects.has(source)) && (destination === '/blog' || activeHubPaths.has(destination))) {
       fail(`${source} redirects a specific article URL to a generic blog destination (${destination}).`);
     }
     if (!isApprovedHubRename && destination.startsWith('/blog/') && !publishedBlogPaths.has(destination)) {

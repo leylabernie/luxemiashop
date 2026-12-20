@@ -257,7 +257,7 @@ export const recoveredBlogPosts: BlogPost[] = [
 
       <h2>How guests should use this glossary</h2>
       <p>Use the couple's invitation, wedding website or family guidance as the authority for their event. Ask respectfully when a term is unfamiliar, avoid assuming that one community's sequence applies to another, and follow any dress or participation instructions given by the hosts.</p>
-      <p>For outfit planning, browse current <a href="/collections/wedding-guest-outfits">wedding guest outfits</a>, <a href="/collections/wedding-sarees">wedding sarees</a>, <a href="/collections/anarkali-suits">anarkali suits</a> and <a href="/menswear">menswear</a>. The individual product page states the exact materials, pieces, sizing and availability.</p>
+      <p>For outfit planning, browse current <a href="/collections/wedding-guest-outfits">wedding guest outfits</a>, <a href="/collections/wedding-sarees">wedding sarees</a>, <a href="/ready-to-ship">ready-to-ship outfits</a>, <a href="/suits">suits</a>, <a href="/collections/anarkali-suits">anarkali suits</a> and <a href="/menswear">menswear</a>. The individual product page states the exact materials, pieces, sizing and availability.</p>
     `,
     author: EDITORIAL_TEAM,
     publishedAt: '2026-07-15',

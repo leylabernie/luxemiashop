@@ -105,3 +105,18 @@ test('sizing article offers relevant collection links without implying universal
   assert.match(article, /no universal conversion/);
   assert.match(article, /Check the garment’s size chart before choosing your fit/);
 });
+
+test('sizing shopping links and wedding glossary point to the requested collections', () => {
+  const links = fs.readFileSync(path.join(root, 'src/components/SizingShopLinks.tsx'), 'utf8');
+  const next = fs.readFileSync(path.join(root, 'src/components/SizingNextSteps.tsx'), 'utf8');
+  const measurements = fs.readFileSync(path.join(root, 'src/components/SizingMeasurementsContent.tsx'), 'utf8');
+  const glossary = fs.readFileSync(path.join(root, 'src/data/recoveredBlogPosts.ts'), 'utf8')
+    .split("slug: 'indian-wedding-terms-glossary-50-events-rituals-roles'")[1].split('tags:')[0];
+  for (const href of ['/collections/wedding-guest-outfits', '/collections/wedding-sarees', '/ready-to-ship', '/suits']) {
+    assert.ok(links.includes(`to="${href}"`), href);
+    assert.ok(glossary.includes(`href="${href}"`), href);
+  }
+  assert.match(next, /<SizingShopLinks includeReadyToShip=\{false\}/);
+  assert.match(next, /to="\/ready-to-ship"/);
+  assert.match(measurements, /<SizingShopLinks includeReadyToShip=\{false\} includeWeddingGuests=\{false\}/);
+});

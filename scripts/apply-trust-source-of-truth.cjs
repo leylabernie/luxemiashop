@@ -281,7 +281,7 @@ function patchApp() {
     '<Route path="/collections/kurta-pajama-vest" element={<Navigate to="/menswear" replace />} />',
     '<Route path="/collections/manthrakodi-sarees" element={<Navigate to="/sarees" replace />} />',
     '<Route path="/collections/saree-gowns" element={<Navigate to="/sarees" replace />} />',
-    '<Route path="/collections/navratri-garba-outfits-2026" element={<Navigate to="/collections/navratri-outfits" replace />} />',
+    '<Route path="/collections/navratri-garba-outfits-2026" element={<Navigate to="/lehengas" replace />} />',
   ];
   const missingRedirects = redirects.filter((route) => !source.includes(route));
   if (missingRedirects.length && source.includes(redirectMarker)) {

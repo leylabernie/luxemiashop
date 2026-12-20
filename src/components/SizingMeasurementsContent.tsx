@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ClipboardList, Printer, Ruler, Users } from '
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import SizingCallout from '@/components/SizingCallout';
+import SizingShopLinks from '@/components/SizingShopLinks';
 import { SIZING_CALLOUT_TOP, SIZING_CALLOUT_FIT, SIZING_CALLOUT_END } from '@/data/sizingCalloutCopy';
 
 type MeasurementRow = {
@@ -70,6 +71,7 @@ export default function SizingMeasurementsContent({ isStaticFallback = false }: 
             <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
               Record the measurements commonly requested for saree blouses, lehengas, suits, kurtas and sherwanis—then compare them with the exact product listing.
             </p>
+            <SizingShopLinks includeReadyToShip={false} includeWeddingGuests={false} />
             {isStaticFallback && (
               <p role="status" className="mx-auto mt-6 max-w-3xl text-sm text-muted-foreground">
                 Worksheet fields, unit selection and the print button become available when this page finishes loading. Enable JavaScript to use these controls; you can still read the instructions below.
