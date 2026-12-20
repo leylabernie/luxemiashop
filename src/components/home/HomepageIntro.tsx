@@ -51,11 +51,11 @@ const HERO_SLIDES: readonly HeroSlide[] = [
   },
   {
     id: 'lehengas-suits',
-    eyebrow: 'Sangeet · Reception · Festive',
-    heading: 'Designer Lehengas & Salwar Suits',
+    eyebrow: 'MENSWEAR · WEDDINGS & RECEPTIONS',
+    heading: 'Statement Sherwanis & Reception Wear',
     description:
-      'Compare embroidered wedding lehengas alongside Anarkali, sharara, and palazzo three-piece suits with clear listing-specific size details.',
-    primaryCta: { label: 'Shop Lehengas', href: '/lehengas' },
+      'Tailored Indo-Western sherwanis crafted with intricate floral embroidery for grooms, groomsmen, and evening celebrations.',
+    primaryCta: { label: 'SHOP MENSWEAR', href: '/menswear' },
     secondaryCta: { label: 'Shop Salwar Suits', href: '/suits' },
     theme: 'plum',
   },
