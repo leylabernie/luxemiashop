@@ -44,7 +44,9 @@ test('wedding-guest collection copy uses current route timing and qualified ship
   const weddingGuest = read('src/pages/WeddingGuestOutfits.tsx');
   const description = architecture.routes['/collections/wedding-guest-outfits'].description;
   assert.match(weddingGuest, /SHIPPING_TIMING_NOTICE/);
-  assert.match(weddingGuest, /may qualify for free shipping after discounts, with eligibility confirmed at checkout/);
+  assert.match(weddingGuest, /US_SHIPPING_RATE_NOTICE/);
+  assert.match(read('src/config/shippingPolicy.ts'), /Orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
+  assert.doesNotMatch(weddingGuest, /with free U\.S\. standard shipping on orders \$150\+/);
   assert.match(description, /up to 3 business days/);
   assert.match(description, /USPS Standard transit takes 5–14 business days/);
   assert.match(description, /other rates confirmed at checkout/);
@@ -156,4 +158,15 @@ test('party-wear shopping intro links to related collections before delivery cop
   const routeBlock = generated.slice(generated.indexOf('const productCardsHtml ='), generated.indexOf("} else if (route.path === '/'"));
   assert.ok(routeBlock.indexOf('createElement(PartyWearIntro)') < routeBlock.indexOf('${productCardsHtml}'));
   assert.ok(routeBlock.indexOf('routeContent +') > routeBlock.indexOf('${productCardsHtml}'));
+});
+
+test('shopping landing copy and prerender avoid unconditional $150 shipping claims', () => {
+  const unconditional = /free\s+U\.S\.\s+standard\s+shipping\s+on\s+orders\s+\$150\+/i;
+  for (const file of [
+    'src/pages/WeddingGuestOutfits.tsx', 'src/pages/NewArrivals.tsx',
+    'src/pages/HaldiOutfits.tsx', 'src/pages/EidOutfits.tsx',
+    'src/pages/DiwaliOutfits.tsx', 'src/config/reviewedLehengaCollections.json',
+    'scripts/prerender.js',
+  ]) assert.doesNotMatch(read(file), unconditional, file);
+  assert.match(read('scripts/prerender.js'), /Orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
 });

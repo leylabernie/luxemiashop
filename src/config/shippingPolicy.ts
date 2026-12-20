@@ -27,6 +27,9 @@ export const SHIPPING_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'] as 
 
 export const US_STANDARD_SHIPPING_RATE = 14.99;
 export const US_FREE_SHIPPING_THRESHOLD = 150;
+export const US_SHIPPING_RATE_NOTICE =
+  'U.S. standard shipping is $14.99 below $150. Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility.';
+
 
 // U.S. handling and transit are separate. USPS Standard is the only published
 // delivery window/rate here; checkout confirms any other available method.

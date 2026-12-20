@@ -53,7 +53,7 @@ const DiwaliOutfits = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Diwali Outfits — Current Festive Listings | LuxeMia"
-        description="Shop festive Diwali sarees, embroidered lehengas, salwar suits & menswear for celebrations and pujas. Free U.S. standard shipping on orders $150+."
+        description="Shop festive Diwali sarees, embroidered lehengas, salwar suits & menswear for celebrations and pujas."
         canonical="https://luxemia.shop/collections/diwali-outfits"
         breadcrumbs={[
           { name: 'Home', url: '/' },
