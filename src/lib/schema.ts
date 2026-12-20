@@ -74,8 +74,9 @@ export function generateReturnPolicySchema() {
     '@context': 'https://schema.org',
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'US',
-    // The preference window has item-level exclusions, so do not publish a
-    // universal numeric return deadline at Organization scope.
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 14,
+    restockingFee: 10, // 10% restocking fee for preference cash refunds
     returnMethod: 'https://schema.org/ReturnByMail',
     returnFees: 'https://schema.org/ReturnShippingFeesCustomerResponsibility',
     description: 'U.S. orders only. Eligible non-custom items: request written authorization within 7 calendar days after delivery and dispatch the return within 14 calendar days after delivery. Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. Custom Fit, custom blouse-stitched and altered items, jewelry, cut-to-specification fabric, bulk purchases and items marked final sale are excluded from preference returns; verified defects and LuxeMia errors remain covered. See the return policy for full terms.',
