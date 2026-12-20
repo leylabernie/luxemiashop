@@ -76,7 +76,7 @@ test('unverified product timing metadata does not change base, confirmation or f
  }
  const info=readFileSync(new URL('../src/components/product/ProductInfo.tsx',import.meta.url),'utf8');
  const detail=readFileSync(new URL('../src/pages/ProductDetail.tsx',import.meta.url),'utf8');
- assert.match(info,/productShippingTimingNotice\(\)/);
+ assert.match(info,/<ProductDeliverySummary/);
  assert.doesNotMatch(info,/productShippingTimingNotice\(shipsWithinDays\)|alterationShippingTimingNotice\(shipsWithinDays\)/);
  assert.match(detail,/productShippingTimingNotice\(\)/);
  assert.doesNotMatch(detail,/productShippingTimingNotice\(productShipsWithinDays\)/);

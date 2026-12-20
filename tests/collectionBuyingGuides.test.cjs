@@ -135,3 +135,25 @@ test('the React pages and prerenderer all read the shared architecture and guide
   assert.match(prerender, /renderShararaBuyingGuideHtml\(\)/);
   assert.match(prerender, /<h2>\$\{escapeHtml\(BUYING_GUIDES\.sharara\.heading\)\}<\/h2>/);
 });
+
+
+test('party-wear shopping intro links to related collections before delivery copy', () => {
+  const { buildSync } = require('esbuild');
+  const { createElement } = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const output = buildSync({ entryPoints: [path.join(root, 'src/components/collections/PartyWearIntro.tsx')], bundle: true, write: false, platform: 'node', format: 'cjs', packages: 'external', jsx: 'automatic' }).outputFiles[0].text;
+  const mod = { exports: {} };
+  new Function('require', 'module', 'exports', output)(require, mod, mod.exports);
+  const intro = renderToStaticMarkup(createElement(mod.exports.default));
+  for (const route of ['/collections/wedding-guest-outfits', '/sarees', '/suits']) assert.ok(intro.includes(`href="${route}"`));
+  assert.doesNotMatch(intro, /shipping|returns|delivery/i);
+  const listing = read('src/components/collections/CategoryListing.tsx');
+  assert.ok(listing.indexOf('<PartyWearIntro />') < listing.indexOf('<ProductCard'));
+  assert.ok(listing.indexOf('aria-label="Shipping and ordering information"') > listing.indexOf('<ProductCard'));
+  assert.match(listing, /quickAnswer && !isPartyWear/);
+  assert.match(listing, /seoDescription && !isPartyWear/);
+  const generated = read('scripts/prerender.js');
+  const routeBlock = generated.slice(generated.indexOf('const productCardsHtml ='), generated.indexOf("} else if (route.path === '/'"));
+  assert.ok(routeBlock.indexOf('createElement(PartyWearIntro)') < routeBlock.indexOf('${productCardsHtml}'));
+  assert.ok(routeBlock.indexOf('routeContent +') > routeBlock.indexOf('${productCardsHtml}'));
+});

@@ -18,7 +18,9 @@ export const WhyBuyFromLuxeMia = () => (
     <h3 id="why-luxemia-heading" className="font-medium text-foreground">
       Why Buy From LuxeMia?
     </h3>
-    <ul className="space-y-2 text-muted-foreground">
+    <details>
+      <summary className="cursor-pointer font-medium">Delivery, returns &amp; support details</summary>
+      <ul className="mt-2 space-y-2 text-muted-foreground">
       <li className="flex gap-2">
         <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         <span>
@@ -46,6 +48,7 @@ export const WhyBuyFromLuxeMia = () => (
           <Link to="/returns" className="text-link underline">See terms</Link>.
         </span>
       </li>
-    </ul>
+      </ul>
+    </details>
   </section>
 );

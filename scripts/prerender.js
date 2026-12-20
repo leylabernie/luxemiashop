@@ -157,6 +157,7 @@ const { measurementTitle, measurementDescription, sizeGuideTitle, sizeGuideDescr
 const { getCatalogMaterial } = await loadTsModule('src/lib/catalogMaterial.ts');
 const { getCanonicalUrl } = await loadTsModule('src/lib/canonicalUrl.ts');
 const { default: CommercialCollectionIntro } = await loadTsModule('src/components/collections/CommercialCollectionIntro.tsx', true);
+const { default: PartyWearIntro } = await loadTsModule('src/components/collections/PartyWearIntro.tsx', true);
 const { generateOfferShippingReferences, generateReturnPolicySchema } = await loadTsModule('src/lib/schema.ts');
 const { US_IMPORT_COVERAGE_NOTICE, DESTINATION_IMPORT_NOTICE, SHIPPING_ORIGIN_NOTICE, SHIPPING_TIMING_NOTICE, SHIPPING_PROCESSING_NOTICE, ALTERATION_TIMING_NOTICE, productShippingTimingNotice, alterationShippingTimingNotice } = await loadTsModule('src/config/shippingPolicy.ts');
 const { RETURN_POLICY_FAQ_ANSWER, RETURN_POLICY_SECTIONS, RETURN_POLICY_SEO_DESCRIPTION, RETURN_POLICY_UPDATED, QUALITY_ASSURANCE_SUMMARY, ALTERATION_CREDIT_SUMMARY, COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY, SUPPORT_CLAIM_SUMMARY, normalizeLegacyReturnCopy } = await loadTsModule('src/lib/returnPolicyCopy.ts');
@@ -3259,10 +3260,11 @@ function generateHtml(template, route, allShopifyProducts) {
     );
     mainBodyContent = `
       <h1>${escapeHtml(route.h1)}</h1>
-      ${routeContent}
+      ${route.path === '/collections/party-wear-lehengas' ? renderToStaticMarkup(createElement(PartyWearIntro)) : routeContent}
       <h2>Products in this Collection</h2>
       ${productCardsHtml}
-      ${overflowProductLinksHtml}`;
+      ${overflowProductLinksHtml}
+      ${route.path === '/collections/party-wear-lehengas' ? routeContent + '<p><a href="/returns">Read the return policy</a> before ordering.</p>' : ''}`;
   } else if (route.path === '/' && allShopifyProducts && allShopifyProducts.size > 0) {
     const homepageProducts = filterProductsForCategory(
       Array.from(allShopifyProducts.values()),

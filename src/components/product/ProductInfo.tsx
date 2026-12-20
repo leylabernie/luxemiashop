@@ -1,12 +1,10 @@
 import { mensPurchasePresentation, isMensSharedStockActive, ALTERATION_SERVICE_ID } from '@/lib/mensSharedStock';
 import {
   DESTINATION_IMPORT_NOTICE,
-  BASE_SHIPPING_TIMING_NOTICE,
   alterationShippingTimingNotice,
-  productShippingTimingNotice,
 } from '@/config/shippingPolicy';
 import { WELCOME_OFFER } from '@/config/welcomeOffer';
-import { CUSTOM_RETURN_SUMMARY, RETURN_REQUEST_WINDOW, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
+import { CUSTOM_RETURN_SUMMARY } from '@/lib/returnPolicyCopy';
 import { getCatalogMaterial } from '@/lib/catalogMaterial';
 import { occasionFromTags, resolvePinFulfillment } from '@/lib/pinterestPin';
 import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
@@ -1144,6 +1142,25 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       {metaToken && metaContext && <div className="border rounded p-3 text-sm"><p>Review or re-enter all options for this item; saving replaces its previous configuration. Then use Add to Bag to return to your complete Meta selection. Your other products and discount code stay saved; your regular bag is unchanged.</p><Link className="underline" to={metaReturnPath(metaToken)}>Return to my Meta selection without changing this item</Link></div>}
       <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif leading-tight">{product.title}</h1>
 
+      <section aria-label="Garment details" className="space-y-3">
+        <p className="text-sm leading-relaxed text-muted-foreground">{shortDescription}</p>
+        {includedBulletItems.length > 0 && (
+          <section aria-labelledby="whats-included-heading" className="rounded-sm bg-secondary/30 p-3.5 text-sm">
+            <h2 id="whats-included-heading" className="font-semibold">What's included</h2>
+            <ul className="mt-1.5 list-disc space-y-1 pl-5 text-muted-foreground">
+              {includedBulletItems.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        )}
+        {(productSpecs.fabric || (!includedBulletItems.length && productSpecs.includedPieces) || productSpecs.work) && (
+          <dl className="grid gap-2 rounded-sm bg-secondary/30 p-3.5 text-sm sm:grid-cols-2">
+            {productSpecs.fabric && <div><dt className="font-medium">Fabric</dt><dd className="text-muted-foreground">{productSpecs.fabric}</dd></div>}
+            {!includedBulletItems.length && productSpecs.includedPieces && <div><dt className="font-medium">Included pieces</dt><dd className="text-muted-foreground">{productSpecs.includedPieces}</dd></div>}
+            {productSpecs.work && <div className="sm:col-span-2"><dt className="font-medium">Work &amp; embellishment</dt><dd className="text-muted-foreground">{productSpecs.work}</dd></div>}
+          </dl>
+        )}
+      </section>
+
       {/* Price */}
       <div className="space-y-1">
         <div className="flex items-baseline gap-3">
@@ -1411,10 +1428,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
               <li>Request a color only if LuxeMia confirms availability in writing; a custom color is not guaranteed.</li>
               <li>The listed item may be altered to confirmed measurements; the supplied construction remains as described.</li>
-              <li>{alterationShippingTimingNotice()}</li>
               <li>Other design changes are not included unless LuxeMia confirms them in writing.</li>
-              <li>For deliveries outside the United States, import-charge treatment must be confirmed in writing before the order is accepted; do not assume duty-free delivery.</li>
-              <li>{CUSTOM_RETURN_SUMMARY}</li>
             </ul>
             <p className="text-xs sm:text-sm text-foreground">
               Before ordering for a fixed event date, send the product link, requested color, event date, and country to LuxeMia for confirmation.
@@ -1729,15 +1743,17 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               className="hidden sm:flex gap-2"
             />
 
-          <p className="text-xs leading-relaxed text-muted-foreground">Eligible non-custom U.S. items: request a return within {RETURN_REQUEST_WINDOW} after delivery; exchanges or store credit have a 0% restocking fee, cash refunds 10%. Custom items and exclusions apply. <Link to="/returns" className="text-link underline underline-offset-2">Return policy</Link></p>
           <p className="text-xs leading-relaxed text-muted-foreground">{WELCOME_OFFER.enabled ? <>{WELCOME_OFFER.code} saves {WELCOME_OFFER.discountPercent}% on an eligible first order · </> : null}<a href="https://wa.me/12153419990" className="font-medium text-link underline underline-offset-2">10-min styling on WhatsApp: +1-215-341-9990</a> · <a href="mailto:hello@luxemia.shop" className="font-medium text-link underline underline-offset-2">hello@luxemia.shop</a></p>
 
           {/* Dynamic Estimated Delivery Badge directly under Add to Cart */}
-          <EstimatedDeliveryBadge
-            isCustomTailored={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
-            confirmAvailability={product.tags?.includes('availability:Confirm before ordering')}
-            isUnstitched={isUnstitchedDelivery}
-          />
+          <details className="text-xs">
+            <summary className="cursor-pointer font-medium">Estimated delivery</summary>
+            <EstimatedDeliveryBadge
+              isCustomTailored={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
+              confirmAvailability={product.tags?.includes('availability:Confirm before ordering')}
+              isUnstitched={isUnstitchedDelivery}
+            />
+          </details>
 
           {/* Trust micro-strip */}
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
@@ -1780,23 +1796,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
       <Separator />
 
-      {includedBulletItems.length > 0 && (
-        <section aria-labelledby="whats-included-heading" className="rounded-sm bg-secondary/30 p-3.5 text-sm">
-          <h2 id="whats-included-heading" className="font-semibold">What's included</h2>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-muted-foreground">
-            {includedBulletItems.map(item => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-      )}
-
-      {(productSpecs.fabric || (!includedBulletItems.length && productSpecs.includedPieces) || productSpecs.work) && (
-        <dl className="grid gap-2 rounded-sm bg-secondary/30 p-3.5 text-sm sm:grid-cols-2">
-          {productSpecs.fabric && <div><dt className="font-medium">Fabric</dt><dd className="text-muted-foreground">{productSpecs.fabric}</dd></div>}
-          {!includedBulletItems.length && productSpecs.includedPieces && <div><dt className="font-medium">Included pieces</dt><dd className="text-muted-foreground">{productSpecs.includedPieces}</dd></div>}
-          {productSpecs.work && <div className="sm:col-span-2"><dt className="font-medium">Work &amp; embellishment</dt><dd className="text-muted-foreground">{productSpecs.work}</dd></div>}
-        </dl>
-      )}
-
       <SizingAlterationCallout
         productTitle={product.title}
         productType={product.productType}
@@ -1814,6 +1813,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         isUnstitched={isUnstitchedDelivery}
       >
         <p className="text-xs text-muted-foreground">{DESTINATION_IMPORT_NOTICE}</p>
+        {customizableProduct && <p className="text-xs text-muted-foreground">{alterationShippingTimingNotice()} For deliveries outside the United States, import-charge treatment must be confirmed in writing before the order is accepted; do not assume duty-free delivery. {CUSTOM_RETURN_SUMMARY}</p>}
 
         {/* Shipping terms — timing is confirmed from the selected product and service */}
         <DeliveryEstimate hasSemiStitchedVariant={hasSemiStitchedVariant} hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
@@ -1900,14 +1900,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
             )}
           </dd>
 
-          <dt className="font-medium text-foreground">Shipping Estimate</dt>
-          <dd className="text-muted-foreground">
-            {hasSelectedAlterations
-              ? alterationShippingTimingNotice()
-              : product.tags?.includes('availability:Confirm before ordering')
-                ? `Confirm size and availability before ordering. ${productShippingTimingNotice()}`
-                : BASE_SHIPPING_TIMING_NOTICE}
-          </dd>
 
           {productSpecs.color && (
             <>
@@ -1964,10 +1956,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         <div>
           <p className="text-sm font-medium">Order with sizing confidence</p>
           <p className="text-xs text-muted-foreground">
-            Message Mini on WhatsApp for personal sizing help before you order. {US_RETURNS_SHORT_SUMMARY}{' '}
-            <Link to="/returns" className="font-medium text-link hover:text-link/80 underline underline-offset-4">
-              Review the return policy and reporting steps
-            </Link>
+            Message Mini on WhatsApp for personal sizing help before you order.
           </p>
         </div>
       </div>
