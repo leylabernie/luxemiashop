@@ -86,7 +86,7 @@ test('homepage hero renders both CTAs, three trust columns and the verified sour
   assert.match(html, /aria-label="Previous slide"/);
   assert.match(html, /aria-label="Next slide"/);
   assert.match(html, /aria-label="Pause banner rotation"/);
-  for (const route of ['/collections/wedding-guest-outfits', '/wedding-party-orders', '/new-arrivals', '/lehengas', '/suits', '/ready-to-ship', 'https://www.ceremonyverse.com/']) {
+  for (const route of ['/collections/wedding-guest-outfits', '/wedding-party-orders', '/new-arrivals', '/menswear', '/suits', '/ready-to-ship', 'https://www.ceremonyverse.com/']) {
     assert.ok(html.includes(`href="${route}"`), `missing hero link ${route}`);
   }
   for (const heading of ['Custom-Stitched to Your Fit', 'Tracked Doorstep Delivery', 'U.S.-Based Sizing &amp; Order Support']) assert.ok(html.includes(heading));

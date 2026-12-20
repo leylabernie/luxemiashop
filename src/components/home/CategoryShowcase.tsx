@@ -111,10 +111,34 @@ const CategoryShowcase = () => {
         {/* Single-appearance category row: swipeable strip on mobile, single row on desktop */}
         <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-7 lg:gap-5">
           {categories.map((category) => {
+            const localBannerOverride = ({
+              menswear: '/images/banners/black-embroidered-traditional-sherwani.jpg',
+              suits: '/images/banners/peach-silk-blend-sequins-salwar-suit.jpg',
+            } as Partial<Record<CategorySlotId, string>>)[category.slot];
+            const bannerOverride = ({
+              sarees: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/saffron-mustard-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727257',
+              lehengas: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/hot-pink-georgette-jacket-lehenga-front.jpg?v=1797727247',
+            } as Partial<Record<CategorySlotId, string>>)[category.slot];
+            const bannerAltOverride = ({
+              sarees: 'Saffron Mustard Red Blouse Soft Silk Blend Embroidered Saree',
+              lehengas: 'Hot Pink Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set',
+              menswear: 'Black Embroidered Traditional Sherwani',
+              suits: 'Sequins Work Salwar Suit in Peach Silk Blend for Eid & Weddings',
+            } as Partial<Record<CategorySlotId, string>>)[category.slot];
             const live = latestImagery.categories[category.slot];
-            const imageSrc = live?.url || category.fallbackImage;
-            const imageWebp = live?.webpUrl || category.fallbackWebp;
-            const imageAlt = live?.alt || category.fallbackAlt;
+            const imageSrc = localBannerOverride
+              ? localBannerOverride
+              : bannerOverride
+                ? `${bannerOverride}&width=480`
+                : (live?.url || category.fallbackImage);
+            const imageWebp = localBannerOverride
+              ? undefined
+              : bannerOverride
+                ? `${bannerOverride}&width=360&format=webp 360w, ${bannerOverride}&width=480&format=webp 480w, ${bannerOverride}&width=720&format=webp 720w`
+                : (live?.webpUrl || category.fallbackWebp);
+            const imageAlt = (localBannerOverride || bannerOverride)
+              ? (bannerAltOverride || category.fallbackAlt)
+              : (live?.alt || category.fallbackAlt);
             return (
               <Link
                 key={category.href}
@@ -122,9 +146,15 @@ const CategoryShowcase = () => {
                 aria-label={`Shop ${category.name} — ${category.subtitle}`}
                 className="group w-[42vw] max-w-[210px] shrink-0 snap-start sm:w-auto sm:max-w-none"
               >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-[#e6d7cf] bg-[#efe6df] shadow-sm transition-shadow duration-300 group-hover:shadow-md">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[#e6d7cf] bg-[#efe6df] shadow-sm transition-shadow duration-300 group-hover:shadow-md">
                   <picture>
-                    <source srcSet={imageWebp} type="image/webp" />
+                    {imageWebp ? (
+                      <source
+                        srcSet={imageWebp}
+                        sizes={bannerOverride ? "(max-width: 639px) 42vw, (max-width: 1023px) 33vw, 200px" : undefined}
+                        type="image/webp"
+                      />
+                    ) : null}
                     <img
                       src={imageSrc}
                       alt={imageAlt}

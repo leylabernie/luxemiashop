@@ -51,11 +51,11 @@ const HERO_SLIDES: readonly HeroSlide[] = [
   },
   {
     id: 'lehengas-suits',
-    eyebrow: 'Sangeet · Reception · Festive',
-    heading: 'Designer Lehengas & Salwar Suits',
+    eyebrow: 'MENSWEAR · WEDDINGS & RECEPTIONS',
+    heading: 'Statement Sherwanis & Reception Wear',
     description:
-      'Compare embroidered wedding lehengas alongside Anarkali, sharara, and palazzo three-piece suits with clear listing-specific size details.',
-    primaryCta: { label: 'Shop Lehengas', href: '/lehengas' },
+      'Tailored Indo-Western sherwanis crafted with intricate floral embroidery for grooms, groomsmen, and evening celebrations.',
+    primaryCta: { label: 'SHOP MENSWEAR', href: '/menswear' },
     secondaryCta: { label: 'Shop Salwar Suits', href: '/suits' },
     theme: 'plum',
   },
@@ -226,7 +226,7 @@ export default function HomepageIntro() {
                     </Link>
                   </div>
 
-                  {latestImagery.hero[slide.id]?.title && latestImagery.hero[slide.id]?.handle && (
+                  {index === 0 ? (<Link to="/product/crimson-red-georgette-crepe-silk-blend-embroidered-jacket-style-shrug-lehenga-set" tabIndex={isActive ? 0 : -1} className={`mt-3 hidden max-w-lg text-[11px] leading-relaxed underline-offset-4 hover:underline lg:inline-block ${slideIsPlum ? 'text-[#fff9f4]/75 hover:text-[#fff9f4]' : 'text-[#5b4d4c] hover:text-[#291f20]'}`}>Shown: Crimson Red Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set · $100.00</Link>) : index === 1 ? (<Link to="/product/ivory-cream-red-blouse-soft-silk-blend-embroidered-saree" tabIndex={isActive ? 0 : -1} className={`mt-3 hidden max-w-lg text-[11px] leading-relaxed underline-offset-4 hover:underline lg:inline-block ${slideIsPlum ? 'text-[#fff9f4]/75 hover:text-[#fff9f4]' : 'text-[#5b4d4c] hover:text-[#291f20]'}`}>Shown: Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree · $173.00</Link>) : index === 2 ? (<Link to="/menswear" tabIndex={isActive ? 0 : -1} className={`mt-3 hidden max-w-lg text-[11px] leading-relaxed underline-offset-4 hover:underline lg:inline-block ${slideIsPlum ? 'text-[#fff9f4]/75 hover:text-[#fff9f4]' : 'text-[#5b4d4c] hover:text-[#291f20]'}`}>Explore Menswear & Sherwanis</Link>) : index === 3 ? (<Link to="/product/ivory-magenta-mustard-yellow-tie-dye-tussar-silk-blend-lehenga-choli" tabIndex={isActive ? 0 : -1} className={`mt-3 hidden max-w-lg text-[11px] leading-relaxed underline-offset-4 hover:underline lg:inline-block ${slideIsPlum ? 'text-[#fff9f4]/75 hover:text-[#fff9f4]' : 'text-[#5b4d4c] hover:text-[#291f20]'}`}>Shown: Ivory & Magenta Mustard Yellow Tie-Dye Tussar Silk Blend Lehenga Choli · $72.00</Link>) : latestImagery.hero[slide.id]?.title && latestImagery.hero[slide.id]?.handle && (
                     <Link
                       to={`/product/${latestImagery.hero[slide.id]?.handle}`}
                       tabIndex={isActive ? 0 : -1}
@@ -245,7 +245,9 @@ export default function HomepageIntro() {
                 {/* Image column — full-bleed backdrop on mobile, crisp right editorial frame on desktop */}
                 <div className="absolute inset-0 z-10 overflow-hidden lg:relative lg:h-full">
                   {(() => {
-                    const media = latestImagery.hero[slide.id];
+                 if (index === 0) return <picture className="block h-full w-full"><source srcSet="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-georgette-jacket-lehenga-front.jpg?v=1797727239&width=640&format=webp 640w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-georgette-jacket-lehenga-front.jpg?v=1797727239&width=960&format=webp 960w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-georgette-jacket-lehenga-front.jpg?v=1797727239&width=1280&format=webp 1280w" sizes="(max-width: 1023px) 100vw, 47vw" type="image/webp" /><img src="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-georgette-jacket-lehenga-front.jpg?v=1797727239&width=960" alt="Crimson Red Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-top" /></picture>;
+                if (index === 1) return <picture className="block h-full w-full"><source srcSet="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=640&format=webp 640w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=960&format=webp 960w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=1280&format=webp 1280w" sizes="(max-width: 1023px) 100vw, 47vw" type="image/webp" /><img src="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=960" alt="Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" /></picture>; if (index === 2) return <picture className="block h-full w-full"><img src="/images/banners/black-embroidered-traditional-sherwani.jpg" alt="Black Embroidered Traditional Sherwani" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" /></picture>; if (index === 3) return <picture className="block h-full w-full"><source srcSet="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-magenta-mustard-yellow-tie-dye-tussar-lehenga-full-hero-full-length.jpg?v=1797727308&width=640&format=webp 640w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-magenta-mustard-yellow-tie-dye-tussar-lehenga-full-hero-full-length.jpg?v=1797727308&width=960&format=webp 960w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-magenta-mustard-yellow-tie-dye-tussar-lehenga-full-hero-full-length.jpg?v=1797727308&width=1280&format=webp 1280w" sizes="(max-width: 1023px) 100vw, 47vw" type="image/webp" /><img src="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-magenta-mustard-yellow-tie-dye-tussar-lehenga-full-hero-full-length.jpg?v=1797727308&width=960" alt="Ivory & Magenta Mustard Yellow Tie-Dye Tussar Silk Blend Lehenga Choli" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" /></picture>;
+                const media = latestImagery.hero[slide.id];
                     if (!media) return null;
                     return (
                       <picture className="block h-full w-full">
