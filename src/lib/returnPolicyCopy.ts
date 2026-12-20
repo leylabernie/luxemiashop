@@ -95,6 +95,5 @@ export function normalizeLegacyReturnCopy(value: string): string {
     .replace(/\bEligible non-custom U\.S\. (?:items|orders) have 14-day(?: free)? returns\b[^<.!?]*(?:[.!?]|(?=<)|$)/gi, RETURN_POLICY_REFERENCE)
     .replace(/\b14-day free U\.S\. returns\b[^<.!?]*(?:[.!?]|(?=<)|$)/gi, RETURN_POLICY_REFERENCE)
     .replace(/\bRequest (?:your return|returns) within 14 calendar days (?:of|after) delivery\b[^<.!?]*(?:[.!?]|(?=<)|$)/gi, RETURN_POLICY_REFERENCE)
-    .replace(/\b48[- ]hour (?:photo-verified )?order protection\b/gi, 'covered-order-issue protection')
-    .replace(/\b48 hours\b/gi, '7 calendar days');
+    .replace(/\b48[- ]hour (?:photo-verified )?order protection\b/gi, 'covered-order-issue protection');
 }

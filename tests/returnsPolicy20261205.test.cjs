@@ -162,6 +162,7 @@ test('catalog normalization retires both obsolete final-sale and abandoned free-
   assert.match(clean, /within 7 calendar days of delivery/);
   assert.doesNotMatch(clean, /All sales are final|Change-of-mind returns are not accepted|14-day free|prepaid label|Request your return within 14/i);
   assert.equal(policy.normalizeLegacyReturnCopy(clean), clean);
+  assert.equal(policy.normalizeLegacyReturnCopy('Notify support within 48 hours.'), 'Notify support within 48 hours.');
   for (const current of [policy.US_RETURN_ELIGIBILITY, policy.US_RETURN_COST, policy.CUSTOM_RETURN_EXCLUSION, policy.OTHER_RETURN_EXCLUSIONS, policy.INTERNATIONAL_RETURN_NOTICE, policy.RETURN_POLICY_FAQ_ANSWER]) assert.equal(policy.normalizeLegacyReturnCopy(current), current);
   for (const legacy of [
     'All sales final.', 'Voluntary change-of-mind returns and exchanges are not accepted.',
