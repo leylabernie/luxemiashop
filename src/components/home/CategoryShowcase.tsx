@@ -112,7 +112,7 @@ const CategoryShowcase = () => {
         <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-7 lg:gap-5">
           {categories.map((category) => {
             const localBannerOverride = ({
-              menswear: '/images/banners/black-suiting-blend-floral-indo-western-sherwani.jpg',
+              menswear: '/images/banners/black-embroidered-traditional-sherwani.jpg',
               suits: '/images/banners/peach-silk-blend-sequins-salwar-suit.jpg',
             } as Partial<Record<CategorySlotId, string>>)[category.slot];
             const bannerOverride = ({
@@ -122,7 +122,7 @@ const CategoryShowcase = () => {
             const bannerAltOverride = ({
               sarees: 'Saffron Mustard Red Blouse Soft Silk Blend Embroidered Saree',
               lehengas: 'Hot Pink Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set',
-              menswear: 'Floral Indo-Western Sherwani in Black Suiting Blend for Reception',
+              menswear: 'Black Embroidered Traditional Sherwani',
               suits: 'Sequins Work Salwar Suit in Peach Silk Blend for Eid & Weddings',
             } as Partial<Record<CategorySlotId, string>>)[category.slot];
             const live = latestImagery.categories[category.slot];
