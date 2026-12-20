@@ -1557,7 +1557,7 @@ const semanticCommerceRoutes = [
   })),
   {
     path: '/festive-wear', title: 'Indian Festive Wear | LuxeMia', h1: 'Indian Festive Wear',
-    description: 'Shop Indian festive outfits for Navratri, Garba, Diwali and other celebrations.',
+    description: 'Shop Indian festive outfits for Diwali and other celebrations.',
   },
   {
     path: '/indian-wedding-guest-outfits', title: 'Indian Wedding Guest Outfits | LuxeMia', h1: 'Indian Wedding Guest Outfits',
@@ -1655,7 +1655,7 @@ const routes = [
       <ul>
         <li><a href="/suits?sub=wedding">Wedding Suits</a> — Elegant salwar kameez for wedding celebrations</li>
         <li><a href="/suits?sub=party-wear">Party Wear Suits</a> — Stunning suits for festive occasions</li>
-        <li><a href="/suits?sub=festive">Festive Suits</a> — Vibrant suits for Diwali, Eid & Navratri</li>
+        <li><a href="/suits?sub=festive">Festive Suits</a> — Vibrant suits for Diwali & Eid</li>
         <li><a href="/suits?sub=casual">Casual Suits</a> — Everyday ethnic wear for women</li>
       </ul>
       <h2>Shop Suits by Style</h2>
@@ -1730,7 +1730,7 @@ const routes = [
       <ul>
         <li><a href="/sarees?sub=reception">Reception Sarees</a> — Glamorous sarees for the reception</li>
         <li><a href="/sarees?sub=party-wear">Party Wear Sarees</a> — Statement sarees for parties</li>
-        <li><a href="/sarees?sub=festive">Festive Sarees</a> — Vibrant sarees for Diwali, Eid & Navratri</li>
+        <li><a href="/sarees?sub=festive">Festive Sarees</a> — Vibrant sarees for Diwali & Eid</li>
       </ul>
       <h2>Shop Sarees by Fabric</h2>
       <ul>
@@ -1978,7 +1978,7 @@ const routes = [
       </ul>
       <h2>Shop Kids by Occasion</h2>
       <ul>
-        <li><a href="/kids?sub=festive">Festive Outfits</a> — Navratri, Diwali and celebration wear</li>
+        <li><a href="/kids?sub=festive">Festive Outfits</a> — Diwali and celebration wear</li>
         <li><a href="/kids?sub=wedding">Wedding Outfits</a> — Ceremonies and wedding-guest looks for kids</li>
       </ul>
       <h2>Kids' Sizing and Fit</h2>
@@ -2170,9 +2170,9 @@ const routes = [
   {
     path: '/collections/festive-wear',
     title: 'Festive Wear | Diwali, Eid & Celebration Outfits | LuxeMia',
-    description: 'Shop festive wear at LuxeMia. Beautiful Indian outfits for Diwali, Eid, Navratri & celebrations. Sarees, lehengas, suits & more.',
+    description: 'Shop festive wear at LuxeMia. Beautiful Indian outfits for Diwali, Eid & celebrations. Sarees, lehengas, suits & more.',
     h1: 'Festive Wear Collection',
-    content: '<p>Celebrate every occasion in style with our festive wear collection. Beautiful sarees, lehengas, and suits perfect for Diwali, Eid, Navratri, and all your special celebrations.</p>',
+    content: '<p>Celebrate every occasion in style with our festive wear collection. Beautiful sarees, lehengas, and suits perfect for Diwali, Eid, and all your special celebrations.</p>',
   },
 
   {
