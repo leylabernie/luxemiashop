@@ -74,7 +74,7 @@ export const DeliveryEstimate = ({
               {SHIPPING_ORIGIN_NOTICE} Tracked shipping is available to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa and Mauritius.
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. USPS Standard transit takes 5–14 business days after dispatch. Other shipping methods and rates, if available for your address and order, are confirmed at checkout. Tracking is sent after dispatch.
+            Standard shipping is $14.99 below $150. Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility. Standard transit is 5–7 business days to US/UK/CA via DHL/FedEx (15–18 business days total). Other shipping methods and rates, if available for your address and order, are confirmed at checkout. Tracking is sent after dispatch.
             </p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export const DeliveryEstimate = ({
           <div className="flex items-start gap-2">
             <Clock className="mt-0.5 h-3.5 w-3.5 text-amber-600" />
             <p className="text-muted-foreground">
-              {hasSemiStitchedVariant ? 'Selected finishing and requested Custom Fit' : 'Requested Custom Fit'}, blouse stitching, pico &amp; fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit, not once per service. USPS Standard transit takes 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Confirm any fabric-piece stitching service separately; the listed construction is unchanged.
+          {hasSemiStitchedVariant ? 'Selected finishing and requested Custom Fit' : 'Requested Custom Fit'}, blouse stitching, pico &amp; fall, or other finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count this handling once per outfit, not once per service. Standard transit is 5–7 business days to US/UK/CA via DHL/FedEx (15–18 business days total). Other shipping methods and rates, if available, are confirmed at checkout. Confirm any fabric-piece stitching service separately; the listed construction is unchanged.
             </p>
           </div>
         )}
