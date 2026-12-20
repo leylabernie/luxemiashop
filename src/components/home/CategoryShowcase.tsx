@@ -111,8 +111,9 @@ const CategoryShowcase = () => {
         {/* Single-appearance category row: swipeable strip on mobile, single row on desktop */}
         <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-7 lg:gap-5">
           {categories.map((category) => {
-            const live = latestImagery.categories[category.slot];
-            const imageSrc = live?.url || category.fallbackImage;
+         const bannerOverride = ({ sarees: '/images/banners/category-sarees.jpg', lehengas: '/images/banners/category-lehengas.jpg', menswear: '/images/banners/category-menswear.jpg', suits: '/images/banners/category-suits-anarkalis.jpg' } as Partial<Record<CategorySlotId, string>>)[category.slot];
+      const live = latestImagery.categories[category.slot];
+            const imageSrc = bannerOverride || live?.url || category.fallbackImage;
             const imageWebp = live?.webpUrl || category.fallbackWebp;
             const imageAlt = live?.alt || category.fallbackAlt;
             return (
@@ -122,9 +123,9 @@ const CategoryShowcase = () => {
                 aria-label={`Shop ${category.name} — ${category.subtitle}`}
                 className="group w-[42vw] max-w-[210px] shrink-0 snap-start sm:w-auto sm:max-w-none"
               >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-[#e6d7cf] bg-[#efe6df] shadow-sm transition-shadow duration-300 group-hover:shadow-md">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[#e6d7cf] bg-[#efe6df] shadow-sm transition-shadow duration-300 group-hover:shadow-md">
                   <picture>
-                    <source srcSet={imageWebp} type="image/webp" />
+                    {!bannerOverride && <source srcSet={imageWebp} type="image/webp" />}
                     <img
                       src={imageSrc}
                       alt={imageAlt}
@@ -132,7 +133,7 @@ const CategoryShowcase = () => {
                       height={480}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </picture>
                 </div>
