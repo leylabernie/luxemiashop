@@ -245,7 +245,9 @@ export default function HomepageIntro() {
                 {/* Image column — full-bleed backdrop on mobile, crisp right editorial frame on desktop */}
                 <div className="absolute inset-0 z-10 overflow-hidden lg:relative lg:h-full">
                   {(() => {
-                    const media = latestImagery.hero[slide.id];
+                if (index === 0) return <img src="/images/banners/hero-wedding-elegance.jpg" alt={slide.heading} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-center" />;
+               if (index === 1) return <img src="/images/banners/hero-wedding-guest-bridal.jpg" alt={slide.heading} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />;
+                const media = latestImagery.hero[slide.id];
                     if (!media) return null;
                     return (
                       <picture className="block h-full w-full">
