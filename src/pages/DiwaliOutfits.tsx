@@ -164,7 +164,6 @@ const DiwaliOutfits = () => {
                 <h3 className="font-medium text-foreground mb-2">Related Guides</h3>
                 <ul className="list-disc pl-5 space-y-1">
                   <li><Link to="/blog/styling-indian-ethnic-wear-festive-occasions-abroad" className="text-primary underline">Festive Indian Outfit Styling Guide</Link></li>
-                  <li><Link to="/collections/navratri-outfits" className="text-primary underline">Navratri Outfits</Link></li>
                   <li><Link to="/blog/wedding-guest-outfit-ideas" className="text-primary underline">Indian Wedding Guest Outfit Guide 2026</Link></li>
                   <li><Link to="/lehengas" className="text-primary underline">Shop Lehengas</Link> | <Link to="/sarees" className="text-primary underline">Shop Sarees</Link> | <Link to="/suits" className="text-primary underline">Shop Anarkali Suits</Link></li>
                 </ul>
@@ -183,7 +182,6 @@ const DiwaliOutfits = () => {
               <Link to="/suits"><Button variant="outline" size="sm">Anarkali Suits</Button></Link>
               <Link to="/indowestern"><Button variant="outline" size="sm">Indo-Western</Button></Link>
               <Link to="/collections/eid-outfits"><Button variant="outline" size="sm">Eid Outfits</Button></Link>
-              <Link to="/collections/navratri-outfits"><Button variant="outline" size="sm">Navratri Outfits</Button></Link>
             </div>
           </div>
         </section>
@@ -211,3 +209,4 @@ const DiwaliOutfits = () => {
 };
 
 export default DiwaliOutfits;
+

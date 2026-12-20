@@ -1558,7 +1558,6 @@ const semanticCommerceRoutes = [
   {
     path: '/festive-wear', title: 'Indian Festive Wear | LuxeMia', h1: 'Indian Festive Wear',
     description: 'Shop Indian festive outfits for Navratri, Garba, Diwali and other celebrations.',
-    content: '<p>Browse celebration-focused outfits separately from bridal shopping, then confirm each item’s included pieces, stitching, size, processing and availability.</p><h2>Shop by celebration</h2><p><a href="/collections/navratri-outfits">Navratri and Garba outfits</a>, <a href="/collections/diwali-outfits">Diwali outfits</a>, and <a href="/menswear">festive menswear</a>.</p>',
   },
   {
     path: '/indian-wedding-guest-outfits', title: 'Indian Wedding Guest Outfits | LuxeMia', h1: 'Indian Wedding Guest Outfits',
@@ -2485,7 +2484,6 @@ const routes = [
     `,
   },
   {
-    path: '/collections/navratri-outfits',
     category: 'occasion:navratri',
     title: 'Navratri Outfits USA 2026 | Garba Styles | LuxeMia',
     description: 'Shop Navratri outfits in the USA for Garba and Dandiya, including chaniya choli and festive styles. Tracked U.S. shipping; FIRST10 for eligible first orders.',
@@ -2496,7 +2494,6 @@ const routes = [
       <h2>Choose a Navratri Outfit</h2>
       <p>For Garba and Dandiya, compare skirt or garment length, closures, measurements, stitching status, included pieces, and embellishment placement. Open the exact listing to confirm fabric, work, size options, price, and availability.</p>
       <ul>
-        <li><a href="/blog/navratri-9-day-color-guide-2026">Navratri Outfits USA 2026 Buying Guide</a></li>
         <li><a href="/lehengas">Shop Lehengas and Chaniya Choli</a></li>
         <li><a href="/suits">Shop Anarkali and Salwar Suits</a></li>
         <li><a href="/sizing-measurements-guide">Sizing and Measurement Guide</a></li>
@@ -3753,3 +3750,4 @@ main().catch(err => {
   console.error('[prerender] Fatal error:', err);
   process.exit(1);
 });
+

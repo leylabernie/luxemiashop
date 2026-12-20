@@ -68,13 +68,11 @@ export const PRERENDERED_ROUTES: Set<string> = new Set([
   '/collections/wedding-guest-outfits',
   '/collections/mehendi-outfits',
   '/collections/eid-outfits',
-  '/collections/navratri-outfits',
   '/collections/haldi-outfits',
   '/authors/luxemia-editorial-team',
   '/blog/accessorize-indian-ethnic-wear',
   '/blog/anamika-khanna-designer-profile-kolkata-couture',
   '/blog/bindi-meaning-history-indian-women',
-  '/blog/chaniya-choli-versus-lehenga',
   '/blog/cultural-context',
   '/blog/custom-bridesmaid-wedding-guest-lehenga-online-usa',
   '/blog/custom-deep-neckline-elbow-sleeve-saree-blouse-online-usa',
@@ -94,7 +92,6 @@ export const PRERENDERED_ROUTES: Set<string> = new Set([
   '/blog/indian-wedding-terms-glossary-50-events-rituals-roles',
   '/blog/lehenga-vs-sharara-vs-anarkali-comparison',
   '/blog/manish-malhotra-bollywood-bridal-designer-profile',
-  '/blog/navratri-9-day-color-guide-2026',
   '/blog/plus-size-indian-ethnic-wear-guide',
   '/blog/rahul-mishra-designer-profile-paris-haute-couture-sustainable',
   '/blog/ready-to-ship-versus-made-to-order',
@@ -116,3 +113,4 @@ export const PRERENDERED_ROUTES: Set<string> = new Set([
   '/blog/what-should-guests-wear-to-a-mehendi',
   '/blog/what-should-guests-wear-to-a-sangeet',
 ]);
+

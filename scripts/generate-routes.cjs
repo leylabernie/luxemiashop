@@ -108,7 +108,6 @@ const STATIC_ROUTES = [
   '/collections/wedding-guest-outfits',
   '/collections/mehendi-outfits',
   '/collections/eid-outfits',
-  '/collections/navratri-outfits',
   '/collections/haldi-outfits',
   // Blog topic hubs — each route must contain at least one published article
   '/blog/indian-wedding-guest-attire',
@@ -402,3 +401,4 @@ main().catch((err) => {
   console.error('[generate-routes] Fatal error:', err);
   process.exitCode = 1;
 });
+

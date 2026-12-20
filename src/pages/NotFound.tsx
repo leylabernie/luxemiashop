@@ -42,7 +42,6 @@ const NotFound = () => {
   if (path.includes('wedding') && path.includes('guest')) suggestions.push({ label: 'Wedding Guest Outfits', to: '/collections/wedding-guest-outfits' });
   if (path.includes('mehendi') || path.includes('mehndi')) suggestions.push({ label: 'Mehendi Outfits', to: '/collections/mehendi-outfits' });
   if (path.includes('eid')) suggestions.push({ label: 'Eid Outfits', to: '/collections/eid-outfits' });
-  if (path.includes('navratri') || path.includes('garba')) suggestions.push({ label: 'Navratri Outfits', to: '/collections/navratri-outfits' });
   if (path.includes('blog')) suggestions.push({ label: 'Read the Blog', to: '/blog' });
   if (path.includes('nri') || path.includes('usa') || path.includes('canada') || path.includes('uk'))
     suggestions.push({ label: 'NRI Shopping Hub', to: '/nri' });
@@ -131,3 +130,4 @@ const NotFound = () => {
 };
 
 export default NotFound;
+

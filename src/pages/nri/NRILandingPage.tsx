@@ -33,7 +33,7 @@ const NRILandingPage = ({ config }: { config: CountryConfig }) => {
 
   const occasions = [
     { name: 'Wedding', link: '/collections?occasion=wedding', description: 'Bridal lehengas, wedding sarees & reception outfits' },
-    { name: 'Festive', link: '/collections?occasion=festive', description: 'Eid, Diwali, Navratri & celebration wear' },
+    { name: 'Festive', link: '/collections?occasion=festive', description: 'Eid, Diwali & celebration wear' },
     { name: 'Casual', link: '/collections?occasion=casual', description: 'Everyday kurtas, suits & contemporary styles' },
   ];
 

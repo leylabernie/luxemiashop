@@ -20,7 +20,6 @@
     "validate:openai-search-feed": "node scripts/validate-openai-search-feed.cjs",
     "validate:commercial-catalog": "node scripts/validate-commercial-catalog-quality.cjs",
     "test:checkout-url": "node --test tests/checkout-url.test.cjs",
-    "validate:navratri-traffic": "node scripts/validate-navratri-traffic.cjs",
     "validate:blog": "node scripts/validate-blog-content.cjs",
     "validate:policy-copy": "node scripts/validate-trust-source-of-truth.cjs",
     "validate:trust": "node scripts/validate-trust-source-of-truth.cjs",
@@ -104,3 +103,4 @@
     "vite": "^5.4.19"
   }
 }
+
