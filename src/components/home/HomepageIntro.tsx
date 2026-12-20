@@ -226,7 +226,7 @@ export default function HomepageIntro() {
                     </Link>
                   </div>
 
-                  {latestImagery.hero[slide.id]?.title && latestImagery.hero[slide.id]?.handle && (
+                  {index === 0 ? (<p className={`mt-3 hidden max-w-lg text-[11px] leading-relaxed lg:inline-block ${slideIsPlum ? 'text-[#fff9f4]/75' : 'text-[#5b4d4c]'}`}>Shown: Embroidered Lehenga Choli in Maroon Silk Blend for Weddings · $620.00</p>) : index === 1 ? (<p className={`mt-3 hidden max-w-lg text-[11px] leading-relaxed lg:inline-block ${slideIsPlum ? 'text-[#fff9f4]/75' : 'text-[#5b4d4c]'}`}>Shown: Festive Beaded Saree in Grey Net for Wedding Reception · $459.00</p>) : latestImagery.hero[slide.id]?.title && latestImagery.hero[slide.id]?.handle && (
                     <Link
                       to={`/product/${latestImagery.hero[slide.id]?.handle}`}
                       tabIndex={isActive ? 0 : -1}
@@ -245,8 +245,8 @@ export default function HomepageIntro() {
                 {/* Image column — full-bleed backdrop on mobile, crisp right editorial frame on desktop */}
                 <div className="absolute inset-0 z-10 overflow-hidden lg:relative lg:h-full">
                   {(() => {
-                if (index === 0) return <img src="/images/banners/hero-wedding-elegance.jpg" alt={slide.heading} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-center" />;
-               if (index === 1) return <img src="/images/banners/hero-wedding-guest-bridal.jpg" alt={slide.heading} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />;
+                 if (index === 0) return <img src="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Maroon-Silk-Wedding-Wear-Embroidery-Work-Readymade-Lehenga-Choli-1237_1.jpg?v=1797615216" alt="Embroidered Lehenga Choli in Maroon Silk Blend for Weddings" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-top" />;
+                if (index === 1) return <img src="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Grey-Net-Wedding-Wear-Beads-Work-Readymade-Blouse-With-Saree-KS-5804_1.jpg?v=1797610469" alt="Festive Beaded Saree in Grey Net for Wedding Reception" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />;
                 const media = latestImagery.hero[slide.id];
                     if (!media) return null;
                     return (
