@@ -11,6 +11,7 @@
 const fs = require('fs');
 const { serializeJsonLd } = require('../src/lib/serializeJsonLd.cjs');
 const path = require('path');
+const { US_RETURNS_SHORT_SUMMARY } = require('../src/lib/returnPolicySummary.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
@@ -49,40 +50,6 @@ function write(relative, content) {
   if (before === content) return;
   fs.writeFileSync(file, content, 'utf8');
   changed.push(relative);
-}
-
-function replaceFunction(source, functionName, replacement) {
-  const expression = new RegExp(`(?:export\\s+)?function\\s+${functionName}\\s*\\(`);
-  const match = expression.exec(source);
-  if (!match) return source;
-  const start = match.index;
-  const openingBrace = source.indexOf('{', start);
-  if (openingBrace < 0) return source;
-
-  let depth = 0;
-  let quote = null;
-  let escaped = false;
-  for (let index = openingBrace; index < source.length; index += 1) {
-    const char = source[index];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
-      else if (char === quote) quote = null;
-      continue;
-    }
-    if (char === '\'' || char === '"' || char === '`') {
-      quote = char;
-      continue;
-    }
-    if (char === '{') depth += 1;
-    if (char === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        return `${source.slice(0, start)}${replacement}${source.slice(index + 1)}`;
-      }
-    }
-  }
-  return source;
 }
 
 function removeObjectProperty(source, propertyName) {
@@ -306,11 +273,8 @@ function patchSchema() {
   source = source
     .replace("export const LEGAL_BUSINESS_NAME = 'Glamour Indian Wear';", 'export const LEGAL_BUSINESS_NAME = BRAND_NAME;')
     .replace(/\n\s*legalName: LEGAL_BUSINESS_NAME,?/g, '');
-  source = replaceFunction(
-    source,
-    'generateReturnPolicySchema',
-    "export function generateReturnPolicySchema() {\n  return {\n    '@context': 'https://schema.org',\n    '@type': 'MerchantReturnPolicy',\n    applicableCountry: 'US',\n    // The preference window has item-level exclusions, so do not publish a\n    // universal numeric return deadline at Organization scope.\n    returnMethod: 'https://schema.org/ReturnByMail',\n    returnFees: 'https://schema.org/ReturnShippingFeesCustomerResponsibility',\n    description: 'U.S. orders only. Eligible non-custom items: request written authorization within 7 calendar days after delivery and dispatch the return within 14 calendar days after delivery. Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. Custom Fit, custom blouse-stitched and altered items, jewelry, cut-to-specification fabric, bulk purchases and items marked final sale are excluded from preference returns; verified defects and LuxeMia errors remain covered. See the return policy for full terms.',\n    merchantReturnLink: `${SITE_URL}/returns`,\n  };\n}",
-  );
+  // src/lib/schema.ts owns the return-policy schema. Do not regenerate the
+  // function here: build-time copies can otherwise silently restore old terms.
   // `sameAs` is intentionally preserved. Unlike shipping/return copy, it makes
   // no factual promise to the shopper — it declares which external profiles
   // belong to this business. Stripping it removed LuxeMia's entity-identity
@@ -397,7 +361,7 @@ function patchIndex() {
   });
 
   html = html
-    .replace(/All sales are final and exchanges are not accepted\./g, 'Eligible non-custom U.S. returns: request written authorization within 7 calendar days after delivery and dispatch the authorized return within 14 calendar days after delivery. Preference returns require customer-paid tracked postage; size or style exchanges and store credit have a 0% restocking fee, while cash refunds have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. No unboxing video is required. See /returns for full terms.')
+    .replace(/All sales are final and exchanges are not accepted\./g, US_RETURNS_SHORT_SUMMARY)
     .replace(/Shipping is available to the United States only\./g, `Shipping is available to ${DESTINATION_NAMES}.`);
   write(relative, html);
 }

@@ -236,10 +236,11 @@ test('organic-search eligibility respects jewelry, custom-cut fabric and explici
 });
 
 test('discovery, initial HTML, landing, future catalog sync and build writers disclose the same deadlines and costs', () => {
-  for (const file of ['index.html', 'public/llms-full.txt', 'scripts/generate-llms-full.cjs', 'supabase/functions/sync-to-shopify/index.ts', 'scripts/apply-trust-source-of-truth.cjs']) {
+  for (const file of ['index.html', 'public/llms-full.txt', 'supabase/functions/sync-to-shopify/index.ts']) {
     assert(read(file).toLowerCase().includes(policy.US_RETURNS_SHORT_SUMMARY.toLowerCase()), file);
     assert.doesNotMatch(read(file), /14-day free|14-day request window|prepaid label and no restocking fee/i, file);
   }
+  for (const file of ['scripts/generate-llms-full.cjs', 'scripts/apply-trust-source-of-truth.cjs']) assert.match(read(file), /US_RETURNS_SHORT_SUMMARY/);
   const landing = JSON.parse(read('src/config/usaLandingPage.json'));
   assert.equal(landing.buyerDetails[3].copy, policy.US_RETURNS_SHORT_SUMMARY);
   // Email copy is separately consumed as CJS; its dedicated parity test also
@@ -260,6 +261,16 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
     const migratedIndex = fs.readFileSync(indexPath, 'utf8').replace(policy.US_RETURNS_SHORT_SUMMARY, 'All sales are final and exchanges are not accepted.');
     assert.notEqual(migratedIndex, fs.readFileSync(indexPath, 'utf8'));
     fs.writeFileSync(indexPath, migratedIndex);
+    // A policy change made in the canonical schema must survive every build
+    // rewrite instead of being replaced by an embedded historical function.
+    const schemaPath = path.join(fixture, 'src/lib/schema.ts');
+    const schemaBefore = fs.readFileSync(schemaPath, 'utf8');
+    const schemaUpdated = schemaBefore.replace(
+      'Eligible non-custom items: request written authorization within 7 calendar days',
+      'Eligible non-custom items: request written authorization within 48 hours',
+    );
+    assert.notEqual(schemaUpdated, schemaBefore);
+    fs.writeFileSync(schemaPath, schemaUpdated);
     const faqPath = path.join(fixture, 'src/pages/FAQ.tsx');
     fs.writeFileSync(faqPath, fs.readFileSync(faqPath, 'utf8').replace('answer: RETURN_POLICY_FAQ_ANSWER,', "answer: 'All sales are final and exchanges are not accepted. Review the exact product measurements and contact LuxeMia before ordering if the listing is unclear.',"));
     const metaPath = path.join(fixture, 'src/lib/seoMetadata.ts');
@@ -272,6 +283,7 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
     const once = watched.map(file => fs.readFileSync(path.join(fixture, file), 'utf8'));
     run();
     watched.forEach((file, index) => assert.equal(fs.readFileSync(path.join(fixture, file), 'utf8'), once[index], file));
+    assert.equal(fs.readFileSync(schemaPath, 'utf8'), schemaUpdated);
     assert.match(fs.readFileSync(metaPath, 'utf8'), /import \{ RETURN_POLICY_SEO_DESCRIPTION \}/);
     assert.match(fs.readFileSync(indexPath, 'utf8'), /request written authorization within 7 calendar days/);
     assert.doesNotMatch(fs.readFileSync(faqPath, 'utf8'), /all sales are final|14-day free|14-day request window/i);
@@ -294,4 +306,29 @@ test('modified feed entries typecheck with the deployed NodeNext module format, 
     '--target', 'ES2022', '--esModuleInterop', '--resolveJsonModule', '--strict',
     '--noUnusedLocals', '--skipLibCheck', '--allowJs', 'api/gmc-feed.ts', 'api/merchant-feed.ts'],
   { cwd: root, stdio: 'pipe' });
+});
+
+test('llms inventory generator reads updated return summary from shared policy source', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'luxemia-llms-policy-'));
+  try {
+    for (const file of [
+      'scripts/generate-llms-full.cjs', 'src/config/shippingTiming.cjs',
+      'src/config/seoArchitecture.json', 'src/config/emptyCatalogRoutes.json',
+      'src/lib/returnPolicySummary.cjs',
+    ]) {
+      const target = path.join(fixture, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(path.join(root, file), target);
+    }
+    fs.mkdirSync(path.join(fixture, 'public'));
+    const sourcePath = path.join(fixture, 'src/lib/returnPolicySummary.cjs');
+    const source = fs.readFileSync(sourcePath, 'utf8');
+    const updated = source.replace('within 7 calendar days', 'within 48 hours');
+    assert.notEqual(source, updated);
+    fs.writeFileSync(sourcePath, updated);
+    execFileSync(process.execPath, [path.join(fixture, 'scripts/generate-llms-full.cjs')], { cwd: fixture, stdio: 'pipe' });
+    const output = fs.readFileSync(path.join(fixture, 'public/llms-full.txt'), 'utf8');
+    assert.match(output, /request written authorization within 48 hours/);
+    assert.doesNotMatch(output, /request written authorization within 7 calendar days/);
+  } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 });

@@ -1,3 +1,6 @@
+import { US_RETURNS_SHORT_SUMMARY } from './returnPolicySummary.cjs';
+export { US_RETURNS_SHORT_SUMMARY };
+
 // Notification and dispatch are separate deadlines, both measured from delivery.
 export const RETURN_REQUEST_WINDOW_DAYS = 7;
 export const RETURN_REQUEST_WINDOW = '7 calendar days';
@@ -37,9 +40,6 @@ export const OTHER_RETURN_EXCLUSIONS =
 
 export const INTERNATIONAL_RETURN_NOTICE =
   'The voluntary non-defective return offer applies to U.S. deliveries only. For other destinations, voluntary change-of-mind returns are not offered; covered-order-issue protection and mandatory consumer rights remain unaffected.';
-
-export const US_RETURNS_SHORT_SUMMARY =
-  'Eligible non-custom U.S. returns: request written authorization within 7 calendar days after delivery and dispatch the authorized return within 14 calendar days after delivery. Preference returns require customer-paid tracked postage; size or style exchanges and store credit have a 0% restocking fee, while cash refunds have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. No unboxing video is required. See /returns for full terms.';
 
 export const RETURN_POLICY_SECTIONS = [
   {
