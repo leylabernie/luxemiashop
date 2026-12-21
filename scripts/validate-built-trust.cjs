@@ -123,7 +123,7 @@ requireAll('returns', returns, [
   'we reimburse the approved return postage against your shipping receipt',
   'Jewelry (for hygiene reasons)',
   'Custom items remain covered for damage, defects',
-  'size or style exchanges and store credit have a 10% restocking fee',
+  'Size or style exchanges and store credit have a 10% restocking fee',
   '15 calendar days of receipt',
   'original payment method or LuxeMia store credit',
   'voluntary change-of-mind returns are not offered',

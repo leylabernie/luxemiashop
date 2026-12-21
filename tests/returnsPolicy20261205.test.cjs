@@ -291,6 +291,17 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
   } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 });
 
+test('built returns validator requires strings that the actual prerendered policy publishes', async () => {
+  const validator = read('scripts/validate-built-trust.cjs');
+  const block = validator.match(/requireAll\('returns', returns, \[([\s\S]*?)\]\);/)?.[1];
+  assert.ok(block, 'returns validator block is present');
+  const required = [...block.matchAll(/'([^']+)'/g)].map(match => match[1]);
+  assert.ok(required.length > 10);
+  const { routes, generateHtml } = await generator();
+  const html = generateHtml(template, routes.find(route => route.path === '/returns'), new Map());
+  for (const snippet of required) assert.ok(html.includes(snippet), `built validator expects absent copy: ${snippet}`);
+});
+
 test('both policy validation entry points enforce the current policy rather than the retired no-returns rule', () => {
   for (const file of ['scripts/validate-trust-source-of-truth.cjs', 'scripts/validate-current-policy-copy.cjs']) {
     execFileSync(process.execPath, [path.join(root, file)], { cwd: root, stdio: 'pipe' });
