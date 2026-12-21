@@ -1,7 +1,7 @@
 import { productShippingTimingNotice } from '@/config/shippingPolicy';
 import { mayRequireAlterationProcessing } from '@/lib/serviceAddOns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, ArrowLeft } from 'lucide-react';
 import Header from '@/components/layout/Header';
@@ -70,6 +70,23 @@ const isJewelryProductType = (productType?: string): boolean => {
   return JEWELRY_PRODUCT_TYPES.some((type) => lower.includes(type));
 };
 
+
+// Dead product URLs (deleted/archived in Shopify, 1,336 in GSC) redirect to
+// the closest live collection by slug keywords instead of Product Not Found.
+const deadProductRedirect = (handle?: string): string => {
+  const h = (handle ?? '').toLowerCase();
+  if (h.includes('anarkali')) return '/collections/anarkali-suits';
+  if (h.includes('sharara')) return '/collections/sharara-suits';
+  if (h.includes('gharara')) return '/collections/gharara-suits';
+  if (h.includes('saree')) return '/sarees';
+  if (h.includes('lehenga') || h.includes('chaniya')) return '/collections/party-wear-lehengas';
+  if (h.includes('gown')) return '/collections/evening-gowns';
+  if (h.includes('sherwani') || h.includes('kurta-pajama') || h.includes('mens')) return '/menswear';
+  if (h.includes('jewel') || h.includes('necklace') || h.includes('earring') || h.includes('bangle')) return '/jewelry';
+  if (h.includes('suit') || h.includes('salwar') || h.includes('kurti')) return '/suits';
+  return '/collections';
+};
+
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
   const [searchParams] = useSearchParams();
@@ -118,6 +135,12 @@ const ProductDetail = () => {
     : 'https://wa.me/12153419990?text=Hi%20LuxeMia%2C%20I%20need%20help%20with%20a%20product%20before%20ordering.';
   const isLoading = shopifyLoading;
   const error = shopifyError || (!shopifyLoading && !shopifyProduct ? 'Product not found' : null);
+
+  // Only redirect on a clean null (product gone), never on a fetch error,
+  // so a transient Shopify outage cannot bounce live product pages.
+  if (!shopifyLoading && !shopifyProduct && !shopifyError) {
+    return <Navigate to={deadProductRedirect(handle)} replace />;
+  }
 
   // Track recently viewed and analytics
   useEffect(() => {
