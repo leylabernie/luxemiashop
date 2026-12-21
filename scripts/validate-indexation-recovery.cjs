@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 const middlewarePath = path.join(root, 'middleware.ts');
 const robotsPath = path.join(root, 'public', 'robots.txt');
 const productHookPath = path.join(root, 'src', 'hooks', 'useShopifyProducts.ts');
+const productDetailPath = path.join(root, 'src', 'pages', 'ProductDetail.tsx');
 const prerenderPath = path.join(root, 'scripts', 'prerender.js');
 const shopifyProxyPath = path.join(root, 'src', 'middleware', 'shopifyProxy.ts');
 
@@ -16,6 +17,7 @@ const productHook = fs.readFileSync(productHookPath, 'utf8');
 const prerender = fs.readFileSync(prerenderPath, 'utf8');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const shopifyProxy = fs.readFileSync(shopifyProxyPath, 'utf8');
+const productDetail = fs.readFileSync(productDetailPath, 'utf8');
 
 const failures = [];
 const requireText = (source, needle, label) => {
@@ -72,19 +74,30 @@ const productRoute = productRouteStart >= 0 && productRouteEnd > productRouteSta
 const lookupIndex = productRoute.indexOf('const productLookup = await fetchProductByHandle(handle);');
 const foundIndex = productRoute.indexOf("productLookup.status === 'found'", lookupIndex);
 const jewelryIndex = productRoute.indexOf('getJewelryProductByHandle(handle)', foundIndex);
-const unavailableIndex = productRoute.indexOf("productLookup.status === 'unavailable'", jewelryIndex);
+const bridalIndex = productRoute.indexOf('getBridalVol3ProductByHandle(handle)', jewelryIndex);
+const unavailableIndex = productRoute.indexOf("productLookup.status === 'unavailable'", bridalIndex);
 const unavailableResponseIndex = productRoute.indexOf('return returnShopifyUnavailable();', unavailableIndex);
-const final404Index = productRoute.indexOf('return return404(request);', unavailableResponseIndex);
+const redirect301Index = productRoute.indexOf('status: 301', unavailableResponseIndex);
+const redirectTargetIndex = productRoute.indexOf('deadProductRedirectTarget(handle)', unavailableResponseIndex);
 if (!(
   lookupIndex >= 0
   && lookupIndex < foundIndex
   && foundIndex < jewelryIndex
-  && jewelryIndex < unavailableIndex
+  && jewelryIndex < bridalIndex
+  && bridalIndex < unavailableIndex
   && unavailableIndex < unavailableResponseIndex
-  && unavailableResponseIndex < final404Index
+  && unavailableResponseIndex < redirectTargetIndex
+  && redirectTargetIndex < redirect301Index
 )) {
-  failures.push('Product routing must serve found/local products, return 503 for upstream failure, and reserve 404 for definitive misses.');
+  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure (never redirect), and 301 definitive misses to the closest collection.');
 }
+// Reversible archives keep 404 and run before product routing/redirect.
+requireText(middleware, 'isReversiblyArchivedProduct', 'reversible archive guard');
+if (!(middleware.indexOf('isReversiblyArchivedProduct') < productRouteStart)) {
+  failures.push('Reversible-archive 404 must run before dead-product 301 routing.');
+}
+// Client fallback redirects only on confirmed not-found, never fetch failure.
+requireText(productDetail, "shopifyError === 'Product not found'", 'client confirmed-not-found redirect guard');
 
 const requiredNoiseParameters = [
   'sort_by',
@@ -156,5 +169,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay out of the 404/cache path, product variant query URLs remain crawlable with clean canonicals, oversized category prerenders are capped, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
+  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay 503 (never redirect), definitive misses 301 to closest collection after local fallbacks, product variant query URLs remain crawlable with clean canonicals, oversized category prerenders are capped, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
 );
