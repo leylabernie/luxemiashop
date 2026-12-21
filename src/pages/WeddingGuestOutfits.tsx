@@ -15,10 +15,10 @@ import { sortProducts } from '@/lib/productFilters';
 import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 import CommercialCollectionIntro from '@/components/collections/CommercialCollectionIntro';
 import { SHIPPING_TIMING_NOTICE } from '@/config/shippingTiming.cjs';
-import { US_FREE_SHIPPING_THRESHOLD, US_STANDARD_SHIPPING_RATE } from '@/config/shippingPolicy';
+import { US_SHIPPING_RATE_NOTICE } from '@/config/shippingPolicy';
 
 const weddingGuestSeo = getIndexableRouteSeo('/collections/wedding-guest-outfits');
-const usShippingRateNotice = `U.S. USPS Standard is $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; orders at $${US_FREE_SHIPPING_THRESHOLD}+ may qualify for free shipping after discounts, with eligibility confirmed at checkout.`;
+const usShippingRateNotice = US_SHIPPING_RATE_NOTICE;
 
 const sortOptions = [
   { label: 'Featured', value: 'featured' },
@@ -78,7 +78,7 @@ const WeddingGuestOutfits = () => {
             <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-3">Wedding Season</span>
             <h1 className="font-serif text-3xl lg:text-5xl mb-4">{weddingGuestSeo.h1}</h1>
             <div className="max-w-4xl mx-auto">
-              <CommercialCollectionIntro pathname="/collections/wedding-guest-outfits" /><div className="max-w-3xl mx-auto mt-6 p-4 rounded-lg bg-background/80 border border-border/50 text-left text-sm text-muted-foreground leading-relaxed"><p className="font-medium text-foreground mb-1">Quick Answer</p><p>For an Indian wedding in the USA, choose a lehenga choli or Anarkali suit for the Sangeet and Mehendi, and a draped saree or Indo-Western gown for the ceremony or Reception. At LuxeMia, ready-to-ship outfits include standard U.S. sizing (XS - 34 to XXL - 44) or custom blouse stitching (up to 3 business days handling), with free U.S. standard shipping on orders $150+ and no doorstep tariff collection.</p></div><p className="text-xs text-muted-foreground max-w-3xl mx-auto mt-4">Who this guide is for: U.S., Canadian, UK, and international wedding guests shopping online for authentic Indian wedding attire with clear delivery timelines and U.S.-based sizing support.</p><p className="text-xs text-muted-foreground mt-2">Last updated: December 2026</p>
+              <CommercialCollectionIntro pathname="/collections/wedding-guest-outfits" /><div className="max-w-3xl mx-auto mt-6 p-4 rounded-lg bg-background/80 border border-border/50 text-left text-sm text-muted-foreground leading-relaxed"><p className="font-medium text-foreground mb-1">Quick Answer</p><p>For an Indian wedding in the USA, choose a lehenga choli or Anarkali suit for the Sangeet and Mehendi, and a draped saree or Indo-Western gown for the ceremony or Reception. Check each listing for its available sizes and stitching options. {usShippingRateNotice}</p></div><p className="text-xs text-muted-foreground max-w-3xl mx-auto mt-4">Who this guide is for: U.S., Canadian, UK, and international wedding guests shopping online for authentic Indian wedding attire with clear delivery timelines and U.S.-based sizing support.</p><p className="text-xs text-muted-foreground mt-2">Last updated: December 2026</p>
             </div>
           </div>
         </div>

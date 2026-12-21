@@ -22,6 +22,7 @@ import {
   RETURN_REQUEST_WINDOW,
   RETURN_SHIP_BACK_WINDOW,
   US_RETURNS_SHORT_SUMMARY,
+  US_RETURN_COST,
 } from '@/lib/returnPolicyCopy';
 
 const Returns = () => {
@@ -77,7 +78,7 @@ const Returns = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
                 <div className="font-medium">U.S. return method &amp; cost</div>
                 <div className="sm:col-span-2 text-muted-foreground">
-                  By mail after written approval. For preference returns, you pay tracked return postage. Size or style exchanges and store credit have a 0% restocking fee (the usual 10% fee is waived); cash refunds have a 10% restocking fee. Refunds are processed within 15 calendar days of receipt and inspection.
+                  {US_RETURN_COST} Refunds are processed within 15 calendar days of receipt and inspection.
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">

@@ -25,7 +25,7 @@ const { SHIPPING_TIMING_NOTICE } = require('../src/config/shippingTiming.cjs');
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
 const PRODUCT_SHIPPING_ANSWER = `LuxeMia ships to ${DESTINATIONS}. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Other destinations use route-based rates shown on the Shipping page and at checkout. Tracking is sent after dispatch.`;
 const PRODUCT_READY_DELIVERY_ANSWER = `Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. ${SHIPPING_TIMING_NOTICE} Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.`;
-const READY_PAGE_DESCRIPTION = 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout.';
+const READY_PAGE_DESCRIPTION = 'Shop stocked Indian sarees, lehengas, suits and menswear. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Check available shipping methods and rates at checkout.';
 const READY_ROUTE_CONTENT = `  {
     path: '/ready-to-ship',
     category: 'ready-to-ship',

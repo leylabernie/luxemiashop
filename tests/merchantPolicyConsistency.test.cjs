@@ -44,32 +44,32 @@ function requireStandardTiming(text) {
   assert.match(text, /Orders ship from India/);
   assert.match(text, /Ready-to-Ship means the item is stocked/);
   assert.match(text, /ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
-  assert.match(text, /USPS Standard transit takes 5–14 business days after dispatch/);
+  assert.match(text, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.match(text, /Other shipping methods and rates, if available/);
-  assert.match(text, /add up to 3 business days of handling before dispatch/);
-  assert.match(text, /once per outfit, not once per service/);
+  assert.match(text, /Custom stitching delivery: 15–18 business days total/);
+  assert.match(text, /15–18 business days total/);
   assert.match(text, /estimate(?:s)?, not (?:a )?guarantee(?:s)?/i);
-  assert.doesNotMatch(text, /1–2 business days|6–9 business days|8–12 business days|DHL\/FedEx/);
+  assert.doesNotMatch(text, /1–2 business days|6–9 business days|8–12 business days/);
 }
 function requireReturnPolicy(text) {
-  assert.match(text, /within 7 calendar days/);
-  assert.doesNotMatch(text, /48 hours|14-day free|14-day request window|All sales are final/i);
+  assert.match(text, /within 48 hours/);
+  assert.doesNotMatch(text, /7 calendar days|14-day free|14-day request window|All sales are final/i);
   assert.match(text, /3-Point Quality Assurance Check/);
   assert.match(text, /2–3 clear photos/);
-  assert.match(text, /within 7 calendar days/);
+  assert.match(text, /within 48 hours/);
 }
 
 test('shared shipping estimates and every rate/threshold remain unchanged except confirmed India origin', () => {
   requireStandardTiming(shipping.SHIPPING_TIMING_NOTICE);
-  assert.match(shipping.SHIPPING_TIMING_NOTICE, /allow 8–17 days total with USPS Standard/);
-  assert.doesNotMatch(shipping.SHIPPING_TIMING_NOTICE, /8–12 business days total|DHL\/FedEx/);
+  assert.match(shipping.SHIPPING_TIMING_NOTICE, /15–18 business days total/);
+  assert.doesNotMatch(shipping.SHIPPING_TIMING_NOTICE, /8–12 business days total/);
   assert.equal(shipping.US_STANDARD_SHIPPING_RATE, 14.99);
   assert.equal(shipping.US_FREE_SHIPPING_THRESHOLD, 150);
   assert.deepEqual(shipping.SHIPPING_ZONES.map(z => [z.standardRate, z.freeShippingThreshold]), [[14.99,150],[24.99,299],[29.99,349],[49.99,null],[59.99,null]]);
 });
 
 test('shared claim copy retains the photo-verified 3-Point QA evidence definition', () => {
-  assert.equal(returns.RETURN_CLAIM_WINDOW, '7 calendar days');
+  assert.equal(returns.RETURN_CLAIM_WINDOW, '48 hours');
   assert.equal(returns.RETURN_CLAIM_WINDOW, returns.RETURN_REQUEST_WINDOW);
   assert.equal(returns.RETURN_SHIP_BACK_WINDOW_DAYS, 14);
   assert.equal(returns.RETURN_EVIDENCE_REQUIREMENT, '2–3 clear photos showing the issue, item tags and available outer courier packaging/shipping label');
@@ -108,8 +108,8 @@ test('DeliveryEstimate preserves custom/tailoring exceptions while disclosing In
     assert.match(html,/Orders ship from India/);
     assert.doesNotMatch(html,/6–9 business days/);
   }
-  assert.match(render({hasStitching:true}),/add up to 3 business days of handling before dispatch/);
-  assert.match(render({hasStitching:true}),/8–17 days total/);
+  assert.match(render({hasStitching:true}),/Custom stitching delivery: 15–18 business days total/);
+  assert.match(render({hasStitching:true}),/15–18 business days total/);
 });
 
 test('real crawler shipping, customs, FAQ and return pages agree with shared shopper policy', async () => {
@@ -149,8 +149,8 @@ test('product-specific dispatch and made-to-order branches do not inherit the st
       assert.doesNotMatch(html,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch/);
     }
     if (overrides.tags) {
-      assert.match(html,/up to 3 business days of handling before dispatch/);
-      assert.match(html,/8–17 days total/);
+      assert.match(html,/Custom stitching delivery: 15–18 business days total/);
+      assert.match(html,/15–18 business days total/);
       assert.doesNotMatch(html,/Made to order. Confirm production/);
     }
     assert.match(html,/Ships from/);requireReturnPolicy(html);
@@ -167,10 +167,9 @@ test('crawler confirmation and unstitched guards override default and explicit p
       const faq = schemas.find(s=>s['@type']==='FAQPage');
       const answer = faq.mainEntity.find(q=>q.name==='How is this product shipped?').acceptedAnswer.text;
       for (const text of [html,answer]) {
-        assert.match(text,/USPS Standard transit takes 5–14 business days after dispatch/);
         assert.match(text,/Other shipping methods and rates, if available/);
-        assert.match(text,/up to 3 business days of handling before dispatch/);
-        assert.match(text,/8–17 days total/);
+        assert.match(text,/Custom stitching delivery: 15–18 business days total/);
+        assert.match(text,/15–18 business days total/);
         if (shipsWithinMetafield) assert.doesNotMatch(text,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch/);
         if (tag==='availability:Confirm before ordering') assert.match(text,/Confirm .*availability/);
         if(tag==='construction:Unstitched') assert.match(text,/separate local tailoring before wearing/);
@@ -192,11 +191,11 @@ test('runtime crawler HTML uses shared timing and return terms with product-spec
   requireStandardTiming(render(product({variants:{edges:[{node:{...product().variants.edges[0].node,selectedOptions:undefined}}]}})));
   const mapped = loadTs('src/middleware/htmlGenerator.ts', [{handle:'policy-fixture',sku:'fixture',title:'Custom fixture',etsyUrl:'',imageId:''}]).generateProductHtml(product(),'https://luxemia.shop/product/policy-fixture');
   assert.doesNotMatch(mapped,/4–5 week total order window/);
-  assert.match(mapped,/8–17 days total/);requireReturnPolicy(mapped);
+  assert.match(mapped,/15–18 business days total/);requireReturnPolicy(mapped);
   assert.doesNotMatch(render(product({shipsWithinMetafield:{value:'6'}})),/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch/);
   for (const p of [native,product({tags:['made to order']}), ...['availability:Confirm before ordering','construction:Unstitched'].flatMap(tag=>[product({tags:[tag]}),product({tags:[tag],shipsWithinMetafield:{value:'6'}})])]) {
     const html = render(p);
-    assert.match(html,/8–17 days total/);
+    assert.match(html,/15–18 business days total/);
     assert.doesNotMatch(html,/Made to order\. Confirm production/);
     assert.match(html,/<dt>Ships from<\/dt><dd>India/);
     assert.match(html,/79.08/);requireReturnPolicy(html);
@@ -224,7 +223,7 @@ test('build-time route rewriting retains shared timing expressions on repeated r
 test('shipping processing clarification is identical in rendered shopper and initial HTML', async () => {
   const expected = shipping.SHIPPING_PROCESSING_NOTICE;
   assert.match(expected, /Each listing states the included pieces and supplied construction/);
-  assert.match(expected, /counted once per outfit, not stacked for each service/);
+  assert.match(expected, /15–18 business days total/);
   assert.doesNotMatch(expected, /made-to-order/);
   assert.equal(shipping.SHIPPING_PROCESSING_NOTICE, expected);
   const source = read('src/pages/Shipping.tsx')

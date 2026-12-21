@@ -153,8 +153,8 @@ test('drawer renders canonical automatic metadata even for an old unhydrated lin
   try {
     const html = renderToStaticMarkup(React.createElement(CartDrawer, { isOpen: true, onClose() {} }));
     assert.match(html, /Alterations \/ finishing requested/);
-    assert.match(html, /up to 3 business days of handling before dispatch/);
-    assert.match(html, /8–17 days total/);
+    assert.match(html, /Custom stitching delivery: 15–18 business days total/);
+    assert.match(html, /15–18 business days total/);
     assert.doesNotMatch(html, /8–12 business days total|11–13 business days total/);
     assert.match(html, /Fit Request/);
     assert.doesNotMatch(html, /Tailored to order|Made to Order|before production|4–5 weeks/);
@@ -186,8 +186,8 @@ test('legacy automatic timing ignores unverified dispatch metadata without chang
  const result = normalizeFulfillmentAttributes(oldAttributes, 6);
  assert.deepEqual(result,newAttributes);
  for (const item of result.filter(a => /^Timing /.test(a.key))) {
-  assert.match(item.value,/up to 3 business days of handling before dispatch/);
-  assert.match(item.value,/8–17 days total/);
+  assert.match(item.value,/Custom stitching delivery: 15–18 business days total/);
+  assert.match(item.value,/15–18 business days total/);
   assert.doesNotMatch(item.value,/11–13 business days total|8–12 business days total|6 business days before dispatch/);
  }
  const custom = [{key:'Timing Estimate', value:'Customer requested October delivery'}];

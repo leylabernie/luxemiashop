@@ -31,7 +31,15 @@ test('homepage and New Arrivals use evergreen current-product copy with working 
  assert.doesNotMatch(html,/Diwali|Dussehra|luxemia-new-arrivals-2026|luxemia-diwali|Next banner|Previous banner/);
  const C=await component('src/components/home/NewArrivalsEditorial.tsx');const page=render(C,{pageHero:true});
  assert.match(page,/<h1>New Arrivals<\/h1>/);assert.match(page,/href="#new-arrivals-products"/);
- assert.match(read('src/components/home/NewArrivalsEditorial.css'),/object-fit:contain/);
+ const css=read('src/components/home/NewArrivalsEditorial.css');
+ assert.match(css,/object-fit:cover/);
+ assert.match(css,/object-position:top/);
+ assert.doesNotMatch(css,/object-fit:contain|max-height:\s*(?:480|600)px/);
+ assert.match(page,/<picture class="block h-full w-full">/);
+ assert.match(page,/class="h-full w-full object-cover object-top"/);
+ for (const width of [640,960,1280]) assert.match(page,new RegExp(`width=${width}&amp;format=webp ${width}w`));
+ assert.match(page,/sizes="\(max-width: 639px\) 100vw, 38vw"/);
+ assert.match(page,/<img[^>]*src="[^"]*width=960&amp;format=webp"/);
  assert.match(read('src/components/home/NewArrivalsEditorial.css'),/grid-template-columns:1fr/);
 });
 test('preload and performance gate cannot reintroduce retired seasonal creative',()=>{

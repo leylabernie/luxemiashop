@@ -76,15 +76,15 @@ requireAll('src/lib/seoMetadata.ts', [
   "import { RETURN_POLICY_SEO_DESCRIPTION } from './returnPolicyCopy.js'",
 ]);
 requireAll('src/lib/returnPolicyCopy.ts', [
-  'RETURN_REQUEST_WINDOW_DAYS = 7',
-  "RETURN_REQUEST_WINDOW = '7 calendar days'",
+  'RETURN_REQUEST_WINDOW_DAYS = 2',
+  "RETURN_REQUEST_WINDOW = '48 hours'",
   'RETURN_SHIP_BACK_WINDOW_DAYS = 14',
   "RETURN_SHIP_BACK_WINDOW = '14 calendar days'",
   'RETURN_CLAIM_WINDOW = RETURN_REQUEST_WINDOW',
   'PREFERENCE_RETURN_RESTOCKING_PERCENT = 10',
   'accepts authorized returns of eligible non-custom items, whether defective or non-defective',
   'Custom Fit, custom blouse-stitched and altered items are final sale for preference returns',
-  '0% restocking fee',
+  '10% restocking fee',
   'you arrange and pay for tracked return postage',
   'we reimburse the approved return postage against your shipping receipt',
   'Jewelry (for hygiene reasons)',
@@ -116,11 +116,9 @@ requireAll('src/pages/ReadyToShip.tsx', [
 ]);
 requireAll('src/config/shippingTiming.cjs', [
   'ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check',
-  'USPS Standard transit takes 5–14 business days after dispatch',
+  '5–7 business days to US/UK/CA via DHL/FedEx',
   'Other shipping methods and rates, if available for your address and order, are shown at checkout.',
-  'add up to 3 business days of handling before dispatch',
-  'count this handling once per outfit, not once per service',
-  'allow 8–17 days total',
+  '15–18 business days total',
   'Timing is an estimate, not a guarantee',
 ]);
 requireAll('src/lib/productFilters.ts', [

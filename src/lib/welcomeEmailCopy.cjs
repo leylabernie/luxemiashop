@@ -42,7 +42,7 @@ const FIRST10_CODE = 'FIRST10';
 const FIRST10_PERCENT = 10;
 
 // Mirror of src/lib/returnPolicyCopy.ts.
-const RETURN_CLAIM_WINDOW = '7 calendar days';
+const RETURN_CLAIM_WINDOW = '48 hours';
 const LOCAL_ALTERATION_CREDIT_USD = 20;
 const ALTERATION_CLAIM_DAYS = 14;
 const SEAM_ALLOWANCE_INCHES = 2;
@@ -52,8 +52,8 @@ const STORE_ORIGIN = 'https://luxemia.shop';
 
 const READY_TO_SHIP_WINDOW = timing.READY_TO_SHIP_DISPATCH_NOTICE;
 const DISPATCH_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`;
-const TRANSIT_WINDOW = `${timing.USPS_STANDARD_TRANSIT_MIN_DAYS}–${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} business days after dispatch`;
-const CUSTOM_TAILORED_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`;
+const TRANSIT_WINDOW = timing.STANDARD_TRANSIT_NOTICE;
+const CUSTOM_TAILORED_WINDOW = '15–18 business days total';
 
 /** The one sentence in which the word "guaranteed" may appear. */
 const DELIVERY_NOT_GUARANTEED_SENTENCE = 'Delivery dates are estimates and are not guaranteed.';
@@ -97,11 +97,7 @@ const WELCOME_EMAIL_BLOCKS = [
   {
     id: 'delivery',
     heading: 'When it arrives',
-    body: `Orders ship from India. ${READY_TO_SHIP_WINDOW} `
-      + `For U.S. orders, USPS Standard transit can take ${TRANSIT_WINDOW}. Requested Custom Fit, blouse stitching, `
-      + `pico & fall, or other finishing add ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements `
-      + `and service details are confirmed; count this handling once per outfit. With the full handling window, `
-      + `allow 8–17 days total via USPS Standard. Other shipping methods and rates, if available, are confirmed at checkout. Every listing `
+    body: `Orders ship from India. ${timing.READY_TO_SHIP_DISPATCH_NOTICE} ${timing.STANDARD_TRANSIT_NOTICE} ${timing.CUSTOM_HANDLING_NOTICE} ${timing.OTHER_SHIPPING_METHODS_NOTICE} Every listing `
       + 'states the supplied construction and the selected option; tracking is sent after dispatch. '
       + `${DELIVERY_NOT_GUARANTEED_SENTENCE}`,
   },
@@ -114,10 +110,10 @@ const WELCOME_EMAIL_BLOCKS = [
       + `tailor's receipt to ${SUPPORT_EMAIL} within ${ALTERATION_CLAIM_DAYS} days of delivery. `
       + `Eligible non-custom U.S. returns must be requested within ${RETURN_CLAIM_WINDOW} after `
       + 'delivery after requesting written authorization by email or WhatsApp, then dispatched within 14 calendar days. '
-      + 'Customer-paid tracked postage applies to preference returns. Exchanges and store credit have a 0% restocking fee; cash refunds have a 10% fee. '
+      + 'Include 2–3 photos of the item and tags; no unboxing video is required. Customer-paid tracked postage applies to preference returns. Preference returns have a 10% restocking fee. '
       + 'Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. '
       + `If something arrives damaged, defective, materially misdescribed, incorrect `
-      + `or incomplete, contact us within ${RETURN_CLAIM_WINDOW} after delivery with photos for a `
+      + `or incomplete, contact us within ${RETURN_CLAIM_WINDOW} after delivery with 2–3 photos; no unboxing video is required. Ask for a `
       + 'full refund or replacement, with no restocking fee and approved return postage '
       + 'reimbursed against your receipt. Mandatory consumer rights remain unaffected; see /returns.',
   },

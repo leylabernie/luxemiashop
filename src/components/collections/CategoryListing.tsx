@@ -65,6 +65,7 @@ import { filterSortAndSubcategorize, listingPriceBounds } from '@/lib/productFil
 import ProductCard from '@/components/ui/ProductCard';
 import ImageCategoryHero from '@/components/collections/ImageCategoryHero';
 import CommercialCollectionIntro from '@/components/collections/CommercialCollectionIntro';
+import PartyWearIntro from '@/components/collections/PartyWearIntro';
 import { FilterSidebar, ActiveFilterTags } from './FilterSidebar';
 import type { CategoryConfig } from '@/config/categoryConfig';
 
@@ -89,6 +90,7 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
   const collectionIntroPath = new URL(config.canonical).pathname;
   const hasCollectionIntro = collectionIntroPath in collectionIntros;
   const quickAnswer = getIndexableRouteSeo(collectionIntroPath).quickAnswer;
+  const isPartyWear = collectionIntroPath === '/collections/party-wear-lehengas';
   // Fetch products from Shopify Storefront API (via the shared hook).
   // Note: useShopifyPaginatedProducts is currently stubbed (returns all
   // products in one fetch) — the "Load More" button below does real
@@ -233,17 +235,18 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
                 : `${activeSubcategory.label} ${config.name}`}
             </h1>
           )}
-          {activeSubcategory?.seoDescription && !(defaultSubcategory && hasCollectionIntro) && (
+          {activeSubcategory?.seoDescription && !isPartyWear && !(defaultSubcategory && hasCollectionIntro) && (
             <p className="text-sm text-muted-foreground max-w-2xl mb-2">
               {activeSubcategory.seoDescription}
             </p>
           )}
+          {isPartyWear && <div className="mt-4 max-w-5xl"><PartyWearIntro /></div>}
           {hasCollectionIntro && (
             <div className="mt-4 max-w-5xl">
               <CommercialCollectionIntro pathname={collectionIntroPath} showDescription={Boolean(activeSubcategory)} />
             </div>
           )}
-          {quickAnswer && (!activeSubcategory || activeSubcategory.slug === defaultSubcategory) && (
+          {quickAnswer && !isPartyWear && (!activeSubcategory || activeSubcategory.slug === defaultSubcategory) && (
             <section className="mx-auto mt-6 max-w-3xl rounded-lg border border-border/50 bg-background/80 p-4 text-left text-sm leading-relaxed text-muted-foreground" aria-label="Quick answer">
               <h2 className="mb-1 font-medium text-foreground">Quick Answer</h2>
               <p>{quickAnswer}</p>
@@ -447,6 +450,14 @@ export function CategoryListing({ config, defaultSubcategory }: CategoryListingP
             </div>
           </div>
         </div>
+
+      {isPartyWear && quickAnswer && (
+        <section className="container mx-auto max-w-4xl px-4 py-6 text-sm text-muted-foreground" aria-label="Shipping and ordering information">
+          <h2 className="font-medium text-foreground">Shipping and ordering information</h2>
+          <p>{quickAnswer}</p>
+          <p><Link to="/returns" className="underline">Read the return policy</Link> before ordering.</p>
+        </section>
+      )}
 
       {/* Editorial / SEO Content Section — shown below the product grid
           for keyword-rich content that helps search engines understand the

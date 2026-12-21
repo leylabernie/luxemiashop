@@ -165,7 +165,7 @@ const BOARDS = [
     keywords: "sharara suit for sangeet USA, readymade palazzo set USA, comfortable Indian festival wear, tracked shipping ethnic wear",
     description: `Sharara, Anarkali and palazzo sets for Haldi, Mehendi and Sangeet; tracked from India. ${BOARD_DELIVERY_COPY}`,
     weeklyPinGoal: 7,
-    correction: "Replaced the former fixed delivery claim with QA-based dispatch, published USPS transit, and confirmed custom-handling guidance.",
+    correction: "Replaced the former fixed delivery claim with QA-based dispatch, qualified DHL/FedEx delivery, and confirmed custom-handling guidance.",
     defaultOccasion: "Sangeet",
   },
   {

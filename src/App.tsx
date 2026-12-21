@@ -63,7 +63,6 @@ const DiwaliOutfits = lazy(() => import("./pages/DiwaliOutfits"));
 const WeddingGuestOutfits = lazy(() => import("./pages/WeddingGuestOutfits"));
 const MehendiOutfits = lazy(() => import("./pages/MehendiOutfits"));
 const EidOutfits = lazy(() => import("./pages/EidOutfits"));
-const NavratriOutfits = lazy(() => import("./pages/NavratriOutfits"));
 const HaldiOutfits = lazy(() => import("./pages/HaldiOutfits"));
 const CatalogCategory = lazy(() => import("./pages/CatalogCategory"));
 const ShopifyCollection = lazy(() => import("./pages/ShopifyCollection"));
@@ -202,7 +201,9 @@ const App = () => (
                 <Route path="/collections/kurta-pajama-vest" element={<Navigate to="/menswear" replace />} />
                 <Route path="/collections/manthrakodi-sarees" element={<Navigate to="/sarees" replace />} />
                 <Route path="/collections/saree-gowns" element={<Navigate to="/sarees" replace />} />
-                <Route path="/collections/navratri-garba-outfits-2026" element={<Navigate to="/collections/navratri-outfits" replace />} />
+                <Route path="/collections/navratri-garba-outfits-2026" element={<Navigate to="/lehengas" replace />} />
+                <Route path="/blog/navratri-9-day-color-guide-2026" element={<Navigate to="/blog" replace />} />
+                <Route path="/blog/chaniya-choli-versus-lehenga" element={<Navigate to="/blog" replace />} />
                 <Route path="/collections/blouses" element={<Suspense fallback={<PageLoader />}><CatalogCategory category="blouses" /></Suspense>} />
                 <Route path="/collections/couple-outfits" element={<Suspense fallback={<PageLoader />}><CatalogCategory category="couple-outfits" /></Suspense>} />
                 <Route path="/collections/:handle" element={<Suspense fallback={<PageLoader />}><ShopifyCollection /></Suspense>} />
@@ -217,7 +218,7 @@ const App = () => (
                 <Route path="/collections/wedding-guest-outfits" element={<Suspense fallback={<PageLoader />}><WeddingGuestOutfits /></Suspense>} />
                 <Route path="/collections/mehendi-outfits" element={<Suspense fallback={<PageLoader />}><MehendiOutfits /></Suspense>} />
                 <Route path="/collections/eid-outfits" element={<Suspense fallback={<PageLoader />}><EidOutfits /></Suspense>} />
-                <Route path="/collections/navratri-outfits" element={<Suspense fallback={<PageLoader />}><NavratriOutfits /></Suspense>} />
+                <Route path="/collections/navratri-outfits" element={<Navigate to="/lehengas" replace />} />
                 <Route path="/collections/haldi-outfits" element={<Suspense fallback={<PageLoader />}><HaldiOutfits /></Suspense>} />
                 <Route path="/festive-wear" element={<Suspense fallback={<PageLoader />}><SemanticCommercePage /></Suspense>} />
                 <Route path="/indian-wedding-guest-outfits" element={<Suspense fallback={<PageLoader />}><SemanticCommercePage /></Suspense>} />
@@ -287,4 +288,3 @@ const App = () => (
 );
 
 export default App;
-

@@ -44,10 +44,10 @@ test('wedding-guest collection copy uses current route timing and qualified ship
   const weddingGuest = read('src/pages/WeddingGuestOutfits.tsx');
   const description = architecture.routes['/collections/wedding-guest-outfits'].description;
   assert.match(weddingGuest, /SHIPPING_TIMING_NOTICE/);
-  assert.match(weddingGuest, /may qualify for free shipping after discounts, with eligibility confirmed at checkout/);
-  assert.match(description, /up to 3 business days/);
-  assert.match(description, /USPS Standard transit takes 5–14 business days/);
-  assert.match(description, /other rates confirmed at checkout/);
+  assert.match(weddingGuest, /US_SHIPPING_RATE_NOTICE/);
+  assert.match(read('src/config/shippingPolicy.ts'), /Orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
+  assert.doesNotMatch(weddingGuest, /with free U\.S\. standard shipping on orders \$150\+/);
+  assert.match(description, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.doesNotMatch(`${weddingGuest} ${description}`, /2[–-]4 business days|3[–-]5 business days|6[–-]9 business days|8[–-]12 business days/);
 });
 
@@ -86,12 +86,10 @@ test('guides state the approved handling and route-based transit timing without 
     assert.match(delivery, /\$14\.99/, slug);
     assert.match(delivery, /\$150/, slug);
     assert.match(delivery, /dispatch promptly after the 3-Point Quality Assurance Check/, slug);
-    assert.match(delivery, /up to 3 business days of handling before dispatch/, slug);
-    assert.match(delivery, /count handling once per outfit/, slug);
-    assert.match(delivery, /USPS Standard transit takes 5–14 business days after dispatch/, slug);
+    assert.match(delivery, /Custom stitching delivery: 15–18 business days total/, slug);
+    assert.match(delivery, /5–7 business days to US\/UK\/CA via DHL\/FedEx/, slug);
     assert.match(delivery, /Other shipping methods and rates, if available/, slug);
-    assert.match(delivery, /8–17 days total via USPS Standard/, slug);
-    assert.match(delivery, /8–17 days total via USPS Standard/, slug);
+    assert.match(delivery, /15–18 business days total/, slug);
     assert.match(delivery, /estimates are not guarantees/i, slug);
     assert.doesNotMatch(delivery, /1–2 business days|3–5 business days|6–9 business days|8–12 business days/);
   }
@@ -134,4 +132,37 @@ test('the React pages and prerenderer all read the shared architecture and guide
   assert.match(prerender, /<h2>\$\{escapeHtml\(BUYING_GUIDES\.indowestern\.heading\)\}<\/h2>/);
   assert.match(prerender, /renderShararaBuyingGuideHtml\(\)/);
   assert.match(prerender, /<h2>\$\{escapeHtml\(BUYING_GUIDES\.sharara\.heading\)\}<\/h2>/);
+});
+
+
+test('party-wear shopping intro links to related collections before delivery copy', () => {
+  const { buildSync } = require('esbuild');
+  const { createElement } = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const output = buildSync({ entryPoints: [path.join(root, 'src/components/collections/PartyWearIntro.tsx')], bundle: true, write: false, platform: 'node', format: 'cjs', packages: 'external', jsx: 'automatic' }).outputFiles[0].text;
+  const mod = { exports: {} };
+  new Function('require', 'module', 'exports', output)(require, mod, mod.exports);
+  const intro = renderToStaticMarkup(createElement(mod.exports.default));
+  for (const route of ['/collections/wedding-guest-outfits', '/sarees', '/suits']) assert.ok(intro.includes(`href="${route}"`));
+  assert.doesNotMatch(intro, /shipping|returns|delivery/i);
+  const listing = read('src/components/collections/CategoryListing.tsx');
+  assert.ok(listing.indexOf('<PartyWearIntro />') < listing.indexOf('<ProductCard'));
+  assert.ok(listing.indexOf('aria-label="Shipping and ordering information"') > listing.indexOf('<ProductCard'));
+  assert.match(listing, /quickAnswer && !isPartyWear/);
+  assert.match(listing, /seoDescription && !isPartyWear/);
+  const generated = read('scripts/prerender.js');
+  const routeBlock = generated.slice(generated.indexOf('const productCardsHtml ='), generated.indexOf("} else if (route.path === '/'"));
+  assert.ok(routeBlock.indexOf('createElement(PartyWearIntro)') < routeBlock.indexOf('${productCardsHtml}'));
+  assert.ok(routeBlock.indexOf('routeContent +') > routeBlock.indexOf('${productCardsHtml}'));
+});
+
+test('shopping landing copy and prerender avoid unconditional $150 shipping claims', () => {
+  const unconditional = /free\s+U\.S\.\s+standard\s+shipping\s+on\s+orders\s+\$150\+/i;
+  for (const file of [
+    'src/pages/WeddingGuestOutfits.tsx', 'src/pages/NewArrivals.tsx',
+    'src/pages/HaldiOutfits.tsx', 'src/pages/EidOutfits.tsx',
+    'src/pages/DiwaliOutfits.tsx', 'src/config/reviewedLehengaCollections.json',
+    'scripts/prerender.js',
+  ]) assert.doesNotMatch(read(file), unconditional, file);
+  assert.match(read('scripts/prerender.js'), /Orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
 });

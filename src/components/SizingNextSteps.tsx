@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SIZING_CALLOUT_TOP } from '@/data/sizingCalloutCopy';
+import SizingShopLinks from '@/components/SizingShopLinks';
 
 export default function SizingNextSteps() {
   return (
@@ -15,6 +16,7 @@ export default function SizingNextSteps() {
         <Button variant="outline" asChild><Link to="/contact" className="gap-2"><MessageCircle className="h-4 w-4" />Ask a sizing question</Link></Button>
         <Button variant="outline" asChild><Link to="/ready-to-ship" className="gap-2"><ShoppingBag className="h-4 w-4" />Shop Ready-to-Ship Outfits</Link></Button>
       </div>
+      <SizingShopLinks includeReadyToShip={false} />
     </aside>
   );
 }

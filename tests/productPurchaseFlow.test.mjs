@@ -379,7 +379,8 @@ test('included bullet rendering rejects ambiguous or unsupported markup and reta
   for (const html of ['', '<h3>Details</h3><ul><li>Dupatta</li></ul>', "<h3>What's included</h3><p>Ask us</p>", "<h3>What's included</h3><ul><li><img src=x onerror=alert(1)>Dupatta</li></ul>", "<h3>What's included</h3><ul><li>Top</li></ul><h3>What's included</h3><ul><li>Skirt</li></ul>"]) assert.deepEqual(getWhatsIncludedItems(html), []);
   assert.deepEqual(getWhatsIncludedItems("<h3>What's included</h3><ul><li><strong>Top</strong> &amp; lining</li><li>Dupatta</li></ul><p>Shipping details follow.</p>"), ['Top & lining', 'Dupatta']);
   const source = readFileSync(new URL('../src/components/product/ProductInfo.tsx', import.meta.url), 'utf8');
-  assert.ok(source.indexOf('{/* Price */}') < source.indexOf('id="whats-included-heading"'));
+  assert.ok(source.indexOf('id="whats-included-heading"') < source.indexOf('{/* Price */}'));
+  assert.ok(source.indexOf('id="whats-included-heading"') < source.indexOf('onClick={handleAddToCart}'));
   assert.ok(source.indexOf('id="whats-included-heading"') < source.indexOf('<ProductDeliverySummary'));
   assert.match(source, /!includedBulletItems.length && productSpecs.includedPieces/);
 });

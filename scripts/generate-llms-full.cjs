@@ -19,6 +19,7 @@ const path = require('path');
 const SITE_URL = 'https://luxemia.shop';
 const root = path.resolve(__dirname, '..');
 const shippingTiming = require(path.join(root, 'src/config/shippingTiming.cjs'));
+const { US_RETURNS_SHORT_SUMMARY } = require(path.join(root, 'src/lib/returnPolicySummary.cjs'));
 
 const architecture = JSON.parse(
   fs.readFileSync(path.join(root, 'src/config/seoArchitecture.json'), 'utf8'),
@@ -49,7 +50,7 @@ lines.push('- U.S. Standard shipping: $14.99 below $150; orders at $150+ may qua
 lines.push(`- U.S. delivery timeline: ${shippingTiming.SHIPPING_TIMING_NOTICE}`);
 lines.push('- Canada & UK: $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia & New Zealand: $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa: $49.99. Mauritius: $59.99');
 lines.push('- Product pages are the controlling source for price, availability, fabric, sizes, stitching options and included pieces. Variant choices can affect price and availability.');
-lines.push('- Returns: Eligible non-custom U.S. returns: request written authorization within 7 calendar days after delivery and dispatch the authorized return within 14 calendar days after delivery. Preference returns require customer-paid tracked postage; size or style exchanges and store credit have a 0% restocking fee, while cash refunds have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. No unboxing video is required. See /returns for full terms. Verified defects or LuxeMia errors have no restocking fee and approved return postage is reimbursed against a receipt. Read /shipping for delivery terms.');
+lines.push(`- Returns: ${US_RETURNS_SHORT_SUMMARY} Verified defects or LuxeMia errors have no restocking fee and approved return postage is reimbursed against a receipt. Read /shipping for delivery terms.`);
 lines.push('');
 lines.push('## Shopping pages');
 lines.push('');

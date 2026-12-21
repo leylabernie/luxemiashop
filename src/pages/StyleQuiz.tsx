@@ -96,7 +96,7 @@ const STEPS: QuizStep[] = [
     options: [
       { value: 'bridal', icon: Crown, label: "I'm the Bride", desc: 'Dressing for my own wedding or pre-wedding events' },
       { value: 'guest', icon: Users, label: 'Wedding Guest', desc: 'Attending a friend or family wedding' },
-      { value: 'festive', icon: Sparkles, label: 'Festive Occasion', desc: 'Diwali, Eid, Navratri, or religious celebration' },
+      { value: 'festive', icon: Sparkles, label: 'Festive Occasion', desc: 'Diwali, Eid, or religious celebration' },
       { value: 'party', icon: Star, label: 'Party / Reception', desc: 'Birthday, anniversary, or evening event' },
     ],
   },

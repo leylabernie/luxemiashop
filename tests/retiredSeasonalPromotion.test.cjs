@@ -25,19 +25,27 @@ test('homepage and shared navigation do not promote retired Navratri campaign', 
   assert.doesNotMatch(featured, /navratri|garba/i);
 });
 
-test('evergreen collection and guide destinations remain available', () => {
-  assert.match(read('src/App.tsx'), /path="\/collections\/navratri-outfits"/);
-  assert.match(read('scripts/prerender.js'), /path: '\/collections\/navratri-outfits'/);
-  assert.ok(fs.existsSync(path.join(root, 'src/pages/NavratriOutfits.tsx')));
-  assert.match(read('scripts/approved-sitemap-inventory.json'), /\/blog\/navratri-9-day-color-guide-2026/);
+test('retired seasonal pages are removed and requests are redirected', () => {
+  assert.equal(fs.existsSync(path.join(root, 'src/pages/NavratriOutfits.tsx')), false);
+  assert.equal(fs.existsSync(path.join(root, 'scripts/validate-navratri-traffic.cjs')), false);
+  const routes = {
+    '/collections/navratri-outfits': '/lehengas',
+    '/collections/navratri-garba-outfits-2026': '/lehengas',
+    '/blog/navratri-9-day-color-guide-2026': '/blog',
+    '/blog/chaniya-choli-versus-lehenga': '/blog',
+  };
+  const redirects = JSON.parse(read('vercel.json')).redirects;
+  const middleware = read('middleware.ts');
+  for (const [source, destination] of Object.entries(routes)) {
+    assert.ok(redirects.some(r => r.source === source && r.destination === destination && r.statusCode === 301), source);
+    assert.ok(middleware.includes(`'${source}': '${destination}'`), source);
+  }
+  assert.ok(middleware.indexOf('retiredSeasonalRedirects[pathname]') < middleware.indexOf('const blogMatch'));
+  const inventory = JSON.parse(read('scripts/approved-sitemap-inventory.json'));
+  assert.equal(inventory.urlCount, inventory.paths.length);
+  for (const source of Object.keys(routes)) assert.ok(!inventory.paths.includes(source));
+  assert.doesNotMatch(read('scripts/prerender.js'), /category: 'occasion:navratri'/);
 });
-
-test('built seasonal validator checks retired homepage promotion before inventory skip', () => {
-  const source = read('scripts/validate-navratri-traffic.cjs');
-  assert.ok(source.indexOf('Retired Navratri promotion remains on the homepage') < source.indexOf('if (!seasonalInFeed)'));
-  assert.doesNotMatch(source, /requireText\(homepageHtml,.*navratri/);
-});
-
 
 test('homepage leads with accurate value rather than restrictive return copy', () => {
   const home = read('src/pages/Index.tsx');

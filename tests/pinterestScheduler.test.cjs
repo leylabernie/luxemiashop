@@ -115,15 +115,8 @@ test('pin copy stays inside Pinterest limits and keeps the delivery truth', () =
     assert.ok(title.length > 0 && title.length <= pinCopy.PIN_TITLE_MAX_LENGTH, `${pin['Pin ID']}: title ${title.length} chars`);
     assert.ok(description.length <= pinCopy.PIN_DESCRIPTION_MAX_LENGTH, `${pin['Pin ID']}: description ${description.length} chars`);
     assert.ok(description.includes(pin['Destination URL']), `${pin['Pin ID']}: description lost the destination URL`);
-    // The scheduled pin cannot know the shopper's PDP selection, so it uses
-    // shared QA, route-based transit and confirmed-handling facts without a
-    // listing-level dispatch or delivery promise.
-    assert.match(description, /Ready-to-Ship means stocked; dispatch follows the 3-Point QA Check/,
-      `${pin['Pin ID']}: missing stocked/QA qualification`);
-    assert.match(description, /U\.S\. USPS Standard transit: 5–14 business days after dispatch/,
-      `${pin['Pin ID']}: missing standard-transit route`);
-    assert.match(description, /Requested finishing adds up to 3 business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit/,
-      `${pin['Pin ID']}: missing confirmed-handling qualification`);
+    // The route and carrier qualifiers apply only to ready-to-ship items.
+    assert.ok(description.includes(pinCopy.DELIVERY_SENTENCES.both), `${pin['Pin ID']}: missing shared qualified delivery estimates`);
     assert.match(description, /Other methods and rates appear at checkout if available/,
       `${pin['Pin ID']}: missing checkout-confirmed method note`);
     assert.match(description, /Estimates only/, `${pin['Pin ID']}: missing estimate qualification`);

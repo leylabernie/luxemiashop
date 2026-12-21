@@ -26,7 +26,7 @@ const FORBIDDEN_PIN_CLAIMS = [
   [/guarantee/i, 'fit guarantee'],
   [/on all stitched outfits/i, 'margins on every outfit'],
   [/dispatch(?:es|ing)?\s+(?:in|within)\s+5[–-]7\s*(?:business\s*)?days/i, 'dispatch in 5-7 days'],
-  [/\b(?:15[–-]18|3[–-]4)\s*(?:business\s*)?days\b/i, 'stale shipping window'],
+  [/\b(?:3[–-]4|6[–-]9)\s*(?:business\s*)?days\b/i, 'stale shipping window'],
   [/\bluxemia\.shop\/products\//i, 'non-canonical /products/ path'],
 ];
 
@@ -37,13 +37,12 @@ test('pin copy module exposes the builders the storefront and scheduler share', 
 
 test('full and compact pin timing copy comes from the shared source of truth', () => {
   assert.equal(pinCopy.READY_TO_SHIP_WINDOW, 'promptly after the 3-Point Quality Assurance Check');
-  assert.equal(pinCopy.CUSTOM_TAILORED_WINDOW, `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`);
+  assert.equal(pinCopy.CUSTOM_TAILORED_WINDOW, '15–18 business days total');
   assert.equal(pinCopy.DISPATCH_WINDOW, `${timing.HANDLING_MIN_DAYS}–${timing.HANDLING_MAX_DAYS}`);
-  assert.equal(pinCopy.TRANSIT_WINDOW, `${timing.USPS_STANDARD_TRANSIT_MIN_DAYS}–${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} business days after dispatch`);
-  assert.match(pinCopy.DELIVERY_SENTENCES['ready-to-ship'], /Other methods and rates appear at checkout if available/);
-  assert.doesNotMatch(pinCopy.DELIVERY_SENTENCES['ready-to-ship'], /DHL|Express/i);
-  assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, new RegExp(`U\\.S\\. USPS Standard transit: ${timing.USPS_STANDARD_TRANSIT_MIN_DAYS}–${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} business days after dispatch`));
-  assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, new RegExp(`requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days`));
+  assert.equal(pinCopy.TRANSIT_WINDOW, timing.STANDARD_TRANSIT_NOTICE);
+  assert.ok(pinCopy.DELIVERY_SENTENCES['ready-to-ship'].includes(timing.STANDARD_TRANSIT_NOTICE));
+  assert.ok(pinCopy.COMPACT_DELIVERY_SENTENCES.both.includes(timing.STANDARD_TRANSIT_NOTICE));
+  assert.ok(pinCopy.COMPACT_DELIVERY_SENTENCES.both.includes(timing.CUSTOM_HANDLING_NOTICE));
   assert.match(pinCopy.COMPACT_DELIVERY_SENTENCES.both, /Other methods and rates appear at checkout if available/);
 });
 
@@ -53,7 +52,7 @@ test('shipping rate and threshold mirror src/config/shippingPolicy.ts', () => {
   assert.match(policy, /US_FREE_SHIPPING_THRESHOLD = (\d+)/);
   assert.equal(pinCopy.US_STANDARD_SHIPPING_RATE, Number.parseFloat(policy.match(/US_STANDARD_SHIPPING_RATE = ([\d.]+)/)[1]));
   assert.equal(pinCopy.US_FREE_SHIPPING_THRESHOLD, Number.parseInt(policy.match(/US_FREE_SHIPPING_THRESHOLD = (\d+)/)[1], 10));
-  assert.match(pinCopy.SUPPORT_SENTENCE, /may be free at \$150\+ after discounts, with eligibility confirmed at checkout/);
+  assert.match(pinCopy.SUPPORT_SENTENCE, /orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
 });
 
 test('pin title follows [Color] [Fabric] [Category] for [Occasion] | LuxeMia', () => {
@@ -131,9 +130,7 @@ test('social classification uses explicit fulfillment state and ignores unverifi
   assert.equal(pinCopy.resolvePinFulfillment({}), 'unknown');
   const custom = pinCopy.DELIVERY_SENTENCES['custom-tailored'];
   assert.match(custom, /complete measurements and service details are confirmed/);
-  assert.match(custom, /once per outfit/);
-  assert.match(custom, /8–17 days total/);
-  assert.match(custom, /8–17 days total/);
+  assert.match(custom, /15–18 business days total/);
   assert.doesNotMatch(
     pinCopy.buildPinDescription({ title: 'X', url: 'https://luxemia.shop/product/x', fulfillment: 'custom-tailored' }),
     /Ready-to-Ship/,

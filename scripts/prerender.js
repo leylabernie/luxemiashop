@@ -157,6 +157,7 @@ const { measurementTitle, measurementDescription, sizeGuideTitle, sizeGuideDescr
 const { getCatalogMaterial } = await loadTsModule('src/lib/catalogMaterial.ts');
 const { getCanonicalUrl } = await loadTsModule('src/lib/canonicalUrl.ts');
 const { default: CommercialCollectionIntro } = await loadTsModule('src/components/collections/CommercialCollectionIntro.tsx', true);
+const { default: PartyWearIntro } = await loadTsModule('src/components/collections/PartyWearIntro.tsx', true);
 const { generateOfferShippingReferences, generateReturnPolicySchema } = await loadTsModule('src/lib/schema.ts');
 const { US_IMPORT_COVERAGE_NOTICE, DESTINATION_IMPORT_NOTICE, SHIPPING_ORIGIN_NOTICE, SHIPPING_TIMING_NOTICE, SHIPPING_PROCESSING_NOTICE, ALTERATION_TIMING_NOTICE, productShippingTimingNotice, alterationShippingTimingNotice } = await loadTsModule('src/config/shippingPolicy.ts');
 const { RETURN_POLICY_FAQ_ANSWER, RETURN_POLICY_SECTIONS, RETURN_POLICY_SEO_DESCRIPTION, RETURN_POLICY_UPDATED, QUALITY_ASSURANCE_SUMMARY, ALTERATION_CREDIT_SUMMARY, COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_SUMMARY, US_RETURNS_SHORT_SUMMARY, SUPPORT_CLAIM_SUMMARY, normalizeLegacyReturnCopy } = await loadTsModule('src/lib/returnPolicyCopy.ts');
@@ -1557,8 +1558,8 @@ const semanticCommerceRoutes = [
   })),
   {
     path: '/festive-wear', title: 'Indian Festive Wear | LuxeMia', h1: 'Indian Festive Wear',
-    description: 'Shop Indian festive outfits for Navratri, Garba, Diwali and other celebrations.',
-    content: '<p>Browse celebration-focused outfits separately from bridal shopping, then confirm each item’s included pieces, stitching, size, processing and availability.</p><h2>Shop by celebration</h2><p><a href="/collections/navratri-outfits">Navratri and Garba outfits</a>, <a href="/collections/diwali-outfits">Diwali outfits</a>, and <a href="/menswear">festive menswear</a>.</p>',
+    description: 'Shop Indian festive outfits for Diwali and other celebrations.',
+    content: '<p>Browse celebration-focused outfits separately from bridal shopping. Use the inventory-backed Diwali and menswear destinations, then confirm each item’s exact included pieces, stitching, size, processing and availability.</p><p><a href="/collections/diwali-outfits">Diwali outfits</a> and <a href="/menswear">Festive menswear</a>.</p>',
   },
   {
     path: '/indian-wedding-guest-outfits', title: 'Indian Wedding Guest Outfits | LuxeMia', h1: 'Indian Wedding Guest Outfits',
@@ -1656,7 +1657,7 @@ const routes = [
       <ul>
         <li><a href="/suits?sub=wedding">Wedding Suits</a> — Elegant salwar kameez for wedding celebrations</li>
         <li><a href="/suits?sub=party-wear">Party Wear Suits</a> — Stunning suits for festive occasions</li>
-        <li><a href="/suits?sub=festive">Festive Suits</a> — Vibrant suits for Diwali, Eid & Navratri</li>
+        <li><a href="/suits?sub=festive">Festive Suits</a> — Vibrant suits for Diwali & Eid</li>
         <li><a href="/suits?sub=casual">Casual Suits</a> — Everyday ethnic wear for women</li>
       </ul>
       <h2>Shop Suits by Style</h2>
@@ -1731,7 +1732,7 @@ const routes = [
       <ul>
         <li><a href="/sarees?sub=reception">Reception Sarees</a> — Glamorous sarees for the reception</li>
         <li><a href="/sarees?sub=party-wear">Party Wear Sarees</a> — Statement sarees for parties</li>
-        <li><a href="/sarees?sub=festive">Festive Sarees</a> — Vibrant sarees for Diwali, Eid & Navratri</li>
+        <li><a href="/sarees?sub=festive">Festive Sarees</a> — Vibrant sarees for Diwali & Eid</li>
       </ul>
       <h2>Shop Sarees by Fabric</h2>
       <ul>
@@ -1813,7 +1814,7 @@ const routes = [
     title: 'Ready-to-Wear Palazzo Suits | Stitched 3-Piece | LuxeMia',
     description: 'Shop ready-to-wear palazzo suit sets: stitched 3-piece with embroidered top, trousers and dupatta. Ready-made sizes dispatch promptly after quality checks; review U.S. transit options at checkout.',
     h1: 'Ready-to-Wear Palazzo Suits',
-    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit takes 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
+    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
   },
   {
     path: '/collections/silk-sarees',
@@ -1979,7 +1980,7 @@ const routes = [
       </ul>
       <h2>Shop Kids by Occasion</h2>
       <ul>
-        <li><a href="/kids?sub=festive">Festive Outfits</a> — Navratri, Diwali and celebration wear</li>
+        <li><a href="/kids?sub=festive">Festive Outfits</a> — Diwali and celebration wear</li>
         <li><a href="/kids?sub=wedding">Wedding Outfits</a> — Ceremonies and wedding-guest looks for kids</li>
       </ul>
       <h2>Kids' Sizing and Fit</h2>
@@ -2043,7 +2044,7 @@ const routes = [
     path: '/collections/customizable-indian-outfits',
     category: 'customizable',
     title: 'Customizable Indian Outfits & Custom Colors | LuxeMia',
-    description: 'Review listed fit and color choices. Custom Fit and requested alterations add up to 3 business days of handling before dispatch after complete details are confirmed; additional colors require written confirmation.',
+    description: 'Review listed fit and color choices. Custom stitching delivery takes 15–18 business days total after complete details are confirmed; additional colors require written confirmation.',
     h1: 'Customizable Indian Outfits',
     content: `
       <p>Review supplied construction and available options on each listing. Fit adjustments and additional colors are requests requiring confirmation, not guaranteed unlisted options.</p>
@@ -2171,9 +2172,9 @@ const routes = [
   {
     path: '/collections/festive-wear',
     title: 'Festive Wear | Diwali, Eid & Celebration Outfits | LuxeMia',
-    description: 'Shop festive wear at LuxeMia. Beautiful Indian outfits for Diwali, Eid, Navratri & celebrations. Sarees, lehengas, suits & more.',
+    description: 'Shop festive wear at LuxeMia. Beautiful Indian outfits for Diwali, Eid & celebrations. Sarees, lehengas, suits & more.',
     h1: 'Festive Wear Collection',
-    content: '<p>Celebrate every occasion in style with our festive wear collection. Beautiful sarees, lehengas, and suits perfect for Diwali, Eid, Navratri, and all your special celebrations.</p>',
+    content: '<p>Celebrate every occasion in style with our festive wear collection. Beautiful sarees, lehengas, and suits perfect for Diwali, Eid, and all your special celebrations.</p>',
   },
 
   {
@@ -2241,7 +2242,7 @@ const routes = [
       <p>${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
       <h2>Carriers and order consolidation</h2>
-      <p>U.S. Standard shipping uses USPS, with transit of 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
+      <p>Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
     `,
@@ -2250,10 +2251,10 @@ const routes = [
     path: '/ready-to-ship',
     category: 'ready-to-ship',
     title: 'Ready-to-Ship Indian Ethnic Wear | LuxeMia',
-    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout.',
+    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Check available shipping methods and rates at checkout.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: `
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Custom Fit, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow 8–17 days total with USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Custom stitching delivery: 15–18 business days total after complete measurements and service details are confirmed. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
       <h2>Stocked selections and custom selections</h2>
       <p>Some stocked products also offer a Custom Size, Custom Stitching or Made-to-Measure selection. Requested fit changes require additional processing and use the timing stated on the product page; no new garment production is promised.</p>
       <h2>Processing and carrier transit are separate</h2>
@@ -2416,7 +2417,7 @@ const routes = [
     h1: 'Indian Wedding Guest Outfits',
     content: `
       <h2>Quick Answer</h2>
-      <p>For an Indian wedding in the USA, choose a lehenga choli or Anarkali suit for the Sangeet and Mehendi, and a draped saree or Indo-Western gown for the ceremony or Reception. At LuxeMia, ready-to-ship outfits include standard U.S. sizing (XS - 34 to XXL - 44) or custom blouse stitching (up to 3 business days handling), with free U.S. standard shipping on orders $150+ and no doorstep tariff collection.</p>
+      <p>For an Indian wedding in the USA, choose a lehenga choli or Anarkali suit for the Sangeet and Mehendi, and a draped saree or Indo-Western gown for the ceremony or Reception. Check each listing for its available sizes and stitching options. U.S. standard shipping is $14.99 below $150. Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility.</p>
       <p>This collection shows currently available products whose catalog title, product type, or tags explicitly mention a wedding-guest role, bridesmaid role, sangeet, or reception.</p>
       <h2>How to Choose</h2>
       <p>Use the invitation and host guidance for dress code, color, and formality because wedding customs vary. Open the exact listing to confirm fabric, work, included pieces, size options, price, and availability.</p>
@@ -2482,27 +2483,6 @@ const routes = [
         <li><a href="/collections/wedding-guest-outfits">Wedding Guest Outfits</a></li>
       </ul>
       <p>U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Confirm timing before ordering for a fixed date.</p>
-    `,
-  },
-  {
-    path: '/collections/navratri-outfits',
-    category: 'occasion:navratri',
-    title: 'Navratri Outfits USA 2026 | Garba Styles | LuxeMia',
-    description: 'Shop Navratri outfits in the USA for Garba and Dandiya, including chaniya choli and festive styles. Tracked U.S. shipping; FIRST10 for eligible first orders.',
-    h1: 'Navratri Outfits for Garba in the USA',
-    content: `
-      <p>Shop current Navratri lehenga, chaniya choli and festive styles for Garba and Dandiya events in the United States. This collection includes available products whose catalog details explicitly mention Navratri, Garba, chaniya, or dandiya.</p>
-      <p>United States calendars list Navratri beginning Sunday, October 11, 2026. Confirm religious dates and event schedules with your temple or organizer because practices can vary by location and community.</p>
-      <h2>Choose a Navratri Outfit</h2>
-      <p>For Garba and Dandiya, compare skirt or garment length, closures, measurements, stitching status, included pieces, and embellishment placement. Open the exact listing to confirm fabric, work, size options, price, and availability.</p>
-      <ul>
-        <li><a href="/blog/navratri-9-day-color-guide-2026">Navratri Outfits USA 2026 Buying Guide</a></li>
-        <li><a href="/lehengas">Shop Lehengas and Chaniya Choli</a></li>
-        <li><a href="/suits">Shop Anarkali and Salwar Suits</a></li>
-        <li><a href="/sizing-measurements-guide">Sizing and Measurement Guide</a></li>
-      </ul>
-      <p>LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch. Use FIRST10 for 10% off an eligible first order. One use per customer. Final eligibility is confirmed at checkout.</p>
-      <p>Contact LuxeMia before ordering when your celebration date is fixed. Delivery by a particular event is not guaranteed.</p>
     `,
   },
   {
@@ -3280,10 +3260,11 @@ function generateHtml(template, route, allShopifyProducts) {
     );
     mainBodyContent = `
       <h1>${escapeHtml(route.h1)}</h1>
-      ${routeContent}
+      ${route.path === '/collections/party-wear-lehengas' ? renderToStaticMarkup(createElement(PartyWearIntro)) : routeContent}
       <h2>Products in this Collection</h2>
       ${productCardsHtml}
-      ${overflowProductLinksHtml}`;
+      ${overflowProductLinksHtml}
+      ${route.path === '/collections/party-wear-lehengas' ? routeContent + '<p><a href="/returns">Read the return policy</a> before ordering.</p>' : ''}`;
   } else if (route.path === '/' && allShopifyProducts && allShopifyProducts.size > 0) {
     const homepageProducts = filterProductsForCategory(
       Array.from(allShopifyProducts.values()),

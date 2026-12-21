@@ -65,20 +65,19 @@ export function getSchemaPrices(priceData: PriceData) {
 
 // ─── Return Policy Schema ──────────────────────────────────────────────────
 
-// Published once on the Organization rather than per Offer: the fee is
-// method-dependent (0% for exchanges/store credit, 10% for preference cash
-// refunds), so a single numeric `restockingFee` would misstate one path; the
-// exclusions and both fee rates are stated in the description instead.
+// Organization-level policy for eligible non-custom U.S. preference returns.
 export function generateReturnPolicySchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'US',
-    // The preference window has item-level exclusions, so do not publish a
-    // universal numeric return deadline at Organization scope.
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 14,
+    restockingFee: 10,
     returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/ReturnShippingFeesCustomerResponsibility',
-    description: 'U.S. orders only. Eligible non-custom items: request written authorization within 7 calendar days after delivery and dispatch the return within 14 calendar days after delivery. Preference cash refunds have a 10% restocking fee; size or style exchanges and store credit have a 0% fee. Custom Fit, custom blouse-stitched and altered items, jewelry, cut-to-specification fabric, bulk purchases and items marked final sale are excluded from preference returns; verified defects and LuxeMia errors remain covered. See the return policy for full terms.',
+    customerRemorseReturnFees: ['https://schema.org/RestockingFees', 'https://schema.org/ReturnFeesCustomerResponsibility'],
+    itemDefectReturnFees: 'https://schema.org/FreeReturn',
+    description: 'U.S. orders only. Eligible non-custom items: notify us within 48 hours after delivery and dispatch an authorized return within 14 days after delivery. Preference returns require customer-paid tracked postage and a 10% restocking fee. Send 2–3 photos with your request; no unboxing video is required. Custom Fit, custom blouse-stitched and altered items, jewelry, cut-to-specification fabric, bulk purchases and items marked final sale are excluded from preference returns; verified defects and LuxeMia errors remain covered. See the return policy for full terms.',
     merchantReturnLink: `${SITE_URL}/returns`,
   };
 }
@@ -86,9 +85,7 @@ export function generateReturnPolicySchema() {
 // Shipping terms are defined once at the Organization level.
 // Offers reference these policies rather than copying rates or delivery estimates.
 //
-// U.S. Standard transit is 5–14 business days after dispatch. Handling is 0–3
-// business days, with requested custom services adding handling as disclosed
-// on-page. Other destinations have no verified delivery window here.
+// No numeric transit window is serialized without a business-day schedule.
 export const PUBLISHED_TRANSIT_COUNTRIES = ['US'];
 
 export function hasPublishedTransitWindow(countries: string | string[]) {
@@ -98,7 +95,7 @@ export function hasPublishedTransitWindow(countries: string | string[]) {
 
 // Omit numeric transit estimates from schema until they can be serialized with
 // an explicit Monday–Friday business-day schedule. Storefront copy remains the
-// authoritative 5–14 business-day USPS Standard estimate.
+// authoritative qualified delivery estimate.
 export function generatePublishedTransitTime() {
   return undefined;
 }
@@ -118,13 +115,6 @@ export function generateUsShippingServiceSchema() {
           shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
           ...transitCondition,
         },
-        ...(freeThreshold ? [{
-          '@type': 'ShippingConditions',
-          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-          orderValue: { '@type': 'MonetaryAmount', minValue: freeThreshold, currency: 'USD' },
-          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-          ...transitCondition,
-        }] : []),
       ],
     };
   };
@@ -138,9 +128,7 @@ export function generateUsShippingServiceSchema() {
   ];
 }
 
-// Offers link to Organization-level shipping policies. Publish only the U.S.
-// USPS transit window here: Ready-to-Ship dispatch has no fixed numeric promise,
-// while custom handling depends on the selected option and confirmed details.
+// Offers link to Organization-level shipping policies.
 // Keep order-value rates on ShippingService: a direct OfferShippingDetails rate
 // would misstate the post-discount $150 threshold. Checkout controls any other
 // shipping methods and rates that may be offered.

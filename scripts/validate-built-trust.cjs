@@ -115,7 +115,7 @@ inspectJsonLd('shipping', shipping, true);
 const returns = readPrerender('/returns');
 requireAll('returns', returns, [
   'accepts authorized returns of eligible non-custom items, whether defective or non-defective',
-  'request written authorization within 7 calendar days after delivery',
+  'request written authorization within 48 hours after delivery',
   'dispatch an approved return within 14 calendar days after delivery',
   'The dispatch deadline applies to eligible non-custom returns',
   'you arrange and pay for tracked return postage',
@@ -123,7 +123,7 @@ requireAll('returns', returns, [
   'we reimburse the approved return postage against your shipping receipt',
   'Jewelry (for hygiene reasons)',
   'Custom items remain covered for damage, defects',
-  'size or style exchanges and store credit have a 0% restocking fee',
+  'Size or style exchanges and store credit have a 10% restocking fee',
   '15 calendar days of receipt',
   'original payment method or LuxeMia store credit',
   'voluntary change-of-mind returns are not offered',

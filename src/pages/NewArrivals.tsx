@@ -97,7 +97,7 @@ const NewArrivals = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="New Arrivals: Latest Indian Ethnic Wear Online | LuxeMia"
-        description="Shop new Indian wedding lehengas, Banarasi sarees, Anarkali suits & groom menswear at LuxeMia. Free U.S. standard shipping on orders $150+."
+        description="Shop new Indian wedding lehengas, Banarasi sarees, Anarkali suits & groom menswear at LuxeMia."
         canonical="https://luxemia.shop/new-arrivals"
       />
       <Header />

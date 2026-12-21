@@ -15,22 +15,22 @@ test('compact initial view retains method-specific transit, cost, origin and exp
  const html=render({});
  assert.match(html,/Ready-to-Ship means the item is stocked/);
  assert.match(html,/ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
- assert.match(html,/USPS Standard transit takes 5–14 business days after dispatch/);
+ assert.match(html,/5–7 business days to US\/UK\/CA via DHL\/FedEx/);
  assert.match(html,/Other shipping methods and rates, if available/);
  assert.doesNotMatch(html,/6–9 business days|8–12 business days/);
- assert.match(html,/\$14.99 below \$150; orders at \$150\+ after discounts may qualify for free standard shipping/);
+ assert.match(html,/\$14.99 below \$150\. Orders at \$150\+ after discounts may qualify for free standard shipping/);
  assert.match(html,/Ships from India/); assert.match(html,/No U\.S\. doorstep import fees; sales tax at checkout/);
  assert.match(html,/Other-country shipping rates and import charges vary/);
  assert.match(html,/<details class="group"><summary/); assert.doesNotMatch(html,/<details[^>]* open/);
+ assert.ok(html.indexOf('<details') < html.indexOf('Ready-to-ship delivery: 5–7'));
+ assert.ok(html.indexOf('No U.S. doorstep import fees') < html.indexOf('</details>'));
  assert.match(html,/Original detailed terms/); assert.match(html,/Dates are estimates, not guarantees/);
 });
 
 test('custom handling is stated once and listing metadata does not create delivery promises',()=>{
  const custom=render({hasAlterations:true});
- assert.match(custom,/up to 3 business days of handling before dispatch/);
- assert.match(custom,/counted once per outfit, not per service/);
- assert.match(custom,/8–17 days total/);
- assert.match(custom,/8–17 days total/);
+ assert.match(custom,/Custom stitching delivery: 15–18 business days total/);
+ assert.match(custom,/15–18 business days total/);
  assert.match(custom,/Dates are estimates, not guarantees/);
  assert.doesNotMatch(custom,/8–12 business days total|11–13 business days/);
  const withMetadata=render({shipsWithinDays:6});
@@ -50,4 +50,9 @@ test('purchase selectors and handlers remain separate from shipping details',()=
  assert(end>source.indexOf('<DeliveryEstimate'));
  assert(end<source.indexOf('{/* ─── Utsav-style'));
  assert(source.includes('onClick={handleAddToCart}'));
+ assert.ok(source.indexOf('onClick={handleAddToCart}') < source.indexOf('<WhyBuyFromLuxeMia />'));
+ assert.ok(source.indexOf('onClick={handleAddToCart}') < source.indexOf('<ProductDeliverySummary'));
+ assert.ok(source.indexOf('aria-label="Garment details"') < source.indexOf('onClick={handleAddToCart}'));
+ const why = fs.readFileSync(path.join(root, 'src/components/pdp/WhyBuyFromLuxeMia.tsx'), 'utf8');
+ assert.ok(why.indexOf('<details>') < why.indexOf('Return deadlines &amp; costs'));
 });

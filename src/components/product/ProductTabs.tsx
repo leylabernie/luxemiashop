@@ -266,7 +266,7 @@ const OCCASION_INFO: Record<ProductCategory, OccasionInfo> = {
       { name: 'Mehndi / Haldi', description: 'Go for bright yellows, greens, or pinks. Lighter fabrics like georgette keep you comfortable through the celebrations.' },
       { name: 'Sangeet & Reception', description: 'Sequin or mirror-work lehengas in navy, emerald, or champagne make a dazzling statement on the dance floor.' },
       { name: 'Engagement', description: 'Pastel lehengas with delicate embroidery strike the perfect balance between festive and elegant.' },
-      { name: 'Festival (Diwali, Navratri)', description: 'Vibrant colors with traditional embroidery. Perfect for garba nights and family celebrations.' },
+      { name: 'Festival (Diwali)', description: 'Vibrant colors with traditional embroidery. Perfect for festive nights.' },
     ],
     stylingTips: [
       'Pair a heavy bridal lehenga with a maang tikka, nath, and chandelier jhumkas — let the dupatta rest over one shoulder',
@@ -281,7 +281,7 @@ const OCCASION_INFO: Record<ProductCategory, OccasionInfo> = {
     occasions: [
       { name: 'Wedding Ceremony', description: 'Banarasi or Kanchipuram silk sarees in rich reds and golds are the traditional choice for brides and wedding guests.' },
       { name: 'Reception', description: 'Georgette or chiffon sarees with sequin work in navy, wine, or emerald create an effortlessly glamorous look.' },
-      { name: 'Festival (Diwali, Navratri, Pooja)', description: 'Silk or cotton silk sarees in vibrant hues — perfect for traditional celebrations and temple visits.' },
+      { name: 'Festival (Diwali, Pooja)', description: 'Silk or cotton silk sarees in vibrant hues — perfect for traditional celebrations and temple visits.' },
       { name: 'Engagement Ceremony', description: 'Soft pastels or gold-toned sarees with delicate zari borders — elegant without overshadowing the bride.' },
       { name: 'Cocktail Party', description: 'Sequin or ruffle sarees in bold colors drape modern sophistication into an evening out.' },
     ],
@@ -297,7 +297,7 @@ const OCCASION_INFO: Record<ProductCategory, OccasionInfo> = {
   suit: {
     occasions: [
       { name: 'Wedding Guest', description: 'Anarkali suits in silk or georgette with embroidery — graceful and wedding-appropriate without outshining the bride.' },
-      { name: 'Festival (Diwali, Eid, Navratri)', description: 'Bright cotton or chanderi suits with print or thread work. Comfortable for long celebrations and family gatherings.' },
+      { name: 'Festival (Diwali, Eid)', description: 'Bright cotton or chanderi suits with print or thread work. Comfortable for long celebrations and family gatherings.' },
       { name: 'Engagement', description: 'Pastel anarkalis or straight-cut suits with delicate embellishments — understated elegance for the occasion.' },
       { name: 'Party / Cocktail', description: 'Georgette suits with sequin or mirror work in bold colors. Pair with statement earrings for instant glam.' },
       { name: 'Casual / Daily Wear', description: 'Cotton or rayon suits in prints and solids — effortlessly stylish for everyday ethnic dressing.' },
@@ -309,7 +309,7 @@ const OCCASION_INFO: Record<ProductCategory, OccasionInfo> = {
       'Belt your anarkali with a metallic kamarbandh for a modern, structured silhouette',
       'Mix and match — pair a solid suit with a printed or contrast dupatta for an elevated look',
     ],
-    colorAdvice: 'Pastel shades like blush, mint, and ivory are perfect for daytime and engagement events. For evening celebrations, deep jewel tones — wine, navy, and emerald — add instant drama. Bright yellows, oranges, and pinks are festive staples for Diwali and Navratri.',
+    colorAdvice: 'Pastel shades like blush, mint, and ivory are perfect for daytime and engagement events. For evening celebrations, deep jewel tones — wine, navy, and emerald — add instant drama. Bright yellows, oranges, and pinks are festive staples for Diwali.',
   },
   menswear: {
     occasions: [
@@ -344,7 +344,7 @@ const OCCASION_INFO: Record<ProductCategory, OccasionInfo> = {
   other: {
     occasions: [
       { name: 'Wedding & Receptions', description: 'Review the product details to decide whether this piece suits the formality and dress code of the event.' },
-      { name: 'Festival', description: 'Celebrate Diwali, Navratri, Eid, and more in style with this versatile piece.' },
+      { name: 'Festival', description: 'Celebrate Diwali, Eid, and more in style with this versatile piece.' },
       { name: 'Party & Social Events', description: 'Make a statement at cocktail parties, engagements, and formal gatherings.' },
     ],
     stylingTips: [

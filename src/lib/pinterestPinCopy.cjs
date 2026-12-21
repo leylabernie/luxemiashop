@@ -49,9 +49,9 @@ const PIN_DESCRIPTION_MAX_LENGTH = 500;
 const range = (min, max) => `${min}–${max}`;
 
 const READY_TO_SHIP_WINDOW = 'promptly after the 3-Point Quality Assurance Check';
-const CUSTOM_TAILORED_WINDOW = `up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling`;
+const CUSTOM_TAILORED_WINDOW = '15–18 business days total';
 const DISPATCH_WINDOW = range(timing.HANDLING_MIN_DAYS, timing.HANDLING_MAX_DAYS);
-const TRANSIT_WINDOW = `${timing.USPS_STANDARD_TRANSIT_MIN_DAYS}–${timing.USPS_STANDARD_TRANSIT_MAX_DAYS} business days after dispatch`;
+const TRANSIT_WINDOW = timing.STANDARD_TRANSIT_NOTICE;
 const CUSTOM_USPS_TOTAL_MAX_DAYS = timing.CUSTOM_DISPATCH_MAX_DAYS + timing.USPS_STANDARD_TRANSIT_MAX_DAYS;
 const CHECKOUT_METHODS = 'Other methods and rates appear at checkout if available. Estimates only.';
 
@@ -91,28 +91,13 @@ function buildPinTitle(input = {}) {
 // can carry the delivery window, one proof point and the support line at once.
 // Qualifiers are never shortened away — they are what keeps the copy truthful.
 const DELIVERY_SENTENCES = {
-  'ready-to-ship':
-    `Ready-to-Ship means stocked; ready-made sizes dispatch ${READY_TO_SHIP_WINDOW}. U.S. USPS Standard transit takes ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
-  'custom-tailored':
-    `Custom Fit/finishing adds ${CUSTOM_TAILORED_WINDOW} before dispatch after complete measurements and service details are confirmed, once per outfit. `
-    + `U.S. USPS Standard transit takes ${TRANSIT_WINDOW}; with full handling, allow 8–17 days total. ${CHECKOUT_METHODS}`,
-  unstitched:
-    `Fabric-only selection — the listing states the included pieces and separate local tailoring is required. U.S. USPS Standard transit takes ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
-  // When the current variant is uncertain, state only published method and
-  // handling facts without promising which handling path the shopper selected.
-  both:
-    `Ready-to-Ship means stocked; dispatch follows the 3-Point QA Check. U.S. USPS Standard transit: ${TRANSIT_WINDOW}. `
-    + `Requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days of handling before dispatch after complete measurements and service details are confirmed; count once per outfit. ${CHECKOUT_METHODS}`,
+  'ready-to-ship': `${timing.STANDARD_TRANSIT_NOTICE} ${CHECKOUT_METHODS}`,
+  'custom-tailored': `${timing.CUSTOM_HANDLING_NOTICE} ${CHECKOUT_METHODS}`,
+  unstitched: `Fabric-only pieces are not finished garments. ${CHECKOUT_METHODS}`,
+  both: `${timing.STANDARD_TRANSIT_NOTICE} ${timing.CUSTOM_HANDLING_NOTICE} ${CHECKOUT_METHODS}`,
   unknown: 'Review this listing’s construction and options; confirm fit or finishing requests before ordering.',
 };
-
-const COMPACT_DELIVERY_SENTENCES = {
-  'ready-to-ship': `Ready-to-Ship means stocked; dispatch follows QA. U.S. USPS Standard transit: ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
-  'custom-tailored': `Custom/finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days before dispatch, counted once per outfit. U.S. USPS Standard transit: ${TRANSIT_WINDOW}; full handling: up to ${CUSTOM_USPS_TOTAL_MAX_DAYS} days from order. ${CHECKOUT_METHODS}`,
-  unstitched: `Fabric-only pieces are not finished garments. U.S. USPS Standard transit: ${TRANSIT_WINDOW}. ${CHECKOUT_METHODS}`,
-  both: `Ready-to-Ship means stocked; dispatch follows QA. U.S. USPS Standard transit: ${TRANSIT_WINDOW}; requested finishing adds up to ${timing.CUSTOM_DISPATCH_MAX_DAYS} business days before dispatch, counted once per outfit. ${CHECKOUT_METHODS}`,
-  unknown: 'Review this listing’s construction and options; confirm fit or finishing requests before ordering.',
-};
+const COMPACT_DELIVERY_SENTENCES = DELIVERY_SENTENCES;
 
 const LINING_SENTENCE =
   'Lined pieces use a breathable soft cotton or crepe inner lining where applicable — the listing states this style’s construction.';
@@ -121,7 +106,7 @@ const MARGIN_SENTENCE =
   `Custom-stitched blouses, cholis and suit tops carry a ${SEAM_ALLOWANCE_INCHES}-inch (${SEAM_ALLOWANCE_CM} cm) internal seam allowance where construction permits, with up to $${LOCAL_ALTERATION_CREDIT_USD} USD Local Alteration Credit claimed within ${ALTERATION_CLAIM_DAYS} days of delivery.`;
 
 const SUPPORT_SENTENCE =
-  `U.S. USPS Standard: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; may be free at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts, with eligibility confirmed at checkout. Philadelphia support: ${SUPPORT_PHONE}.`;
+  `U.S. standard shipping: $${US_STANDARD_SHIPPING_RATE.toFixed(2)} below $${US_FREE_SHIPPING_THRESHOLD}; orders at $${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping; checkout confirms eligibility. Philadelphia support: ${SUPPORT_PHONE}.`;
 
 /**
  * Pin description: published facts only, in priority order, always keeping the

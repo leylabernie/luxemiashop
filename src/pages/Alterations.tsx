@@ -161,7 +161,7 @@ const Alterations = () => {
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <p>{SHIPPING_TIMING_NOTICE}</p>
                 <p>
-                  For an event date, review the selected product’s handling and the shipping methods shown at checkout before ordering. USPS Standard transit takes 5–14 business days after dispatch; timing is an estimate, not a guarantee.
+                  For an event date, review the selected product’s handling and the shipping methods shown at checkout before ordering. Custom stitching delivery is estimated at 15–18 business days total; timing is not a guarantee.
                 </p>
                 <p>
                   Review route-based shipping rates and free-shipping thresholds on our{' '}

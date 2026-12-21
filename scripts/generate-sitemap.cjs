@@ -146,7 +146,6 @@ const staticPages = [
   { loc: '/collections/mehendi-outfits', changefreq: 'weekly', priority: '0.9' },
   { loc: '/collections/haldi-outfits', changefreq: 'weekly', priority: '0.9' },
   { loc: '/collections/eid-outfits', changefreq: 'weekly', priority: '0.9' },
-  { loc: '/collections/navratri-outfits', changefreq: 'weekly', priority: '0.9' },
 ].filter(page => !emptyCatalogRoutes.has(page.loc) && (!page.reviewedAssortment || hasIndexableReviewedAssortment(page.loc)));
 
 const reviewedCollectionPaths = ['/collections/organza-lehengas', '/collections/mirror-work-lehengas'];

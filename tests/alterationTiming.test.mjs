@@ -21,19 +21,18 @@ for(const codes of [[],['matching-petticoat']]) test(`base delivery for ${codes.
  const html=render(codes);
  assert.match(html,/Ready-to-Ship means the item is stocked/);
  assert.match(html,/ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
- assert.match(html,/USPS Standard transit takes 5–14 business days after dispatch/);
+ assert.match(html,/5–7 business days to US\/UK\/CA via DHL\/FedEx/);
  assert.match(html,/Other shipping methods and rates, if available/);
- assert.doesNotMatch(html,/6–9 business days|8–12 business days total|DHL\/FedEx/);
+ assert.doesNotMatch(html,/6–9 business days|8–12 business days total/);
 });
 for(const codes of [['garment-alteration'],['blouse-stitching'],['pico-fall'],['blouse-stitching','pico-fall','matching-petticoat']]) test(`one processing allowance for ${codes.join('+')}`,()=>{
  assert.equal(selectedServicesRequireProcessing(codes),true);
  const html=render(codes);
- assert.match(html,/counted once per outfit, not per service/);
- assert.match(html,/up to 3 business days of handling before dispatch/);
- assert.match(html,/8–17 days total/);
- assert.match(html,/8–17 days total/);
+ assert.match(html,/15–18 business days total/);
+ assert.match(html,/Custom stitching delivery: 15–18 business days total/);
+ assert.match(html,/15–18 business days total/);
  assert.doesNotMatch(html,/Tailored to order|Made to Order|4–5 weeks|8–12 business days total|11–13 business days total/);
- assert.match(html,/once complete measurements and service details are confirmed/);
+ assert.match(html,/after complete measurements and service details are confirmed/);
 });
 test('three optional saree fees remain $26; fabricated construction is not introduced',()=>{
  assert.equal(serviceAddOnTotal(['blouse-stitching','pico-fall','matching-petticoat']),26);
@@ -46,13 +45,11 @@ test('three optional saree fees remain $26; fabricated construction is not intro
 test('public timing keeps handling separate from carrier transit and ignores unverified listing metadata',()=>{
  assert.match(timing.SHIPPING_TIMING_NOTICE,/Ready-to-Ship means the item is stocked/);
  assert.match(timing.SHIPPING_TIMING_NOTICE,/dispatch promptly after our 3-Point Quality Assurance Check/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/USPS Standard transit takes 5–14 business days after dispatch/);
+ assert.match(timing.SHIPPING_TIMING_NOTICE,/5–7 business days to US\/UK\/CA via DHL\/FedEx/);
  assert.match(timing.SHIPPING_TIMING_NOTICE,/Other shipping methods and rates, if available/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/add up to 3 business days of handling before dispatch/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/count this handling once per outfit, not once per service/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/8–17 days total/);
- assert.match(timing.SHIPPING_TIMING_NOTICE,/8–17 days total/);
- assert.doesNotMatch(timing.SHIPPING_TIMING_NOTICE,/made.to.order|production|1–2 business days|6–9 business days|DHL\/FedEx/);
+ assert.match(timing.SHIPPING_TIMING_NOTICE,/Custom stitching delivery: 15–18 business days total/);
+ assert.match(timing.SHIPPING_TIMING_NOTICE,/15–18 business days total/);
+ assert.doesNotMatch(timing.SHIPPING_TIMING_NOTICE,/made.to.order|production|1–2 business days|6–9 business days/);
  assert.equal(timing.productShippingTimingNotice(6),timing.productShippingTimingNotice());
  assert.equal(timing.alterationShippingTimingNotice(6),timing.alterationShippingTimingNotice());
  assert.doesNotMatch(timing.productShippingTimingNotice(6),/Ships within 6 business days|6 business days before dispatch/);
@@ -71,12 +68,12 @@ test('unverified product timing metadata does not change base, confirmation or f
   const withoutMetadata=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,...extra}));
   const withMetadata=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,shipsWithinDays:6,...extra}));
   assert.equal(withMetadata,withoutMetadata);
-  assert.match(withMetadata,/USPS Standard transit takes 5–14 business days after dispatch/);
+  assert.match(withMetadata,/5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.doesNotMatch(withMetadata,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch|6–9 business days/);
  }
  const info=readFileSync(new URL('../src/components/product/ProductInfo.tsx',import.meta.url),'utf8');
  const detail=readFileSync(new URL('../src/pages/ProductDetail.tsx',import.meta.url),'utf8');
- assert.match(info,/productShippingTimingNotice\(\)/);
+ assert.match(info,/<ProductDeliverySummary/);
  assert.doesNotMatch(info,/productShippingTimingNotice\(shipsWithinDays\)|alterationShippingTimingNotice\(shipsWithinDays\)/);
  assert.match(detail,/productShippingTimingNotice\(\)/);
  assert.doesNotMatch(detail,/productShippingTimingNotice\(productShipsWithinDays\)/);
@@ -84,9 +81,8 @@ test('unverified product timing metadata does not change base, confirmation or f
 
 for (const flag of ['hasSelectedAlterations', 'requiresTailoringTimingConfirmation', 'isMadeToOrder']) test(`custom handling uses the approved timing regardless of legacy metadata for ${flag}`, () => {
  const html=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,shipsWithinDays:6,[flag]:true}));
- assert.match(html,/up to 3 business days of handling before dispatch/);
- assert.match(html,/8–17 days total/);
- assert.match(html,/8–17 days total/);
+ assert.match(html,/Custom stitching delivery: 15–18 business days total/);
+ assert.match(html,/15–18 business days total/);
  assert.doesNotMatch(html,/6 business days before dispatch|11–13 business days total|8–12 business days total|6–9 business days/);
 });
 
@@ -129,9 +125,9 @@ test('actual PDP handler keeps optional timing on removable processing-service l
     const notices=attrs.filter(a=>/^Timing /.test(a.key));
     if (native || madeToOrder) {
       assert.equal(notices.length,1);
-      assert.match(notices[0].value,/counted once per outfit/);
-      assert.match(notices[0].value,/up to 3 business days of handling before dispatch/);
-      assert.match(notices[0].value,/8–17 days total/);
+      assert.match(notices[0].value,/15–18 business days total/);
+      assert.match(notices[0].value,/Custom stitching delivery: 15–18 business days total/);
+      assert.match(notices[0].value,/15–18 business days total/);
       assert.doesNotMatch(notices[0].value,/6 business days before dispatch|11–13 business days total|8–12 business days total/);
     } else assert.equal(notices.length,0);
     assert.equal(added.length,1+codes.length);
@@ -140,9 +136,9 @@ test('actual PDP handler keeps optional timing on removable processing-service l
       const serviceNotices=line.customAttributes.filter(a=>a.key==='Timing Estimate');
       assert.equal(serviceNotices.length,selectedServicesRequireProcessing([line.serviceAddOnCode])?1:0);
       if(serviceNotices.length) {
-        assert.match(serviceNotices[0].value,/counted once per outfit,? not per service/);
-        assert.match(serviceNotices[0].value,/up to 3 business days of handling before dispatch/);
-        assert.match(serviceNotices[0].value,/8–17 days total/);
+        assert.match(serviceNotices[0].value,/15–18 business days total/);
+        assert.match(serviceNotices[0].value,/Custom stitching delivery: 15–18 business days total/);
+        assert.match(serviceNotices[0].value,/15–18 business days total/);
         assert.doesNotMatch(serviceNotices[0].value,/6 business days before dispatch|11–13 business days total|8–12 business days total/);
       }
     }
@@ -211,9 +207,8 @@ test('designer native tailoring matrix requires handoff without inventing sizes,
       assert.deepEqual(attrs.filter(a=>a.key==='Measurement Handoff'),needs?[{key:'Measurement Handoff',value:sentinel}]:[]);
       const notices=attrs.filter(a=>a.key==='Timing Confirmation');assert.equal(notices.length,needs?1:0);
       if(notices.length) {
-        assert.match(notices[0].value,/up to 3 business days of handling before dispatch/);
-        assert.match(notices[0].value,/counted once per outfit, not per service/);
-        assert.match(notices[0].value,/8–17 days total/);
+        assert.match(notices[0].value,/Custom stitching delivery: 15–18 business days total/);
+        assert.match(notices[0].value,/15–18 business days total/);
         assert.doesNotMatch(notices[0].value,/8–12 business days total|11–13 business days total/);
       }
     }
@@ -240,18 +235,17 @@ test('listed native blouse timing renders once for MTM, MTF or both and ignores 
     assert.equal(processing,Boolean(blouse||alteration));
     for(const days of [undefined,6]) {
       const html=renderToStaticMarkup(createElement(m.exports.DeliveryEstimate,{hasStitching:false,requiresTailoringTimingConfirmation:processing,shipsWithinDays:days}));
-      assert.match(html,/USPS Standard transit takes 5–14 business days after dispatch/);
+      assert.match(html,/5–7 business days to US\/UK\/CA via DHL\/FedEx/);
       assert.match(html,/Other shipping methods and rates, if available/);
       if(processing) {
-        assert.match(html,/counted once per outfit,? not per service/);
-        assert.match(html,/up to 3 business days of handling before dispatch/);
-        assert.match(html,/8–17 days total/);
-        assert.match(html,/8–17 days total/);
+        assert.match(html,/15–18 business days total/);
+        assert.match(html,/Custom stitching delivery: 15–18 business days total/);
+        assert.match(html,/15–18 business days total/);
       } else {
         assert.match(html,/Ready-to-Ship means the item is stocked/);
         assert.match(html,/dispatch promptly after our 3-Point Quality Assurance Check/);
       }
-      assert.doesNotMatch(html,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch|6–9 business days|8–12 business days total|11–13 business days total|DHL\/FedEx/);
+      assert.doesNotMatch(html,/Ships within 6 business days|Estimated dispatch in 6 business days|6 business days before dispatch|6–9 business days|8–12 business days total|11–13 business days total/);
     }
     assert.equal(serviceAddOnTotal([]),0,'native options never create optional-service fees');
   }

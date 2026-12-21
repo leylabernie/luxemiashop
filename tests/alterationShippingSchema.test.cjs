@@ -47,17 +47,19 @@ test('Product offers reference global policies without incomplete shipping and i
   const returnPolicy = generateReturnPolicySchema();
   assert.equal(returnPolicy['@type'], 'MerchantReturnPolicy');
   assert.equal(returnPolicy.applicableCountry, 'US');
-  assert.equal(returnPolicy.merchantReturnDays, undefined);
-  assert.equal(returnPolicy.returnFees, 'https://schema.org/ReturnShippingFeesCustomerResponsibility');
-  assert.match(returnPolicy.description, /cash refunds have a 10% restocking fee/);
-  assert.match(returnPolicy.description, /exchanges and store credit have a 0% fee/);
+  assert.equal(returnPolicy.merchantReturnDays, 14);
+  assert.equal(returnPolicy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
+  assert.equal(returnPolicy.restockingFee, 10);
+  assert.deepEqual(returnPolicy.customerRemorseReturnFees, ['https://schema.org/RestockingFees', 'https://schema.org/ReturnFeesCustomerResponsibility']);
+  assert.equal(returnPolicy.itemDefectReturnFees, 'https://schema.org/FreeReturn');
+  assert.match(returnPolicy.description, /10% restocking fee/);
+  assert.match(returnPolicy.description, /notify us within 48 hours/);
   const policies = generateUsShippingServiceSchema();
   assert.equal(policies.length, 5);
   assert.deepEqual(policies[0].shippingConditions.map(x => [x.shippingRate.value, x.orderValue]), [
     [14.99, { '@type': 'MonetaryAmount', minValue: 0, maxValue: 149.99, currency: 'USD' }],
-    [0, { '@type': 'MonetaryAmount', minValue: 150, currency: 'USD' }],
   ]);
-  assert.deepEqual(policies.slice(1).map(x => x.shippingConditions.map(c => c.shippingRate.value)), [[24.99, 0], [29.99, 0], [49.99], [59.99]]);
+  assert.deepEqual(policies.slice(1).map(x => x.shippingConditions.map(c => c.shippingRate.value)), [[24.99], [29.99], [49.99], [59.99]]);
 });
 
 test('ProductGroup variant offers preserve identity, price and stock without inventing universal delivery or returns', () => {
@@ -155,4 +157,21 @@ test('SEO build validation allows policy references and rejects incomplete overr
     offer => { offer.shippingDetails.pop(); },
     offer => { delete offer.shippingDetails; },
   ]) assert.equal(validate(mutate).length, 1);
+});
+
+test('homepage return schema matches runtime policy and conditional shipping is not represented as guaranteed free', () => {
+  const { generateReturnPolicySchema, generateUsShippingServiceSchema } = loadSchema();
+  const runtime = generateReturnPolicySchema();
+  const graph = [...read('index.html').matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap(match => { const data = JSON.parse(match[1]); return data['@graph'] || [data]; });
+  const nested = graph.map(node => node.hasMerchantReturnPolicy).find(Boolean);
+  assert.ok(nested, 'homepage includes the merchant return policy');
+  const { '@context': context, ...embedded } = runtime;
+  assert.deepEqual(nested, embedded);
+  assert.match(nested.description, /48 hours/);
+  assert.match(nested.description, /2–3 photos with your request; no unboxing video/);
+  assert.doesNotMatch(nested.description, /7 calendar days|(?<!1)0%/);
+  for (const service of generateUsShippingServiceSchema()) {
+    assert.ok(service.shippingConditions.every(condition => condition.shippingRate.value > 0), 'do not serialize conditional free shipping as guaranteed');
+  }
 });

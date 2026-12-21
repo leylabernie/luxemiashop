@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { HelpCircle, Package, Truck, Ruler, Sparkles, CreditCard, RotateCcw, Mail, Search, Phone, MessageCircle, ChevronRight, Home } from 'lucide-react';
 import { DESTINATION_IMPORT_NOTICE, US_IMPORT_COVERAGE_NOTICE, SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
-import { COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_EXCLUSION, OTHER_RETURN_EXCLUSIONS, INTERNATIONAL_RETURN_NOTICE, RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
+import { COVERED_ORDER_ISSUE_ANSWER, CUSTOM_RETURN_EXCLUSION, OTHER_RETURN_EXCLUSIONS, INTERNATIONAL_RETURN_NOTICE, RETURN_POLICY_FAQ_ANSWER, US_RETURNS_SHORT_SUMMARY } from '@/lib/returnPolicyCopy';
 
 const FAQ = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -135,7 +135,7 @@ const FAQ = () => {
         },
         {
           question: 'Can I exchange for a different size or color?',
-          answer: 'For eligible non-custom U.S. returns, request written authorization by email or WhatsApp within 7 calendar days after delivery and dispatch the return within 14 calendar days. Customer-paid tracked postage applies to preference returns. Size or style exchanges and store credit have a 0% restocking fee; cash refunds for preference returns have a 10% fee. Custom Fit, custom blouse-stitched and altered items are final sale except for verified defects or LuxeMia errors. See the full Returns Policy for exclusions and details.',
+          answer: US_RETURNS_SHORT_SUMMARY,
         },
       ],
     },
