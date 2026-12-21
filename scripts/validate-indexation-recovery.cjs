@@ -66,7 +66,7 @@ requireText(unavailableHelper, 'status: 503', 'Shopify unavailable 503 status');
 requireText(unavailableHelper, "'Cache-Control': 'no-store'", 'Shopify unavailable no-store directive');
 requireText(unavailableHelper, "'Retry-After': '60'", 'Shopify unavailable retry guidance');
 
-const productRouteStart = middleware.indexOf("if (pathname.startsWith('/product/'))");
+const productRouteStart = middleware.indexOf("const handle = pathname.replace('/product/', '');");
 const productRouteEnd = middleware.indexOf('// Preserve SEO equity for legacy size-guide URLs', productRouteStart);
 const productRoute = productRouteStart >= 0 && productRouteEnd > productRouteStart
   ? middleware.slice(productRouteStart, productRouteEnd)
@@ -92,9 +92,16 @@ if (!(
   failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure (never redirect), and 301 definitive misses to the closest collection.');
 }
 // Reversible archives keep 404 and run before product routing/redirect.
-requireText(middleware, 'isReversiblyArchivedProduct', 'reversible archive guard');
-if (!(middleware.indexOf('isReversiblyArchivedProduct') < productRouteStart)) {
-  failures.push('Reversible-archive 404 must run before dead-product 301 routing.');
+// Match the executable guard + its 404 return, not the import line.
+const archiveGuard = "if (pathname.startsWith('/product/') && isReversiblyArchivedProduct(pathname.slice('/product/'.length))) {";
+const archiveGuardIndex = middleware.indexOf(archiveGuard);
+const archive404Index = archiveGuardIndex >= 0
+  ? middleware.indexOf('return return404(request);', archiveGuardIndex)
+  : -1;
+if (!(archiveGuardIndex >= 0
+  && archiveGuardIndex < archive404Index
+  && archive404Index < productRouteStart)) {
+  failures.push('Reversible-archive executable guard must return 404 before dead-product 301 routing.');
 }
 // Client fallback redirects only on confirmed not-found, never fetch failure.
 requireText(productDetail, "shopifyError === 'Product not found'", 'client confirmed-not-found redirect guard');
