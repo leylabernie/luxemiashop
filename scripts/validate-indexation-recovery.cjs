@@ -70,13 +70,21 @@ requireText(unavailableHelper, "'Retry-After': '60'", 'Shopify unavailable retry
 // Match the executable guard + its 404 return, not the import line.
 const archiveGuard = "if (pathname.startsWith('/product/') && isReversiblyArchivedProduct(pathname.slice('/product/'.length))) {";
 const archiveGuardIndex = middleware.indexOf(archiveGuard);
-const archive404Index = archiveGuardIndex >= 0
-  ? middleware.indexOf('return return404(request);', archiveGuardIndex)
+const archiveBlockEnd = archiveGuardIndex >= 0
+  ? middleware.indexOf('\n  }', archiveGuardIndex)
   : -1;
+const archiveBlock = archiveGuardIndex >= 0 && archiveBlockEnd > archiveGuardIndex
+  ? middleware.slice(archiveGuardIndex, archiveBlockEnd)
+  : '';
+const archive404Offset = archiveBlock.indexOf('return return404(request);');
+const archive404Index = archive404Offset >= 0 ? archiveGuardIndex + archive404Offset : -1;
+const product301BranchIndex = middleware.indexOf('if (PRODUCT_301_REDIRECTS[pathname]) {');
 if (!(archiveGuardIndex >= 0
-  && archiveGuardIndex < archive404Index
+  && archive404Index > archiveGuardIndex
+  && archive404Index < archiveBlockEnd
+  && product301BranchIndex > archiveBlockEnd
 )) {
-  failures.push('Reversible-archive executable guard must return 404 before dead-product 301 routing.');
+  failures.push('Reversible-archive guard block must contain its 404 return and run before the PRODUCT_301_REDIRECTS branch.');
 }
 const productRouteStart = middleware.indexOf("const handle = pathname.replace('/product/', '');", archive404Index);
 if (!(archive404Index < productRouteStart)) {
