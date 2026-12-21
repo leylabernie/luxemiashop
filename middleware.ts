@@ -61,6 +61,25 @@ function isGoneProductPath(pathname: string): boolean {
   return handle.length > 0 && !handle.includes('/') && GONE_PRODUCT_HANDLES.has(handle);
 }
 
+// Dead product handles (Shopify product(handle:) === null, confirmed not_found)
+// 301 to the closest live collection by slug keywords — same mapping as the
+// client fallback in src/pages/ProductDetail.tsx. Only reached after the
+// jewelry / Bridal Vol. 3 local-catalog fallbacks, and never on 'unavailable'
+// (Shopify error/timeout stays 503 so live products can never bounce).
+function deadProductRedirectTarget(handle: string): string {
+  const h = handle.toLowerCase();
+  if (h.includes('anarkali')) return '/collections/anarkali-suits';
+  if (h.includes('sharara')) return '/collections/sharara-suits';
+  if (h.includes('gharara')) return '/collections/gharara-suits';
+  if (h.includes('saree')) return '/sarees';
+  if (h.includes('lehenga') || h.includes('chaniya')) return '/collections/party-wear-lehengas';
+  if (h.includes('gown')) return '/collections/evening-gowns';
+  if (h.includes('sherwani') || h.includes('kurta-pajama') || h.includes('mens')) return '/menswear';
+  if (h.includes('jewel') || h.includes('necklace') || h.includes('earring') || h.includes('bangle')) return '/jewelry';
+  if (h.includes('suit') || h.includes('salwar') || h.includes('kurti')) return '/suits';
+  return '/collections';
+}
+
 function suggestLiveCollectionForRetiredPath(pathname: string): { href: string; label: string } {
   const slug = pathname.toLowerCase();
   if (slug.includes('couple')) return { href: '/collections/couple-outfits', label: 'Shop Couple Outfits' };
@@ -555,7 +574,9 @@ async function routeRequest(request: Request): Promise<Response> {
 
   // Product pages use one response path for crawlers and shoppers. Existing
   // prerenders are fastest; products added since the latest deployment fall
-  // back to live Shopify rendering. Missing handles always return a true 404.
+  // back to live Shopify rendering. Confirmed-missing handles 301 to the
+  // closest live collection (deadProductRedirectTarget); upstream failures
+  // stay 503. Explicit 410/reversible-archive handles are handled above.
   if (pathname.startsWith('/product/')) {
     const handle = pathname.replace('/product/', '');
     if (!handle || handle.includes('/')) {
@@ -644,7 +665,20 @@ async function routeRequest(request: Request): Promise<Response> {
       return returnShopifyUnavailable();
     }
 
-    return return404(request);
+    // Confirmed dead handle (Shopify returned product: null; result cached
+    // 2 min in shopifyProxy): true server-side 301 so GSC 404 validation can
+    // pass. Attribution params preserved; variant dropped (dead product).
+    const redirectTarget = copyAllowedAttributionParams(
+      url.searchParams,
+      new URL(deadProductRedirectTarget(handle), request.url),
+    );
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: redirectTarget.toString(),
+        'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      },
+    });
   }
 
   // Preserve SEO equity for legacy size-guide URLs before the bot unknown-route

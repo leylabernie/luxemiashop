@@ -1,7 +1,7 @@
 import { productShippingTimingNotice } from '@/config/shippingPolicy';
 import { mayRequireAlterationProcessing } from '@/lib/serviceAddOns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, ArrowLeft } from 'lucide-react';
 import Header from '@/components/layout/Header';
@@ -68,6 +68,23 @@ const isJewelryProductType = (productType?: string): boolean => {
   if (!productType) return false;
   const lower = productType.toLowerCase();
   return JEWELRY_PRODUCT_TYPES.some((type) => lower.includes(type));
+};
+
+
+// Dead product URLs (deleted/archived in Shopify, 1,336 in GSC) redirect to
+// the closest live collection by slug keywords instead of Product Not Found.
+const deadProductRedirect = (handle?: string): string => {
+  const h = (handle ?? '').toLowerCase();
+  if (h.includes('anarkali')) return '/collections/anarkali-suits';
+  if (h.includes('sharara')) return '/collections/sharara-suits';
+  if (h.includes('gharara')) return '/collections/gharara-suits';
+  if (h.includes('saree')) return '/sarees';
+  if (h.includes('lehenga') || h.includes('chaniya')) return '/collections/party-wear-lehengas';
+  if (h.includes('gown')) return '/collections/evening-gowns';
+  if (h.includes('sherwani') || h.includes('kurta-pajama') || h.includes('mens')) return '/menswear';
+  if (h.includes('jewel') || h.includes('necklace') || h.includes('earring') || h.includes('bangle')) return '/jewelry';
+  if (h.includes('suit') || h.includes('salwar') || h.includes('kurti')) return '/suits';
+  return '/collections';
 };
 
 const ProductDetail = () => {
@@ -391,6 +408,16 @@ const ProductDetail = () => {
     productMaterial,
     productSchemaCategory,
   ]);
+
+  // Dead-product client fallback, after ALL hooks above (rules of hooks:
+  // no early return may precede a hook). useShopifyProduct distinguishes
+  // confirmed not-found (Shopify returned product: null, or handle missing/
+  // reversibly archived -> error 'Product not found') from fetch failure
+  // (error 'Failed to load product...'). Redirect ONLY on confirmed
+  // not-found; a transient Shopify outage must never bounce live pages.
+  if (!shopifyLoading && !shopifyProduct && shopifyError === 'Product not found') {
+    return <Navigate to={deadProductRedirect(handle)} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-background">
