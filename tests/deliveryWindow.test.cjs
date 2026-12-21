@@ -33,16 +33,14 @@ test('U.S. handling and method-specific transit notices follow the approved mode
   assert.equal(US_READY_STOCK_DISPATCH_MIN_DAYS, 0);
   assert.equal(US_READY_STOCK_DISPATCH_MAX_DAYS, 0);
   assert.equal(US_STANDARD_TRANSIT_MIN_DAYS, 5);
-  assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 14);
+  assert.equal(US_STANDARD_TRANSIT_MAX_DAYS, 7);
 
   assert.match(READY_TO_SHIP_DISPATCH_NOTICE, /stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check/);
   assert.doesNotMatch(READY_TO_SHIP_DISPATCH_NOTICE, /\d+\s+(?:business\s+)?days?/i);
-  assert.match(SHIPPING_TIMING_NOTICE, /USPS Standard transit takes 5–14 business days after dispatch/);
+  assert.match(SHIPPING_TIMING_NOTICE, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.match(SHIPPING_TIMING_NOTICE, /Other shipping methods and rates, if available/);
-  assert.match(SHIPPING_TIMING_NOTICE, /add up to 3 business days of handling before dispatch/);
-  assert.match(SHIPPING_TIMING_NOTICE, /once per outfit, not once per service/);
-  assert.match(SHIPPING_TIMING_NOTICE, /8–17 days total/);
-  assert.match(SHIPPING_TIMING_NOTICE, /8–17 days total/);
+  assert.match(SHIPPING_TIMING_NOTICE, /Custom stitching delivery: 15–18 business days total/);
+  assert.match(SHIPPING_TIMING_NOTICE, /15–18 business days total/);
   assert.match(SHIPPING_TIMING_NOTICE, /estimate, not a guarantee/);
 
   // Listing-level ships-within metadata is deliberately not published as a
@@ -51,20 +49,18 @@ test('U.S. handling and method-specific transit notices follow the approved mode
   const withoutMetadata = usDeliveryWindowNotice();
   assert.equal(withLegacyMetadata, withoutMetadata);
   assert.match(withLegacyMetadata, /dispatch promptly after our 3-Point Quality Assurance Check/);
-  assert.match(withLegacyMetadata, /USPS Standard transit takes 5–14 business days after dispatch/);
+  assert.match(withLegacyMetadata, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.match(withLegacyMetadata, /Other shipping methods and rates, if available/);
-  assert.doesNotMatch(withLegacyMetadata, /6–9 business days|8–12 business days|DHL\/FedEx/);
+  assert.doesNotMatch(withLegacyMetadata, /6–9 business days|8–12 business days/);
 
   const custom = alterationShippingTimingNotice();
-  assert.match(custom, /up to 3 business days of handling before dispatch/);
-  assert.match(custom, /counted once per outfit, not per service/);
-  assert.match(custom, /8–17 days total/);
-  assert.match(custom, /8–17 days total/);
+  assert.match(custom, /Custom stitching delivery: 15–18 business days total/);
+  assert.match(custom, /15–18 business days total/);
   assert.match(custom, /Dates are estimates, not guarantees/);
 
   const confirmFirst = usDeliveryWindowNotice({ confirmAvailability: true });
   assert.match(confirmFirst, /Confirm size and availability before ordering/);
-  assert.match(usDeliveryWindowNotice({ isMadeToOrder: true }), /up to 3 business days of handling/);
+  assert.match(usDeliveryWindowNotice({ isMadeToOrder: true }), /15–18 business days total/);
 });
 
 test('product cards do not expose listing-level dispatch promises from legacy metadata', () => {

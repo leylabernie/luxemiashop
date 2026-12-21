@@ -47,9 +47,7 @@ test('wedding-guest collection copy uses current route timing and qualified ship
   assert.match(weddingGuest, /US_SHIPPING_RATE_NOTICE/);
   assert.match(read('src/config/shippingPolicy.ts'), /Orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
   assert.doesNotMatch(weddingGuest, /with free U\.S\. standard shipping on orders \$150\+/);
-  assert.match(description, /up to 3 business days/);
-  assert.match(description, /USPS Standard transit takes 5–14 business days/);
-  assert.match(description, /other rates confirmed at checkout/);
+  assert.match(description, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.doesNotMatch(`${weddingGuest} ${description}`, /2[–-]4 business days|3[–-]5 business days|6[–-]9 business days|8[–-]12 business days/);
 });
 
@@ -88,12 +86,10 @@ test('guides state the approved handling and route-based transit timing without 
     assert.match(delivery, /\$14\.99/, slug);
     assert.match(delivery, /\$150/, slug);
     assert.match(delivery, /dispatch promptly after the 3-Point Quality Assurance Check/, slug);
-    assert.match(delivery, /up to 3 business days of handling before dispatch/, slug);
-    assert.match(delivery, /count handling once per outfit/, slug);
-    assert.match(delivery, /USPS Standard transit takes 5–14 business days after dispatch/, slug);
+    assert.match(delivery, /Custom stitching delivery: 15–18 business days total/, slug);
+    assert.match(delivery, /5–7 business days to US\/UK\/CA via DHL\/FedEx/, slug);
     assert.match(delivery, /Other shipping methods and rates, if available/, slug);
-    assert.match(delivery, /8–17 days total via USPS Standard/, slug);
-    assert.match(delivery, /8–17 days total via USPS Standard/, slug);
+    assert.match(delivery, /15–18 business days total/, slug);
     assert.match(delivery, /estimates are not guarantees/i, slug);
     assert.doesNotMatch(delivery, /1–2 business days|3–5 business days|6–9 business days|8–12 business days/);
   }

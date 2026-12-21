@@ -200,8 +200,8 @@ const schemaModule = { exports: {} };
 new Function('module', 'exports', 'require', schemaBundle)(schemaModule, schemaModule.exports, require);
 const { generateUsShippingServiceSchema, generateProductSchema } = schemaModule.exports;
 const services = generateUsShippingServiceSchema();
-if (services.length !== 5 || services[0].shippingConditions[1].orderValue.minValue !== 150) {
-  failures.push('Organization shipping policies must preserve the U.S. order-total threshold.');
+if (services.length !== 5 || services[0].shippingConditions[0].orderValue.maxValue !== 149.99 || services[0].shippingConditions.some(condition => condition.shippingRate.value === 0)) {
+  failures.push('U.S. schema must publish the below-threshold rate without promising conditional free shipping.');
 }
 
 // Numeric transit estimates are intentionally omitted from structured data

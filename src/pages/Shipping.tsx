@@ -19,7 +19,7 @@ const Shipping = () => {
     <div className="min-h-screen flex flex-col">
       <SEOHead
         title="U.S. Shipping Rates & Delivery Policy | LuxeMia"
-        description="U.S. USPS Standard transit takes 5–14 business days after dispatch. Requested finishing may add up to 3 business days of handling; checkout confirms available methods and rates."
+        description="Ready-to-ship: 5–7 business days to US/UK/CA via DHL/FedEx. Custom stitching: 15–18 business days total. Checkout confirms rates."
         canonical="https://luxemia.shop/shipping"
       />
       <Header />
@@ -34,7 +34,7 @@ const Shipping = () => {
               Shipping Rates, Delivery Windows &amp; Policy
             </h1>
             <p className="text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. For U.S. orders, <strong className="text-foreground font-medium">USPS Standard transit takes 5–14 business days after dispatch</strong>. Ready-to-Ship ready-made sizes dispatch promptly; customization or finishing can add up to 3 business days before dispatch. Checkout confirms currently available shipping methods and rates.
+              Orders ship from India to {SUPPORTED_DESTINATION_LIST}. {SHIPPING_TIMING_NOTICE}
             </p>
           </div>
         </section>
@@ -45,7 +45,7 @@ const Shipping = () => {
             <div className="mb-6 rounded-sm border border-primary/30 bg-primary/5 p-5" aria-label="Checkout shipping options">
               <h2 className="font-serif text-xl text-foreground">Ordering for an event date?</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Check the selected product details and available shipping methods at checkout before ordering. Requested finishing, Custom Fit, blouse stitching, pico &amp; fall, or other alterations can add up to 3 business days of handling before dispatch. USPS Standard transit takes 5–14 business days after dispatch.
+                Check the selected product details and available shipping methods at checkout before ordering. {SHIPPING_TIMING_NOTICE}
               </p>
             </div>
             <h2 className="font-serif text-2xl mb-2">U.S. delivery timing</h2>
@@ -137,7 +137,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-2xl">Carriers and Tracking</h2>
               </div>
               <p>
-                For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Other shipping methods, if available for your destination and order, and their rates are confirmed at checkout. Other destinations use tracked route-based services selected for destination and parcel details. Tracking is emailed after dispatch.
+                {SHIPPING_TIMING_NOTICE} Other destinations use tracked route-based services selected for destination and parcel details. Tracking is emailed after dispatch.
               </p>
             </div>
 
@@ -176,7 +176,7 @@ const Shipping = () => {
                 <h2 className="font-serif text-xl">Planning for a wedding or event deadline?</h2>
               </div>
               <p className="mb-4">
-                For a fixed event date, review the exact product option and current shipping methods at checkout before ordering. Requested Custom Fit, blouse stitching, pico &amp; fall, requested finishing, or other alterations can add up to 3 business days before dispatch; allow 8–17 days total via USPS Standard with the full handling window. Dates are estimates, not guarantees.
+                For a fixed event date, review the exact product option and current shipping methods at checkout before ordering. {SHIPPING_TIMING_NOTICE}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild variant="luxury" size="sm">

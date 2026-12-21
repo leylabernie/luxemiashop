@@ -42,18 +42,18 @@ function generator() {
 }
 const template = '<html><head><title>Fixture</title><meta name="description" content="fixture" /></head><body><div id="root"></div></body></html>';
 
-test('the policy separates the 7-day notification window from the 14-day dispatch deadline and discloses costs', () => {
-  assert.equal(policy.RETURN_REQUEST_WINDOW_DAYS, 7);
+test('the policy separates the 48-hour notification window from the 14-day dispatch deadline and discloses costs', () => {
+  assert.equal(policy.RETURN_REQUEST_WINDOW_DAYS, 2);
   assert.equal(policy.RETURN_CLAIM_WINDOW, policy.RETURN_REQUEST_WINDOW);
   assert.equal(policy.RETURN_SHIP_BACK_WINDOW_DAYS, 14);
   assert.equal(policy.PREFERENCE_RETURN_RESTOCKING_PERCENT, 10);
   const text = visibleText(shopperHtml);
   assert.match(text, /whether defective or non-defective/);
   assert.match(text, /change of mind, color preference or standard-size fit/);
-  assert.match(text, /Notify us within 7 calendar days after delivery and dispatch an approved return within 14 calendar days after delivery/);
+  assert.match(text, /Notify us within 48 hours after delivery and dispatch an approved return within 14 calendar days after delivery/);
   assert.match(text, /The dispatch deadline applies to eligible non-custom returns/);
   assert.match(text, /you arrange and pay for tracked return postage; we do not provide a prepaid label/);
-  assert.match(text, /cash refund for a preference return has a 10% restocking fee/);
+  assert.match(text, /Preference returns have a 10% restocking fee/);
   assert.doesNotMatch(text, /14[- ]day free|14-day request window|all sales are final|standard orders are final sale/i);
 });
 
@@ -74,7 +74,7 @@ test('custom exclusions are customer-specific and preserve covered errors, while
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /full refund or expedited replacement, your choice/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /No restocking fee applies/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /we reimburse the approved return postage against your receipt/);
-  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /within 7 calendar days after delivery/);
+  assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /within 48 hours after delivery/);
   assert.match(policy.COVERED_ORDER_ISSUE_ANSWER, /These reporting steps do not remove rights that cannot legally be excluded/);
   assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /non-defective return offer applies to U\.S\. deliveries only/);
   assert.match(policy.INTERNATIONAL_RETURN_NOTICE, /covered-order-issue protection and mandatory consumer rights remain unaffected/);
@@ -100,7 +100,7 @@ test('authorization, tracked dispatch, refund deductions and processing time are
   assert.match(text, /further 5–10 business days to post a payment-method refund/);
   assert.match(text, /Original delivery, express shipping and completed tailoring charges are not refundable for preference returns/);
   assert.match(text, /without a restocking fee, including applicable original shipping and tailoring charges for the affected item/);
-  assert.match(text, /Size or style exchanges and store credit have a 0% restocking fee/);
+  assert.match(text, /Size or style exchanges and store credit have a 10% restocking fee/);
   assert.match(text, /up to \$20 USD in Local Alteration Credit/);
   assert.match(text, /Within 24 hours of ordering: Full refund/);
 });
@@ -118,7 +118,7 @@ test('every operative return paragraph is identical in the React page and actual
     }
     assert(text.includes(policy.RETURN_POLICY_UPDATED));
     assert(text.includes(policy.COVERED_ORDER_ISSUE_ANSWER));
-    assert.match(text, /within 7 calendar days after delivery/);
+    assert.match(text, /within 48 hours after delivery/);
     assert.match(text, /within 14 calendar days after delivery/);
     assert.match(text, /10% restocking fee/);
     if (html === initialHtml) {
@@ -126,14 +126,11 @@ test('every operative return paragraph is identical in the React page and actual
         .map(match => JSON.parse(match[1])).find(schema => schema['@type'] === 'MerchantReturnPolicy');
       assert.ok(policyBlock, 'return-policy JSON-LD is present');
       assert.equal(policyBlock.applicableCountry, 'US');
-      assert.equal(policyBlock.merchantReturnDays, undefined, 'do not publish one return window for excluded products');
-      // A single numeric restockingFee cannot express the 0% exchange/credit
-      // path beside the 10% cash-refund path; both rates and the exclusions
-      // live in the description instead.
-      assert.equal('restockingFee' in policyBlock, false);
-      assert.match(policyBlock.description, /cash refunds have a 10% restocking fee/);
-      assert.match(policyBlock.description, /exchanges and store credit have a 0% fee/);
-      assert.match(policyBlock.description, /request written authorization within 7 calendar days after delivery/);
+      assert.equal(policyBlock.merchantReturnDays, 14);
+      assert.equal(policyBlock.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
+      assert.equal(policyBlock.restockingFee, 10);
+      assert.match(policyBlock.description, /10% restocking fee/);
+      assert.match(policyBlock.description, /notify us within 48 hours after delivery/);
       assert.match(policyBlock.description, /Custom Fit, custom blouse-stitched and altered items/);
       assert.match(policyBlock.description, /jewelry/);
       assert.match(policyBlock.description, /excluded from preference returns/);
@@ -267,8 +264,8 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
     const schemaPath = path.join(fixture, 'src/lib/schema.ts');
     const schemaBefore = fs.readFileSync(schemaPath, 'utf8');
     const schemaUpdated = schemaBefore.replace(
-      'Eligible non-custom items: request written authorization within 7 calendar days',
-      'Eligible non-custom items: request written authorization within 48 hours',
+      'notify us within 48 hours',
+      'notify us within 24 hours',
     );
     assert.notEqual(schemaUpdated, schemaBefore);
     fs.writeFileSync(schemaPath, schemaUpdated);
@@ -286,7 +283,7 @@ test('build rewrite sequence cannot restore final-sale copy and remains idempote
     watched.forEach((file, index) => assert.equal(fs.readFileSync(path.join(fixture, file), 'utf8'), once[index], file));
     assert.equal(fs.readFileSync(schemaPath, 'utf8'), schemaUpdated);
     assert.match(fs.readFileSync(metaPath, 'utf8'), /import \{ RETURN_POLICY_SEO_DESCRIPTION \}/);
-    assert.match(fs.readFileSync(indexPath, 'utf8'), /request written authorization within 7 calendar days/);
+    assert.match(fs.readFileSync(indexPath, 'utf8'), /request written authorization within 48 hours/);
     assert.doesNotMatch(fs.readFileSync(faqPath, 'utf8'), /all sales are final|14-day free|14-day request window/i);
     transformSync(fs.readFileSync(faqPath, 'utf8'), { loader: 'tsx' });
     assert.equal(fs.readFileSync(path.join(fixture, 'src/lib/returnPolicyCopy.ts'), 'utf8'), read('src/lib/returnPolicyCopy.ts'));
@@ -324,12 +321,12 @@ test('llms inventory generator reads updated return summary from shared policy s
     fs.mkdirSync(path.join(fixture, 'public'));
     const sourcePath = path.join(fixture, 'src/lib/returnPolicySummary.cjs');
     const source = fs.readFileSync(sourcePath, 'utf8');
-    const updated = source.replace('within 7 calendar days', 'within 48 hours');
+    const updated = source.replace('within 48 hours', 'within 24 hours');
     assert.notEqual(source, updated);
     fs.writeFileSync(sourcePath, updated);
     execFileSync(process.execPath, [path.join(fixture, 'scripts/generate-llms-full.cjs')], { cwd: fixture, stdio: 'pipe' });
     const output = fs.readFileSync(path.join(fixture, 'public/llms-full.txt'), 'utf8');
-    assert.match(output, /request written authorization within 48 hours/);
-    assert.doesNotMatch(output, /request written authorization within 7 calendar days/);
+    assert.match(output, /request written authorization within 24 hours/);
+    assert.doesNotMatch(output, /request written authorization within 48 hours/);
   } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 });

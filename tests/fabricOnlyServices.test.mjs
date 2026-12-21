@@ -216,8 +216,8 @@ test('rendered native tailoring notice ignores inherited dispatch metadata', () 
     const html = renderDelivery({ hasStitching: false, ...inherited, requiresTailoringTimingConfirmation: true });
     assert.equal(html, baseline);
     assert.match(html, /Alterations \/ finishing selected/);
-    assert.match(html, /up to 3 business days of handling before dispatch/);
-    assert.match(html, /8–17 days total/);
+    assert.match(html, /Custom stitching delivery: 15–18 business days total/);
+    assert.match(html, /15–18 business days total/);
     assert.doesNotMatch(html, /4–5 business days before dispatch|9–12 business days total|6–9 business days|8–12 business days total/);
     assert.doesNotMatch(html, /Ready to ship|Estimated dispatch|4–5 weeks|Unstitched fabric set/);
   }
@@ -229,11 +229,11 @@ test('rendered fabric-only and ready-stock timing stays aligned with the shared 
   assert.doesNotMatch(fabric, /Alterations \/ finishing selected/);
   const readyStock = renderDelivery({ hasStitching: false });
   assert.match(readyStock, /Ready-to-Ship — stocked and ready-made sizes dispatch promptly/);
-  assert.match(readyStock, /USPS Standard transit takes 5–14 business days after dispatch/);
+  assert.match(readyStock, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.doesNotMatch(readyStock, /6–9 business days|1–2 business days/);
   const madeToOrder = renderDelivery({ hasStitching: false, isMadeToOrder: true });
-  assert.match(madeToOrder, /up to 3 business days of handling before dispatch/);
-  assert.match(madeToOrder, /8–17 days total/);
+  assert.match(madeToOrder, /Custom stitching delivery: 15–18 business days total/);
+  assert.match(madeToOrder, /15–18 business days total/);
   assert.doesNotMatch(madeToOrder, /8–12 business days total/);
 });
 
@@ -407,7 +407,7 @@ test('Made to Fit delivery renders tailoring timing while Standard Fit stays rea
       assert.doesNotMatch(html, /Ready to ship|6–9 business days|8–12 business days/);
     } else {
       assert.match(html, /Ready-to-Ship — stocked and ready-made sizes dispatch promptly/);
-      assert.match(html, /USPS Standard transit takes 5–14 business days after dispatch/);
+      assert.match(html, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
       assert.doesNotMatch(html, /1–2 business days|6–9 business days/);
     }
   }

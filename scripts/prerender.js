@@ -1814,7 +1814,7 @@ const routes = [
     title: 'Ready-to-Wear Palazzo Suits | Stitched 3-Piece | LuxeMia',
     description: 'Shop ready-to-wear palazzo suit sets: stitched 3-piece with embroidered top, trousers and dupatta. Ready-made sizes dispatch promptly after quality checks; review U.S. transit options at checkout.',
     h1: 'Ready-to-Wear Palazzo Suits',
-    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. U.S. USPS Standard transit takes 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
+    content: '<p>Explore embroidered three-piece sets in blush pink, aqua blue, lavender purple, green and rani pink. Each selected listing includes a stitched top, palazzo trousers and dupatta.</p><p>Compare current prices and listed sizes on each product page. Ready-to-Ship ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Other shipping methods and rates, if available, are confirmed at checkout.</p><p><a href="/size-guide">Check your measurements</a> · <a href="/shipping">Shipping rates and timing</a> · <a href="/ready-to-ship">All ready-to-ship outfits</a></p>',
   },
   {
     path: '/collections/silk-sarees',
@@ -2044,7 +2044,7 @@ const routes = [
     path: '/collections/customizable-indian-outfits',
     category: 'customizable',
     title: 'Customizable Indian Outfits & Custom Colors | LuxeMia',
-    description: 'Review listed fit and color choices. Custom Fit and requested alterations add up to 3 business days of handling before dispatch after complete details are confirmed; additional colors require written confirmation.',
+    description: 'Review listed fit and color choices. Custom stitching delivery takes 15–18 business days total after complete details are confirmed; additional colors require written confirmation.',
     h1: 'Customizable Indian Outfits',
     content: `
       <p>Review supplied construction and available options on each listing. Fit adjustments and additional colors are requests requiring confirmation, not guaranteed unlisted options.</p>
@@ -2242,7 +2242,7 @@ const routes = [
       <p>${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
       <h2>Carriers and order consolidation</h2>
-      <p>U.S. Standard shipping uses USPS, with transit of 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
+      <p>Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
     `,
@@ -2251,10 +2251,10 @@ const routes = [
     path: '/ready-to-ship',
     category: 'ready-to-ship',
     title: 'Ready-to-Ship Indian Ethnic Wear | LuxeMia',
-    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. U.S. USPS Standard transit takes 5–14 business days after dispatch. Check available shipping methods and rates at checkout.',
+    description: 'Shop stocked Indian sarees, lehengas, suits and menswear. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Check available shipping methods and rates at checkout.',
     h1: 'Ready-to-Ship Indian Ethnic Wear',
     content: `
-      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. Custom Fit, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service. With the full custom-handling window, allow 8–17 days total with USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
+      <p>Ready to Ship means the style is stocked and currently purchasable; it does not mean same-day dispatch or a finished, wearable outfit. Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Custom stitching delivery: 15–18 business days total after complete measurements and service details are confirmed. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee. Each listing states the supplied construction and included pieces; fabric-only selections require separate local tailoring before wearing.</p>
       <h2>Stocked selections and custom selections</h2>
       <p>Some stocked products also offer a Custom Size, Custom Stitching or Made-to-Measure selection. Requested fit changes require additional processing and use the timing stated on the product page; no new garment production is promised.</p>
       <h2>Processing and carrier transit are separate</h2>

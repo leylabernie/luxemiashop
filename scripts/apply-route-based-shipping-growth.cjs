@@ -140,13 +140,6 @@ const shippingServicesFunction = `export function generateUsShippingServiceSchem
           shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
           ...transitCondition,
         },
-        ...(freeThreshold ? [{
-          '@type': 'ShippingConditions',
-          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-          orderValue: { '@type': 'MonetaryAmount', minValue: freeThreshold, currency: 'USD' },
-          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-          ...transitCondition,
-        }] : []),
       ],
     };
   };
@@ -230,13 +223,6 @@ function patchHomepageJsonLd() {
           shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'USD' },
           ...transitCondition,
         },
-        ...(threshold ? [{
-          '@type': 'ShippingConditions',
-          shippingDestination: { '@type': 'DefinedRegion', addressCountry: countries },
-          orderValue: { '@type': 'MonetaryAmount', minValue: threshold, currency: 'USD' },
-          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-          ...transitCondition,
-        }] : []),
       ],
     };
   };

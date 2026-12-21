@@ -53,7 +53,7 @@ const shippingBlock = `  {
       <p>\${escapeHtml(SHIPPING_PROCESSING_NOTICE)}</p>
       <p>\${escapeHtml(SHIPPING_TIMING_NOTICE)} Review the exact product page for any requested alterations or finishing, or see our <a href="/alterations">Alterations &amp; $20 Fit Credit Policy</a>.</p>
       <h2>Carriers and order consolidation</h2>
-      <p>U.S. Standard shipping uses USPS, with transit of 5–14 business days after dispatch. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
+      <p>Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Other shipping methods and rates, if available, are confirmed at checkout. Multi-item orders are normally consolidated; contact LuxeMia before ordering if you need a separately quoted split shipment.</p>
       <h2>Customs and duties</h2>
       <p>\${escapeHtml(DESTINATION_IMPORT_NOTICE)}</p>
     \`,

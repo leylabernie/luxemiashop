@@ -98,7 +98,7 @@ const MAX_LOCAL_SNAPSHOT_AGE_DAYS = 7;
 // (e.g. "Luxemia" vs "LuxeMia") which trips Google Merchant Center
 // brand-consistency checks. Always emit this exact string.
 const BRAND_NAME = 'LuxeMia';
-const CURRENT_SHIPPING_SUMMARY = `Tracked shipping is available to seven countries. ${SHIPPING_TIMING_NOTICE} U.S. USPS Standard is $14.99 below $150 and may be free at $150+ after discounts; checkout confirms eligibility. Other destination rates are shown at checkout. Tracking is sent after dispatch.`;
+const CURRENT_SHIPPING_SUMMARY = `Tracked shipping is available to seven countries. ${SHIPPING_TIMING_NOTICE} U.S. standard shipping is $14.99 below $150. Orders at $150+ after discounts may qualify for free standard shipping; checkout confirms eligibility. Other destination rates are shown at checkout. Tracking is sent after dispatch.`;
 const HIDDEN_BILLING_PRODUCT_HANDLES = new Set([
   'luxemia-tailoring-saree-finishing-add-ons',
 ]);

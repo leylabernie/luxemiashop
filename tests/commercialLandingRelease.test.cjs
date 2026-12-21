@@ -46,19 +46,18 @@ test('commercial titles retain target phrases without truncation', () => {
 test('USA buyer terms share one source across browser and prerender', () => {
   assert.equal(usa.buyerDetails.length, 4);
   assert.match(usa.buyerDetails[1].copy, /ready-made sizes dispatch promptly after the 3-Point Quality Assurance Check/);
-  assert.match(usa.buyerDetails[1].copy, /USPS Standard transit takes 5–14 business days after dispatch/);
+  assert.match(usa.buyerDetails[1].copy, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
   assert.match(usa.buyerDetails[1].copy, /Other shipping methods and rates, if available/);
-  assert.match(usa.buyerDetails[1].copy, /up to 3 business days of handling before dispatch/);
-  assert.match(usa.buyerDetails[1].copy, /count handling once per outfit/);
-  assert.match(usa.buyerDetails[1].copy, /8–17 days total via USPS Standard/);
-  assert.match(usa.buyerDetails[1].copy, /8–17 days total via USPS Standard/);
+  assert.match(usa.buyerDetails[1].copy, /Custom stitching delivery: 15–18 business days total/);
+  assert.match(usa.buyerDetails[1].copy, /15–18 business days total/);
   assert.match(usa.buyerDetails[1].copy, /Estimates are not guarantees/);
   assert.doesNotMatch(usa.buyerDetails[1].copy, /6–9 business days|8–12 business days total|1–2 business days/);
-  assert.match(usa.buyerDetails[3].copy, /request written authorization within 7 calendar days after delivery/);
+  assert.match(usa.buyerDetails[3].copy, /request written authorization within 48 hours after delivery/);
   assert.match(usa.buyerDetails[3].copy, /dispatch the authorized return within 14 calendar days after delivery/);
   assert.match(usa.buyerDetails[3].copy, /customer-paid tracked postage/);
-  assert.match(usa.buyerDetails[3].copy, /cash refunds have a 10% fee/);
-  assert.match(usa.buyerDetails[3].copy, /exchanges and store credit have a 0% restocking fee/);
+  assert.match(usa.buyerDetails[3].copy, /10% restocking fee/);
+  assert.match(usa.buyerDetails[3].copy, /2–3 photos/);
+  assert.match(usa.buyerDetails[3].copy, /no unboxing video is required/);
   assert.match(usa.buyerDetails[3].copy, /Custom Fit, custom blouse-stitched and altered items are final sale/);
   assert.doesNotMatch(usa.buyerDetails[3].copy, /14-day free|14-day request window|all sales are final/i);
   for (const source of ['src/pages/nri/USA.tsx', 'src/pages/nri/NRILandingPage.tsx', 'src/lib/seoMetadata.ts', 'scripts/prerender.js']) {

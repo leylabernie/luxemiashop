@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import {
-  US_STANDARD_SHIPPING_RATE,
-  US_FREE_SHIPPING_THRESHOLD,
+  US_SHIPPING_RATE_NOTICE,
   usDeliveryWindowNotice,
 } from '@/config/shippingPolicy';
 
@@ -35,7 +34,7 @@ export const ProductDeliverySummary = ({
         </p>
         {hasAlterations && <p>The handling allowance is counted once per outfit, not stacked for each requested service.</p>}
         <p className="text-muted-foreground">
-          Ships from India. U.S. USPS Standard shipping is ${US_STANDARD_SHIPPING_RATE.toFixed(2)} below ${US_FREE_SHIPPING_THRESHOLD}; orders at ${US_FREE_SHIPPING_THRESHOLD}+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. No U.S. doorstep import fees; sales tax at checkout. Other-country shipping rates and import charges vary; see details.
+          Ships from India. {US_SHIPPING_RATE_NOTICE} No U.S. doorstep import fees; sales tax at checkout. Other-country shipping rates and import charges vary; see details.
         </p>
         {children}
       </div>

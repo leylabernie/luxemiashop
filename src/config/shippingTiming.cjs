@@ -1,8 +1,6 @@
 'use strict';
 
-// Shared shipping timeline (owner-confirmed 2026-12-08). Shipping method and
-// handling are separate. Only USPS Standard transit has a published U.S. window;
-// all other methods and rates must be confirmed in checkout before being claimed.
+// Shared customer-facing delivery estimates; destination and service qualifiers matter.
 const HANDLING_MIN_DAYS = 0;
 const HANDLING_MAX_DAYS = 3;
 // Ready-to-Ship has no separate numeric handling promise; dispatch follows QA.
@@ -13,10 +11,10 @@ const CUSTOM_DISPATCH_MAX_DAYS = HANDLING_MAX_DAYS;
 const CUSTOM_TAILORING_PREP_MIN_DAYS = CUSTOM_DISPATCH_MIN_DAYS;
 const CUSTOM_TAILORING_PREP_MAX_DAYS = CUSTOM_DISPATCH_MAX_DAYS;
 
-// The 0-day minimum is used only for a machine-readable range; customer copy
-// states the verified maximum, not a promised fastest-case transit time.
+// Legacy numeric aliases are retained for existing importers; the published
+// ready-to-ship delivery estimate is destination and carrier specific.
 const USPS_STANDARD_TRANSIT_MIN_DAYS = 5;
-const USPS_STANDARD_TRANSIT_MAX_DAYS = 14;
+const USPS_STANDARD_TRANSIT_MAX_DAYS = 7;
 // Backward-compatible names for importers that mean U.S. Standard transit.
 const STANDARD_TRANSIT_MIN_DAYS = USPS_STANDARD_TRANSIT_MIN_DAYS;
 const STANDARD_TRANSIT_MAX_DAYS = USPS_STANDARD_TRANSIT_MAX_DAYS;
@@ -28,24 +26,19 @@ const DEFAULT_READY_DISPATCH_MAX_DAYS = READY_TO_SHIP_HANDLING_MAX_DAYS;
 const READY_TO_SHIP_DISPATCH_NOTICE =
   'Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check.';
 const STANDARD_TRANSIT_NOTICE =
-  'For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch.';
-// Do not imply another carrier or rate is available unless checkout actually
-// offers it for this address and order.
+  'Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx.';
 const OTHER_SHIPPING_METHODS_NOTICE =
   'Other shipping methods and rates, if available for your address and order, are shown at checkout.';
 const CUSTOM_HANDLING_NOTICE =
-  'Custom Fit, blouse stitching, pico & fall, and other requested finishing add up to 3 business days of handling before dispatch once complete measurements and service details are confirmed; count this handling once per outfit, not once per service.';
+  'Custom stitching delivery: 15–18 business days total after complete measurements and service details are confirmed.';
 
 const BASE_SHIPPING_TIMING_NOTICE =
-  `Orders ship from India. ${READY_TO_SHIP_DISPATCH_NOTICE} ${STANDARD_TRANSIT_NOTICE} ${CUSTOM_HANDLING_NOTICE} With the full custom-handling window, allow 8–17 days total with USPS Standard. ${OTHER_SHIPPING_METHODS_NOTICE} Timing is an estimate, not a guarantee.`;
-
+  `Orders ship from India. ${READY_TO_SHIP_DISPATCH_NOTICE} ${STANDARD_TRANSIT_NOTICE} ${CUSTOM_HANDLING_NOTICE} ${OTHER_SHIPPING_METHODS_NOTICE} Timing is an estimate, not a guarantee.`;
 const SHIPPING_TIMING_NOTICE = BASE_SHIPPING_TIMING_NOTICE;
-
 const SHIPPING_PROCESSING_NOTICE =
-  `Each listing states the included pieces and supplied construction. ${READY_TO_SHIP_DISPATCH_NOTICE} Custom Fit, blouse stitching, pico & fall, or other requested finishing add up to 3 business days of handling before dispatch after complete measurements and service details are confirmed. The handling allowance is counted once per outfit, not stacked for each service.`;
-
+  `Each listing states the included pieces and supplied construction. ${READY_TO_SHIP_DISPATCH_NOTICE} ${CUSTOM_HANDLING_NOTICE}`;
 const ALTERATION_TIMING_NOTICE =
-  `For requested Custom Fit, blouse stitching, pico & fall, or other finishing, allow up to 3 business days of handling before dispatch once complete measurements and service details are confirmed (counted once per outfit, not per service). For U.S. orders, USPS Standard transit takes 5–14 business days after dispatch. With the full handling window, allow 8–17 days total via USPS Standard. Other shipping methods and rates, if available for your address and order, are shown at checkout. Dates are estimates, not guarantees.`;
+  `${CUSTOM_HANDLING_NOTICE} ${OTHER_SHIPPING_METHODS_NOTICE} Dates are estimates, not guarantees.`;
 
 const getDispatchBusinessDayRange = ({ hasAlterations = false } = {}) => (
   hasAlterations
