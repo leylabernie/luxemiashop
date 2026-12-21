@@ -136,12 +136,6 @@ const ProductDetail = () => {
   const isLoading = shopifyLoading;
   const error = shopifyError || (!shopifyLoading && !shopifyProduct ? 'Product not found' : null);
 
-  // Only redirect on a clean null (product gone), never on a fetch error,
-  // so a transient Shopify outage cannot bounce live product pages.
-  if (!shopifyLoading && !shopifyProduct && !shopifyError) {
-    return <Navigate to={deadProductRedirect(handle)} replace />;
-  }
-
   // Track recently viewed and analytics
   useEffect(() => {
     if (product) {
@@ -414,6 +408,16 @@ const ProductDetail = () => {
     productMaterial,
     productSchemaCategory,
   ]);
+
+  // Dead-product client fallback, after ALL hooks above (rules of hooks:
+  // no early return may precede a hook). useShopifyProduct distinguishes
+  // confirmed not-found (Shopify returned product: null, or handle missing/
+  // reversibly archived -> error 'Product not found') from fetch failure
+  // (error 'Failed to load product...'). Redirect ONLY on confirmed
+  // not-found; a transient Shopify outage must never bounce live pages.
+  if (!shopifyLoading && !shopifyProduct && shopifyError === 'Product not found') {
+    return <Navigate to={deadProductRedirect(handle)} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-background">
