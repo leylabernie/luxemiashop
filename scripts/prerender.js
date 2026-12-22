@@ -3585,7 +3585,7 @@ async function main() {
         // entries go stale the moment Shopify SEO fields change, so prefer
         // the live Search-engine listing whenever it is present and the
         // listing carries a reviewed-copy or source-verified tag.
-        const liveSeoTitle = sanitizeProductTitle((live.seo?.title || '').trim());
+        const liveSeoTitle = hasReviewedProductCopy(live.tags, live.id) ? (live.seo?.title || '').trim() : sanitizeProductTitle((live.seo?.title || '').trim());
         const liveSeoDescription = hasReviewedProductCopy(live.tags, live.id)
           ? (live.seo?.description || '')
           : '';
@@ -3608,7 +3608,7 @@ async function main() {
     // field is the complete title the user wants shown in search results —
     // Shopify itself often auto-populates it as "{productTitle} | {shopName}",
     // so appending " | LuxeMia" here would produce "... | LuxeMia | LuxeMia".
-    const seoTitle = sanitizeProductTitle((p.seo?.title || '').trim());
+    const seoTitle = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.title || '').trim() : sanitizeProductTitle((p.seo?.title || '').trim());
     const seoDescription = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.description || '') : '';
 
     // ─── USP-enhanced title generation ──────────────────────────────────────
@@ -3687,7 +3687,7 @@ async function main() {
     const p = route.product;
     const attrs = getListedProductAttributes(p);
     const price = p.priceRange?.minVariantPrice;
-    const reviewedSeoTitle = sanitizeProductTitle((p.seo?.title || '').trim());
+    const reviewedSeoTitle = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.title || '').trim() : sanitizeProductTitle((p.seo?.title || '').trim());
     const reviewedSeoDescription = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.description || '').trim() : '';
     route.title = reviewedSeoTitle || `${sanitizeProductTitle(p.title)} | LuxeMia`;
     route.description = reviewedSeoDescription || generateProductMetaDescription('', p.productType || '', p.title,

@@ -51,7 +51,8 @@ export function clampTitle(
   // "Purple Palazzo Set | LuxeMia USA | LuxeMia".
   const geoSuffix = brand === DEFAULT_BRAND ? '(?:\\s+USA)?' : '';
   const brandAtStart = new RegExp(`^${escapedBrand}${geoSuffix}\\s*(?:[|\u2014\u2013:\\-]\\s*)?`, 'i');
-  const brandAtEnd = new RegExp(`\\s*(?:[|\u2014\u2013:\\-]\\s*)?${escapedBrand}${geoSuffix}$`, 'i');
+  const brandAtEnd = new RegExp(`\\s*(?:[|\u2014\u2013:\\-]\\s*)?(${escapedBrand})${geoSuffix}$`, 'i');
+  const brandCasing = cleaned.match(brandAtEnd)?.[1] || brand;
   const withoutBrand = cleaned
     .replace(brandAtStart, '')
     .replace(brandAtEnd, '')
@@ -67,7 +68,7 @@ export function clampTitle(
   const core = withoutBrand.replace(interiorBrand, ' ');
   const deduped = tidySeparators(core) || withoutBrand;
 
-  const suffix = ` | ${brand}`;
+  const suffix = ` | ${brandCasing}`;
   const title = `${deduped}${suffix}`;
   if (title.length <= maxLength) return title;
 
