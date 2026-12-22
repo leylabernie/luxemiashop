@@ -210,7 +210,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   const displayTitle = sanitizeProductTitle(product.title);
   const cleanProductDescription = buildVerifiedProductDescription(product);
   const productAttributes = getListedProductAttributes(product);
-  const reviewedSeoTitle = sanitizeProductTitle((product.seo?.title || '').trim());
+  const reviewedSeoTitle = hasReviewedProductCopy(product.tags, product.id) ? (product.seo?.title || '').trim() : sanitizeProductTitle((product.seo?.title || '').trim());
   const reviewedSeoDescription = hasReviewedProductCopy(product.tags, product.id)
     ? (product.seo?.description || '').trim() : '';
   const title = clampTitle(reviewedSeoTitle || `${displayTitle} | LuxeMia`, undefined, Infinity);

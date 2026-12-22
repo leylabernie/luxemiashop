@@ -253,7 +253,7 @@ const ProductDetail = () => {
     { name: 'Market', value: 'United States' },
   ].filter((entry): entry is { name: string; value: string } => Boolean(entry.value));
 
-  const seoTitle = product ? (sanitizeProductTitle((product.seo?.title || '').trim()) || `${sanitizeProductTitle(product.title)} | LuxeMia`) : '';
+  const seoTitle = product ? ((hasReviewedProductCopy(product.tags, product.id) ? (product.seo?.title || '').trim() : sanitizeProductTitle((product.seo?.title || '').trim())) || `${sanitizeProductTitle(product.title)} | LuxeMia`) : '';
 
   const enrichedDescription = useMemo(() => {
     if (!product) return '';
