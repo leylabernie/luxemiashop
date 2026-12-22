@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { ShopifyProduct, createStorefrontCheckout, fetchProductLookupByHandle, fetchVariantLookupById } from '@/lib/shopify';
+import { ShopifyProduct, createStorefrontCheckout, fetchVariantLookupByIds } from '@/lib/shopify';
 import { removeConfirmedStaleCartLines } from '@/lib/cartStaleLines';
 import { CheckoutCartChangedError, CheckoutUrlError } from '@/lib/checkoutCartIntegrity';
 import { hasUnconfirmedTargetTailoring, isEnquiryOnlyVariant, requiresTailoringEnquiry, TAILORING_ENQUIRY_NOTICE } from '@/lib/tailoringEnquiry';
@@ -362,40 +362,33 @@ export const useCartStore = create<CartStore>()(
         // Defensive stale-bag recovery: a persisted bag may reference a
         // product/variant Shopify no longer has, which would fail every
         // checkout attempt with the same generic error. Confirm staleness
-        // with a fresh typed lookup (never on a transient `unavailable`),
-        // prune only confirmed-dead lines plus their dependent services,
-        // and stop this attempt so the shopper reviews the repaired bag.
-        if (typeof fetchProductLookupByHandle === 'function') {
+        // with one lightweight batched variant-GID lookup for the whole bag
+        // (never a full product payload per handle, and never on a
+        // transient `unavailable`), prune only confirmed-dead lines plus
+        // their dependent services, and stop this attempt so the shopper
+        // reviews the repaired bag.
+        if (typeof fetchVariantLookupByIds === 'function') {
           const signatureBeforeRecovery = checkoutRequestSignature(items);
           let recovery: Awaited<ReturnType<typeof removeConfirmedStaleCartLines<CartItem>>> | null = null;
           try {
+            const verifications = await fetchVariantLookupByIds(
+              [...new Set(items.map((item) => item.variantId))],
+              { fresh: true, timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS },
+            );
             recovery = await removeConfirmedStaleCartLines(
               items,
-              async (handle) => {
-                const lookup = await fetchProductLookupByHandle(handle, {
-                  allowHiddenBillingProduct: isHiddenBillingProductHandle(handle),
-                  fresh: true,
-                  timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS,
-                });
-                return lookup.status === 'found'
-                  ? {
-                    status: 'found',
-                    variantIds: lookup.product.variants.edges.map((edge) => edge.node.id),
-                    variantsTruncated: lookup.variantsTruncated,
-                  }
-                  : { status: lookup.status };
-              },
+              // Unused in variant-only mode; every line is decided by its
+              // stable variant GID from the single batched request above.
+              async () => ({ status: 'unavailable' as const }),
               isDependentServiceFor,
               async (variantId) => {
-                if (typeof fetchVariantLookupById !== 'function') return { status: 'unavailable' as const };
-                const verification = await fetchVariantLookupById(variantId, {
-                  fresh: true,
-                  timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS,
-                });
+                const verification = verifications.get(variantId);
+                if (!verification) return { status: 'unavailable' as const };
                 return verification.status === 'found'
-                  ? { status: 'found' as const, productHandle: verification.productHandle }
+                  ? { status: 'found' as const, productHandle: verification.productHandle, productId: verification.productId }
                   : { status: verification.status };
               },
+              { verifyVariantsOnly: true },
             );
           } catch {
             // Recovery is best-effort: an unexpected lookup failure falls

@@ -357,6 +357,13 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   ) ?? false;
   const isUtsavBridal = isUtsavTailoringBridalProduct(product);
   const isPreviewCatalogListing = isPreviewOnlyBridalProduct(product);
+  // Preview jewelry shares the non-Shopify guard with preview bridal, but
+  // it has no fit/size to select: it gets its own WhatsApp order flow (no
+  // size line, no bridal tailoring/measurement copy) below.
+  const isPreviewJewelryListing = isPreviewCatalogListing && (
+    isAccessoryProductType(product.productType)
+    || (product.tags || []).some((tag) => tag.toLowerCase().startsWith('jewelry-category:'))
+  );
   const [utsavTailoring, setUtsavTailoring] = useState<UtsavBridalTailoringState>(
     () => createDefaultUtsavTailoringState(),
   );
@@ -807,6 +814,10 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   };
 
   const handleAddToCart = async () => {
+    if (typeof isPreviewJewelryListing !== 'undefined' && isPreviewJewelryListing && typeof handlePreviewJewelryOrder === 'function') {
+      handlePreviewJewelryOrder();
+      return;
+    }
     if (typeof isPreviewCatalogListing !== 'undefined' && isPreviewCatalogListing && typeof handlePreviewBridalOrder === 'function') {
       handlePreviewBridalOrder();
       return;
@@ -1017,6 +1028,30 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     }).format(parseFloat(amount));
   };
 
+  // Preview jewelry is not purchasable through Shopify checkout (its IDs
+  // are luxemia-preview GIDs), so ordering goes to WhatsApp concierge —
+  // but jewelry has no size/fit selection, so the message carries no size
+  // line and the confirmation makes no bridal-order claim.
+  const handlePreviewJewelryOrder = () => {
+    if (!purchasableVariant) {
+      toast.error('This piece is currently unavailable to order.');
+      return;
+    }
+    const priceLabel = formatPrice(purchasableVariant.node.price.amount, purchasableVariant.node.price.currencyCode);
+    const detailLines = [
+      `Hi LuxeMia, I would like to order ${product.title} (${priceLabel}, Qty ${quantity}).`,
+      `Product Link: https://luxemia.shop/product/${product.handle}`,
+    ];
+    window.open(
+      `https://wa.me/12153419990?text=${encodeURIComponent(detailLines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
+    toast.success('Opened jewelry order summary', {
+      description: `${product.title} — ${priceLabel}`,
+    });
+  };
+
   const handlePreviewBridalOrder = () => {
     if (!purchasableVariant) {
       toast.error('Please select a size');
@@ -1071,6 +1106,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   const canStickyDirectAdd = Boolean(
     purchasableVariant
       && isAvailable
+      && !isPreviewJewelryListing
       && !selectionRequiresEnquiry
       && !metaToken
       && !customizableProduct
@@ -1706,9 +1742,11 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                     {selectionRequiresEnquiry
                       ? 'Quote Required'
                       : isAvailable
-                        ? isPreviewCatalogListing
-                          ? 'Order Selected Fit'
-                          : 'Add to Bag'
+                        ? isPreviewJewelryListing
+                          ? 'Order via WhatsApp'
+                          : isPreviewCatalogListing
+                            ? 'Order Selected Fit'
+                            : 'Add to Bag'
                         : hasAvailableVariant
                           ? 'Select Options'
                           : 'Out of Stock'}

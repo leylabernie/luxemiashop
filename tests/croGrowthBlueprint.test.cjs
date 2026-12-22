@@ -487,7 +487,7 @@ test('Post-Deployment Check 2: Add-to-Cart -> Checkout URL carries _ga & _gl eve
                 import { appendGaLinkerParams } from './gaLinker';
                 export const createStorefrontCheckout = async () =>
                   appendGaLinkerParams('https://checkout.luxemia.shop/cart/c/Z2NwLXVzLWVhc3QxOjAx?channel=online_store&return_url=https%3A%2F%2Fluxemia.shop%2Forder-confirmation');
-                export const fetchProductLookupByHandle=async()=>({status:'unavailable'}); export const fetchVariantLookupById=async()=>({status:'unavailable'});
+                export const fetchProductLookupByHandle=async()=>({status:'unavailable'}); export const fetchVariantLookupById=async()=>({status:'unavailable'}); export const fetchVariantLookupByIds=async()=>new Map();
               `,
               loader: 'ts',
               resolveDir: path.join(root, 'src/lib'),

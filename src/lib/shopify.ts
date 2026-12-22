@@ -918,6 +918,111 @@ export async function fetchVariantLookupById(
   }
 }
 
+type StorefrontVariantNodesData = {
+  nodes: Array<{
+    __typename?: string;
+    id?: string;
+    product?: { id?: string; handle?: string } | null;
+  } | null>;
+};
+
+const PRODUCT_VARIANTS_BY_ID_QUERY = `
+  query GetProductVariantsByIds($ids: [ID!]!) {
+    nodes(ids: $ids) {
+      __typename
+      ... on ProductVariant {
+        id
+        availableForSale
+        product {
+          id
+          handle
+        }
+      }
+    }
+  }
+`;
+
+/**
+ * Verify many saved variants by stable GID in one lightweight `nodes`
+ * request, instead of fetching a full product payload per handle before
+ * checkout. Results are keyed by the exact requested variant ID;
+ * non-Shopify IDs (e.g. preview fallbacks) and any request failure report
+ * `unavailable` so the corresponding bag line is preserved.
+ */
+export async function fetchVariantLookupByIds(
+  variantIds: string[],
+  options: { fresh?: boolean; signal?: AbortSignal; timeoutMs?: number } = {},
+): Promise<Map<string, ShopifyVariantLookupResult>> {
+  const results = new Map<string, ShopifyVariantLookupResult>();
+  const canonicalByInput = new Map<string, string | null>();
+  const uniqueCanonicalIds: string[] = [];
+  for (const variantId of variantIds) {
+    if (canonicalByInput.has(variantId)) continue;
+    const canonical = /^gid:\/\/shopify\/ProductVariant\//.test(variantId)
+      ? variantId
+      : /^\d+$/.test(variantId)
+        ? `gid://shopify/ProductVariant/${variantId}`
+        : null;
+    canonicalByInput.set(variantId, canonical);
+    if (canonical && !uniqueCanonicalIds.includes(canonical)) uniqueCanonicalIds.push(canonical);
+  }
+  const setUnavailableFor = (predicate: (canonical: string | null) => boolean) => {
+    for (const [input, canonical] of canonicalByInput) {
+      if (predicate(canonical)) results.set(input, { status: 'unavailable' });
+    }
+  };
+  if (!uniqueCanonicalIds.length) {
+    setUnavailableFor(() => true);
+    return results;
+  }
+
+  const { signal, cleanup } = createBoundedLookupSignal(options.signal, options.timeoutMs);
+  try {
+    const data = await storefrontApiRequest<StorefrontVariantNodesData>(
+      PRODUCT_VARIANTS_BY_ID_QUERY,
+      { ids: uniqueCanonicalIds },
+      signal,
+      options.fresh ?? true,
+    );
+    if (!data?.data || !Array.isArray(data.data.nodes)) {
+      setUnavailableFor(() => true);
+      return results;
+    }
+    const nodeById = new Map<string, NonNullable<StorefrontVariantNodesData['nodes'][number]>>();
+    for (const node of data.data.nodes) {
+      if (node?.id) nodeById.set(node.id, node);
+    }
+    const canonicalResults = new Map<string, ShopifyVariantLookupResult>();
+    uniqueCanonicalIds.forEach((canonicalId, index) => {
+      const node = nodeById.get(canonicalId) ?? data.data.nodes[index] ?? null;
+      if (node === null) {
+        canonicalResults.set(canonicalId, { status: 'not_found' });
+      } else if ((node.__typename && node.__typename !== 'ProductVariant') || !node.id) {
+        canonicalResults.set(canonicalId, { status: 'unavailable' });
+      } else {
+        canonicalResults.set(canonicalId, {
+          status: 'found',
+          variantId: node.id,
+          productId: node.product?.id,
+          productHandle: node.product?.handle,
+        });
+      }
+    });
+    for (const [input, canonical] of canonicalByInput) {
+      results.set(
+        input,
+        canonical ? canonicalResults.get(canonical) ?? { status: 'unavailable' } : { status: 'unavailable' },
+      );
+    }
+    return results;
+  } catch {
+    setUnavailableFor(() => true);
+    return results;
+  } finally {
+    cleanup();
+  }
+}
+
 /**
  * Legacy wrapper kept for prefetch/checkout callers that only need the
  * product or null. It collapses `unavailable` to null, so new code that

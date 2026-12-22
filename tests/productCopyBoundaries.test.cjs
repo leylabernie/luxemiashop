@@ -72,6 +72,10 @@ test('HTML headings, list items and inline labels preserve boundaries without pu
   assert.equal(getExplicitIncludedPieces({ descriptionHtml: `<ul><li><strong>Set Includes:</strong> ${longValue}</li><li><strong>Detailing and Color:</strong> Hot Pink</li></ul>` }), longValue);
   assert.equal(getExplicitIncludedPieces({ descriptionHtml: `<p>Includes: ${longValue} Detailing and Color: Hot Pink</p>` }), longValue);
   assert.equal(getListedProductAttributes({ descriptionHtml: `<ul><li><strong>Set Includes:</strong> ${longValue}</li><li><strong>Detailing and Color:</strong> Hot Pink</li></ul>`, tags: [] }).includedPieces, longValue);
+  // Contiguous component lists continue past the labeled first item in
+  // prerender too, stopping at the next labeled field.
+  assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<ul><li>Set Includes: Blouse</li><li>Skirt</li><li>Dupatta</li><li><strong>Detailing and Color:</strong> Pink</li></ul>' }), 'Blouse; Skirt; Dupatta');
+  assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<ul><li>Fabric: Silk.</li><li>Work: Embroidery Work.</li><li>Includes: Kurta, Pajama, Jacket.</li><li>Color choices: Teal Blue.</li><li>Long-sleeved kurta.</li></ul>' }), 'Kurta, Pajama, Jacket.');
 });
 
 test('existing explicit tags and plain-text label behavior remain supported; no service copy or guesses', async () => {

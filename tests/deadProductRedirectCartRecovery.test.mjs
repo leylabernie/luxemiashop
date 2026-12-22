@@ -160,6 +160,45 @@ test('client lookup distinguishes confirmed not-found from request failures', as
       { status: 'unavailable' },
     );
 
+    // One batched nodes request verifies the whole bag's variant GIDs.
+    let batchRequests = 0;
+    globalThis.fetch = async (_url, options) => {
+      batchRequests += 1;
+      const body = JSON.parse(options.body);
+      assert.match(body.query, /nodes\(ids:/);
+      assert.deepEqual(body.variables.ids, [
+        'gid://shopify/ProductVariant/123',
+        'gid://shopify/ProductVariant/456',
+        'gid://shopify/ProductVariant/789',
+      ]);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: {
+            nodes: [
+              { __typename: 'ProductVariant', id: 'gid://shopify/ProductVariant/123', product: { id: 'gid://shopify/Product/1', handle: 'renamed-lehenga' } },
+              null,
+              { __typename: 'ProductVariant', id: 'gid://shopify/ProductVariant/789', product: { id: 'gid://shopify/Product/2', handle: 'live-lehenga' } },
+            ],
+          },
+        }),
+      };
+    };
+    const batch = await shopify.fetchVariantLookupByIds([
+      'gid://shopify/ProductVariant/123',
+      'gid://shopify/ProductVariant/456',
+      '789',
+      'gid://luxemia-preview/ProductVariant/999',
+    ], { fresh: true });
+    assert.equal(batchRequests, 1);
+    assert.deepEqual(batch.get('gid://shopify/ProductVariant/123'), {
+      status: 'found', variantId: 'gid://shopify/ProductVariant/123', productId: 'gid://shopify/Product/1', productHandle: 'renamed-lehenga',
+    });
+    assert.deepEqual(batch.get('gid://shopify/ProductVariant/456'), { status: 'not_found' });
+    assert.equal(batch.get('789').status, 'found');
+    assert.deepEqual(batch.get('gid://luxemia-preview/ProductVariant/999'), { status: 'unavailable' });
+
     // A bounded lookup that expires is `unavailable`, never `not_found`.
     globalThis.fetch = async (_url, options) => new Promise((_resolve, reject) => {
       options.signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
@@ -265,6 +304,55 @@ test('renamed handles keep verified lines and refresh the saved handle; truncate
   assert.deepEqual(truncatedGone.removed, [garment]);
 });
 
+test('a reused handle cannot prune a saved variant from the renamed original product', async () => {
+  const saved = {
+    variantId: 'gid://shopify/ProductVariant/1',
+    product: { node: { handle: 'shared-lehenga', id: 'gid://shopify/Product/original' } },
+  };
+  // The old handle now belongs to a different product with a complete
+  // variant list that does not contain the saved variant.
+  const replacementLookup = async () => ({
+    status: 'found',
+    productId: 'gid://shopify/Product/replacement',
+    variantIds: ['gid://shopify/ProductVariant/9'],
+    variantsTruncated: false,
+  });
+
+  const verified = await removeConfirmedStaleCartLines(
+    [saved], replacementLookup, () => false,
+    async () => ({ status: 'found', productHandle: 'original-renamed-lehenga' }),
+  );
+  assert.equal(verified.removed.length, 0);
+  assert.equal(verified.items[0].product.node.handle, 'original-renamed-lehenga');
+  assert.equal(verified.items[0].variantId, saved.variantId);
+
+  const inconclusive = await removeConfirmedStaleCartLines(
+    [saved], replacementLookup, () => false,
+    async () => ({ status: 'unavailable' }),
+  );
+  assert.deepEqual(inconclusive.items, [saved]);
+  assert.deepEqual(inconclusive.removed, []);
+
+  const confirmedGone = await removeConfirmedStaleCartLines(
+    [saved], replacementLookup, () => false,
+    async () => ({ status: 'not_found' }),
+  );
+  assert.deepEqual(confirmedGone.items, []);
+  assert.deepEqual(confirmedGone.removed, [saved]);
+
+  // Variant-only mode never performs full-product handle lookups.
+  let handleLookups = 0;
+  const variantOnly = await removeConfirmedStaleCartLines(
+    [saved],
+    async () => { handleLookups += 1; return { status: 'not_found' }; },
+    () => false,
+    async () => ({ status: 'found', productHandle: 'original-renamed-lehenga' }),
+    { verifyVariantsOnly: true },
+  );
+  assert.equal(handleLookups, 0);
+  assert.equal(variantOnly.items[0].product.node.handle, 'original-renamed-lehenga');
+});
+
 test('stale-bag lookups for distinct handles start together', async () => {
   const items = ['a-lehenga', 'b-lehenga', 'c-lehenga'].map((handle, index) => ({
     variantId: `gid://shopify/ProductVariant/${index + 1}`,
@@ -314,6 +402,34 @@ test('multiline and headed Included Pieces values are returned whole without sen
     ),
     'Blouse, Skirt, Dupatta',
   );
+
+  // Sentence boundaries stop the value; unrelated sentences are not pieces.
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<p>Set Includes: Blouse. Dry clean only.</p>'),
+    'Blouse',
+  );
+  // Nested containers do not flatten following fields into the value.
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<div><p>Set Includes: Kurta; Pants.</p><h3>Care</h3><p>Dry clean</p></div>'),
+    'Kurta; Pants',
+  );
+  // Continuations stop at new fields and descriptive copy.
+  assert.equal(
+    resolveIncludedPieces(
+      null, [], '',
+      '<ul><li>Fabric: Silk.</li><li>Work: Embroidery Work.</li><li>Includes: Kurta, Pajama, Jacket.</li><li>Color choices: Teal Blue.</li><li>Long-sleeved kurta.</li></ul>',
+    ),
+    'Kurta, Pajama, Jacket',
+  );
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<ul><li>Set Includes: Blouse</li><li>Care: Dry clean only</li><li>Follow the garment care label carefully</li></ul>'),
+    'Blouse',
+  );
+  // Block sentinels must not break the Anarkali prose fallback.
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<p>Teal Anarkali gown set with palazzo and dupatta.<br>3 pieces.</p>'),
+    'Anarkali gown, palazzo, and dupatta',
+  );
 });
 
 test('checkout recovery holds the loading lock, bounds lookups and gates drawer auto-retry', () => {
@@ -323,20 +439,28 @@ test('checkout recovery holds the loading lock, bounds lookups and gates drawer 
   const recoveryIndex = store.indexOf('removeConfirmedStaleCartLines(');
   assert.ok(lockIndex > 0 && recoveryIndex > lockIndex, 'loading lock is taken before preflight recovery');
   assert.match(store, /timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS/);
-  assert.match(store, /fetchVariantLookupById/);
+  assert.match(store, /fetchVariantLookupByIds/);
+  assert.doesNotMatch(store, /fetchProductLookupByHandle\(/, 'preflight must not fetch full product payloads per handle');
   assert.match(store, /checkoutReviewRequired: true/, 'pruning sets the review gate');
   const drawer = read('src/components/cart/CartDrawer.tsx');
   assert.match(drawer, /checkoutReviewRequired/, 'drawer auto-prepare respects the review gate');
+  assert.match(drawer, /Your cart is empty[\s\S]{0,600}checkoutError/, 'empty-bag state shows the recovery notice');
   const hook = read('src/hooks/useShopifyProduct.ts');
   assert.ok(
     hook.indexOf('if (buildInitial)') < hook.indexOf('const fallback = localFallback'),
     'build-time record is checked before local fallbacks after a failed refresh',
   );
+  assert.match(hook, /buildInitial && lookupStatus === 'unavailable'/, 'confirmed misses fall through to not-found handling');
   assert.match(hook, /clearTimeout\(retryTimer\)/, 'retry timer is cancelled on cleanup');
   assert.doesNotMatch(hook, /getInitialProduct\(handle\) \?\?/, 'local fallbacks are not preloaded before Shopify answers');
   const detail = read('src/pages/ProductDetail.tsx');
   assert.match(detail, /Product Temporarily Unavailable/);
   assert.match(detail, /retryLookup/, 'unavailable state offers a retry');
+  const info = read('src/components/product/ProductInfo.tsx');
+  assert.match(info, /handlePreviewJewelryOrder/, 'preview jewelry has its own order handler');
+  assert.match(info, /Order via WhatsApp/, 'preview jewelry CTA is labeled for WhatsApp ordering');
+  const jewelryHandler = info.slice(info.indexOf('const handlePreviewJewelryOrder'), info.indexOf('const handlePreviewBridalOrder'));
+  assert.doesNotMatch(jewelryHandler, /Selected Size|bridal order/i, 'jewelry order omits size and bridal copy');
 });
 
 test('product page keeps a mobile viewport layout without fixed-width overflow', () => {
