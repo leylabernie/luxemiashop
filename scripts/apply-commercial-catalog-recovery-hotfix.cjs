@@ -72,12 +72,12 @@ const EDGE_SAFE_HELPER = String.raw`function inferIncludedPiecesFromTitle(
 function patchPrerenderPrecedence() {
   const relativePath = 'scripts/prerender.js';
   let source = read(relativePath);
-  const before = String.raw`  const parsed = cleanVerifiedFact(explicit?.[1]);
+  const before = String.raw`  const parsed = cleanVerifiedFact(explicit?.[1], 180);
   const titleBackedPieces = inferIncludedPiecesFromTitle(product?.title, product?.tags || []);
   if (!parsed) return titleBackedPieces;`;
   const after = String.raw`  const titleBackedPieces = inferIncludedPiecesFromTitle(product?.title, product?.tags || []);
   if (titleBackedPieces) return titleBackedPieces;
-  const parsed = cleanVerifiedFact(explicit?.[1]);
+  const parsed = cleanVerifiedFact(explicit?.[1], 180);
   if (!parsed) return undefined;`;
   source = replaceOnce(source, before, after, 'prefer title-backed pieces over free-form parsing');
   write(relativePath, source);

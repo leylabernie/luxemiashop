@@ -32,6 +32,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
     isLoading,
     checkoutUrl: rawCheckoutUrl,
     checkoutError,
+    checkoutReviewRequired,
     updateQuantity,
     removeItem,
     createCheckout,
@@ -72,7 +73,10 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
       attemptedCheckoutKey.current = null;
       return;
     }
-    if (!items.length || unavailableItems.length > 0 || isLoading || checkoutUrl
+    // After stale-bag recovery prunes lines, the changed key must not make
+    // this effect immediately rebuild checkout and clear the removal
+    // message: the shopper reviews the repaired bag and retries explicitly.
+    if (!items.length || unavailableItems.length > 0 || isLoading || checkoutUrl || checkoutReviewRequired
       || attemptedCheckoutKey.current === checkoutRequestKey) return;
 
     attemptedCheckoutKey.current = checkoutRequestKey;
@@ -85,6 +89,7 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
     unavailableItems.length,
     isLoading,
     checkoutUrl,
+    checkoutReviewRequired,
     checkoutRequestKey,
     createCheckout,
   ]);

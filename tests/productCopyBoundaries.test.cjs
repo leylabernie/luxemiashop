@@ -59,12 +59,19 @@ test('four actual November listings keep Work and Included Pieces inside their e
 });
 
 test('HTML headings, list items and inline labels preserve boundaries without punctuation-dependent parsing', async () => {
-  const { getLabeledListingFact, getExplicitIncludedPieces } = await generator();
+  const { getLabeledListingFact, getExplicitIncludedPieces, getListedProductAttributes } = await generator();
   assert.equal(getLabeledListingFact('<ul><li>Work: Beads &amp; embroidery</li><li>Construction: Readymade</li></ul>', ['Work']), 'Beads & embroidery');
   assert.equal(getLabeledListingFact('<h3>Work</h3><p>Embroidery</p><h3>Care</h3><p>Dry clean</p>', ['Work']), 'Embroidery');
   assert.equal(getLabeledListingFact('<p><strong>Fabric:</strong> Soft silk</p><p>Care: Dry clean</p>', ['Fabric']), 'Soft silk');
   assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<h3>Included Pieces:</h3><ul><li>Kurta</li><li>Pants</li></ul><h2>Other facts</h2><p>Care: Dry clean</p>' }), 'Kurta; Pants');
   assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<p>Includes: Saree and blouse fabric</p><p>Care: Dry clean</p>' }), 'Saree and blouse fabric');
+  // The client's 153-character sample: the structured Included Pieces
+  // branch must stop at Detailing and Color and allow up to 180 characters.
+  const longValue = 'Fully stitched 3-piece lehenga set — sleeveless embroidered blouse, flared can-can lehenga skirt, and open-front embroidered georgette jacket-style shrug';
+  assert.equal(longValue.length > 120, true);
+  assert.equal(getExplicitIncludedPieces({ descriptionHtml: `<ul><li><strong>Set Includes:</strong> ${longValue}</li><li><strong>Detailing and Color:</strong> Hot Pink</li></ul>` }), longValue);
+  assert.equal(getExplicitIncludedPieces({ descriptionHtml: `<p>Includes: ${longValue} Detailing and Color: Hot Pink</p>` }), longValue);
+  assert.equal(getListedProductAttributes({ descriptionHtml: `<ul><li><strong>Set Includes:</strong> ${longValue}</li><li><strong>Detailing and Color:</strong> Hot Pink</li></ul>`, tags: [] }).includedPieces, longValue);
 });
 
 test('existing explicit tags and plain-text label behavior remain supported; no service copy or guesses', async () => {

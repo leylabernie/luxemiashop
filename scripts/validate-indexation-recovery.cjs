@@ -7,6 +7,8 @@ const root = path.resolve(__dirname, '..');
 const middlewarePath = path.join(root, 'middleware.ts');
 const robotsPath = path.join(root, 'public', 'robots.txt');
 const productHookPath = path.join(root, 'src', 'hooks', 'useShopifyProducts.ts');
+const productSingleHookPath = path.join(root, 'src', 'hooks', 'useShopifyProduct.ts');
+const shopifyClientPath = path.join(root, 'src', 'lib', 'shopify.ts');
 const productDetailPath = path.join(root, 'src', 'pages', 'ProductDetail.tsx');
 const prerenderPath = path.join(root, 'scripts', 'prerender.js');
 const shopifyProxyPath = path.join(root, 'src', 'middleware', 'shopifyProxy.ts');
@@ -18,6 +20,8 @@ const prerender = fs.readFileSync(prerenderPath, 'utf8');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const shopifyProxy = fs.readFileSync(shopifyProxyPath, 'utf8');
 const productDetail = fs.readFileSync(productDetailPath, 'utf8');
+const productSingleHook = fs.readFileSync(productSingleHookPath, 'utf8');
+const shopifyClient = fs.readFileSync(shopifyClientPath, 'utf8');
 
 const failures = [];
 const requireText = (source, needle, label) => {
@@ -79,15 +83,21 @@ const archiveBlock = archiveGuardIndex >= 0 && archiveBlockEnd > archiveGuardInd
 const archive404Offset = archiveBlock.indexOf('return return404(request);');
 const archive404Index = archive404Offset >= 0 ? archiveGuardIndex + archive404Offset : -1;
 const product301BranchIndex = middleware.indexOf('if (PRODUCT_301_REDIRECTS[pathname]) {');
+// Actual product-routing block: the enclosing /product/ condition after the
+// archive guard (not isGoneProductPath, and not the archive guard itself).
+const productRouteStart = archive404Index >= 0
+  ? middleware.indexOf("if (pathname.startsWith('/product/')) {", archive404Index)
+  : -1;
 if (!(archiveGuardIndex >= 0
   && archive404Index > archiveGuardIndex
   && archive404Index < archiveBlockEnd
   && product301BranchIndex > archiveBlockEnd
+  && archive404Index < product301BranchIndex
+  && product301BranchIndex < productRouteStart
 )) {
-  failures.push('Reversible-archive guard block must contain its 404 return and run before the PRODUCT_301_REDIRECTS branch.');
+  failures.push('Reversible-archive guard block must contain its 404 return and run before both the PRODUCT_301_REDIRECTS branch and the product-routing block.');
 }
-const productRouteStart = middleware.indexOf("const handle = pathname.replace('/product/', '');", archive404Index);
-if (!(archive404Index < productRouteStart)) {
+if (!(archive404Index >= 0 && archive404Index < productRouteStart)) {
   failures.push('Reversible-archive 404 must run before product routing.');
 }
 const productRouteEnd = middleware.indexOf('// Preserve SEO equity for legacy size-guide URLs', productRouteStart);
@@ -102,6 +112,7 @@ const unavailableIndex = productRoute.indexOf("productLookup.status === 'unavail
 const unavailableResponseIndex = productRoute.indexOf('return returnShopifyUnavailable();', unavailableIndex);
 const redirect301Index = productRoute.indexOf('status: 301', unavailableResponseIndex);
 const redirectTargetIndex = productRoute.indexOf('deadProductRedirectTarget(handle)', unavailableResponseIndex);
+const redirectNoStoreIndex = productRoute.indexOf("'Cache-Control': 'no-store'", redirect301Index);
 if (!(
   lookupIndex >= 0
   && lookupIndex < foundIndex
@@ -111,11 +122,21 @@ if (!(
   && unavailableIndex < unavailableResponseIndex
   && unavailableResponseIndex < redirectTargetIndex
   && redirectTargetIndex < redirect301Index
+  && redirect301Index < redirectNoStoreIndex
 )) {
-  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure (never redirect), and 301 definitive misses to the closest collection.');
+  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure (never redirect), and 301 definitive misses to the closest collection with a disclosed, non-cacheable response.');
 }
-// Client fallback redirects only on confirmed not-found, never fetch failure.
-requireText(productDetail, "shopifyError === 'Product not found'", 'client confirmed-not-found redirect guard');
+// Client fallback redirects only on the hook's distinct confirmed status,
+// after local jewelry/Bridal fallbacks, and never for reversible archives
+// or transient Shopify failures.
+requireText(productDetail, "shopifyLookupStatus === 'not_found'", 'client confirmed-not-found redirect guard');
+requireText(productDetail, '!isReversiblyArchivedProduct(handle)', 'client reversible-archive redirect exclusion');
+requireText(productSingleHook, 'fetchProductLookupByHandle', 'client typed product lookup');
+requireText(productSingleHook, "setStatus('unavailable')", 'client unavailable lookup status');
+requireText(productSingleHook, 'getLocalJewelryProductByHandle', 'client local jewelry fallback resolution');
+requireText(productSingleHook, "'reversible_archive'", 'client reversible-archive status');
+requireText(shopifyClient, "return { status: 'unavailable' }", 'client fetcher unavailable classification');
+requireText(shopifyClient, "return { status: 'not_found' }", 'client fetcher confirmed-not-found classification');
 
 const requiredNoiseParameters = [
   'sort_by',

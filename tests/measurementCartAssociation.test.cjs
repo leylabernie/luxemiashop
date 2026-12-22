@@ -20,7 +20,7 @@ test.before(async () => {
     alias: { '@': path.join(root, 'src') }, plugins: [{ name: 'isolated-cart-effects', setup(builder) {
       builder.onResolve({ filter: /^@\/(?:lib\/shopify|hooks\/useAnalytics)$/ }, args => ({ path: args.path, namespace: 'fixture' }));
       builder.onLoad({ filter: /.*/, namespace: 'fixture' }, ({ path: entry }) => ({ loader: 'js', contents: entry.endsWith('shopify')
-        ? 'export const createStorefrontCheckout=async lines=>{globalThis.measurementAssociationCheckout.push(lines);return "https://shop.example/checkout";};'
+        ? 'export const createStorefrontCheckout=async lines=>{globalThis.measurementAssociationCheckout.push(lines);return "https://shop.example/checkout";}; export const fetchProductLookupByHandle=async()=>({status:"unavailable"}); export const fetchVariantLookupById=async()=>({status:"unavailable"});'
         : `const record=(type,args)=>globalThis.measurementAssociationEvents.push({type,args});
            export const trackAddToCart=(...args)=>record('add',args), trackRemoveFromCart=(...args)=>record('remove',args),
              trackBeginCheckout=(...args)=>record('begin',args), trackCheckoutHandoffSuccess=(...args)=>record('handoff',args),

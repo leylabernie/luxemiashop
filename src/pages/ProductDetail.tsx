@@ -24,6 +24,7 @@ import { trackViewItem } from '@/hooks/useAnalytics';
 import { trackMarketingViewContent } from '@/lib/marketingPixels';
 import { subscribeMarketingConsent } from '@/lib/marketingConsent';
 import StickyAddToBag, { type StickyPurchaseState } from '@/components/product/StickyAddToBag';
+import { isReversiblyArchivedProduct } from '@/lib/reversibleProductArchive.cjs';
 import {
   applyCustomizableProductDetails,
   getCustomizableProduct,
@@ -93,7 +94,7 @@ const ProductDetail = () => {
   const [searchParams] = useSearchParams();
   const requestedVariantId = searchParams.get('variant');
   const selectionKey = `${handle}:${requestedVariantId ?? ''}`;
-  const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError } = useShopifyProduct(handle);
+  const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError, status: shopifyLookupStatus, retryLookup } = useShopifyProduct(handle);
   const [selectedVariantImageUrl, setSelectedVariantImageUrl] = useState<string | null>(null);
   const [stickyPurchaseState, setStickyPurchaseState] = useState<StickyPurchaseState | null>(null);
   const [variantSelection, setVariantSelection] = useState<{ key: string; id: string | null } | null>(null);
@@ -414,12 +415,15 @@ const ProductDetail = () => {
   ]);
 
   // Dead-product client fallback, after ALL hooks above (rules of hooks:
-  // no early return may precede a hook). useShopifyProduct distinguishes
-  // confirmed not-found (Shopify returned product: null, or handle missing/
-  // reversibly archived -> error 'Product not found') from fetch failure
-  // (error 'Failed to load product...'). Redirect ONLY on confirmed
-  // not-found; a transient Shopify outage must never bounce live pages.
-  if (!shopifyLoading && !shopifyProduct && shopifyError === 'Product not found') {
+  // no early return may precede a hook). Redirect ONLY on the hook's
+  // distinct confirmed `not_found` status (Shopify successfully returned
+  // product: null, with no local jewelry/Bridal fallback — both are
+  // resolved inside useShopifyProduct before that status is reported).
+  // A transient Shopify failure reports `unavailable` and must never
+  // bounce live pages, and reversible archives keep their 404 behaviour
+  // (`reversible_archive` status, double-checked here) instead of
+  // redirecting to a collection.
+  if (!shopifyLoading && !shopifyProduct && shopifyLookupStatus === 'not_found' && !isReversiblyArchivedProduct(handle)) {
     return <Navigate to={deadProductRedirect(handle)} replace />;
   }
 
@@ -471,6 +475,13 @@ const ProductDetail = () => {
           ]}
           faqs={productFaqs}
         />
+      ) : !isLoading && shopifyLookupStatus === 'unavailable' ? (
+        // A transient Shopify failure is a load error, not a removed
+        // product: no missing-product metadata and no noindex.
+        <SEOHead
+          title="Product Temporarily Unavailable | LuxeMia"
+          description="This product could not be loaded right now. Please retry or refresh the page."
+        />
       ) : !isLoading ? (
         <SEOHead
           title="Product Not Found | LuxeMia"
@@ -494,6 +505,24 @@ const ProductDetail = () => {
 
           {isLoading ? (
             <ProductSkeleton />
+          ) : shopifyLookupStatus === 'unavailable' && !product ? (
+            <div className="text-center py-20" role="alert">
+              <h2 className="text-2xl font-serif mb-4">Product Temporarily Unavailable</h2>
+              <p className="text-muted-foreground mb-6">
+                We could not load this product right now. Your link is not broken — please retry in a moment.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Button type="button" onClick={retryLookup}>
+                  Retry Loading Product
+                </Button>
+                <Button asChild variant="outline">
+                  <Link to="/lehengas">
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Browse Lehengas
+                  </Link>
+                </Button>
+              </div>
+            </div>
           ) : error || !product ? (
             <div className="text-center py-20">
               <h2 className="text-2xl font-serif mb-4">Product Not Found</h2>

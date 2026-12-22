@@ -247,7 +247,7 @@ function patchPrerender() {
   // builds instead of recreating the intermediate fallback block.
   const hardenedPrecedence = String.raw`  const titleBackedPieces = inferIncludedPiecesFromTitle(product?.title, product?.tags || []);
   if (titleBackedPieces) return titleBackedPieces;
-  const parsed = cleanVerifiedFact(explicit?.[1]);
+  const parsed = cleanVerifiedFact(explicit?.[1], 180);
   if (!parsed) return undefined;`;
   if (source.includes(hardenedPrecedence)) {
     console.log(`[commercial-catalog-recovery] ${relativePath} already uses hardened included-pieces precedence`);
@@ -265,9 +265,9 @@ function patchPrerender() {
 
   source = replaceOnce(
     source,
-    String.raw`  const parsed = cleanVerifiedFact(explicit?.[1]);
+    String.raw`  const parsed = cleanVerifiedFact(explicit?.[1], 180);
   if (!parsed) return undefined;`,
-    String.raw`  const parsed = cleanVerifiedFact(explicit?.[1]);
+    String.raw`  const parsed = cleanVerifiedFact(explicit?.[1], 180);
   const titleBackedPieces = inferIncludedPiecesFromTitle(product?.title, product?.tags || []);
   if (!parsed) return titleBackedPieces;`,
     'add title-backed prerender fallback',

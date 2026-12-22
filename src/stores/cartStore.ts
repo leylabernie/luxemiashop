@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { ShopifyProduct, createStorefrontCheckout } from '@/lib/shopify';
+import { ShopifyProduct, createStorefrontCheckout, fetchProductLookupByHandle, fetchVariantLookupById } from '@/lib/shopify';
+import { removeConfirmedStaleCartLines } from '@/lib/cartStaleLines';
 import { CheckoutCartChangedError, CheckoutUrlError } from '@/lib/checkoutCartIntegrity';
 import { hasUnconfirmedTargetTailoring, isEnquiryOnlyVariant, requiresTailoringEnquiry, TAILORING_ENQUIRY_NOTICE } from '@/lib/tailoringEnquiry';
 import { normalizeFulfillmentAttributes } from '@/lib/fulfillmentAttributes';
@@ -48,6 +49,12 @@ interface CartStore {
   isLoading: boolean;
   isCartOpen: boolean;
   checkoutError: string | null;
+  /**
+   * True after stale-bag recovery pruned lines during checkout preparation.
+   * The drawer must not auto-retry with the changed bag: the shopper first
+   * reviews the removal message and explicitly retries (or edits the bag).
+   */
+  checkoutReviewRequired: boolean;
 
   addItem: (item: CartItem) => void;
   updateQuantity: (variantId: string, quantity: number, customAttributes?: CartAttribute[]) => void;
@@ -81,6 +88,10 @@ const normalizeCartItems = (items: CartItem[]): CartItem[] => {
   }
   return normalized;
 };
+
+// Bound stale-bag preflight lookups: expiry reports `unavailable`, which
+// preserves the bag instead of blocking checkout indefinitely.
+const CHECKOUT_PREFLIGHT_TIMEOUT_MS = 8000;
 
 function checkoutRequestSignature(items: CartItem[]): string {
   return JSON.stringify(items.map(item => ({
@@ -169,6 +180,7 @@ export const useCartStore = create<CartStore>()(
       isLoading: false,
       isCartOpen: false,
       checkoutError: null,
+      checkoutReviewRequired: false,
 
       addItem: (item) => {
         if (isEnquiryOnlyVariant(item.product.node.handle, item.variantId, item.selectedOptions)) {
@@ -192,6 +204,7 @@ export const useCartStore = create<CartStore>()(
         if (existingItem) {
           set({
             checkoutError: null,
+            checkoutReviewRequired: false,
             checkoutUrl: null,
             cartId: null,
             isCartOpen: true,
@@ -203,7 +216,7 @@ export const useCartStore = create<CartStore>()(
             )),
           });
         } else {
-          set({ items: [...items, normalizedItem], checkoutError: null, checkoutUrl: null, cartId: null, isCartOpen: true });
+          set({ items: [...items, normalizedItem], checkoutError: null, checkoutReviewRequired: false, checkoutUrl: null, cartId: null, isCartOpen: true });
         }
       },
 
@@ -232,6 +245,7 @@ export const useCartStore = create<CartStore>()(
 
         set({
           checkoutError: null,
+          checkoutReviewRequired: false,
           checkoutUrl: null,
           cartId: null,
           items: get().items.map((item) => {
@@ -266,6 +280,7 @@ export const useCartStore = create<CartStore>()(
         linesToRemove.forEach((item) => trackRemoveFromCart(toAnalyticsItem(item)));
         set({
           checkoutError: null,
+          checkoutReviewRequired: false,
           checkoutUrl: null,
           cartId: null,
           items: get().items.filter((item) => !linesToRemove.includes(item)),
@@ -273,7 +288,7 @@ export const useCartStore = create<CartStore>()(
       },
 
       clearCart: () => {
-        set({ items: [], cartId: null, checkoutUrl: null, checkoutError: null });
+        set({ items: [], cartId: null, checkoutUrl: null, checkoutError: null, checkoutReviewRequired: false });
       },
 
       setCartId: (cartId) => set({ cartId }),
@@ -318,7 +333,7 @@ export const useCartStore = create<CartStore>()(
 
       createCheckout: async (options) => {
         const { setLoading } = get();
-        const items = normalizeCartItems(get().items);
+        let items = normalizeCartItems(get().items);
         if (items.length === 0) {
           set({ checkoutUrl: null, cartId: null, checkoutError: null });
           return null;
@@ -335,6 +350,83 @@ export const useCartStore = create<CartStore>()(
           return null;
         }
         if (get().isLoading) return null;
+
+        // Hold the loading lock for the whole attempt (preflight recovery
+        // included) so repeated clicks or a second preparation call cannot
+        // race past the guard and start a concurrent cartCreate. Any
+        // invocation that reaches here is an explicit attempt, so it also
+        // acknowledges a previous recovery's review gate; the drawer is
+        // responsible for not auto-calling while that gate is set.
+        set({ items, isLoading: true, checkoutReviewRequired: false });
+        try {
+        // Defensive stale-bag recovery: a persisted bag may reference a
+        // product/variant Shopify no longer has, which would fail every
+        // checkout attempt with the same generic error. Confirm staleness
+        // with a fresh typed lookup (never on a transient `unavailable`),
+        // prune only confirmed-dead lines plus their dependent services,
+        // and stop this attempt so the shopper reviews the repaired bag.
+        if (typeof fetchProductLookupByHandle === 'function') {
+          const signatureBeforeRecovery = checkoutRequestSignature(items);
+          let recovery: Awaited<ReturnType<typeof removeConfirmedStaleCartLines<CartItem>>> | null = null;
+          try {
+            recovery = await removeConfirmedStaleCartLines(
+              items,
+              async (handle) => {
+                const lookup = await fetchProductLookupByHandle(handle, {
+                  allowHiddenBillingProduct: isHiddenBillingProductHandle(handle),
+                  fresh: true,
+                  timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS,
+                });
+                return lookup.status === 'found'
+                  ? {
+                    status: 'found',
+                    variantIds: lookup.product.variants.edges.map((edge) => edge.node.id),
+                    variantsTruncated: lookup.variantsTruncated,
+                  }
+                  : { status: lookup.status };
+              },
+              isDependentServiceFor,
+              async (variantId) => {
+                if (typeof fetchVariantLookupById !== 'function') return { status: 'unavailable' as const };
+                const verification = await fetchVariantLookupById(variantId, {
+                  fresh: true,
+                  timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS,
+                });
+                return verification.status === 'found'
+                  ? { status: 'found' as const, productHandle: verification.productHandle }
+                  : { status: verification.status };
+              },
+            );
+          } catch {
+            // Recovery is best-effort: an unexpected lookup failure falls
+            // through to the normal checkout attempt below.
+            recovery = null;
+          }
+          if (checkoutRequestSignature(normalizeCartItems(get().items)) !== signatureBeforeRecovery) {
+            return null;
+          }
+          if (recovery && recovery.removed.length === 0) {
+            // Adopt any refreshed handles (renamed products whose variant
+            // GIDs verified) so the rest of this attempt and future bag
+            // renders use the product's current handle.
+            items = recovery.items;
+            set({ items: recovery.items, checkoutUrl: null, cartId: null });
+          }
+          if (recovery && recovery.removed.length > 0) {
+            const garmentTitles = [...new Set(
+              recovery.removed
+                .filter((item) => !isServiceLine(item))
+                .map((item) => item.product.node.title)
+                .filter(Boolean),
+            )];
+            const message = garmentTitles.length > 0
+              ? `Some items in your bag are no longer available and were removed: ${garmentTitles.join(', ')}. Please review your bag and try checkout again.`
+              : 'A service in your bag is no longer available and was removed. Please review your bag and try checkout again.';
+            set({ items: recovery.items, checkoutError: message, checkoutReviewRequired: true, checkoutUrl: null, cartId: null, isLoading: false });
+            toast.error(message);
+            return null;
+          }
+        }
 
         const requestSignature = checkoutRequestSignature(items);
         const totalValue = items.reduce(
@@ -413,6 +505,9 @@ export const useCartStore = create<CartStore>()(
           set({ checkoutError: message, checkoutUrl: null, cartId: null });
           toast.error(message);
           return null;
+        } finally {
+          setLoading(false);
+        }
         } finally {
           setLoading(false);
         }

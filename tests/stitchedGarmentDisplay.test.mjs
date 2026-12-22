@@ -146,7 +146,7 @@ const storeBuild = await build({
   plugins: [{ name: 'no-external-effects', setup(builder) {
     builder.onResolve({ filter: /^@\/(?:lib\/shopify|hooks\/useAnalytics)$/ }, args => ({ path: args.path, namespace: 'no-effects' }));
     builder.onLoad({ filter: /.*/, namespace: 'no-effects' }, ({ path }) => ({ contents: path.endsWith('shopify')
-      ? 'export const createStorefrontCheckout = async () => null;'
+      ? 'export const createStorefrontCheckout = async () => null; export const fetchProductLookupByHandle=async()=>({status:"unavailable"}); export const fetchVariantLookupById=async()=>({status:"unavailable"});'
       : 'export const trackAddToCart = () => {}; export const trackBeginCheckout = () => {}; export const trackCheckoutHandoffSuccess = () => {}; export const trackRemoveFromCart = () => {}; export const trackViewCart = () => {};', loader: 'js' }));
   } }],
 });
