@@ -16,6 +16,7 @@ import { useShopifyProduct } from '@/hooks/useShopifyProduct';
 import { Skeleton } from '@/components/ui/skeleton';
 import { enrichProductDescription, generateMetaDescription, sanitizeProductTitle } from '@/lib/productDescriptionEnrichment';
 import { RETURN_POLICY_FAQ_ANSWER } from '@/lib/returnPolicyCopy';
+import { hasReviewedProductCopy } from '@/lib/reviewedProductCopy.mjs';
 import { hasNativeFullStitchingOptions } from '@/lib/serviceAddOns';
 import { Button } from '@/components/ui/button';
 import { useRecentlyViewedStore } from '@/stores/recentlyViewedStore';
@@ -251,7 +252,7 @@ const ProductDetail = () => {
     { name: 'Market', value: 'United States' },
   ].filter((entry): entry is { name: string; value: string } => Boolean(entry.value));
 
-  const seoTitle = product ? `${sanitizeProductTitle(product.title)} | LuxeMia` : '';
+  const seoTitle = product ? (sanitizeProductTitle((product.seo?.title || '').trim()) || `${sanitizeProductTitle(product.title)} | LuxeMia`) : '';
 
   const enrichedDescription = useMemo(() => {
     if (!product) return '';
@@ -266,6 +267,9 @@ const ProductDetail = () => {
 
   const seoMetaDescription = useMemo(() => {
     if (!product) return '';
+    const reviewedSeoDescription = hasReviewedProductCopy(product.tags, product.id)
+      ? (product.seo?.description || '').trim() : '';
+    if (reviewedSeoDescription) return reviewedSeoDescription;
     return generateMetaDescription(
       product.description || '',
       product.productType || '',
