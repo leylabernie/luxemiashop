@@ -45,6 +45,78 @@ export function getWhatsIncludedItems(html: string): string[] {
   return [...new Set(lists[0])];
 }
 
+const INCLUDED_PIECES_FIELD_BOUNDARY = /\s+(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq)\s*:/i;
+const INCLUDED_PIECES_GARMENT = /\b(?:blouse|choli|lehenga|skirt|dupatta|saree|top|kurta|kurti|kameez|pants?|palazzo|sharara|gharara|jacket|vest|tunic|necklace|earrings?|bangles?)\b/i;
+
+/**
+ * Read a labeled value that spans lines or contiguous list items, e.g.
+ * `<p>Set Includes: Blouse<br>Skirt<br>Dupatta</p>` or a labeled first
+ * `<li>` followed by unlabeled item `<li>`s. Block sentinels must never
+ * truncate such values to their first line. Returns `null` when distinct
+ * labeled blocks disagree, so no arbitrary first match is ever returned.
+ */
+function includedPiecesFromLabeledBlocks(html: string): string | undefined | null {
+  const plain = (value: string) => value
+    .replace(/<br\b[^>]*>/gi, ', ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&#(\d+);|&#x([0-9a-f]+);/gi, (_match, decimal: string | undefined, hex: string | undefined) => {
+      const codePoint = decimal ? Number.parseInt(decimal, 10) : Number.parseInt(hex ?? '', 16);
+      return Number.isInteger(codePoint) && codePoint > 0 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : '';
+    })
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+,/g, ',')
+    .trim();
+  const cleanPart = (value: string) => value
+    .split(INCLUDED_PIECES_FIELD_BOUNDARY)[0]
+    .replace(/^[\s,;:]+/, '')
+    .replace(/[\s,;.]+$/, '')
+    .trim();
+  const finalize = (raw: string) => {
+    const value = cleanPart(raw);
+    if (!value || value.length > 600) return undefined;
+    if (/\$|\b(?:price|fee|charge|service|shipping|delivery|refund|tier)\b/i.test(value)) return undefined;
+    if (!INCLUDED_PIECES_GARMENT.test(value)) return undefined;
+    return value;
+  };
+
+  const blocks = [...html.matchAll(/<(li|p|div|tr)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)];
+  const candidates: string[] = [];
+  blocks.forEach((match, index) => {
+    const labelMatch = plain(match[2]).match(/^(?:set includes|included pieces|package includes|includes|included)\s*:\s*(.*)$/i);
+    if (!labelMatch) return;
+    const parts: string[] = [];
+    const firstPart = cleanPart(labelMatch[1]);
+    if (firstPart) parts.push(firstPart);
+
+    if (match[1].toLowerCase() === 'li') {
+      let previousEnd = match.index + match[0].length;
+      for (let nextIndex = index + 1; nextIndex < blocks.length; nextIndex += 1) {
+        const next = blocks[nextIndex];
+        if (next[1].toLowerCase() !== 'li') break;
+        if (html.slice(previousEnd, next.index).trim() !== '') break;
+        const nextText = plain(next[2]);
+        if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
+        const part = cleanPart(nextText);
+        if (part) parts.push(part);
+        previousEnd = next.index + next[0].length;
+      }
+    }
+
+    const candidate = finalize(parts.join(', '));
+    if (candidate) candidates.push(candidate);
+  });
+
+  if (!candidates.length) return undefined;
+  return new Set(candidates).size === 1 ? candidates[0] : null;
+}
+
 /** Read only explicitly labeled catalog sections; never complete a set from its title. */
 function includedPiecesFromHeadedDescription(html: string): string | undefined {
   const plain = (value: string) => value.replace(/<[^>]*>/g, ' ')
@@ -311,6 +383,13 @@ export function resolveIncludedPieces(
     if (includedPieces) return includedPieces;
   }
 
+  // A labeled value spanning `<br>` lines or contiguous list items is read
+  // whole first; the sentinel flattening below would otherwise stop at the
+  // first line break. Conflicting labeled blocks abort instead of guessing.
+  const labeledBlockPieces = includedPiecesFromLabeledBlocks(productDescription);
+  if (labeledBlockPieces === null) return undefined;
+  if (labeledBlockPieces) return labeledBlockPieces;
+
   // Preserve HTML block boundaries with a sentinel before flattening, and
   // decode entities once: list items such as
   // `<li><strong>Set Includes:</strong> ... shrug</li><li><strong>Detailing
@@ -332,7 +411,14 @@ export function resolveIncludedPieces(
     .replace(/&rsquo;/gi, '’')
     .replace(/&amp;/gi, '&')
     .replace(/\s+/g, ' ');
-  const explicit = listing.match(/\b(?:set includes|included pieces|package includes)\s*:\s*(.{1,180}?)(?=\uE000|\s+(?:occasion|fabric|material|work|detailing(?:\s+and\s+color)?|color|care|sizing|shipping|returns?|faq)\s*:|[.!?]|$)/i)?.[1]?.replace(/[\s\uE000]+$/, '').trim();
+  const explicitMatch = listing.match(/\b(?:set includes|included pieces|package includes)\s*:\s*(.{1,180}?)(?=\uE000|\s+(?:occasion|fabric|material|work|detailing(?:\s+and\s+color)?|color|care|sizing|shipping|returns?|faq)\s*:|[.!?]|$)/i)?.[1];
+  // A capture starting at a block sentinel (e.g. `<h3>Included Pieces:</h3>`
+  // followed by a list) is only the first item of a spanning value. Reject
+  // it here so the headed-section parser below can return the whole list,
+  // and never let a sentinel leak into returned text.
+  const explicit = explicitMatch && !/^[\s\uE000]*\uE000/.test(explicitMatch)
+    ? explicitMatch.replace(/\uE000+/g, ' ').replace(/[\s\uE000]+$/, '').trim()
+    : undefined;
   if (explicit
     && !/\$|\b(?:price|fee|charge|service|shipping|delivery|refund|tier)\b/i.test(explicit)
     && /\b(?:blouse|choli|lehenga|skirt|dupatta|saree|top|kurta|kameez|pants?|palazzo|sharara|gharara|jacket|vest|tunic|necklace|earrings?|bangles?)\b/i.test(explicit)) {

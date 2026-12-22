@@ -159,7 +159,7 @@ function testCart() {
       return { getState: get };
     } };
     if (name === 'zustand/middleware') return { persist: initializer => initializer, createJSONStorage: () => ({}) };
-    if (name === 'fixture-shopify') return { createStorefrontCheckout: async lines => { requests.push(lines); return 'https://example.invalid/fixture-checkout'; }, fetchProductLookupByHandle: async () => ({ status: 'unavailable' }) };
+    if (name === 'fixture-shopify') return { createStorefrontCheckout: async lines => { requests.push(lines); return 'https://example.invalid/fixture-checkout'; }, fetchProductLookupByHandle: async () => ({ status: 'unavailable' }), fetchVariantLookupById: async () => ({ status: 'unavailable' }) };
     if (name === 'fixture-analytics') return new Proxy({}, { get: (_, event) => (...values) => events.push({ event, values }) });
     if (name === 'sonner') return { toast: { error: message => assert.fail(message) } };
     return require(name);

@@ -6,16 +6,25 @@
  * that bag to cartCreate fails permanently, so a naive retry loop can never
  * succeed. This helper identifies only *confirmed* stale lines:
  *
- * - the fresh lookup is `not_found` (Shopify answered, product is gone), or
- * - the product exists but the bag's variant ID is absent from its current
- *   variants.
+ * - the product exists but the bag's variant ID is absent from a complete
+ *   (non-truncated) variant list, or
+ * - direct verification by stable variant GID confirms the variant itself
+ *   is gone.
  *
- * An `unavailable` lookup (request failure) is never treated as stale —
- * nothing is pruned on a transient outage. A variant that is present but
- * currently `availableForSale: false` is also kept: availability may be
- * handled by checkout's own quantity/option checks, and some legacy
+ * A handle miss alone never proves deletion: renaming a Shopify product
+ * preserves its ProductVariant IDs, so a saved bag with the old handle can
+ * still be purchasable. Handle misses (and absent variants on truncated
+ * first-100 pages) therefore require GID verification; a verified line is
+ * kept and its saved handle refreshed to the product's current handle. An
+ * `unavailable` lookup — or an inconclusive verification — is never treated
+ * as stale, so nothing is pruned on a transient outage. A variant that is
+ * present but currently `availableForSale: false` is also kept: availability
+ * may be handled by checkout's own quantity/option checks, and some legacy
  * variants are intentionally present-but-unavailable while a checkout
  * migration maps them to a current variant.
+ *
+ * Distinct-handle lookups always start together rather than one round trip
+ * after another.
  */
 
 export interface CartStaleLineLike {
@@ -24,11 +33,18 @@ export interface CartStaleLineLike {
 }
 
 export type CartHandleLookupResult =
-  | { status: 'found'; variantIds: string[] }
+  | { status: 'found'; variantIds: string[]; variantsTruncated?: boolean }
   | { status: 'not_found' }
   | { status: 'unavailable' };
 
 export type CartHandleLookup = (handle: string) => Promise<CartHandleLookupResult>;
+
+export type CartVariantLookupResult =
+  | { status: 'found'; productHandle?: string }
+  | { status: 'not_found' }
+  | { status: 'unavailable' };
+
+export type CartVariantLookup = (variantId: string) => Promise<CartVariantLookupResult>;
 
 const variantStillExists = (variantId: string, variantIds: string[]): boolean => (
   variantIds.includes(variantId)
@@ -36,44 +52,121 @@ const variantStillExists = (variantId: string, variantIds: string[]): boolean =>
   || variantIds.some((current) => current.endsWith(`/${variantId}`))
 );
 
+const withRefreshedHandle = <T extends CartStaleLineLike>(item: T, handle: string): T => (
+  item.product.node.handle === handle
+    ? item
+    : {
+      ...item,
+      product: {
+        ...item.product,
+        node: { ...item.product.node, handle },
+      },
+    }
+);
+
 /**
  * Returns the bag with confirmed-stale lines removed (plus any dependent
  * service lines belonging to a removed garment), and the removed lines.
+ * Surviving lines whose product was renamed keep their variant IDs and get
+ * the product's current handle in the returned items.
  */
 export async function removeConfirmedStaleCartLines<T extends CartStaleLineLike>(
   items: T[],
   lookup: CartHandleLookup,
   isDependentService: (candidate: T, removedGarment: T) => boolean,
+  verifyVariant?: CartVariantLookup,
 ): Promise<{ items: T[]; removed: T[] }> {
   const lookups = new Map<string, Promise<CartHandleLookupResult>>();
   const lookupHandle = (handle: string) => {
-    if (!lookups.has(handle)) lookups.set(handle, lookup(handle));
+    if (!lookups.has(handle)) {
+      let started: Promise<CartHandleLookupResult>;
+      try {
+        started = lookup(handle);
+      } catch {
+        started = Promise.resolve({ status: 'unavailable' as const });
+      }
+      lookups.set(
+        handle,
+        Promise.resolve(started).catch((): CartHandleLookupResult => ({ status: 'unavailable' })),
+      );
+    }
     return lookups.get(handle)!;
   };
 
-  const stale = new Set<T>();
-  for (const item of items) {
-    const handle = item.product.node.handle;
-    const result = await lookupHandle(handle);
-    if (result.status === 'not_found') {
-      stale.add(item);
-    } else if (result.status === 'found' && !variantStillExists(item.variantId, result.variantIds)) {
-      stale.add(item);
-    }
-    // 'unavailable' and present-but-unavailable variants are kept.
-  }
+  // Start every distinct-handle lookup together before awaiting any result.
+  const distinctHandles = [...new Set(items.map((item) => item.product.node.handle))];
+  const handleEntries = await Promise.all(
+    distinctHandles.map(async (handle) => [handle, await lookupHandle(handle)] as const),
+  );
+  const handleResults = new Map(handleEntries);
 
-  if (stale.size === 0) return { items, removed: [] };
-
-  const removedGarments = items.filter((item) => stale.has(item));
-  for (const item of items) {
-    if (!stale.has(item) && removedGarments.some((garment) => isDependentService(item, garment))) {
-      stale.add(item);
+  const verifySavedVariant = async (item: T): Promise<CartVariantLookupResult> => {
+    if (!verifyVariant) return { status: 'unavailable' };
+    try {
+      return await verifyVariant(item.variantId);
+    } catch {
+      return { status: 'unavailable' };
     }
-  }
+  };
+
+  const decisions = await Promise.all(items.map(async (item) => {
+    const result = handleResults.get(item.product.node.handle) ?? { status: 'unavailable' as const };
+
+    if (result.status === 'unavailable') {
+      return { item, stale: false };
+    }
+
+    if (result.status === 'found') {
+      if (variantStillExists(item.variantId, result.variantIds)) {
+        return { item, stale: false };
+      }
+      if (!result.variantsTruncated) {
+        // A complete variant list without the saved ID confirms deletion.
+        return { item, stale: true };
+      }
+      // Truncated page: absence may just mean "past the first 100". Only a
+      // direct GID check can confirm the variant is gone; anything else
+      // leaves the line untouched.
+      const verification = await verifySavedVariant(item);
+      if (verification.status === 'not_found') return { item, stale: true };
+      return {
+        item: verification.status === 'found' && verification.productHandle
+          ? withRefreshedHandle(item, verification.productHandle)
+          : item,
+        stale: false,
+      };
+    }
+
+    // Handle miss: the saved handle is gone, but the product may merely
+    // have been renamed (variant IDs survive renames). Verify the stable
+    // variant GID before allowing any removal.
+    const verification = await verifySavedVariant(item);
+    if (verification.status === 'not_found') return { item, stale: true };
+    return {
+      item: verification.status === 'found' && verification.productHandle
+        ? withRefreshedHandle(item, verification.productHandle)
+        : item,
+      stale: false,
+    };
+  }));
+
+  const refreshedItems = decisions.map((decision) => decision.item);
+  const staleIndexes = new Set<number>();
+  decisions.forEach((decision, index) => {
+    if (decision.stale) staleIndexes.add(index);
+  });
+
+  if (staleIndexes.size === 0) return { items: refreshedItems, removed: [] };
+
+  const removedGarments = refreshedItems.filter((item, index) => staleIndexes.has(index));
+  refreshedItems.forEach((item, index) => {
+    if (!staleIndexes.has(index) && removedGarments.some((garment) => isDependentService(item, garment))) {
+      staleIndexes.add(index);
+    }
+  });
 
   return {
-    items: items.filter((item) => !stale.has(item)),
-    removed: items.filter((item) => stale.has(item)),
+    items: refreshedItems.filter((item, index) => !staleIndexes.has(index)),
+    removed: refreshedItems.filter((item, index) => staleIndexes.has(index)),
   };
 }

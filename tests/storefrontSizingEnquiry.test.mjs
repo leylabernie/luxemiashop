@@ -96,7 +96,7 @@ const { useCartStore: cart } = await bundle('src/stores/cartStore.ts', [{ name: 
        export const createStorefrontCheckout=async (lines,discount,expected)=>{globalThis.__boundedCheckout.push({lines,discount,expected});
        const returned=lines.map(line=>({quantity:line.quantity,merchandise:{id:line.variantId,price:globalThis.__boundedReturnedPrice??expected[line.variantId]}}));
        assertCheckoutCartPrices(expected,returned);return 'https://shop.example/checkout';};
-       export const fetchProductLookupByHandle=async()=>({status:'unavailable'});`
+       export const fetchProductLookupByHandle=async()=>({status:'unavailable'}); export const fetchVariantLookupById=async()=>({status:'unavailable'});`
     : `export const trackAddToCart=()=>{},trackRemoveFromCart=()=>{},trackBeginCheckout=()=>{},trackCheckoutHandoffSuccess=()=>{},trackViewCart=()=>{};`,
   }));
 } }]);

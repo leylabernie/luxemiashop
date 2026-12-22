@@ -90,7 +90,7 @@ test('client lookup distinguishes confirmed not-found from request failures', as
     handle: 'synthetic-lehenga',
     description: 'Synthetic',
     priceRange: { minVariantPrice: { amount: '10.00', currencyCode: 'USD' } },
-    variants: { edges: [] },
+    variants: { edges: [], pageInfo: { hasNextPage: true, endCursor: 'cursor-1' } },
   };
   try {
     globalThis.fetch = async () => ({
@@ -123,6 +123,55 @@ test('client lookup distinguishes confirmed not-found from request failures', as
     const found = await shopify.fetchProductLookupByHandle('synthetic-lehenga', { fresh: true });
     assert.equal(found.status, 'found');
     assert.equal(found.product.handle, 'synthetic-lehenga');
+    // A first page with more variants behind it must be flagged truncated.
+    assert.equal(found.variantsTruncated, true);
+
+    // Direct GID verification finds the variant (and its current handle)
+    // even when the saved handle no longer resolves.
+    globalThis.fetch = async (_url, options) => {
+      const body = JSON.parse(options.body);
+      assert.match(body.query, /node\(id:/);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: {
+            node: {
+              __typename: 'ProductVariant',
+              id: 'gid://shopify/ProductVariant/123',
+              product: { id: 'gid://shopify/Product/1', handle: 'renamed-lehenga' },
+            },
+          },
+        }),
+      };
+    };
+    assert.deepEqual(
+      await shopify.fetchVariantLookupById('gid://shopify/ProductVariant/123', { fresh: true }),
+      {
+        status: 'found',
+        variantId: 'gid://shopify/ProductVariant/123',
+        productId: 'gid://shopify/Product/1',
+        productHandle: 'renamed-lehenga',
+      },
+    );
+    // Preview/non-Shopify IDs cannot be verified and stay inconclusive.
+    assert.deepEqual(
+      await shopify.fetchVariantLookupById('gid://luxemia-preview/ProductVariant/123', { fresh: true }),
+      { status: 'unavailable' },
+    );
+
+    // A bounded lookup that expires is `unavailable`, never `not_found`.
+    globalThis.fetch = async (_url, options) => new Promise((_resolve, reject) => {
+      options.signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+    });
+    assert.deepEqual(
+      await shopify.fetchProductLookupByHandle('synthetic-lehenga', { fresh: true, timeoutMs: 5 }),
+      { status: 'unavailable' },
+    );
+    assert.deepEqual(
+      await shopify.fetchVariantLookupById('gid://shopify/ProductVariant/123', { fresh: true, timeoutMs: 5 }),
+      { status: 'unavailable' },
+    );
 
     // Legacy wrapper keeps its null-coalescing contract for older callers.
     globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => ({}) });
@@ -150,6 +199,8 @@ test('confirmed-stale bag lines are pruned with dependents; transient failures k
     [garment, dependentService, replacedVariant, liveLine],
     lookup,
     isDependent,
+    // A handle miss only prunes when the stable variant GID is confirmed gone.
+    async () => ({ status: 'not_found' }),
   );
   assert.deepEqual(recovered.items, [liveLine]);
   assert.deepEqual(recovered.removed, [garment, dependentService, replacedVariant]);
@@ -161,6 +212,131 @@ test('confirmed-stale bag lines are pruned with dependents; transient failures k
   );
   assert.deepEqual(transient.items, [garment, liveLine]);
   assert.deepEqual(transient.removed, []);
+});
+
+test('renamed handles keep verified lines and refresh the saved handle; truncated pages stay inconclusive without GID proof', async () => {
+  const garment = { variantId: 'gid://shopify/ProductVariant/1', product: { node: { handle: 'old-handle-lehenga' } } };
+  const dependentService = { variantId: 'gid://shopify/ProductVariant/service', product: { node: { handle: 'luxemia-tailoring-saree-finishing-add-ons' } } };
+  const isDependent = (candidate, removedGarment) => candidate === dependentService && removedGarment.product.node.handle === 'old-handle-lehenga';
+  const notFoundByHandle = async () => ({ status: 'not_found' });
+
+  // Variant GID still exists under a new handle: keep line + dependent,
+  // refresh only the saved handle.
+  const renamed = await removeConfirmedStaleCartLines(
+    [garment, dependentService],
+    async (handle) => (handle === 'old-handle-lehenga'
+      ? { status: 'not_found' }
+      : { status: 'found', variantIds: ['gid://shopify/ProductVariant/service'] }),
+    isDependent,
+    async () => ({ status: 'found', productHandle: 'renamed-lehenga' }),
+  );
+  assert.equal(renamed.removed.length, 0);
+  assert.equal(renamed.items[0].product.node.handle, 'renamed-lehenga');
+  assert.equal(renamed.items[0].variantId, garment.variantId);
+  assert.equal(renamed.items[1], dependentService);
+
+  // Handle miss with an inconclusive GID check prunes nothing.
+  const inconclusive = await removeConfirmedStaleCartLines(
+    [garment],
+    notFoundByHandle,
+    isDependent,
+    async () => ({ status: 'unavailable' }),
+  );
+  assert.deepEqual(inconclusive.items, [garment]);
+  assert.deepEqual(inconclusive.removed, []);
+
+  // Truncated first-100 page: absence alone never prunes; only direct GID
+  // confirmation of deletion does.
+  const truncatedLookup = async () => ({ status: 'found', variantIds: [], variantsTruncated: true });
+  const truncatedKept = await removeConfirmedStaleCartLines(
+    [garment],
+    truncatedLookup,
+    isDependent,
+    async () => ({ status: 'unavailable' }),
+  );
+  assert.deepEqual(truncatedKept.items, [garment]);
+  const truncatedGone = await removeConfirmedStaleCartLines(
+    [garment],
+    truncatedLookup,
+    isDependent,
+    async () => ({ status: 'not_found' }),
+  );
+  assert.deepEqual(truncatedGone.items, []);
+  assert.deepEqual(truncatedGone.removed, [garment]);
+});
+
+test('stale-bag lookups for distinct handles start together', async () => {
+  const items = ['a-lehenga', 'b-lehenga', 'c-lehenga'].map((handle, index) => ({
+    variantId: `gid://shopify/ProductVariant/${index + 1}`,
+    product: { node: { handle } },
+  }));
+  const started = [];
+  const resolvers = new Map();
+  const pending = removeConfirmedStaleCartLines(
+    items,
+    (handle) => {
+      started.push(handle);
+      return new Promise((resolve) => resolvers.set(handle, resolve));
+    },
+    () => false,
+  );
+  // All distinct-handle requests are in flight before any resolves.
+  assert.deepEqual([...started].sort(), ['a-lehenga', 'b-lehenga', 'c-lehenga']);
+  for (const item of items) {
+    resolvers.get(item.product.node.handle)({
+      status: 'found',
+      variantIds: [item.variantId],
+    });
+  }
+  const result = await pending;
+  assert.deepEqual(result.items, items);
+  assert.deepEqual(result.removed, []);
+});
+
+test('multiline and headed Included Pieces values are returned whole without sentinels', () => {
+  const headed = resolveIncludedPieces(
+    null, [], '',
+    '<h3>Included Pieces:</h3><ul><li>Kurta</li><li>Pants</li></ul>',
+  );
+  assert.ok(headed, 'headed list resolves');
+  assert.match(headed, /Kurta/);
+  assert.match(headed, /Pants/);
+  assert.doesNotMatch(headed, /\uE000/);
+
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<p>Set Includes: Blouse<br>Skirt<br>Dupatta</p>'),
+    'Blouse, Skirt, Dupatta',
+  );
+  assert.equal(
+    resolveIncludedPieces(
+      null, [], '',
+      '<ul><li><strong>Set Includes:</strong> Blouse</li><li>Skirt</li><li>Dupatta</li><li><strong>Detailing and Color:</strong> Pink</li></ul>',
+    ),
+    'Blouse, Skirt, Dupatta',
+  );
+});
+
+test('checkout recovery holds the loading lock, bounds lookups and gates drawer auto-retry', () => {
+  const read = (file) => readFileSync(path.join(root, file), 'utf8');
+  const store = read('src/stores/cartStore.ts');
+  const lockIndex = store.indexOf("set({ items, isLoading: true, checkoutReviewRequired: false })");
+  const recoveryIndex = store.indexOf('removeConfirmedStaleCartLines(');
+  assert.ok(lockIndex > 0 && recoveryIndex > lockIndex, 'loading lock is taken before preflight recovery');
+  assert.match(store, /timeoutMs: CHECKOUT_PREFLIGHT_TIMEOUT_MS/);
+  assert.match(store, /fetchVariantLookupById/);
+  assert.match(store, /checkoutReviewRequired: true/, 'pruning sets the review gate');
+  const drawer = read('src/components/cart/CartDrawer.tsx');
+  assert.match(drawer, /checkoutReviewRequired/, 'drawer auto-prepare respects the review gate');
+  const hook = read('src/hooks/useShopifyProduct.ts');
+  assert.ok(
+    hook.indexOf('if (buildInitial)') < hook.indexOf('const fallback = localFallback'),
+    'build-time record is checked before local fallbacks after a failed refresh',
+  );
+  assert.match(hook, /clearTimeout\(retryTimer\)/, 'retry timer is cancelled on cleanup');
+  assert.doesNotMatch(hook, /getInitialProduct\(handle\) \?\?/, 'local fallbacks are not preloaded before Shopify answers');
+  const detail = read('src/pages/ProductDetail.tsx');
+  assert.match(detail, /Product Temporarily Unavailable/);
+  assert.match(detail, /retryLookup/, 'unavailable state offers a retry');
 });
 
 test('product page keeps a mobile viewport layout without fixed-width overflow', () => {

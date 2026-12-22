@@ -1,5 +1,5 @@
 import { isReversiblyArchivedProduct } from '@/lib/reversibleProductArchive.cjs';
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { fetchProductLookupByHandle, type ShopifyProduct } from '@/lib/shopify';
 import { getBridalVol3ProductByHandle } from '@/lib/bridalVol3Products';
 import { getLocalJewelryProductByHandle } from '@/lib/jewelryProductFallback';
@@ -64,26 +64,31 @@ export const useShopifyProduct = (
   options: { allowHiddenBillingProduct?: boolean } = {},
 ) => {
   const archived = Boolean(handle && isReversiblyArchivedProduct(handle));
-  const preloadedProduct = archived
-    ? null
-    : getInitialProduct(handle) ?? (handle ? getLocalFallbackProduct(handle) : null);
+  // Only the route-scoped build-time payload may render before Shopify
+  // answers. Local jewelry/Bridal fallbacks are preview data: activating
+  // them up front would let shoppers act on stale preview prices for a
+  // handle that Shopify later answers with the real product.
+  const preloadedProduct = archived ? null : getInitialProduct(handle);
   const [product, setProduct] = useState<ShopifyProduct['node'] | null>(preloadedProduct);
   const [isLoading, setIsLoading] = useState(!preloadedProduct);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<ShopifyProductLookupStatus>(
     archived ? 'reversible_archive' : preloadedProduct ? 'found' : 'loading',
   );
+  const [retryNonce, setRetryNonce] = useState(0);
+  const retryLookup = useCallback(() => setRetryNonce((nonce) => nonce + 1), []);
 
   useEffect(() => {
     let cancelled = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     let retryCount = 0;
     const MAX_RETRIES = 2;
     const RETRY_DELAYS = [500, 1500];
     const buildInitial = getInitialProduct(handle);
     const localFallback = handle && !archived ? getLocalFallbackProduct(handle) : null;
-    const initial = buildInitial ?? localFallback;
 
     const fetchProduct = async () => {
+      if (cancelled) return;
       if (!handle) {
         setProduct(null);
         setError('Product not found');
@@ -99,14 +104,16 @@ export const useShopifyProduct = (
         return;
       }
 
-      // Keep an already-rendered product interactive while the live record
-      // refreshes. Direct client-only routes still show the loading UI.
-      if (initial) {
-        setProduct(initial);
+      // Keep an already-rendered build-time product interactive while the
+      // live record refreshes. Local preview fallbacks are deliberately
+      // not activated here; they only take over after Shopify answers
+      // with a miss or a failure (below).
+      if (buildInitial) {
+        setProduct(buildInitial);
         setError(null);
         setStatus('found');
         setIsLoading(false);
-        if (buildInitial && typeof window !== 'undefined') {
+        if (typeof window !== 'undefined') {
           window.__INITIAL_PRODUCT_DATA__ = undefined;
         }
       } else {
@@ -134,20 +141,23 @@ export const useShopifyProduct = (
         lookupStatus = 'unavailable';
       }
 
-      // Resolve local fallbacks before classifying the handle as dead, and
-      // keep serving them (like the middleware) during a Shopify outage.
-      const fallback = localFallback ?? getLocalFallbackProduct(handle);
-      if (fallback) {
-        setProduct(fallback);
+      // A valid build-time Shopify record remains usable through a failed
+      // refresh and must stay ahead of any local preview fallback: it
+      // carries real variant IDs and prices, unlike the preview product.
+      if (buildInitial) {
+        setProduct(buildInitial);
         setError(null);
         setStatus('found');
         setIsLoading(false);
         return;
       }
 
-      // A valid build-time record remains usable; it is never a dead product.
-      if (buildInitial) {
-        setProduct(buildInitial);
+      // Only now — after a confirmed miss or a failed lookup — may a local
+      // jewelry/Bridal fallback activate, mirroring the edge middleware
+      // during a Shopify outage instead of pre-answering the lookup.
+      const fallback = localFallback ?? getLocalFallbackProduct(handle);
+      if (fallback) {
+        setProduct(fallback);
         setError(null);
         setStatus('found');
         setIsLoading(false);
@@ -168,7 +178,10 @@ export const useShopifyProduct = (
         const delay = RETRY_DELAYS[retryCount];
         retryCount++;
         setIsLoading(true);
-        window.setTimeout(() => { void fetchProduct(); }, delay);
+        retryTimer = setTimeout(() => {
+          retryTimer = undefined;
+          if (!cancelled) void fetchProduct();
+        }, delay);
         return;
       }
 
@@ -182,8 +195,9 @@ export const useShopifyProduct = (
 
     return () => {
       cancelled = true;
+      if (retryTimer !== undefined) clearTimeout(retryTimer);
     };
-  }, [handle, archived, options.allowHiddenBillingProduct]);
+  }, [handle, archived, options.allowHiddenBillingProduct, retryNonce]);
 
-  return { product, isLoading, error, status };
+  return { product, isLoading, error, status, retryLookup };
 };

@@ -222,6 +222,13 @@ export interface ShopifyProduct {
           } | null;
         };
       }>;
+      // Present on by-handle lookups so a `variants(first: 100)` page that
+      // has more variants behind it can be treated as truncated rather
+      // than a complete variant list.
+      pageInfo?: {
+        hasNextPage: boolean;
+        endCursor: string | null;
+      };
     };
     options: Array<{
       name: string;
@@ -431,6 +438,10 @@ const PRODUCT_BY_HANDLE_QUERY = `
               value
             }
           }
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
         }
       }
       options {
@@ -753,20 +764,91 @@ export async function fetchAllProducts(
  * payload). Callers must never treat `unavailable` as a dead product.
  */
 export type ShopifyProductLookupResult =
-  | { status: 'found'; product: ShopifyProduct['node'] }
+  | {
+    status: 'found';
+    product: ShopifyProduct['node'];
+    /**
+     * True when the by-handle query's first 100 variants may not be the
+     * complete set. Callers must not treat a missing variant as deleted
+     * from a truncated page alone — verify the variant GID directly.
+     */
+    variantsTruncated?: boolean;
+  }
   | { status: 'not_found' }
   | { status: 'unavailable' };
 
+export type ShopifyVariantLookupResult =
+  | { status: 'found'; variantId: string; productId?: string; productHandle?: string }
+  | { status: 'not_found' }
+  | { status: 'unavailable' };
+
+type StorefrontVariantNodeData = {
+  node: {
+    __typename?: string;
+    id?: string;
+    product?: { id?: string; handle?: string } | null;
+  } | null;
+};
+
+const PRODUCT_VARIANT_BY_ID_QUERY = `
+  query GetProductVariantById($id: ID!) {
+    node(id: $id) {
+      __typename
+      ... on ProductVariant {
+        id
+        availableForSale
+        product {
+          id
+          handle
+        }
+      }
+    }
+  }
+`;
+
+/**
+ * Combine a caller signal with an optional timeout into one fetch signal.
+ * Expiry surfaces to callers as an aborted fetch, which the typed lookups
+ * below report as `unavailable` (never as a confirmed miss).
+ */
+function createBoundedLookupSignal(
+  externalSignal: AbortSignal | undefined,
+  timeoutMs: number | undefined,
+): { signal?: AbortSignal; cleanup: () => void } {
+  if (timeoutMs === undefined && !externalSignal) return { signal: undefined, cleanup: () => undefined };
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const abortFromExternal = () => controller.abort();
+  if (externalSignal?.aborted) controller.abort();
+  else externalSignal?.addEventListener?.('abort', abortFromExternal, { once: true });
+  if (timeoutMs !== undefined && timeoutMs >= 0) {
+    timer = setTimeout(() => controller.abort(), timeoutMs);
+  }
+  return {
+    signal: controller.signal,
+    cleanup: () => {
+      if (timer !== undefined) clearTimeout(timer);
+      externalSignal?.removeEventListener?.('abort', abortFromExternal);
+    },
+  };
+}
+
 export async function fetchProductLookupByHandle(
   handle: string,
-  options: { allowHiddenBillingProduct?: boolean; fresh?: boolean } = {},
+  options: {
+    allowHiddenBillingProduct?: boolean;
+    fresh?: boolean;
+    signal?: AbortSignal;
+    timeoutMs?: number;
+  } = {},
 ): Promise<ShopifyProductLookupResult> {
   if (isHiddenBillingProductHandle(handle) && !options.allowHiddenBillingProduct) {
     return { status: 'not_found' };
   }
 
+  const { signal, cleanup } = createBoundedLookupSignal(options.signal, options.timeoutMs);
   try {
-    const data = await storefrontApiRequest<StorefrontProductData>(PRODUCT_BY_HANDLE_QUERY, { handle }, undefined, options.fresh);
+    const data = await storefrontApiRequest<StorefrontProductData>(PRODUCT_BY_HANDLE_QUERY, { handle }, signal, options.fresh);
     // A null response (e.g. Shopify 402) is a failed request, not a
     // confirmed absence — it must stay `unavailable`.
     if (!data?.data || data.data.product === undefined) return { status: 'unavailable' };
@@ -775,14 +857,64 @@ export async function fetchProductLookupByHandle(
     // `data.productByHandle`.
     const product = data.data.product ? sanitizeProductNode(data.data.product) : null;
     if (product && (!isHiddenBillingProductHandle(product.handle) || options.allowHiddenBillingProduct)) {
-      return { status: 'found', product };
+      const variantsTruncated = product.variants.pageInfo?.hasNextPage
+        ?? product.variants.edges.length >= 100;
+      return { status: 'found', product, variantsTruncated };
     }
     // Shopify answered successfully with no (permitted) product: confirmed miss.
     return { status: 'not_found' };
   } catch {
     // No logging here: callers decide whether an unavailable lookup is
     // worth surfacing (checkout pre-flight must stay silent on transients).
+    // Timeouts/aborts land here too and stay `unavailable`.
     return { status: 'unavailable' };
+  } finally {
+    cleanup();
+  }
+}
+
+/**
+ * Verify one saved variant by its stable GID. Product handles can be
+ * renamed without changing ProductVariant IDs, and a by-handle variant
+ * page can be truncated at 100, so neither a handle miss nor an absent
+ * page entry proves deletion. Non-Shopify IDs (e.g. preview fallbacks)
+ * cannot be verified and report `unavailable` so the line is preserved.
+ */
+export async function fetchVariantLookupById(
+  variantId: string,
+  options: { fresh?: boolean; signal?: AbortSignal; timeoutMs?: number } = {},
+): Promise<ShopifyVariantLookupResult> {
+  const canonicalVariantId = /^gid:\/\/shopify\/ProductVariant\//.test(variantId)
+    ? variantId
+    : /^\d+$/.test(variantId)
+      ? `gid://shopify/ProductVariant/${variantId}`
+      : null;
+  if (!canonicalVariantId) return { status: 'unavailable' };
+
+  const { signal, cleanup } = createBoundedLookupSignal(options.signal, options.timeoutMs);
+  try {
+    const data = await storefrontApiRequest<StorefrontVariantNodeData>(
+      PRODUCT_VARIANT_BY_ID_QUERY,
+      { id: canonicalVariantId },
+      signal,
+      options.fresh ?? true,
+    );
+    if (!data?.data || data.data.node === undefined) return { status: 'unavailable' };
+    if (data.data.node === null) return { status: 'not_found' };
+    if (data.data.node.__typename && data.data.node.__typename !== 'ProductVariant') {
+      return { status: 'unavailable' };
+    }
+    if (!data.data.node.id) return { status: 'unavailable' };
+    return {
+      status: 'found',
+      variantId: data.data.node.id,
+      productId: data.data.node.product?.id,
+      productHandle: data.data.node.product?.handle,
+    };
+  } catch {
+    return { status: 'unavailable' };
+  } finally {
+    cleanup();
   }
 }
 
@@ -794,7 +926,12 @@ export async function fetchProductLookupByHandle(
  */
 export async function fetchProductByHandle(
   handle: string,
-  options: { allowHiddenBillingProduct?: boolean; fresh?: boolean } = {},
+  options: {
+    allowHiddenBillingProduct?: boolean;
+    fresh?: boolean;
+    signal?: AbortSignal;
+    timeoutMs?: number;
+  } = {},
 ): Promise<ShopifyProduct['node'] | null> {
   const lookup = await fetchProductLookupByHandle(handle, options);
   if (lookup.status === 'unavailable') {
@@ -894,15 +1031,24 @@ export async function createStorefrontCheckout(items: Array<{ variantId: string;
   }
 
   if (cartData.data?.cartCreate?.userErrors && cartData.data.cartCreate.userErrors.length > 0) {
-    // Shopify rejected a line (variant deleted/unavailable, insufficient
-    // inventory, ...). This is a stale-bag condition, not a transient
-    // outage: surface the specific, actionable message instead of the
-    // generic "temporarily unavailable" that would loop forever on retry.
-    // Never forward Shopify's raw userError text to shoppers/logs.
+    // Only merchandise/quantity errors establish that a bag line itself is
+    // unavailable (variant deleted/unavailable, insufficient inventory).
+    // Those get the specific, actionable message instead of a generic
+    // "temporarily unavailable" that would loop forever on retry. Errors
+    // about line attributes or the optional discount input say nothing
+    // about inventory, so they stay neutral and must not prompt the
+    // shopper to remove valid items. Never forward Shopify's raw
+    // userError text to shoppers/logs either way.
     console.error('Shopify cartCreate: user_errors');
-    throw new CheckoutCartChangedError(
-      'Some items in your bag are no longer available. Your bag is saved — remove the unavailable item or reduce its quantity, then try checkout again. Contact LuxeMia if you need help.',
-    );
+    const hasMerchandiseOrQuantityError = cartData.data.cartCreate.userErrors.some((userError) => (
+      (userError.field ?? []).some((field) => /merchandise|quantity/i.test(field))
+    ));
+    if (hasMerchandiseOrQuantityError) {
+      throw new CheckoutCartChangedError(
+        'Some items in your bag are no longer available. Your bag is saved — remove the unavailable item or reduce its quantity, then try checkout again. Contact LuxeMia if you need help.',
+      );
+    }
+    throw new Error('Shopify cartCreate rejected the checkout request');
   }
 
   const cart = cartData.data?.cartCreate?.cart;

@@ -93,7 +93,7 @@ const ProductDetail = () => {
   const [searchParams] = useSearchParams();
   const requestedVariantId = searchParams.get('variant');
   const selectionKey = `${handle}:${requestedVariantId ?? ''}`;
-  const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError, status: shopifyLookupStatus } = useShopifyProduct(handle);
+  const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError, status: shopifyLookupStatus, retryLookup } = useShopifyProduct(handle);
   const [selectedVariantImageUrl, setSelectedVariantImageUrl] = useState<string | null>(null);
   const [stickyPurchaseState, setStickyPurchaseState] = useState<StickyPurchaseState | null>(null);
   const [variantSelection, setVariantSelection] = useState<{ key: string; id: string | null } | null>(null);
@@ -471,6 +471,13 @@ const ProductDetail = () => {
           ]}
           faqs={productFaqs}
         />
+      ) : !isLoading && shopifyLookupStatus === 'unavailable' ? (
+        // A transient Shopify failure is a load error, not a removed
+        // product: no missing-product metadata and no noindex.
+        <SEOHead
+          title="Product Temporarily Unavailable | LuxeMia"
+          description="This product could not be loaded right now. Please retry or refresh the page."
+        />
       ) : !isLoading ? (
         <SEOHead
           title="Product Not Found | LuxeMia"
@@ -494,6 +501,24 @@ const ProductDetail = () => {
 
           {isLoading ? (
             <ProductSkeleton />
+          ) : shopifyLookupStatus === 'unavailable' && !product ? (
+            <div className="text-center py-20" role="alert">
+              <h2 className="text-2xl font-serif mb-4">Product Temporarily Unavailable</h2>
+              <p className="text-muted-foreground mb-6">
+                We could not load this product right now. Your link is not broken — please retry in a moment.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Button type="button" onClick={retryLookup}>
+                  Retry Loading Product
+                </Button>
+                <Button asChild variant="outline">
+                  <Link to="/lehengas">
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Browse Lehengas
+                  </Link>
+                </Button>
+              </div>
+            </div>
           ) : error || !product ? (
             <div className="text-center py-20">
               <h2 className="text-2xl font-serif mb-4">Product Not Found</h2>

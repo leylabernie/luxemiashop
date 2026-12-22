@@ -26,7 +26,7 @@ test('real cart checkout never injects an assumed discount, including repeated c
     plugins: [{ name: 'no-network-checkout', setup(b) {
       b.onResolve({filter: /^@\/(?:lib\/shopify|hooks\/useAnalytics)$/}, a => ({path:a.path, namespace:'fixture'}));
       b.onLoad({filter:/.*/,namespace:'fixture'}, a => ({contents: a.path.endsWith('shopify')
-        ? 'export const createStorefrontCheckout = async (...args) => { globalThis.checkoutCalls.push(args); return "https://shop.example/checkout"; }; export const fetchProductLookupByHandle=async()=>({status:"unavailable"});'
+        ? 'export const createStorefrontCheckout = async (...args) => { globalThis.checkoutCalls.push(args); return "https://shop.example/checkout"; }; export const fetchProductLookupByHandle=async()=>({status:"unavailable"}); export const fetchVariantLookupById=async()=>({status:"unavailable"});'
         : 'export const trackAddToCart = () => {}; export const trackBeginCheckout = () => {}; export const trackCheckoutHandoffSuccess = () => {}; export const trackRemoveFromCart = () => {}; export const trackViewCart = () => {};', loader:'js'}));
     }}],
   });
