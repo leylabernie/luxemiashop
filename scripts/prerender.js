@@ -3648,8 +3648,10 @@ async function main() {
     const p = route.product;
     const attrs = getListedProductAttributes(p);
     const price = p.priceRange?.minVariantPrice;
-    route.title = `${sanitizeProductTitle(p.title)} | LuxeMia`;
-    route.description = generateProductMetaDescription('', p.productType || '', p.title,
+    const reviewedSeoTitle = sanitizeProductTitle((p.seo?.title || '').trim());
+    const reviewedSeoDescription = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.description || '').trim() : '';
+    route.title = reviewedSeoTitle || `${sanitizeProductTitle(p.title)} | LuxeMia`;
+    route.description = reviewedSeoDescription || generateProductMetaDescription('', p.productType || '', p.title,
       price?.currencyCode === 'USD' ? price.amount : undefined, attrs.color, attrs.material, attrs.includedPieces);
   }
   disambiguateDuplicateProductRouteTitles(routes);
