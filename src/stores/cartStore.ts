@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { ShopifyProduct, createStorefrontCheckout } from '@/lib/shopify';
+import { ShopifyProduct, createStorefrontCheckout, fetchProductLookupByHandle } from '@/lib/shopify';
+import { removeConfirmedStaleCartLines } from '@/lib/cartStaleLines';
 import { CheckoutCartChangedError, CheckoutUrlError } from '@/lib/checkoutCartIntegrity';
 import { hasUnconfirmedTargetTailoring, isEnquiryOnlyVariant, requiresTailoringEnquiry, TAILORING_ENQUIRY_NOTICE } from '@/lib/tailoringEnquiry';
 import { normalizeFulfillmentAttributes } from '@/lib/fulfillmentAttributes';
@@ -335,6 +336,53 @@ export const useCartStore = create<CartStore>()(
           return null;
         }
         if (get().isLoading) return null;
+
+        // Defensive stale-bag recovery: a persisted bag may reference a
+        // product/variant Shopify no longer has, which would fail every
+        // checkout attempt with the same generic error. Confirm staleness
+        // with a fresh typed lookup (never on a transient `unavailable`),
+        // prune only confirmed-dead lines plus their dependent services,
+        // and stop this attempt so the shopper reviews the repaired bag.
+        if (typeof fetchProductLookupByHandle === 'function') {
+          const signatureBeforeRecovery = checkoutRequestSignature(items);
+          let recovery: Awaited<ReturnType<typeof removeConfirmedStaleCartLines<CartItem>>> | null = null;
+          try {
+            recovery = await removeConfirmedStaleCartLines(
+              items,
+              async (handle) => {
+                const lookup = await fetchProductLookupByHandle(handle, {
+                  allowHiddenBillingProduct: isHiddenBillingProductHandle(handle),
+                  fresh: true,
+                });
+                return lookup.status === 'found'
+                  ? { status: 'found', variantIds: lookup.product.variants.edges.map((edge) => edge.node.id) }
+                  : { status: lookup.status };
+              },
+              isDependentServiceFor,
+            );
+          } catch {
+            // Recovery is best-effort: an unexpected lookup failure falls
+            // through to the normal checkout attempt below.
+            recovery = null;
+          }
+          if (checkoutRequestSignature(normalizeCartItems(get().items)) !== signatureBeforeRecovery) {
+            return null;
+          }
+          if (recovery && recovery.removed.length > 0) {
+            const garmentTitles = [...new Set(
+              recovery.removed
+                .filter((item) => !isServiceLine(item))
+                .map((item) => item.product.node.title)
+                .filter(Boolean),
+            )];
+            const message = garmentTitles.length > 0
+              ? `Some items in your bag are no longer available and were removed: ${garmentTitles.join(', ')}. Please review your bag and try checkout again.`
+              : 'A service in your bag is no longer available and was removed. Please review your bag and try checkout again.';
+            set({ items: recovery.items, checkoutError: message, checkoutUrl: null, cartId: null, isLoading: false });
+            toast.error(message);
+            return null;
+          }
+        }
 
         const requestSignature = checkoutRequestSignature(items);
         const totalValue = items.reduce(

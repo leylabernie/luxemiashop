@@ -37,10 +37,27 @@ function buildAnswerFirstSentence(title: string, productType: string, material?:
   return `${safeTitle} is available from LuxeMia online in the USA. Product category: ${safeType}.`;
 }
 
-function cleanText(value?: string): string {
-  return (value || '')
-    .replace(/<[^>]*>/g, ' ')
+function decodeHtmlEntities(value: string): string {
+  // Supplier/CSV copy sometimes arrives HTML-escaped (`&amp;`, `&#39;`).
+  // Decoded once here, the text renders as the intended characters instead
+  // of showing the entity literally to shoppers.
+  return value
+    .replace(/&#(\d+);|&#x([0-9a-f]+);/gi, (_match, decimal: string | undefined, hex: string | undefined) => {
+      const codePoint = decimal ? Number.parseInt(decimal, 10) : Number.parseInt(hex ?? '', 16);
+      return Number.isInteger(codePoint) && codePoint > 0 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : '';
+    })
     .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&amp;/gi, '&');
+}
+
+function cleanText(value?: string): string {
+  return decodeHtmlEntities((value || '')
+    .replace(/<[^>]*>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }

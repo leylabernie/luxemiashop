@@ -23,6 +23,7 @@ import { trackViewItem } from '@/hooks/useAnalytics';
 import { trackMarketingViewContent } from '@/lib/marketingPixels';
 import { subscribeMarketingConsent } from '@/lib/marketingConsent';
 import StickyAddToBag, { type StickyPurchaseState } from '@/components/product/StickyAddToBag';
+import { isReversiblyArchivedProduct } from '@/lib/reversibleProductArchive.cjs';
 import {
   applyCustomizableProductDetails,
   getCustomizableProduct,
@@ -92,7 +93,7 @@ const ProductDetail = () => {
   const [searchParams] = useSearchParams();
   const requestedVariantId = searchParams.get('variant');
   const selectionKey = `${handle}:${requestedVariantId ?? ''}`;
-  const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError } = useShopifyProduct(handle);
+  const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError, status: shopifyLookupStatus } = useShopifyProduct(handle);
   const [selectedVariantImageUrl, setSelectedVariantImageUrl] = useState<string | null>(null);
   const [stickyPurchaseState, setStickyPurchaseState] = useState<StickyPurchaseState | null>(null);
   const [variantSelection, setVariantSelection] = useState<{ key: string; id: string | null } | null>(null);
@@ -410,12 +411,15 @@ const ProductDetail = () => {
   ]);
 
   // Dead-product client fallback, after ALL hooks above (rules of hooks:
-  // no early return may precede a hook). useShopifyProduct distinguishes
-  // confirmed not-found (Shopify returned product: null, or handle missing/
-  // reversibly archived -> error 'Product not found') from fetch failure
-  // (error 'Failed to load product...'). Redirect ONLY on confirmed
-  // not-found; a transient Shopify outage must never bounce live pages.
-  if (!shopifyLoading && !shopifyProduct && shopifyError === 'Product not found') {
+  // no early return may precede a hook). Redirect ONLY on the hook's
+  // distinct confirmed `not_found` status (Shopify successfully returned
+  // product: null, with no local jewelry/Bridal fallback — both are
+  // resolved inside useShopifyProduct before that status is reported).
+  // A transient Shopify failure reports `unavailable` and must never
+  // bounce live pages, and reversible archives keep their 404 behaviour
+  // (`reversible_archive` status, double-checked here) instead of
+  // redirecting to a collection.
+  if (!shopifyLoading && !shopifyProduct && shopifyLookupStatus === 'not_found' && !isReversiblyArchivedProduct(handle)) {
     return <Navigate to={deadProductRedirect(handle)} replace />;
   }
 

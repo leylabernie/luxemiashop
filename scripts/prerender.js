@@ -244,7 +244,7 @@ function cleanVerifiedFact(value, maxLength = 120) {
   return cleaned.length > maxLength ? undefined : cleaned;
 }
 
-const LISTING_FACT_FIELD_PATTERN = 'Style|Fabric|Material|Work|Embroidery|Embellishment|Color|Care|Construction|Size and Fit|Stitching and Fit|Sizing|Included Pieces|Set Includes|Package Includes|Lehenga Silhouette|Blouse\\/Choli|Dupatta|Lining|Closure|Flair|Shipping|Returns?|FAQQ?';
+const LISTING_FACT_FIELD_PATTERN = 'Style|Fabric|Material|Work|Embroidery|Embellishment|Detailing and Color|Detailing|Color|Care|Construction|Size and Fit|Stitching and Fit|Sizing|Included Pieces|Set Includes|Package Includes|Lehenga Silhouette|Blouse\\/Choli|Dupatta|Lining|Closure|Flair|Shipping|Returns?|FAQQ?';
 
 function cleanStructuredListingFact(value, includedPieces = false) {
   // A single paragraph/list item may itself contain several labeled fields.
@@ -297,7 +297,7 @@ function getLabeledListingFact(description, labels) {
   if (htmlFact) return htmlFact;
 
   const plain = textFromListing(source);
-  const nextFieldPattern = 'Style|Fabric|Material|Work|Embroidery|Embellishment|Color|Care|Lehenga Silhouette|Blouse\\/Choli|Dupatta|Lining|Closure|Flair|Shipping|Returns?|FAQQ?';
+  const nextFieldPattern = 'Style|Fabric|Material|Work|Embroidery|Embellishment|Detailing and Color|Detailing|Color|Care|Lehenga Silhouette|Blouse\\/Choli|Dupatta|Lining|Closure|Flair|Shipping|Returns?|FAQQ?';
   const plainMatch = plain.match(new RegExp(`(?:^|\\s)(?:${labelPattern})\\s*:\\s*(.{1,160}?)(?=\\s+(?:${nextFieldPattern})\\s*:|[.!?]|$)`, 'i'));
   return cleanVerifiedFact(plainMatch?.[1]);
 }
@@ -341,7 +341,7 @@ function getExplicitIncludedPieces(product) {
 
   const listingText = textFromListing(product?.description);
   if (/\bblouse material included\b/i.test(listingText)) return 'blouse material';
-  const explicit = listingText.match(/\b(?:(?:included pieces|set includes|package includes|includes)\s*[:\-]?|included\s*:)\s*(.{1,120}?)(?=\s+(?:Occasion|Fabric|Material|Work|Color|Care|Sizing|Shipping|Returns?|FAQQ?)\s*:|[.!?]|$)/i);
+  const explicit = listingText.match(/\b(?:(?:included pieces|set includes|package includes|includes)\s*[:\-]?|included\s*:)\s*(.{1,120}?)(?=\s+(?:Occasion|Fabric|Material|Work|Detailing and Color|Detailing|Color|Care|Sizing|Shipping|Returns?|FAQQ?)\s*:|[.!?]|$)/i);
   const titleBackedPieces = inferIncludedPiecesFromTitle(product?.title, product?.tags || []);
   if (titleBackedPieces) return titleBackedPieces;
   const parsed = cleanVerifiedFact(explicit?.[1]);

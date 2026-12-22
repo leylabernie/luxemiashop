@@ -311,8 +311,28 @@ export function resolveIncludedPieces(
     if (includedPieces) return includedPieces;
   }
 
-  const listing = productDescription.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-  const explicit = listing.match(/\b(?:set includes|included pieces|package includes)\s*:\s*(.{1,180}?)(?=\s+(?:occasion|fabric|material|work|color|care|sizing|shipping|returns?|faq)\s*:|[.!?]|$)/i)?.[1]?.trim();
+  // Preserve HTML block boundaries with a sentinel before flattening, and
+  // decode entities once: list items such as
+  // `<li><strong>Set Includes:</strong> ... shrug</li><li><strong>Detailing
+  // and Color:</strong> ...</li>` must end the included-pieces value at the
+  // item boundary, not truncate it at the word "Color" mid-label.
+  const listing = productDescription
+    .replace(/<\/(?:li|p|h[1-6]|tr|div|ul|ol)\s*>/gi, ' \uE000 ')
+    .replace(/<br\b[^>]*>/gi, ' \uE000 ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&#(\d+);|&#x([0-9a-f]+);/gi, (_match, decimal: string | undefined, hex: string | undefined) => {
+      const codePoint = decimal ? Number.parseInt(decimal, 10) : Number.parseInt(hex ?? '', 16);
+      return Number.isInteger(codePoint) && codePoint > 0 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : '';
+    })
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ');
+  const explicit = listing.match(/\b(?:set includes|included pieces|package includes)\s*:\s*(.{1,180}?)(?=\uE000|\s+(?:occasion|fabric|material|work|detailing(?:\s+and\s+color)?|color|care|sizing|shipping|returns?|faq)\s*:|[.!?]|$)/i)?.[1]?.replace(/[\s\uE000]+$/, '').trim();
   if (explicit
     && !/\$|\b(?:price|fee|charge|service|shipping|delivery|refund|tier)\b/i.test(explicit)
     && /\b(?:blouse|choli|lehenga|skirt|dupatta|saree|top|kurta|kameez|pants?|palazzo|sharara|gharara|jacket|vest|tunic|necklace|earrings?|bangles?)\b/i.test(explicit)) {

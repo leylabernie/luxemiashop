@@ -62,7 +62,7 @@ globalThis.fulfillmentCheckoutCalls = [];
 const { useCartStore: store } = await load('src/stores/cartStore.ts', [{ name: 'no-external-effects', setup(builder) {
   builder.onResolve({ filter: /^@\/(?:lib\/shopify|hooks\/useAnalytics)$/ }, args => ({ path: args.path, namespace: 'fixture' }));
   builder.onLoad({ filter: /.*/, namespace: 'fixture' }, ({ path }) => ({ contents: path.endsWith('shopify')
-    ? 'export const createStorefrontCheckout = async (lines) => { globalThis.fulfillmentCheckoutCalls.push(lines); return "https://shop.example/checkout"; };'
+    ? 'export const createStorefrontCheckout = async (lines) => { globalThis.fulfillmentCheckoutCalls.push(lines); return "https://shop.example/checkout"; }; export const fetchProductLookupByHandle=async()=>({status:"unavailable"});'
     : 'export const trackAddToCart=()=>{}, trackBeginCheckout=()=>{}, trackCheckoutHandoffSuccess=()=>{}, trackRemoveFromCart=()=>{}, trackViewCart=()=>{};', loader: 'js' }));
 } }]);
 const line = (customAttributes, quantity = 1) => ({

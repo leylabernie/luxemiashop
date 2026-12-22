@@ -668,6 +668,12 @@ async function routeRequest(request: Request): Promise<Response> {
     // Confirmed dead handle (Shopify returned product: null; result cached
     // 2 min in shopifyProxy): true server-side 301 so GSC 404 validation can
     // pass. Attribution params preserved; variant dropped (dead product).
+    // Disclosure (Copilot PR #384): this IS a server-side permanent redirect,
+    // not only the client fallback in ProductDetail.tsx — a recreated handle
+    // may keep redirecting for crawlers even after recovery. The response is
+    // deliberately NOT cacheable (`no-store`, no shared/browser max-age) so
+    // re-creating the product takes effect on the very next request instead
+    // of after a cached hour.
     const redirectTarget = copyAllowedAttributionParams(
       url.searchParams,
       new URL(deadProductRedirectTarget(handle), request.url),
@@ -676,7 +682,7 @@ async function routeRequest(request: Request): Promise<Response> {
       status: 301,
       headers: {
         Location: redirectTarget.toString(),
-        'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+        'Cache-Control': 'no-store',
       },
     });
   }

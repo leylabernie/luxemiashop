@@ -745,26 +745,62 @@ export async function fetchAllProducts(
   }
 }
 
-export async function fetchProductByHandle(
+/**
+ * Client-side equivalent of the edge proxy's lookup result
+ * (src/middleware/shopifyProxy.ts). `not_found` means Shopify successfully
+ * answered `product: null`; `unavailable` means the request itself failed
+ * (HTTP/GraphQL error, thrown fetch, 402 `null` response, or a malformed
+ * payload). Callers must never treat `unavailable` as a dead product.
+ */
+export type ShopifyProductLookupResult =
+  | { status: 'found'; product: ShopifyProduct['node'] }
+  | { status: 'not_found' }
+  | { status: 'unavailable' };
+
+export async function fetchProductLookupByHandle(
   handle: string,
   options: { allowHiddenBillingProduct?: boolean; fresh?: boolean } = {},
-): Promise<ShopifyProduct['node'] | null> {
-  if (isHiddenBillingProductHandle(handle) && !options.allowHiddenBillingProduct) return null;
+): Promise<ShopifyProductLookupResult> {
+  if (isHiddenBillingProductHandle(handle) && !options.allowHiddenBillingProduct) {
+    return { status: 'not_found' };
+  }
 
   try {
     const data = await storefrontApiRequest<StorefrontProductData>(PRODUCT_BY_HANDLE_QUERY, { handle }, undefined, options.fresh);
-    if (!data) return null;
+    // A null response (e.g. Shopify 402) is a failed request, not a
+    // confirmed absence — it must stay `unavailable`.
+    if (!data?.data || data.data.product === undefined) return { status: 'unavailable' };
     // The query now uses `product(handle:)` (replacing the deprecated
     // `productByHandle`) so the response shape is `data.product`, not
     // `data.productByHandle`.
     const product = data.data.product ? sanitizeProductNode(data.data.product) : null;
-    return product && (!isHiddenBillingProductHandle(product.handle) || options.allowHiddenBillingProduct)
-      ? product
-      : null;
-  } catch (error) {
-    console.error('Error fetching product:', error);
-    return null;
+    if (product && (!isHiddenBillingProductHandle(product.handle) || options.allowHiddenBillingProduct)) {
+      return { status: 'found', product };
+    }
+    // Shopify answered successfully with no (permitted) product: confirmed miss.
+    return { status: 'not_found' };
+  } catch {
+    // No logging here: callers decide whether an unavailable lookup is
+    // worth surfacing (checkout pre-flight must stay silent on transients).
+    return { status: 'unavailable' };
   }
+}
+
+/**
+ * Legacy wrapper kept for prefetch/checkout callers that only need the
+ * product or null. It collapses `unavailable` to null, so new code that
+ * must distinguish a confirmed miss from a request failure (dead-product
+ * redirects, stale-bag recovery) should use fetchProductLookupByHandle.
+ */
+export async function fetchProductByHandle(
+  handle: string,
+  options: { allowHiddenBillingProduct?: boolean; fresh?: boolean } = {},
+): Promise<ShopifyProduct['node'] | null> {
+  const lookup = await fetchProductLookupByHandle(handle, options);
+  if (lookup.status === 'unavailable') {
+    console.error(`Error fetching product for handle ${handle}: unavailable`);
+  }
+  return lookup.status === 'found' ? lookup.product : null;
 }
 
 export async function fetchCollectionByHandle(
@@ -858,8 +894,15 @@ export async function createStorefrontCheckout(items: Array<{ variantId: string;
   }
 
   if (cartData.data?.cartCreate?.userErrors && cartData.data.cartCreate.userErrors.length > 0) {
+    // Shopify rejected a line (variant deleted/unavailable, insufficient
+    // inventory, ...). This is a stale-bag condition, not a transient
+    // outage: surface the specific, actionable message instead of the
+    // generic "temporarily unavailable" that would loop forever on retry.
+    // Never forward Shopify's raw userError text to shoppers/logs.
     console.error('Shopify cartCreate: user_errors');
-    throw new Error('Cart creation failed');
+    throw new CheckoutCartChangedError(
+      'Some items in your bag are no longer available. Your bag is saved — remove the unavailable item or reduce its quantity, then try checkout again. Contact LuxeMia if you need help.',
+    );
   }
 
   const cart = cartData.data?.cartCreate?.cart;
