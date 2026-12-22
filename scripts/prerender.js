@@ -276,11 +276,46 @@ function getHtmlListingFact(description, labels) {
       : textFromListing(section.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || section);
     return { matched: true, value: cleanStructuredListingFact(items.length ? value : firstSentence(value), includedPieces) };
   }
-  for (const block of source.matchAll(/<(li|p)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+  const blocks = [...source.matchAll(/<(li|p)\b[^>]*>([\s\S]*?)<\/\1>/gi)];
+  const componentGarment = /\b(?:blouse|choli|lehenga|skirt|dupatta|saree|fabric|top|kurta|kurti|kameez|pants?|palazzo|sharara|gharara|jacket|vest|tunic|necklace|earrings?|bangles?|bracelet|ring|tikka|purse|potli)\b/i;
+  for (let index = 0; index < blocks.length; index += 1) {
+    const block = blocks[index];
     const text = textFromListing(block[2]);
     const colon = text.indexOf(':');
     if (colon < 0 || !matchesLabel(text.slice(0, colon))) continue;
-    return { matched: true, value: cleanStructuredListingFact(firstSentence(text.slice(colon + 1)), includedPieces) };
+    const labeledValue = text.slice(colon + 1).trim();
+    if (includedPieces && block[1].toLowerCase() === 'li') {
+      // Mirror the client's bounded component-list handling: a labeled
+      // first item may continue onto following component-only items.
+      // Stop at any other labeled field or descriptive copy.
+      const parts = [firstSentence(labeledValue).replace(/[.!?]\s*$/, '').trim()];
+      let previousEnd = block.index + block[0].length;
+      for (let nextIndex = index + 1; nextIndex < blocks.length; nextIndex += 1) {
+        const next = blocks[nextIndex];
+        if (next[1].toLowerCase() !== 'li') break;
+        if (source.slice(previousEnd, next.index).trim() !== '') break;
+        const nextText = textFromListing(next[2]).trim();
+        // Known field labels (Fabric:, Color:, ...) end the list even when
+        // the field name is also a garment/material word.
+        if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
+        const nextLabel = nextText.match(/^([A-Za-z][A-Za-z &/-]{0,40}):\s*(.*)$/);
+        if (nextLabel && !componentGarment.test(nextLabel[1])) break;
+        if (/[.!?]\s+\S/.test(nextText)) break;
+        const part = nextText.replace(/[.!?]\s*$/, '').trim();
+        if (!part || part.length > 120 || part.split(/\s+/).length > 6 || !componentGarment.test(part)
+          || /\$|\b(?:available|optional|may|might|can|could|not|without|unless|except|separately|styling|shown|service|fee|price|charge|shipping|delivery|refund|tier)\b/i.test(part)) break;
+        parts.push(part);
+        previousEnd = next.index + next[0].length;
+      }
+      return {
+        matched: true,
+        value: cleanStructuredListingFact(
+          parts.length > 1 ? parts.join('; ') : firstSentence(labeledValue),
+          includedPieces,
+        ),
+      };
+    }
+    return { matched: true, value: cleanStructuredListingFact(firstSentence(labeledValue), includedPieces) };
   }
   return { matched: false };
 }

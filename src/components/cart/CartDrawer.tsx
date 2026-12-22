@@ -208,6 +208,14 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
                 <div className="flex flex-col items-center justify-center h-full text-center">
                   <p className="text-foreground/60 mb-2">Your cart is empty</p>
                   <p className="text-sm text-foreground/40">Add some beautiful pieces to get started.</p>
+                  {/* Recovery may have removed the last item automatically;
+                      keep its notice visible here, since the footer that
+                      normally shows checkoutError is hidden when empty. */}
+                  {checkoutError && (
+                    <p className="text-xs text-destructive text-center mt-3 max-w-xs" role="alert">
+                      {checkoutError}
+                    </p>
+                  )}
                 </div>
               ) : (
                 items.map((item, index) => {

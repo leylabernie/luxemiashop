@@ -105,7 +105,7 @@ test('cart analytics exclude free-text notes and body measurements but checkout 
     plugins: [{ name: 'no-network-checkout', setup(builder) {
       builder.onResolve({ filter: /^@\/lib\/shopify$/ }, args => ({ path: args.path, namespace: 'fixture' }));
       builder.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({
-        contents: 'export const createStorefrontCheckout = async (...args) => { globalThis.analyticsCheckoutCalls.push(args); if (globalThis.analyticsCheckoutDeferred) return globalThis.analyticsCheckoutDeferred; return "https://shop.example/checkout"; }; export const fetchProductLookupByHandle=async()=>({status:"unavailable"}); export const fetchVariantLookupById=async()=>({status:"unavailable"});',
+        contents: 'export const createStorefrontCheckout = async (...args) => { globalThis.analyticsCheckoutCalls.push(args); if (globalThis.analyticsCheckoutDeferred) return globalThis.analyticsCheckoutDeferred; return "https://shop.example/checkout"; }; export const fetchProductLookupByHandle=async()=>({status:"unavailable"}); export const fetchVariantLookupById=async()=>({status:"unavailable"}); export const fetchVariantLookupByIds=async()=>new Map();',
         loader: 'js',
       }));
     } }],

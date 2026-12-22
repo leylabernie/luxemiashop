@@ -142,9 +142,13 @@ export const useShopifyProduct = (
       }
 
       // A valid build-time Shopify record remains usable through a failed
-      // refresh and must stay ahead of any local preview fallback: it
-      // carries real variant IDs and prices, unlike the preview product.
-      if (buildInitial) {
+      // refresh (`unavailable`) and must stay ahead of any local preview
+      // fallback: it carries real variant IDs and prices, unlike the
+      // preview product. A confirmed miss (`not_found`) is different —
+      // the snapshot is stale proof of nothing, so fall through to local
+      // fallbacks and then to not-found handling so dead-product
+      // redirects can run.
+      if (buildInitial && lookupStatus === 'unavailable') {
         setProduct(buildInitial);
         setError(null);
         setStatus('found');

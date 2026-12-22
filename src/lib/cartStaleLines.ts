@@ -6,16 +6,18 @@
  * that bag to cartCreate fails permanently, so a naive retry loop can never
  * succeed. This helper identifies only *confirmed* stale lines:
  *
- * - the product exists but the bag's variant ID is absent from a complete
- *   (non-truncated) variant list, or
  * - direct verification by stable variant GID confirms the variant itself
- *   is gone.
+ *   is gone, or
+ * - (when no verifier is supplied) the bag's variant ID is absent from a
+ *   complete variant list whose product ID matches the saved product ID.
  *
  * A handle miss alone never proves deletion: renaming a Shopify product
  * preserves its ProductVariant IDs, so a saved bag with the old handle can
- * still be purchasable. Handle misses (and absent variants on truncated
- * first-100 pages) therefore require GID verification; a verified line is
- * kept and its saved handle refreshed to the product's current handle. An
+ * still be purchasable — and the old handle may since have been reused by
+ * a different product whose variant list says nothing about the saved
+ * variant. Absent variants therefore require GID verification whenever a
+ * verifier is available; a verified line is kept and its saved handle
+ * refreshed to the product's current handle. An
  * `unavailable` lookup — or an inconclusive verification — is never treated
  * as stale, so nothing is pruned on a transient outage. A variant that is
  * present but currently `availableForSale: false` is also kept: availability
@@ -29,18 +31,18 @@
 
 export interface CartStaleLineLike {
   variantId: string;
-  product: { node: { handle: string } };
+  product: { node: { handle: string; id?: string } };
 }
 
 export type CartHandleLookupResult =
-  | { status: 'found'; variantIds: string[]; variantsTruncated?: boolean }
+  | { status: 'found'; variantIds: string[]; variantsTruncated?: boolean; productId?: string }
   | { status: 'not_found' }
   | { status: 'unavailable' };
 
 export type CartHandleLookup = (handle: string) => Promise<CartHandleLookupResult>;
 
 export type CartVariantLookupResult =
-  | { status: 'found'; productHandle?: string }
+  | { status: 'found'; productHandle?: string; productId?: string }
   | { status: 'not_found' }
   | { status: 'unavailable' };
 
@@ -75,6 +77,7 @@ export async function removeConfirmedStaleCartLines<T extends CartStaleLineLike>
   lookup: CartHandleLookup,
   isDependentService: (candidate: T, removedGarment: T) => boolean,
   verifyVariant?: CartVariantLookup,
+  options?: { verifyVariantsOnly?: boolean },
 ): Promise<{ items: T[]; removed: T[] }> {
   const lookups = new Map<string, Promise<CartHandleLookupResult>>();
   const lookupHandle = (handle: string) => {
@@ -94,11 +97,16 @@ export async function removeConfirmedStaleCartLines<T extends CartStaleLineLike>
   };
 
   // Start every distinct-handle lookup together before awaiting any result.
-  const distinctHandles = [...new Set(items.map((item) => item.product.node.handle))];
-  const handleEntries = await Promise.all(
-    distinctHandles.map(async (handle) => [handle, await lookupHandle(handle)] as const),
-  );
-  const handleResults = new Map(handleEntries);
+  // Variant-only mode (used by checkout preflight with one batched nodes
+  // request) skips full-product handle lookups entirely.
+  const handleResults = new Map<string, CartHandleLookupResult>();
+  if (!options?.verifyVariantsOnly) {
+    const distinctHandles = [...new Set(items.map((item) => item.product.node.handle))];
+    const handleEntries = await Promise.all(
+      distinctHandles.map(async (handle) => [handle, await lookupHandle(handle)] as const),
+    );
+    for (const [handle, result] of handleEntries) handleResults.set(handle, result);
+  }
 
   const verifySavedVariant = async (item: T): Promise<CartVariantLookupResult> => {
     if (!verifyVariant) return { status: 'unavailable' };
@@ -110,6 +118,17 @@ export async function removeConfirmedStaleCartLines<T extends CartStaleLineLike>
   };
 
   const decisions = await Promise.all(items.map(async (item) => {
+    if (options?.verifyVariantsOnly) {
+      const verification = await verifySavedVariant(item);
+      if (verification.status === 'not_found') return { item, stale: true };
+      return {
+        item: verification.status === 'found' && verification.productHandle
+          ? withRefreshedHandle(item, verification.productHandle)
+          : item,
+        stale: false,
+      };
+    }
+
     const result = handleResults.get(item.product.node.handle) ?? { status: 'unavailable' as const };
 
     if (result.status === 'unavailable') {
@@ -120,21 +139,28 @@ export async function removeConfirmedStaleCartLines<T extends CartStaleLineLike>
       if (variantStillExists(item.variantId, result.variantIds)) {
         return { item, stale: false };
       }
-      if (!result.variantsTruncated) {
-        // A complete variant list without the saved ID confirms deletion.
-        return { item, stale: true };
+      // The saved variant is absent from this page. That alone is not
+      // proof of deletion: the page may be truncated at 100, or the handle
+      // may have been reused by a different product after a rename (its
+      // complete variant list describes the replacement, not the saved
+      // product). Verify the stable variant GID whenever a verifier is
+      // available; only a confirmed GID miss prunes. Without a verifier,
+      // fall back to the complete-list shortcut solely when the live and
+      // saved product IDs match.
+      if (verifyVariant) {
+        const verification = await verifySavedVariant(item);
+        if (verification.status === 'not_found') return { item, stale: true };
+        return {
+          item: verification.status === 'found' && verification.productHandle
+            ? withRefreshedHandle(item, verification.productHandle)
+            : item,
+          stale: false,
+        };
       }
-      // Truncated page: absence may just mean "past the first 100". Only a
-      // direct GID check can confirm the variant is gone; anything else
-      // leaves the line untouched.
-      const verification = await verifySavedVariant(item);
-      if (verification.status === 'not_found') return { item, stale: true };
-      return {
-        item: verification.status === 'found' && verification.productHandle
-          ? withRefreshedHandle(item, verification.productHandle)
-          : item,
-        stale: false,
-      };
+      const productMatches = Boolean(
+        result.productId && item.product.node.id && result.productId === item.product.node.id,
+      );
+      return { item, stale: !result.variantsTruncated && productMatches };
     }
 
     // Handle miss: the saved handle is gone, but the product may merely

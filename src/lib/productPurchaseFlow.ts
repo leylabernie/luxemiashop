@@ -73,11 +73,31 @@ function includedPiecesFromLabeledBlocks(html: string): string | undefined | nul
     .replace(/\s+/g, ' ')
     .replace(/\s+,/g, ',')
     .trim();
-  const cleanPart = (value: string) => value
-    .split(INCLUDED_PIECES_FIELD_BOUNDARY)[0]
-    .replace(/^[\s,;:]+/, '')
-    .replace(/[\s,;.]+$/, '')
-    .trim();
+  const cleanPart = (value: string) => {
+    // Stop at the first sentence boundary: an unrelated sentence in the
+    // same paragraph ("Blouse. Dry clean only.") is not a piece. Decimal
+    // points such as "1.20 m" are not sentence endings and are preserved.
+    const sentenceEnd = value.search(/[.!?](?=\s|$)/);
+    const firstSentence = sentenceEnd >= 0 ? value.slice(0, sentenceEnd) : value;
+    return firstSentence
+      .split(INCLUDED_PIECES_FIELD_BOUNDARY)[0]
+      .replace(/^[\s,;:]+/, '')
+      .replace(/[\s,;.]+$/, '')
+      .trim();
+  };
+  // A genuine continuation item is a short component noun phrase. Anything
+  // else — a labeled field, a descriptive sentence, service/care copy —
+  // ends the list instead of being appended as a piece.
+  const isComponentContinuation = (rawText: string) => {
+    if (/[.!?]\s+\S/.test(rawText)) return false;
+    const part = cleanPart(rawText);
+    if (!part || part.length > 120 || part.split(/\s+/).length > 6) return false;
+    if (/\b(?:available|optional|may|might|can|could|not|without|unless|except|separately|exclud\w*|styling|shown|service|fee|price|charge|shipping|delivery|dry clean|care label)\b/i.test(part)) return false;
+    if (/^(?:the|this|these|those|it)\b/i.test(part)) return false;
+    const labelMatch = part.match(/^([A-Za-z][A-Za-z &/-]{0,40}):\s*(.*)$/);
+    if (labelMatch && !INCLUDED_PIECES_GARMENT.test(labelMatch[1])) return false;
+    return INCLUDED_PIECES_GARMENT.test(part);
+  };
   const finalize = (raw: string) => {
     const value = cleanPart(raw);
     if (!value || value.length > 600) return undefined;
@@ -86,27 +106,51 @@ function includedPiecesFromLabeledBlocks(html: string): string | undefined | nul
     return value;
   };
 
-  const blocks = [...html.matchAll(/<(li|p|div|tr)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)];
+  // Leaf blocks only, scanned by opening tag so leaves nested inside
+  // containers are still found: a single regex pass would consume a whole
+  // container (e.g. a div wrapping several paragraphs) as one match and
+  // discard its leaves. Containers whose inner HTML holds nested blocks
+  // are skipped; their leaves are matched on their own, preserving block
+  // boundaries instead of flattening following fields into the value.
+  interface LeafBlock { tag: string; inner: string; index: number; end: number }
+  const blocks: LeafBlock[] = [];
+  for (const open of html.matchAll(/<(li|p|div|tr|td|th)\b[^>]*>/gi)) {
+    const tag = open[1].toLowerCase();
+    const contentStart = open.index + open[0].length;
+    const rest = html.slice(contentStart);
+    const close = rest.match(new RegExp(`</${tag}\\s*>`, 'i'));
+    if (!close || close.index === undefined) continue;
+    const inner = rest.slice(0, close.index);
+    if (/<\/?(?:p|li|div|tr|td|th|h[1-6]|ul|ol|table|section|article)\b/i.test(inner)) continue;
+    blocks.push({ tag, inner, index: open.index, end: contentStart + close.index + close[0].length });
+  }
   const candidates: string[] = [];
-  blocks.forEach((match, index) => {
-    const labelMatch = plain(match[2]).match(/^(?:set includes|included pieces|package includes|includes|included)\s*:\s*(.*)$/i);
+  blocks.forEach((block, index) => {
+    const labelMatch = plain(block.inner).match(/^(?:set includes|included pieces|package includes|includes|included)\s*:\s*(.*)$/i);
     if (!labelMatch) return;
     const parts: string[] = [];
     const firstPart = cleanPart(labelMatch[1]);
     if (firstPart) parts.push(firstPart);
 
-    if (match[1].toLowerCase() === 'li') {
-      let previousEnd = match.index + match[0].length;
-      for (let nextIndex = index + 1; nextIndex < blocks.length; nextIndex += 1) {
-        const next = blocks[nextIndex];
-        if (next[1].toLowerCase() !== 'li') break;
-        if (html.slice(previousEnd, next.index).trim() !== '') break;
-        const nextText = plain(next[2]);
-        if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
-        const part = cleanPart(nextText);
-        if (part) parts.push(part);
-        previousEnd = next.index + next[0].length;
-      }
+    // Continuations: immediately following sibling leaf blocks (the next
+    // items of a list, or the next paragraphs wrapped with this one in a
+    // container) that hold component-only phrases. Any intervening markup
+    // or heading ends the run, as do labeled fields and descriptive copy.
+    let previousEnd = block.end;
+    for (let nextIndex = index + 1; nextIndex < blocks.length; nextIndex += 1) {
+      const next = blocks[nextIndex];
+      if (next.tag !== 'li' && next.tag !== 'p' && next.tag !== 'td' && next.tag !== 'th') break;
+      if (html.slice(previousEnd, next.index).trim() !== '') break;
+      const nextText = plain(next.inner);
+      if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
+      // Any other labeled field (e.g. "Color choices:") also ends the
+      // list, as does descriptive copy that is not a component phrase.
+      const nextLabel = nextText.match(/^([A-Za-z][A-Za-z &/-]{0,40}):\s*(.*)$/);
+      if (nextLabel && !INCLUDED_PIECES_GARMENT.test(nextLabel[1])) break;
+      if (!isComponentContinuation(nextText)) break;
+      const part = cleanPart(nextText);
+      if (part) parts.push(part);
+      previousEnd = next.end;
     }
 
     const candidate = finalize(parts.join(', '));
@@ -424,7 +468,11 @@ export function resolveIncludedPieces(
     && /\b(?:blouse|choli|lehenga|skirt|dupatta|saree|top|kurta|kameez|pants?|palazzo|sharara|gharara|jacket|vest|tunic|necklace|earrings?|bangles?)\b/i.test(explicit)) {
     return explicit;
   }
-  const descriptionPieces = includedAnarkaliPiecesFromDescription(listing);
+  // The prose fallback expects ordinary sentence punctuation; block
+  // sentinels (e.g. before "3 pieces.") must not break its patterns.
+  const descriptionPieces = includedAnarkaliPiecesFromDescription(
+    listing.replace(/\uE000/g, ' ').replace(/\s+/g, ' '),
+  );
   if (descriptionPieces) return descriptionPieces;
   // Preserve existing title-backed summaries and the build normalizer's tail anchor.
   if (!inferIncludedPiecesFromTitle(productTitle, tags)) {
