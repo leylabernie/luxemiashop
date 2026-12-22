@@ -12,6 +12,27 @@ export const STOREFRONT_DESCRIPTION_FIX_PRODUCT_IDS = new Set([
   'gid://shopify/Product/9150324605099', // Olive Green Chinon Palazzo Suit
   'gid://shopify/Product/9150324572331', // Off-White Crepe Sharara Suit
   'gid://shopify/Product/9150324375723', // Teal Blue Chanderi Salwar Suit
+
+  // Dec 22, 2026: 18 listings whose Shopify SEO Bhamini supplied/approved;
+  // delivery wording aligned to site 5-14 business days.
+  'gid://shopify/Product/9395834421419',
+  'gid://shopify/Product/9395834585259',
+  'gid://shopify/Product/9395600556203',
+  'gid://shopify/Product/9395600621739',
+  'gid://shopify/Product/9395600588971',
+  'gid://shopify/Product/9395580272811',
+  'gid://shopify/Product/9395580240043',
+  'gid://shopify/Product/9395948454059',
+  'gid://shopify/Product/9395948486827',
+  'gid://shopify/Product/9395948716203',
+  'gid://shopify/Product/9395949076651',
+  'gid://shopify/Product/9395949306027',
+  'gid://shopify/Product/9395949568171',
+  'gid://shopify/Product/9395949240491',
+  'gid://shopify/Product/9396108525739',
+  'gid://shopify/Product/9396108558507',
+  'gid://shopify/Product/9396108591275',
+  'gid://shopify/Product/9396115177643',
 ]);
 
 export function hasReviewedProductCopy(tags = [], productId = '') {
