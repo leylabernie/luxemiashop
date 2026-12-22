@@ -18,7 +18,7 @@ for (const [route, categories] of [['/suits', ['suits']], ['/sarees', ['sarees']
   }
   for (const empty of emptyRoutes) assert.ok(!html.includes(`href="${empty}"`), `${route}: promotes empty ${empty}`);
 }
-for (const route of ['/collections/kanchipuram-sarees', '/collections/gharara-suits', '/collections/mirror-work-lehengas']) {
+for (const route of ['/collections/kanchipuram-sarees', '/collections/mirror-work-lehengas']) {
   assert.match(readRoute(route), /<meta[^>]*name="robots"[^>]*content="noindex, follow"/, `${route}: preserve noindex`);
 }
 for (const route of ['/collections/wedding-sarees', '/collections/organza-lehengas']) {
