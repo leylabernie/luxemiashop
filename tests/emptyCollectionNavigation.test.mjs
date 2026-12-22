@@ -33,6 +33,7 @@ const { default: SEOFooterContent } = await loadSource('src/components/seo/SEOFo
 const { default: SEOHead } = await loadSource('src/components/seo/SEOHead.tsx');
 const emptyRoutes = JSON.parse(fs.readFileSync(path.join(root, 'src/config/emptyCatalogRoutes.json'), 'utf8'));
 const restoredRoutes = [
+  '/collections/gharara-suits',
   '/collections/wedding-sarees',
   '/collections/mehendi-outfits',
   '/collections/eid-outfits',
@@ -48,7 +49,6 @@ const intentionallyEmptyRoutes = [
   '/collections/mirror-work-lehengas',
   '/collections/bollywood-inspired-indian-outfits',
   '/collections/bridal-party-outfits',
-  '/collections/gharara-suits',
   '/collections/kanchipuram-sarees',
 ];
 
