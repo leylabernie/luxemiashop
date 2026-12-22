@@ -88,6 +88,8 @@ const staticPages = [
   // Intentionally empty collections remain excluded by emptyCatalogRoutes.json.
   // Restocked routes must also pass this build's prerender/indexability checks.
   { loc: '/collections/sharara-suits', changefreq: 'daily', priority: '0.9' },
+  // Restocked 2026-12-22 (Purple Viscose Jacquard Gharara Suit ACTIVE); prerender validation enforces indexability.
+  { loc: '/collections/gharara-suits', changefreq: 'daily', priority: '0.9' },
   // Restocked 2026-10-15; existing prerender validation enforces indexability and self-canonical.
   { loc: '/collections/anarkali-suits', changefreq: 'daily', priority: '0.9' },
   // Active again; existing prerender validation enforces indexability and self-canonical.

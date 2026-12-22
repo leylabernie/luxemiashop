@@ -32,6 +32,7 @@ export const staticPages = [
   { loc: '/collections/kanchipuram-sarees', changefreq: 'daily', priority: '0.9', title: 'Kanchipuram Sarees' },
   { loc: '/collections/anarkali-suits', changefreq: 'daily', priority: '0.9', title: 'Anarkali Suits' },
   { loc: '/collections/sharara-suits', changefreq: 'daily', priority: '0.9', title: 'Sharara Suits' },
+  { loc: '/collections/gharara-suits', changefreq: 'daily', priority: '0.9', title: 'Gharara Suits' },
   { loc: '/collections/ready-to-wear-palazzo-suits', changefreq: 'weekly', priority: '0.8', title: 'Ready-to-Wear Palazzo Suits' },
   { loc: '/collections/blouses', changefreq: 'daily', priority: '0.8', title: 'Saree & Lehenga Blouses' },
   { loc: '/collections/couple-outfits', changefreq: 'daily', priority: '0.8', title: 'Indian Couple Outfits' },
