@@ -425,6 +425,16 @@ test('multiline and headed Included Pieces values are returned whole without sen
     resolveIncludedPieces(null, [], '', '<ul><li>Set Includes: Blouse</li><li>Care: Dry clean only</li><li>Follow the garment care label carefully</li></ul>'),
     'Blouse',
   );
+  // Leaves nested in a container are still found, and sibling paragraph
+  // continuations inside the container are collected.
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<div><p>Set Includes: Blouse</p><p>Skirt</p><p>Dupatta</p></div>'),
+    'Blouse, Skirt, Dupatta',
+  );
+  assert.equal(
+    resolveIncludedPieces(null, [], '', '<div><ul><li>Set Includes: Blouse</li><li>Skirt</li></ul></div>'),
+    'Blouse, Skirt',
+  );
   // Block sentinels must not break the Anarkali prose fallback.
   assert.equal(
     resolveIncludedPieces(null, [], '', '<p>Teal Anarkali gown set with palazzo and dupatta.<br>3 pieces.</p>'),

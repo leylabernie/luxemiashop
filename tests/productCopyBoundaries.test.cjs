@@ -76,6 +76,9 @@ test('HTML headings, list items and inline labels preserve boundaries without pu
   // prerender too, stopping at the next labeled field.
   assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<ul><li>Set Includes: Blouse</li><li>Skirt</li><li>Dupatta</li><li><strong>Detailing and Color:</strong> Pink</li></ul>' }), 'Blouse; Skirt; Dupatta');
   assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<ul><li>Fabric: Silk.</li><li>Work: Embroidery Work.</li><li>Includes: Kurta, Pajama, Jacket.</li><li>Color choices: Teal Blue.</li><li>Long-sleeved kurta.</li></ul>' }), 'Kurta, Pajama, Jacket.');
+  // A known field (Fabric:) right after the labeled item ends the list,
+  // even though "fabric" is also a garment/material word.
+  assert.equal(getExplicitIncludedPieces({ descriptionHtml: '<ul><li>Set Includes: Blouse</li><li>Fabric: Silk</li><li>Skirt</li></ul>' }), 'Blouse');
 });
 
 test('existing explicit tags and plain-text label behavior remain supported; no service copy or guesses', async () => {

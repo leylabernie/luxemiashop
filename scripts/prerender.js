@@ -295,6 +295,9 @@ function getHtmlListingFact(description, labels) {
         if (next[1].toLowerCase() !== 'li') break;
         if (source.slice(previousEnd, next.index).trim() !== '') break;
         const nextText = textFromListing(next[2]).trim();
+        // Known field labels (Fabric:, Color:, ...) end the list even when
+        // the field name is also a garment/material word.
+        if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
         const nextLabel = nextText.match(/^([A-Za-z][A-Za-z &/-]{0,40}):\s*(.*)$/);
         if (nextLabel && !componentGarment.test(nextLabel[1])) break;
         if (/[.!?]\s+\S/.test(nextText)) break;

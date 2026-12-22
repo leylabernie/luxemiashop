@@ -106,37 +106,51 @@ function includedPiecesFromLabeledBlocks(html: string): string | undefined | nul
     return value;
   };
 
-  // Leaf blocks only: an enclosing container (e.g. a div wrapping a
-  // labeled paragraph, a heading, and a care paragraph) must not flatten
-  // its nested boundaries into one value. Nested labeled leaves inside
-  // containers are still matched on their own.
-  const blocks = [...html.matchAll(/<(li|p|div|tr|td|th)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)]
-    .filter((match) => !/<\/?(?:p|li|div|tr|td|th|h[1-6]|ul|ol|table|section|article)\b/i.test(match[2]));
+  // Leaf blocks only, scanned by opening tag so leaves nested inside
+  // containers are still found: a single regex pass would consume a whole
+  // container (e.g. a div wrapping several paragraphs) as one match and
+  // discard its leaves. Containers whose inner HTML holds nested blocks
+  // are skipped; their leaves are matched on their own, preserving block
+  // boundaries instead of flattening following fields into the value.
+  interface LeafBlock { tag: string; inner: string; index: number; end: number }
+  const blocks: LeafBlock[] = [];
+  for (const open of html.matchAll(/<(li|p|div|tr|td|th)\b[^>]*>/gi)) {
+    const tag = open[1].toLowerCase();
+    const contentStart = open.index + open[0].length;
+    const rest = html.slice(contentStart);
+    const close = rest.match(new RegExp(`</${tag}\\s*>`, 'i'));
+    if (!close || close.index === undefined) continue;
+    const inner = rest.slice(0, close.index);
+    if (/<\/?(?:p|li|div|tr|td|th|h[1-6]|ul|ol|table|section|article)\b/i.test(inner)) continue;
+    blocks.push({ tag, inner, index: open.index, end: contentStart + close.index + close[0].length });
+  }
   const candidates: string[] = [];
-  blocks.forEach((match, index) => {
-    const labelMatch = plain(match[2]).match(/^(?:set includes|included pieces|package includes|includes|included)\s*:\s*(.*)$/i);
+  blocks.forEach((block, index) => {
+    const labelMatch = plain(block.inner).match(/^(?:set includes|included pieces|package includes|includes|included)\s*:\s*(.*)$/i);
     if (!labelMatch) return;
     const parts: string[] = [];
     const firstPart = cleanPart(labelMatch[1]);
     if (firstPart) parts.push(firstPart);
 
-    if (match[1].toLowerCase() === 'li') {
-      let previousEnd = match.index + match[0].length;
-      for (let nextIndex = index + 1; nextIndex < blocks.length; nextIndex += 1) {
-        const next = blocks[nextIndex];
-        if (next[1].toLowerCase() !== 'li') break;
-        if (html.slice(previousEnd, next.index).trim() !== '') break;
-        const nextText = plain(next[2]);
-        if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
-        // Any other labeled field (e.g. "Color choices:") also ends the
-        // list, as does descriptive copy that is not a component phrase.
-        const nextLabel = nextText.match(/^([A-Za-z][A-Za-z &/-]{0,40}):\s*(.*)$/);
-        if (nextLabel && !INCLUDED_PIECES_GARMENT.test(nextLabel[1])) break;
-        if (!isComponentContinuation(nextText)) break;
-        const part = cleanPart(nextText);
-        if (part) parts.push(part);
-        previousEnd = next.index + next[0].length;
-      }
+    // Continuations: immediately following sibling leaf blocks (the next
+    // items of a list, or the next paragraphs wrapped with this one in a
+    // container) that hold component-only phrases. Any intervening markup
+    // or heading ends the run, as do labeled fields and descriptive copy.
+    let previousEnd = block.end;
+    for (let nextIndex = index + 1; nextIndex < blocks.length; nextIndex += 1) {
+      const next = blocks[nextIndex];
+      if (next.tag !== 'li' && next.tag !== 'p' && next.tag !== 'td' && next.tag !== 'th') break;
+      if (html.slice(previousEnd, next.index).trim() !== '') break;
+      const nextText = plain(next.inner);
+      if (/^(?:occasion|fabric|material|work|embroidery|embellishment|detailing(?:\s+and\s+color)?|color|care|construction|size and fit|stitching and fit|sizing|shipping|returns?|faq|set includes|included pieces|package includes|includes|included)\s*:/i.test(nextText)) break;
+      // Any other labeled field (e.g. "Color choices:") also ends the
+      // list, as does descriptive copy that is not a component phrase.
+      const nextLabel = nextText.match(/^([A-Za-z][A-Za-z &/-]{0,40}):\s*(.*)$/);
+      if (nextLabel && !INCLUDED_PIECES_GARMENT.test(nextLabel[1])) break;
+      if (!isComponentContinuation(nextText)) break;
+      const part = cleanPart(nextText);
+      if (part) parts.push(part);
+      previousEnd = next.end;
     }
 
     const candidate = finalize(parts.join(', '));
