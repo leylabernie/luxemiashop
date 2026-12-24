@@ -25,7 +25,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import catalogSource from './storefront-catalog.cjs';
 import reviewedLehengaCatalog from '../src/lib/reviewedLehengaCollections.cjs';
 const { reviewedLehengaCollections, isReviewedLehengaCollection, filterReviewedLehengaProducts } = reviewedLehengaCatalog;
-const { fetchCompleteStorefrontCatalog, retainLiveProductRoutes } = catalogSource;
+const {
+  fetchCompleteStorefrontCatalog,
+  retainLiveProductRoutes,
+  productVariantsPageQuery,
+} = catalogSource;
 const { getPrerenderProductLimit, getPrerenderOverflowLinkLimit } = prerenderPayloadPolicy;
 import { getPrimaryCategory, getCatalogDisplayCategory, NEW_ARRIVALS_PER_CATEGORY, selectLatestArrivalsAcrossCategories } from '../src/lib/catalogCategories.mjs';
 import { hasReviewedProductCopy, renderReviewedProductHtml } from '../src/lib/reviewedProductCopy.mjs';
@@ -764,6 +768,10 @@ query GetAllProducts($first: Int!, $after: String) {
               }
             }
           }
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
         }
         options {
           name
@@ -830,6 +838,8 @@ async function fetchAllShopifyProducts() {
     token: SHOPIFY_STOREFRONT_TOKEN,
     query: ALL_PRODUCTS_QUERY,
     pageSize: 100,
+    variantQuery: productVariantsPageQuery(),
+    completeVariants: true,
     fetchImpl: fetch,
   });
   const map = new Map(products

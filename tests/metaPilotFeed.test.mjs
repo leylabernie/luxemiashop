@@ -225,3 +225,61 @@ test('only Alteration Standard is tolerated; every other native option change st
   assert.throws(() => verifyMetaPilotVariant(family.handle, { ...base, selectedOptions: size, requiresComponents: true }), /approved configuration/);
   assert.throws(() => verifyMetaPilotVariant(family.handle, { ...base, selectedOptions: standard, price: { amount: '108.99', currencyCode: 'INR' } }), /approved configuration/);
 });
+
+test('meta catalog rejects malformed pagination metadata and duplicate products without partial CSV', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalToken = process.env.SHOPIFY_STOREFRONT_TOKEN;
+  process.env.SHOPIFY_STOREFRONT_TOKEN = 'test-only';
+  const families = META_PILOT_PRODUCTS.map(family => ({ ...product(family.handle), availableForSale: true }));
+  const ordinary = product('ordinary-pagination', 999);
+  const invoke = async pages => {
+    let code = 200;
+    let body = '';
+    let catalogRequest = 0;
+    globalThis.fetch = async (_url, options) => {
+      const request = JSON.parse(options.body);
+      if (request.variables.handle) {
+        const family = META_PILOT_PRODUCTS.find(item => item.handle === request.variables.handle);
+        return { ok: true, json: async () => ({ data: { product: pilot(family) } }) };
+      }
+      const page = pages[catalogRequest++];
+      if (!page) throw new Error('Unexpected extra catalog request');
+      return { ok: true, json: async () => ({ data: { products: page } }) };
+    };
+    const response = {
+      status(value) { code = value; return this; },
+      setHeader() { return this; },
+      send(value) { body = value; return this; },
+      end() { return this; },
+    };
+    await mod.exports.default({ method: 'GET' }, response);
+    return { code, body };
+  };
+  try {
+    const malformed = await invoke([{
+      nodes: [...families, ordinary],
+      pageInfo: { hasNextPage: 'false', endCursor: null },
+    }]);
+    assert.equal(malformed.code, 503);
+    assert.doesNotMatch(malformed.body, /ordinary-pagination/);
+
+    const duplicate = await invoke([
+      { nodes: [...families, ordinary], pageInfo: { hasNextPage: true, endCursor: 'next' } },
+      { nodes: [ordinary], pageInfo: { hasNextPage: false, endCursor: null } },
+    ]);
+    assert.equal(duplicate.code, 503);
+    assert.doesNotMatch(duplicate.body, /ordinary-pagination/);
+
+    const cyclic = await invoke([
+      { nodes: [...families, ordinary], pageInfo: { hasNextPage: true, endCursor: 'a' } },
+      { nodes: [], pageInfo: { hasNextPage: true, endCursor: 'b' } },
+      { nodes: [], pageInfo: { hasNextPage: true, endCursor: 'a' } },
+    ]);
+    assert.equal(cyclic.code, 503);
+    assert.doesNotMatch(cyclic.body, /ordinary-pagination/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalToken === undefined) delete process.env.SHOPIFY_STOREFRONT_TOKEN;
+    else process.env.SHOPIFY_STOREFRONT_TOKEN = originalToken;
+  }
+});

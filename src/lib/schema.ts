@@ -14,6 +14,9 @@ import { getMerchantGoogleProductCategory } from './merchantTaxonomy.js';
 
 export const SITE_URL = 'https://luxemia.shop';
 export const BRAND_NAME = 'LuxeMia';
+export const ORGANIZATION_NAME = 'LuxeMia.shop';
+export const ORGANIZATION_ALTERNATE_NAME = 'LuxeMia Indian Wedding Wear';
+export const ORGANIZATION_DESCRIPTION = 'USA online boutique for ready-to-ship Indian wedding lehengas, sarees, salwar suits, and sherwanis.';
 export const LEGAL_BUSINESS_NAME = 'LuxeMia';
 export const SHIPPING_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
 export const INTERNATIONAL_SHIPPING_COUNTRIES = ['CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
@@ -431,10 +434,11 @@ export function generateOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: BRAND_NAME,
+    name: ORGANIZATION_NAME,
+    alternateName: ORGANIZATION_ALTERNATE_NAME,
     url: SITE_URL,
     logo: BRAND_LOGO_URL,
-    description: 'LuxeMia is an online Indian ethnic wear store serving shoppers in seven countries with product details, sizing guidance and tracking after dispatch.',
+    description: ORGANIZATION_DESCRIPTION,
     address: {
       '@type': 'PostalAddress',
       // Locality is public on-site (Footer: "Philadelphia, PA"). No street

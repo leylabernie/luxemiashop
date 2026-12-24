@@ -4,9 +4,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
+const HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
 const HOME_TITLE_HTML = HOME_TITLE.replace(/&/g, '&amp;');
-const HOME_DESCRIPTION = 'Shop authentic South Asian bridal wear, sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and supported markets.';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.';
 const files = [
   path.join(ROOT, 'dist', 'index.html'),
   path.join(ROOT, 'dist', '_prerender', 'index.html'),
@@ -36,12 +36,12 @@ for (const file of files) {
   html = /<title>[\s\S]*?<\/title>/i.test(html)
     ? html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${HOME_TITLE_HTML}</title>`)
     : html.replace('</head>', `  <title>${HOME_TITLE_HTML}</title>\n</head>`);
-  html = setMeta(html, 'name', 'title', HOME_TITLE);
-  html = setMeta(html, 'name', 'description', HOME_DESCRIPTION);
-  html = setMeta(html, 'property', 'og:title', HOME_TITLE);
-  html = setMeta(html, 'property', 'og:description', HOME_DESCRIPTION);
-  html = setMeta(html, 'name', 'twitter:title', HOME_TITLE);
-  html = setMeta(html, 'name', 'twitter:description', HOME_DESCRIPTION);
+  html = setMeta(html, 'name', 'title', HOME_TITLE_HTML);
+  html = setMeta(html, 'name', 'description', HOME_DESCRIPTION_HTML);
+  html = setMeta(html, 'property', 'og:title', HOME_TITLE_HTML);
+  html = setMeta(html, 'property', 'og:description', HOME_DESCRIPTION_HTML);
+  html = setMeta(html, 'name', 'twitter:title', HOME_TITLE_HTML);
+  html = setMeta(html, 'name', 'twitter:description', HOME_DESCRIPTION_HTML);
 
   fs.writeFileSync(file, html, 'utf8');
   updatedCount += 1;

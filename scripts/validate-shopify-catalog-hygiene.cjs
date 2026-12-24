@@ -13,6 +13,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const {
+  fetchCompleteStorefrontCatalog,
+  productVariantsPageQuery,
+} = require('./storefront-catalog.cjs');
 
 const SHOPIFY_STOREFRONT_URL = 'https://lovable-project-zlh0w.myshopify.com/api/2025-10/graphql.json';
 const SHOPIFY_STOREFRONT_TOKEN = process.env.SHOPIFY_STOREFRONT_TOKEN || '';
@@ -69,6 +73,7 @@ const ALL_PRODUCTS_QUERY = `
                 selectedOptions { name value }
               }
             }
+            pageInfo { hasNextPage endCursor }
           }
           options { name values }
         }
@@ -279,53 +284,17 @@ function hasStructuredWork(product) {
   return hasTagPrefix(product, ['work']);
 }
 
-function delay(milliseconds) {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
-
-async function shopifyRequest(variables, attempt = 1) {
-  try {
-    const response = await fetch(SHOPIFY_STOREFRONT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
-      },
-      body: JSON.stringify({ query: ALL_PRODUCTS_QUERY, variables }),
-      cache: 'no-store',
-    });
-
-    if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
-    const payload = await response.json();
-    if (payload.errors?.length) {
-      throw new Error(payload.errors.map((error) => error.message).join('; '));
-    }
-    return payload.data.products;
-  } catch (error) {
-    if (attempt >= 3) throw error;
-    await delay(500 * attempt);
-    return shopifyRequest(variables, attempt + 1);
-  }
-}
-
 async function fetchAllProducts() {
-  const products = [];
-  let cursor = null;
-  let hasNextPage = true;
-  let page = 0;
-
-  while (hasNextPage) {
-    page += 1;
-    const connection = await shopifyRequest({
-      first: 250,
-      ...(cursor ? { after: cursor } : {}),
-    });
-    products.push(...(connection.edges || []).map((edge) => edge.node));
-    hasNextPage = Boolean(connection.pageInfo?.hasNextPage);
-    cursor = connection.pageInfo?.endCursor || null;
-    console.log(`[shopify-catalog] Fetched page ${page}: ${products.length} active product(s) accumulated.`);
-  }
-
+  const products = await fetchCompleteStorefrontCatalog({
+    url: SHOPIFY_STOREFRONT_URL,
+    token: SHOPIFY_STOREFRONT_TOKEN,
+    query: ALL_PRODUCTS_QUERY,
+    pageSize: 250,
+    variantQuery: productVariantsPageQuery(),
+    completeVariants: true,
+    fetchImpl: fetch,
+  });
+  console.log(`[shopify-catalog] Loaded ${products.length} products with complete variant connections.`);
   return products;
 }
 

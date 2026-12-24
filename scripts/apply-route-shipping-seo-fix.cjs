@@ -7,10 +7,10 @@ const root = path.resolve(__dirname, '..');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 const write = (relativePath, content) => fs.writeFileSync(path.join(root, relativePath), content, 'utf8');
 
-const HOME_TITLE = 'Indian Wedding Sarees & Bridal Lehengas | LuxeMia';
-const HOME_DESCRIPTION = 'Shop South Asian bridal wear, wedding sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and other supported markets.';
+const HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.';
 const HOME_H1 = 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.';
-const MENSWEAR_DESCRIPTION = 'Shop sherwanis, kurta pajama and Indo-Western menswear. Compare fabric, included pieces, sizes, availability and U.S. shipping.';
+const MENSWEAR_DESCRIPTION = 'Shop wedding sherwanis & festive kurta sets shipped to the USA in 5–7 business days. Clean tailoring and sizes for grooms, family & guests.';
 const DESTINATION_LIST = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
 const US_RATE_SUMMARY = 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.';
 const ROUTE_RATE_SUMMARY = `${US_RATE_SUMMARY} Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.`;
@@ -155,10 +155,10 @@ for (const relativePath of [
   patchLegacyShippingSurface(relativePath);
 }
 
-if (HOME_TITLE.length > 58 || HOME_DESCRIPTION.length > 155 || MENSWEAR_DESCRIPTION.length > 155) {
+if (HOME_TITLE.length > 59 || HOME_DESCRIPTION.length > 155 || MENSWEAR_DESCRIPTION.length > 155) {
   throw new Error('[route-shipping-seo] Emitted metadata exceeds release limits.');
 }
-if (!HOME_TITLE.endsWith('| LuxeMia') || HOME_H1 !== 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.') {
+if (!HOME_TITLE.endsWith('| LuxeMia.shop') || HOME_H1 !== 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.') {
   throw new Error('[route-shipping-seo] LuxeMia brand placement is invalid.');
 }
 

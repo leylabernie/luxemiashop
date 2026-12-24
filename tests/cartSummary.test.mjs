@@ -57,9 +57,10 @@ test('quantity changes update the actual subtotal and shipping progress without 
  assert.ok(one.includes('$79.99'));
  assert.ok(two.includes('$159.98'));
  assert.ok(three.includes('$239.97'));
- assert.ok(one.includes('Add $70.01 more for Free U.S. Standard Shipping ($150+)'));
- assert.ok(two.includes('Free U.S. Standard Shipping unlocked!'));
- assert.ok(three.includes('Free U.S. Standard Shipping unlocked!'));
+ assert.ok(one.includes('Add $70.01 more to reach $150; free standard shipping may apply after discounts'));
+ assert.ok(two.includes('U.S. orders at $150+ after discounts may qualify for free standard shipping.'));
+ assert.ok(three.includes('U.S. orders at $150+ after discounts may qualify for free standard shipping.'));
+ assert.doesNotMatch(one + two + three, /Free U\.S\. Standard Shipping unlocked!|for Free U\.S\. Standard Shipping/);
  for(const html of [one,two,three]) {
   assert.ok(html.includes('Eligible U.S. orders may qualify after discounts; checkout confirms eligibility.'));
  }
@@ -70,9 +71,10 @@ test('free-shipping progress uses the $150 subtotal threshold and defers final e
   assert.ok(html.includes('U.S. Standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout.'));
   assert.ok(html.includes('eligibility confirmed at checkout'));
  }
- assert.ok(below.includes('Add $0.01 more for Free U.S. Standard Shipping ($150+)'));
- assert.ok(at.includes('Free U.S. Standard Shipping unlocked!'));
- assert.ok(above.includes('Free U.S. Standard Shipping unlocked!'));
+ assert.ok(below.includes('Add $0.01 more to reach $150; free standard shipping may apply after discounts'));
+ assert.ok(at.includes('U.S. orders at $150+ after discounts may qualify for free standard shipping.'));
+ assert.ok(above.includes('U.S. orders at $150+ after discounts may qualify for free standard shipping.'));
+ assert.doesNotMatch(below + at + above, /Free U\.S\. Standard Shipping unlocked!|for Free U\.S\. Standard Shipping/);
 });
 
 test('prepared Shopify checkout uses a native anchor for the Google linker click',()=>{

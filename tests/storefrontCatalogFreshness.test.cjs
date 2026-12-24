@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { fetchCompleteStorefrontCatalog, retainLiveProductRoutes } = require('../scripts/storefront-catalog.cjs');
+const { collectRemainingVariantPages, collectRemainingNodePages } = require('../src/lib/shopifyVariantPagination.cjs');
 
 const archivedHandles = require('../src/data/reversiblyArchivedProductHandles.json');
 const response = (products, hasNextPage = false, endCursor = null) => ({
@@ -55,8 +56,15 @@ test('non-advancing pagination, page limit, empty catalog, and duplicate handles
   await assert.rejects(fetchPages([], { token: '' }).promise, /required/);
 });
 
+test('the lifecycle release gate uses the strict catalog source and requires credentials', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../scripts/validate-product-retirement-lifecycle.cjs'), 'utf8');
+  assert.match(source, /fetchCompleteStorefrontCatalog\(/);
+  assert.match(source, /SHOPIFY_STOREFRONT_TOKEN is required for the product lifecycle release gate/);
+  assert.doesNotMatch(source, /pageInfo\?\.hasNextPage \?\? false/);
+});
+
 test('all product generators use the complete source and prerender prunes fixed routes before rendering', () => {
-  for (const script of ['prerender.js', 'generate-static-feed.cjs', 'generate-sitemap.cjs']) {
+  for (const script of ['prerender.js', 'generate-routes.cjs', 'generate-static-feed.cjs', 'generate-sitemap.cjs']) {
     const source = fs.readFileSync(path.join(__dirname, '../scripts', script), 'utf8');
     assert.match(source, /await fetchCompleteStorefrontCatalog\(/);
   }
@@ -138,4 +146,123 @@ test('authorized archives supersede old retained-product and offer baselines wit
   assert.equal(retirement.feedBaseline.materialOfferIds.length, 1330);
   const goneHandles = new Set(require('../src/data/legacyGoneProductHandles.json'));
   for (const handle of archivedHandles) assert.ok(!goneHandles.has(handle), handle);
+});
+
+function variantPage(ids, { hasNextPage = false, endCursor = null, key = 'edges', omitCursor = false } = {}) {
+  return {
+    [key]: ids.map(id => key === 'edges' ? { node: { id } } : { id }),
+    pageInfo: {
+      hasNextPage,
+      ...(omitCursor ? {} : { endCursor }),
+    },
+  };
+}
+
+test('nested variant pagination merges every edge and node page and normalizes the final cursor', async () => {
+  const pages = new Map([
+    ['cursor-1', variantPage(['variant-2'], { hasNextPage: true, endCursor: 'cursor-2' })],
+    ['cursor-2', variantPage(['variant-3'], { omitCursor: true })],
+  ]);
+  const visited = [];
+  const edges = await collectRemainingVariantPages(
+    variantPage(['variant-1'], { hasNextPage: true, endCursor: 'cursor-1' }),
+    async cursor => { visited.push(cursor); return pages.get(cursor); },
+  );
+  assert.deepEqual(visited, ['cursor-1', 'cursor-2']);
+  assert.deepEqual(edges.edges.map(edge => edge.node.id), ['variant-1', 'variant-2', 'variant-3']);
+  assert.deepEqual(edges.pageInfo, { hasNextPage: false, endCursor: null });
+
+  const nodes = await collectRemainingNodePages(
+    { nodes: [{ id: 'node-1' }], pageInfo: { hasNextPage: true, endCursor: 'node-cursor' } },
+    async () => ({ nodes: [{ id: 'node-2' }], pageInfo: { hasNextPage: false } }),
+  );
+  assert.deepEqual(nodes.nodes.map(node => node.id), ['node-1', 'node-2']);
+  assert.deepEqual(nodes.pageInfo, { hasNextPage: false, endCursor: null });
+});
+
+test('nested variant pagination rejects repeated cursors, shape changes, duplicates, and incomplete pages', async () => {
+  await assert.rejects(
+    collectRemainingVariantPages(
+      variantPage(['variant-1'], { hasNextPage: true, endCursor: 'same-cursor' }),
+      async () => variantPage(['variant-2'], { hasNextPage: true, endCursor: 'same-cursor' }),
+    ),
+    /invalid or repeated variant pagination cursor/,
+  );
+  await assert.rejects(
+    collectRemainingVariantPages(
+      variantPage(['variant-1'], { hasNextPage: true, endCursor: 'next' }),
+      async () => ({ nodes: [{ id: 'variant-2' }], pageInfo: { hasNextPage: false, endCursor: null } }),
+    ),
+    /changed the variant connection shape/,
+  );
+  await assert.rejects(
+    collectRemainingVariantPages(
+      variantPage(['variant-1'], { hasNextPage: true, endCursor: 'next' }),
+      async () => variantPage(['variant-1']),
+    ),
+    /duplicate variant/,
+  );
+  for (const incomplete of [
+    { edges: [] },
+    { edges: [], pageInfo: { hasNextPage: true, endCursor: null } },
+    { edges: [], pageInfo: { hasNextPage: 'yes', endCursor: 'next' } },
+  ]) {
+    await assert.rejects(
+      collectRemainingVariantPages(incomplete, async () => variantPage(['variant-2'])),
+      /incomplete variant pagination metadata|malformed variant page/,
+    );
+  }
+  await assert.rejects(
+    collectRemainingVariantPages(
+      variantPage(['variant-1'], { hasNextPage: true, endCursor: 'next' }),
+      async () => { throw new Error('continuation failed'); },
+    ),
+    /continuation failed/,
+  );
+  await assert.rejects(
+    collectRemainingVariantPages(
+      variantPage(['variant-1'], { hasNextPage: true, endCursor: 'next' }),
+      async () => variantPage(['variant-2'], { hasNextPage: true, endCursor: 'next-2' }),
+      { maxPages: 1 },
+    ),
+    /exceeded 1 variant pages/,
+  );
+});
+
+test('catalog variant continuation rejects changed parents and missing continuation products', async () => {
+  const product = {
+    id: 'parent-1',
+    handle: 'same-handle',
+    variants: variantPage(['variant-1'], { hasNextPage: true, endCursor: 'next' }),
+  };
+  const run = nextProduct => fetchCompleteStorefrontCatalog({
+    url: 'https://fixture.invalid/graphql',
+    token: 'fixture-token',
+    query: 'catalog-query',
+    variantQuery: 'variant-query',
+    completeVariants: true,
+    fetchImpl: async (_url, request) => {
+      const body = JSON.parse(request.body);
+      if (body.query === 'catalog-query') {
+        return {
+          ok: true,
+          json: async () => ({ data: { products: {
+            edges: [{ node: product }],
+            pageInfo: { hasNextPage: false, endCursor: null },
+          } } }),
+        };
+      }
+      return { ok: true, json: async () => ({ data: { product: nextProduct } }) };
+    },
+  });
+
+  await assert.rejects(
+    run({ id: 'parent-2', handle: 'same-handle', variants: variantPage(['variant-2']) }),
+    /changed the parent product/,
+  );
+  await assert.rejects(
+    run({ id: 'parent-1', handle: 'different-handle', variants: variantPage(['variant-2']) }),
+    /changed the parent product/,
+  );
+  await assert.rejects(run(null), /changed the parent product/);
 });

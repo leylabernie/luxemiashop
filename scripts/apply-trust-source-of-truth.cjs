@@ -14,9 +14,16 @@ const path = require('path');
 const { US_RETURNS_SHORT_SUMMARY } = require('../src/lib/returnPolicySummary.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
-const HOME_DESCRIPTION = 'Shop authentic South Asian bridal wear, wedding sarees, lehengas, salwar kameez and menswear with tracked shipping to the USA, Canada, UK and other supported markets.';
+const HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.';
 const HOME_H1 = 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.';
+const escapeHtml = (value) => value
+  .replace(/&/g, '&amp;')
+  .replace(/"/g, '&quot;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;');
+const HOME_TITLE_HTML = escapeHtml(HOME_TITLE);
+const HOME_DESCRIPTION_HTML = escapeHtml(HOME_DESCRIPTION);
 const SHIPPING_TITLE = 'Shipping Policy & International Rates | LuxeMia';
 const SHIPPING_DESCRIPTION = 'Review LuxeMia tracked shipping rates for the United States, Canada, United Kingdom, Australia, New Zealand, South Africa and Mauritius, plus processing, customs and tracking guidance.';
 const SHIPPING_CUSTOMS_DESCRIPTION = 'Review LuxeMia international shipping, duties, customs, brokerage and tracking guidance for all seven supported destination countries.';
@@ -160,10 +167,10 @@ function updateArchitectureObject(architecture) {
   };
   // Collection titles/descriptions stay in seoArchitecture.json; preserve approved search copy.
   if (routes['/suits']) {
-    routes['/suits'].description = 'Shop salwar kameez, Anarkali, sharara and palazzo suits online. Compare fabric, included pieces, stitching, sizing and availability. Tracked shipping is available to seven countries.';
+    routes['/suits'].description = 'Ready-to-ship embroidered gharara, sharara, anarkali & palazzo suits for weddings and festive events. Sizes XS–XXL & Custom Fit. Fast US shipping.';
   }
   if (routes['/menswear']) {
-    routes['/menswear'].description = 'Shop sherwanis, kurta pajama and Indo-Western menswear online. Compare stated fabric, included pieces, sizes and availability. Tracked shipping is available to seven countries.';
+    routes['/menswear'].description = 'Shop wedding sherwanis & festive kurta sets shipped to the USA in 5–7 business days. Clean tailoring and sizes for grooms, family & guests.';
   }
   if (routes['/jewelry']) {
     routes['/jewelry'].description = 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces and measurements. Tracked shipping is available to seven countries.';
@@ -307,8 +314,9 @@ function cleanSchemaValue(value) {
     const isEditorialAuthor = cleaned.name === 'LuxeMia Editorial Team'
       || (typeof cleaned.url === 'string' && cleaned.url.endsWith('/authors/luxemia-editorial-team'));
     if (!isEditorialAuthor) {
-      cleaned.name = 'LuxeMia';
-      cleaned.description = 'LuxeMia is an online Indian ethnic wear store serving shoppers in seven countries with product details, sizing guidance and tracking after dispatch.';
+      cleaned.name = 'LuxeMia.shop';
+      cleaned.alternateName = 'LuxeMia Indian Wedding Wear';
+      cleaned.description = 'USA online boutique for ready-to-ship Indian wedding lehengas, sarees, salwar suits, and sherwanis.';
       if (cleaned.contactPoint && typeof cleaned.contactPoint === 'object') {
         cleaned.contactPoint.areaServed = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
         cleaned.contactPoint.email = 'hello@luxemia.shop';
@@ -339,14 +347,14 @@ function replaceMeta(html, attribute, name, value) {
 function patchIndex() {
   const relative = 'index.html';
   let html = applySafeTextReplacements(read(relative));
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${HOME_TITLE}</title>`);
-  html = replaceMeta(html, 'name', 'title', HOME_TITLE);
-  html = replaceMeta(html, 'name', 'description', HOME_DESCRIPTION);
-  html = replaceMeta(html, 'property', 'og:title', HOME_TITLE);
-  html = replaceMeta(html, 'property', 'og:description', HOME_DESCRIPTION);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${HOME_TITLE_HTML}</title>`);
+  html = replaceMeta(html, 'name', 'title', HOME_TITLE_HTML);
+  html = replaceMeta(html, 'name', 'description', HOME_DESCRIPTION_HTML);
+  html = replaceMeta(html, 'property', 'og:title', HOME_TITLE_HTML);
+  html = replaceMeta(html, 'property', 'og:description', HOME_DESCRIPTION_HTML);
   html = replaceMeta(html, 'property', 'og:image:alt', OG_IMAGE_ALT);
-  html = replaceMeta(html, 'name', 'twitter:title', HOME_TITLE);
-  html = replaceMeta(html, 'name', 'twitter:description', HOME_DESCRIPTION);
+  html = replaceMeta(html, 'name', 'twitter:title', HOME_TITLE_HTML);
+  html = replaceMeta(html, 'name', 'twitter:description', HOME_DESCRIPTION_HTML);
   html = replaceMeta(html, 'name', 'twitter:image:alt', OG_IMAGE_ALT);
 
   html = html.replace(/(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)<\/script>/gi, (full, openTag, body) => {
@@ -438,7 +446,8 @@ const required = {
 for (const [relative, snippets] of Object.entries(required)) {
   const content = read(relative);
   for (const snippet of snippets) {
-    if (!content.includes(snippet)) throw new Error(`[trust] ${relative} missing required value: ${snippet}`);
+    const escaped = escapeHtml(snippet);
+    if (!content.includes(snippet) && !content.includes(escaped)) throw new Error(`[trust] ${relative} missing required value: ${snippet}`);
   }
 }
 for (const relative of ['src/lib/schema.ts', 'index.html', 'scripts/prerender.js']) {

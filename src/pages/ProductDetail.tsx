@@ -1,7 +1,7 @@
 import { productShippingTimingNotice } from '@/config/shippingPolicy';
 import { mayRequireAlterationProcessing } from '@/lib/serviceAddOns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, ArrowLeft } from 'lucide-react';
 import Header from '@/components/layout/Header';
@@ -24,7 +24,6 @@ import { trackViewItem } from '@/hooks/useAnalytics';
 import { trackMarketingViewContent } from '@/lib/marketingPixels';
 import { subscribeMarketingConsent } from '@/lib/marketingConsent';
 import StickyAddToBag, { type StickyPurchaseState } from '@/components/product/StickyAddToBag';
-import { isReversiblyArchivedProduct } from '@/lib/reversibleProductArchive.cjs';
 import {
   applyCustomizableProductDetails,
   getCustomizableProduct,
@@ -34,6 +33,7 @@ import { generateProductGroupSchema, getGoogleProductCategory, normalizeBrandNam
 import { getActualProductSizeValues, NO_FINISHED_GARMENT_SIZE_NOTICE, SIZING_GUIDANCE_LABEL } from '@/lib/productOptionNames';
 import { requiresTailoringEnquiry, TAILORING_ENQUIRY_NOTICE, TAILORING_CATALOG_SIZE_NOTICE } from '@/lib/tailoringEnquiry';
 import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
+import { findRequestedVariant, hasExplicitVariantId } from '@/lib/productVariantSelection';
 import type { ShopifyProduct } from '@/lib/shopify';
 
 // Determine if a product type supports stitching options
@@ -72,28 +72,11 @@ const isJewelryProductType = (productType?: string): boolean => {
   return JEWELRY_PRODUCT_TYPES.some((type) => lower.includes(type));
 };
 
-
-// Dead product URLs (deleted/archived in Shopify, 1,336 in GSC) redirect to
-// the closest live collection by slug keywords instead of Product Not Found.
-const deadProductRedirect = (handle?: string): string => {
-  const h = (handle ?? '').toLowerCase();
-  if (h.includes('anarkali')) return '/collections/anarkali-suits';
-  if (h.includes('sharara')) return '/collections/sharara-suits';
-  if (h.includes('gharara')) return '/collections/gharara-suits';
-  if (h.includes('saree')) return '/sarees';
-  if (h.includes('lehenga') || h.includes('chaniya')) return '/collections/party-wear-lehengas';
-  if (h.includes('gown')) return '/collections/evening-gowns';
-  if (h.includes('sherwani') || h.includes('kurta-pajama') || h.includes('mens')) return '/menswear';
-  if (h.includes('jewel') || h.includes('necklace') || h.includes('earring') || h.includes('bangle')) return '/jewelry';
-  if (h.includes('suit') || h.includes('salwar') || h.includes('kurti')) return '/suits';
-  return '/collections';
-};
-
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
   const [searchParams] = useSearchParams();
   const requestedVariantId = searchParams.get('variant');
-  const selectionKey = `${handle}:${requestedVariantId ?? ''}`;
+  const selectionKey = `${handle}:${requestedVariantId === null ? 'default' : `explicit:${requestedVariantId}`}`;
   const { product: shopifyProduct, isLoading: shopifyLoading, error: shopifyError, status: shopifyLookupStatus, retryLookup } = useShopifyProduct(handle);
   const [selectedVariantImageUrl, setSelectedVariantImageUrl] = useState<string | null>(null);
   const [stickyPurchaseState, setStickyPurchaseState] = useState<StickyPurchaseState | null>(null);
@@ -128,6 +111,19 @@ const ProductDetail = () => {
       : shopifyProduct,
     [shopifyProduct],
   );
+  // Resolve the active variant before analytics and schema so an explicit
+  // selection never falls back to the product's default offer.
+  const selectedVariantId = variantSelection?.key === selectionKey ? variantSelection.id : null;
+  const hasRequestedVariant = hasExplicitVariantId(requestedVariantId);
+  const requestedVariant = hasRequestedVariant && product
+    ? findRequestedVariant(product.variants.edges, requestedVariantId)
+    : undefined;
+  const invalidExplicitVariant = Boolean(product && hasRequestedVariant && !requestedVariant);
+  const schemaVariant = product?.variants.edges.find(({ node }) => node.id === selectedVariantId)?.node
+    || requestedVariant
+    || (hasRequestedVariant ? undefined : product?.variants.edges.find((variant) => variant.node.availableForSale)?.node)
+    || (hasRequestedVariant ? undefined : product?.variants.edges[0]?.node);
+
   const customizableProduct = getCustomizableProduct(product?.handle);
   const madeToOrderProduct = isMadeToOrderProduct(product?.handle, product?.tags);
   const stylistConversationHref = product
@@ -202,14 +198,6 @@ const ProductDetail = () => {
   const categoryName = madeToOrderProduct
     ? 'Outfits with fit requests'
     : product?.productType || 'Collections';
-  // Ignore a prior route's selection during Back/Forward or variant-link navigation.
-  const selectedVariantId = variantSelection?.key === selectionKey ? variantSelection.id : null;
-  const schemaVariant = product?.variants.edges.find(({ node }) => node.id === selectedVariantId)?.node
-    || product?.variants.edges.find(({ node }) => node.availableForSale !== false && requestedVariantId && (
-      node.id === requestedVariantId || node.id.endsWith(`/${requestedVariantId}`)
-    ))?.node
-    || product?.variants.edges.find((variant) => variant.node.availableForSale)?.node
-    || product?.variants.edges[0]?.node;
   const schemaReferencePrice = getVariantReferencePrice(schemaVariant);
 
   // Enrich thin descriptions only with attributes supported by the listing.
@@ -344,7 +332,7 @@ const ProductDetail = () => {
   ] : [];
 
   const productGroupSchema = useMemo(() => {
-    if (!product || product.variants.edges.length < 2) return undefined;
+    if (!product || invalidExplicitVariant || product.variants.edges.length < 2) return undefined;
 
     const canonicalUrl = `https://luxemia.shop/product/${product.handle}`;
     const schemaImages = product.images.edges
@@ -408,24 +396,12 @@ const ProductDetail = () => {
   }, [
     enrichedDescription,
     product,
+    invalidExplicitVariant,
     productAdditionalProperties,
     productGoogleCategory,
     productMaterial,
     productSchemaCategory,
   ]);
-
-  // Dead-product client fallback, after ALL hooks above (rules of hooks:
-  // no early return may precede a hook). Redirect ONLY on the hook's
-  // distinct confirmed `not_found` status (Shopify successfully returned
-  // product: null, with no local jewelry/Bridal fallback — both are
-  // resolved inside useShopifyProduct before that status is reported).
-  // A transient Shopify failure reports `unavailable` and must never
-  // bounce live pages, and reversible archives keep their 404 behaviour
-  // (`reversible_archive` status, double-checked here) instead of
-  // redirecting to a collection.
-  if (!shopifyLoading && !shopifyProduct && shopifyLookupStatus === 'not_found' && !isReversiblyArchivedProduct(handle)) {
-    return <Navigate to={deadProductRedirect(handle)} replace />;
-  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -445,7 +421,7 @@ const ProductDetail = () => {
           canonical={`https://luxemia.shop/product/${product.handle}`}
           type="product"
           image={schemaVariant?.image?.url || product.images.edges[0]?.node.url}
-          product={{
+          product={invalidExplicitVariant ? undefined : {
             name: product.title,
             price: schemaVariant?.price.amount || product.priceRange.minVariantPrice.amount,
             currency: schemaVariant?.price.currencyCode || product.priceRange.minVariantPrice.currencyCode,
@@ -467,7 +443,8 @@ const ProductDetail = () => {
             googleProductCategory: productGoogleCategory,
             omitShippingTiming: mayRequireAlterationProcessing(product),
           }}
-          structuredProduct={productGroupSchema}
+          structuredProduct={invalidExplicitVariant ? undefined : productGroupSchema}
+          noIndex={invalidExplicitVariant}
           breadcrumbs={[
             { name: 'Home', url: '/' },
             { name: categoryName, url: categoryUrl },
@@ -522,6 +499,19 @@ const ProductDetail = () => {
                   </Link>
                 </Button>
               </div>
+            </div>
+          ) : invalidExplicitVariant ? (
+            <div className="text-center py-20" role="alert">
+              <h2 className="text-2xl font-serif mb-4">Variant Not Found</h2>
+              <p className="text-muted-foreground mb-6">
+                This variant link does not match a current option. No different size, price, or availability has been substituted.
+              </p>
+              <Button asChild>
+                <Link to={`/product/${product?.handle || handle || ''}`}>
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  View Product Options
+                </Link>
+              </Button>
             </div>
           ) : error || !product ? (
             <div className="text-center py-20">
@@ -628,7 +618,7 @@ const ProductDetail = () => {
       </main>
 
       <Footer />
-      {product && <StickyAddToBag product={product} purchaseState={stickyPurchaseState} />}
+      {product && !invalidExplicitVariant && <StickyAddToBag product={product} purchaseState={stickyPurchaseState} />}
     </div>
   );
 };

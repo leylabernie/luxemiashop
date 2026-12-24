@@ -81,9 +81,9 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({
-  title = 'Indian Ethnic Wear Online USA | LuxeMia',
+  title = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop',
   titleMaxLength,
-  description = 'Shop authentic South Asian bridal wear, sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and supported markets.',
+  description = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.',
   canonical,
   image = 'https://luxemia.shop/images/social/luxemia-brand-preview-2026.jpg',
   type = 'website',

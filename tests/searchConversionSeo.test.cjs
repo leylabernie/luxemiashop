@@ -42,8 +42,8 @@ function renderer() {
 
 const template = '<html><head><title>Fixture</title><meta name="description" content="fixture" /><link rel="canonical" href="https://luxemia.shop/" /></head><body><div id="root"></div></body></html>';
 const expectedMetadata = {
-  '/sarees': ['Indian Wedding & Festive Sarees Online USA | LuxeMia', 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
-  '/lehengas': ['Bridal & Party Lehengas Online USA | LuxeMia', 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
+  '/sarees': ['Indian Sarees Online USA | Party & Wedding Sarees | LuxeMia', 'Shop embroidered & silk-blend Indian wedding sarees with contrast blouses in XS–XXL or Custom Fit. Fast 5–7 business day shipping to US/UK/CA.'],
+  '/lehengas': ['Indian Lehenga Choli Online USA | Ready-to-Ship | LuxeMia', 'Fully stitched bridal, sangeet, haldi & mehendi lehengas shipped in 5–7 business days to US/UK/CA. Standard sizes XS–XXL plus Custom Fit tailoring.'],
   '/collections/sharara-suits': ['Sharara Suits & Festive Sets Online USA | LuxeMia', 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
   '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Wedding guest outfits. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx.'],
 };

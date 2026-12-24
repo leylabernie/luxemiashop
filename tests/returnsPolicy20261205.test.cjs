@@ -339,5 +339,13 @@ test('llms inventory generator reads updated return summary from shared policy s
     const output = fs.readFileSync(path.join(fixture, 'public/llms-full.txt'), 'utf8');
     assert.match(output, /request written authorization within 24 hours/);
     assert.doesNotMatch(output, /request written authorization within 48 hours/);
+    assert.match(output, /\]\(https:\/\/luxemia\.shop\/collections\/gharara-suits\)/);
+    const architecture = JSON.parse(fs.readFileSync(path.join(fixture, 'src/config/seoArchitecture.json'), 'utf8'));
+    for (const route of ['/', '/lehengas', '/sarees', '/suits', '/menswear']) {
+      const metadata = architecture.routes[route];
+      assert.ok(output.includes(`[${metadata.title}](https://luxemia.shop${route}) — ${metadata.description}`), route);
+    }
+    execFileSync(process.execPath, [path.join(fixture, 'scripts/generate-llms-full.cjs')], { cwd: fixture, stdio: 'pipe' });
+    assert.equal(fs.readFileSync(path.join(fixture, 'public/llms-full.txt'), 'utf8'), output, 'inventory generation must be idempotent');
   } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 });

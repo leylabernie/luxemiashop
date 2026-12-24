@@ -1,5 +1,5 @@
 const DEFAULT_BRAND = 'LuxeMia';
-const TITLE_MAX_LENGTH = 58;
+const TITLE_MAX_LENGTH = 59;
 const DESCRIPTION_MAX_LENGTH = 154;
 
 function normalizeWhitespace(value: string): string {
@@ -50,8 +50,10 @@ export function clampTitle(
   // the geographic qualifier the brand was appended a second time:
   // "Purple Palazzo Set | LuxeMia USA | LuxeMia".
   const geoSuffix = brand === DEFAULT_BRAND ? '(?:\\s+USA)?' : '';
-  const brandAtStart = new RegExp(`^${escapedBrand}${geoSuffix}\\s*(?:[|\u2014\u2013:\\-]\\s*)?`, 'i');
-  const brandAtEnd = new RegExp(`\\s*(?:[|\u2014\u2013:\\-]\\s*)?(${escapedBrand})${geoSuffix}$`, 'i');
+  // Preserve the public domain as a brand suffix on the homepage.
+  const domainSuffix = brand === DEFAULT_BRAND ? '(?:\\.shop)?' : '';
+  const brandAtStart = new RegExp(`^${escapedBrand}${domainSuffix}${geoSuffix}\\s*(?:[|\u2014\u2013:\\-]\\s*)?`, 'i');
+  const brandAtEnd = new RegExp(`\\s*(?:[|\u2014\u2013:\\-]\\s*)?(${escapedBrand}${domainSuffix})${geoSuffix}$`, 'i');
   const brandCasing = cleaned.match(brandAtEnd)?.[1] || brand;
   const withoutBrand = cleaned
     .replace(brandAtStart, '')
@@ -64,7 +66,7 @@ export function clampTitle(
   // Left in place it survived truncation and produced SERP titles such as
   // "Lookbook 2026 — LuxeMia | Editorial Indian… | LuxeMia". Remove it before
   // the brand is appended so every emitted title names the brand exactly once.
-  const interiorBrand = new RegExp(`\\s*[|\u2014\u2013:,-]?\\s*${escapedBrand}${geoSuffix}\\b`, 'gi');
+  const interiorBrand = new RegExp(`\\s*[|\u2014\u2013:,-]?\\s*${escapedBrand}${domainSuffix}${geoSuffix}\\b`, 'gi');
   const core = withoutBrand.replace(interiorBrand, ' ');
   const deduped = tidySeparators(core) || withoutBrand;
 

@@ -5,6 +5,12 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const ALL_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU'];
+const HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.';
+const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const HOME_TITLE_HTML = escapeHtml(HOME_TITLE);
+const HOME_DESCRIPTION_HTML = escapeHtml(HOME_DESCRIPTION);
+const ORGANIZATION_DESCRIPTION = 'USA online boutique for ready-to-ship Indian wedding lehengas, sarees, salwar suits, and sherwanis.';
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
 const ROUTE_SUMMARY = 'U.S. standard shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Canada and the UK are $24.99 below $299; orders at $299+ may qualify for free standard shipping, with eligibility confirmed at checkout. Australia and New Zealand are $29.99 below $349; orders at $349+ may qualify for free standard shipping, with eligibility confirmed at checkout. South Africa is $49.99 and Mauritius is $59.99 per order.';
 
@@ -168,8 +174,8 @@ function patchSchema() {
 function patchHomepageJsonLd() {
   const relative = 'index.html';
   let html = read(relative);
-  html = html.replace(/<title>[^<]*<\/title>/, '<title>LuxeMia Ethnic Wear | Indian Wedding Sarees & Bridal Lehengas USA</title>');
-  html = html.replace(/<meta name="description" content="[^"]*"\s*\/>/, '<meta name="description" content="Shop South Asian bridal wear, wedding sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and other supported markets." />');
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${HOME_TITLE_HTML}</title>`);
+  html = html.replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${HOME_DESCRIPTION_HTML}" />`);
 
   const markerMatch = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>/i);
   const scriptStart = markerMatch ? html.indexOf(markerMatch[0]) : -1;
@@ -190,7 +196,9 @@ function patchHomepageJsonLd() {
     'south-africa-standard-shipping',
     'mauritius-standard-shipping',
   ];
-  organization.description = 'Indian ethnic wear, wedding sarees, bridal lehengas, suits and menswear with tracked delivery to seven countries.';
+  organization.name = 'LuxeMia.shop';
+  organization.alternateName = 'LuxeMia Indian Wedding Wear';
+  organization.description = ORGANIZATION_DESCRIPTION;
   organization.contactPoint.areaServed = ALL_COUNTRIES;
   organization.hasShippingService = serviceIds.map((id) => ({ '@id': `https://luxemia.shop/#${id}` }));
   store['@type'] = ['OnlineStore', 'ClothingStore'];

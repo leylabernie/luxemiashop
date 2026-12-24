@@ -88,6 +88,7 @@ function fixtureProduct() {
           selectedOptions: [{ name: 'Size', value: 'Free Size' }, { name: 'Color', value: 'Red' }],
         },
       }],
+      pageInfo: { hasNextPage: false, endCursor: null },
     },
   };
 }

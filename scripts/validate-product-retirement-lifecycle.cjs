@@ -12,6 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { fetchCompleteStorefrontCatalog } = require('./storefront-catalog.cjs');
 
 const root = path.resolve(__dirname, '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -48,36 +49,19 @@ function parsePriorPrerenderProductPaths(source) {
 }
 
 async function fetchCurrentProductPaths() {
-  const paths = new Set();
-  const sellablePaths = new Set();
-  let cursor = null;
-  let hasNextPage = true;
-  while (hasNextPage) {
-    const variables = { first: 250 };
-    if (cursor) variables.after = cursor;
-    const response = await fetch(SHOPIFY_STOREFRONT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
-      },
-      body: JSON.stringify({ query: PRODUCT_HANDLES_QUERY, variables }),
-    });
-    if (!response.ok) throw new Error(`Shopify product lifecycle query failed: ${response.status} ${response.statusText}`);
-    const data = await response.json();
-    if (data?.errors?.length) throw new Error(`Shopify product lifecycle query returned errors: ${JSON.stringify(data.errors)}`);
-    const edges = data?.data?.products?.edges || [];
-    for (const edge of edges) {
-      if (!edge?.node?.handle) continue;
-      const productPath = `/product/${edge.node.handle}`;
-      paths.add(productPath);
-      if (edge.node.availableForSale) sellablePaths.add(productPath);
-    }
-    const pageInfo = data?.data?.products?.pageInfo;
-    hasNextPage = pageInfo?.hasNextPage ?? false;
-    cursor = pageInfo?.endCursor ?? null;
+  if (!SHOPIFY_STOREFRONT_TOKEN) {
+    throw new Error('SHOPIFY_STOREFRONT_TOKEN is required for the product lifecycle release gate');
   }
-  if (paths.size === 0) throw new Error('Shopify product lifecycle query returned no product handles.');
+  const products = await fetchCompleteStorefrontCatalog({
+    url: SHOPIFY_STOREFRONT_URL,
+    token: SHOPIFY_STOREFRONT_TOKEN,
+    query: PRODUCT_HANDLES_QUERY,
+    fetchImpl: globalThis.fetch,
+  });
+  const paths = new Set(products.map(product => `/product/${product.handle}`));
+  const sellablePaths = new Set(
+    products.filter(product => product.availableForSale === true).map(product => `/product/${product.handle}`),
+  );
   return { paths, sellablePaths };
 }
 

@@ -38,7 +38,7 @@ const productFixture = () => ({
     variant('200', '88.99', 'Standard Size', 'S', { image: image('stitched') }),
     variant('300', '103.99', 'Custom Measurements', 'Standard', { compareAtPrice: money('120.00') }),
     variant('400', '89.99', 'Standard Size', 'M', { availableForSale: false }),
-  ].map(node => ({ node })) },
+  ].map(node => ({ node })), pageInfo: { hasNextPage: false, endCursor: null } },
 });
 
 const template = '<html><head><title>Fixture</title><meta name="description" content="fixture" /><link rel="canonical" href="https://luxemia.shop/" /><link rel="stylesheet" href="/assets/app.css"><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div></body></html>';
@@ -202,27 +202,36 @@ test('genuine variant discount and fallback image survive A-B-A repeated transfo
   assert.equal(personalizeProductPrerender(source, handle, '200'), b);
 });
 
-test('empty, invalid and sold-out variant selections match the current first-purchasable default without mutating data', async () => {
+test('absent parameters use the normal default; explicit invalid IDs never substitute and sold-out edges stay exact', async () => {
   const product = productFixture();
   const before = JSON.stringify(product);
   const { selectInitialVariant, personalizeProductPrerender } = await personalizer();
   const source = await render(product);
-  for (const id of [undefined, null, '', 'not-a-variant', '400', 'gid://shopify/ProductVariant/400']) {
+  for (const id of [undefined, null]) {
     assert.equal(selectInitialVariant(product, id)?.id, 'gid://shopify/ProductVariant/100');
     const html = personalizeProductPrerender(source, handle, id);
     assert.equal(typeof html, 'string');
     assert.match(region(html, 'price'), /59\.99/);
     assert.match(region(html, 'price'), /Unstitched/);
-    assert.doesNotMatch(region(html, 'price'), /89\.99/);
+  }
+  for (const id of ['', 'not-a-variant']) {
+    assert.equal(selectInitialVariant(product, id), undefined);
+    assert.equal(personalizeProductPrerender(source, handle, id), null);
+  }
+  for (const id of ['400', 'gid://shopify/ProductVariant/400']) {
+    assert.equal(selectInitialVariant(product, id)?.id, 'gid://shopify/ProductVariant/400');
+    const html = personalizeProductPrerender(source, handle, id);
+    assert.equal(typeof html, 'string');
+    assert.match(region(html, 'price'), /89\.99/);
+    assert.match(region(html, 'availability'), /Out of Stock/);
   }
   assert.equal(JSON.stringify(product), before);
   product.variants.edges[0].node.availableForSale = false;
-  assert.equal(selectInitialVariant(product, 'invalid')?.id, 'gid://shopify/ProductVariant/200');
+  assert.equal(selectInitialVariant(product, undefined)?.id, 'gid://shopify/ProductVariant/200');
   for (const edge of product.variants.edges) edge.node.availableForSale = false;
-  assert.equal(selectInitialVariant(product, 'invalid')?.id, 'gid://shopify/ProductVariant/100');
-  const soldOut = personalizeProductPrerender(await render(product), handle, 'invalid');
-  assert.match(region(soldOut, 'price'), /Out of Stock/);
-  assert.match(region(soldOut, 'availability'), /Out of Stock/);
+  assert.equal(selectInitialVariant(product, undefined)?.id, 'gid://shopify/ProductVariant/100');
+  assert.equal(selectInitialVariant(product, 'invalid'), undefined);
+  assert.equal(personalizeProductPrerender(await render(product), handle, 'invalid'), null);
 });
 
 test('missing/corrupt payloads, mismatched handles and missing transform boundaries are rejected', async () => {
@@ -250,7 +259,7 @@ test('selected option text is escaped and injected query values never become HTM
   assert.match(region(html, 'price'), /&amp;/);
   assert.equal(outsideRegions(html), outsideRegions(source));
   const invalid = personalizeProductPrerender(source, handle, '<script>alert(1)</script>');
-  assert.doesNotMatch(region(invalid, 'price'), /<script>/);
+  assert.equal(invalid, null, 'an unknown explicit ID produces no substituted HTML');
 });
 
 test('variant color selection updates the visible color row without rewriting common description or group schema', async () => {
@@ -331,19 +340,24 @@ test('preview static fetch forwards only the established protection credentials 
   assert.match(region(await response.text(), 'price'), /88\.99/);
 });
 
-test('middleware treats empty, unknown and sold-out query variants as selected default responses, not bare rewrites', async t => {
+test('middleware rejects empty and unknown variants but preserves an exact sold-out selection', async t => {
   const source = await render();
   const run = await middleware();
   t.mock.method(globalThis, 'fetch', async () => new Response(source));
-  for (const value of ['', 'unknown', '400']) {
+  for (const value of ['', 'unknown']) {
     const response = await run(new Request(`${canonical}?variant=${value}`));
-    assert.equal(response.status, 200);
+    assert.equal(response.status, 404);
     assert.equal(response.headers.get('x-middleware-rewrite'), null);
     assert.match(response.headers.get('Cache-Control') || '', /no-store/);
+    assert.match(response.headers.get('X-Robots-Tag') || '', /noindex/);
     const html = await response.text();
-    assert.match(region(html, 'price'), /59\.99/);
-    assert.match(region(html, 'price'), /Selected options: Stitching: Unstitched/);
+    assert.doesNotMatch(html, /59\.99|Selected options:|ProductGroup/);
   }
+  const soldOut = await run(new Request(`${canonical}?variant=400`));
+  assert.equal(soldOut.status, 200);
+  const html = await soldOut.text();
+  assert.match(region(html, 'price'), /89\.99/);
+  assert.match(region(html, 'availability'), /Out of Stock/);
 });
 
 test('middleware returns a transient no-store failure instead of a successful wrong-price page when the source cannot be transformed', async t => {
@@ -436,12 +450,18 @@ test('live HTML fallback selects the requested price, options, reference and her
     assert.deepEqual(groupSchema(html), schema);
     assert.match(html, new RegExp(`<link rel="canonical" href="${canonical}"`));
   }
-  for (const id of ['', null, 'invalid', '400']) {
+  for (const id of [undefined, null]) {
     const html = generateProductHtml(product, canonical, id);
     assert.match(html, /<meta property="product:price:amount" content="59\.99">/);
     assert.match(html, /<meta property="product:original_price:amount" content="79\.99">/);
     assert.match(html, /data-selected-variant="gid:\/\/shopify\/ProductVariant\/100"/);
   }
+  for (const id of ['', 'invalid']) {
+    assert.throws(() => generateProductHtml(product, canonical, id), /Shopify variant not found/);
+  }
+  const soldOut = generateProductHtml(product, canonical, '400');
+  assert.match(soldOut, /<meta property="product:price:amount" content="89\.99">/);
+  assert.match(soldOut, /data-selected-variant="gid:\/\/shopify\/ProductVariant\/400"/);
   assert.equal(JSON.stringify(product), before);
 });
 

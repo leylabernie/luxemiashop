@@ -45,7 +45,9 @@ requireText(shopifyProxy, 'Array.isArray(product.variants?.edges)', 'Shopify var
 requireText(shopifyProxy, 'Array.isArray(product.options)', 'Shopify options validation');
 requireText(shopifyProxy, 'if (!response.ok)', 'Shopify HTTP error handling');
 requireText(shopifyProxy, 'payload?.errors !== undefined', 'Shopify GraphQL error handling');
-requireText(shopifyProxy, "product === null\n      ? { status: 'not_found' }\n      : { status: 'found', product }", 'definitive Shopify lookup classification');
+requireText(shopifyProxy, 'if (initialProduct === null)', 'definitive Shopify not-found classification');
+requireText(shopifyProxy, "status: 'found'", 'complete Shopify product classification');
+requireText(shopifyProxy, 'collectRemainingVariantPages(initialProduct.variants', 'complete nested variant lookup before caching');
 requireText(middleware, "productLookup.status === 'found'", 'found-product middleware branch');
 requireText(middleware, "productLookup.status === 'unavailable'", 'unavailable-product middleware branch');
 
@@ -54,8 +56,11 @@ if (shopifyProxy.includes('Promise<ShopifyProduct | null>')) {
 }
 
 const cacheWrites = shopifyProxy.match(/productCache\.set\(/g)?.length || 0;
-if (cacheWrites !== 1) {
-  failures.push(`Expected one guarded Shopify product-cache write, found ${cacheWrites}.`);
+if (cacheWrites !== 2) {
+  failures.push(`Expected separate not-found and complete-product cache writes, found ${cacheWrites}.`);
+}
+if (/productCache\.set\([^)]*status:\s*'unavailable'/s.test(shopifyProxy)) {
+  failures.push('Transient unavailable lookups must never be cached as authoritative product results.');
 }
 
 const unavailableReturns = shopifyProxy.match(/return \{ status: 'unavailable' \};/g)?.length || 0;
@@ -110,9 +115,7 @@ const jewelryIndex = productRoute.indexOf('getJewelryProductByHandle(handle)', f
 const bridalIndex = productRoute.indexOf('getBridalVol3ProductByHandle(handle)', jewelryIndex);
 const unavailableIndex = productRoute.indexOf("productLookup.status === 'unavailable'", bridalIndex);
 const unavailableResponseIndex = productRoute.indexOf('return returnShopifyUnavailable();', unavailableIndex);
-const redirect301Index = productRoute.indexOf('status: 301', unavailableResponseIndex);
-const redirectTargetIndex = productRoute.indexOf('deadProductRedirectTarget(handle)', unavailableResponseIndex);
-const redirectNoStoreIndex = productRoute.indexOf("'Cache-Control': 'no-store'", redirect301Index);
+const final404Index = productRoute.indexOf('return return404(request);', unavailableResponseIndex);
 if (!(
   lookupIndex >= 0
   && lookupIndex < foundIndex
@@ -120,17 +123,16 @@ if (!(
   && jewelryIndex < bridalIndex
   && bridalIndex < unavailableIndex
   && unavailableIndex < unavailableResponseIndex
-  && unavailableResponseIndex < redirectTargetIndex
-  && redirectTargetIndex < redirect301Index
-  && redirect301Index < redirectNoStoreIndex
+  && unavailableResponseIndex < final404Index
 )) {
-  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure (never redirect), and 301 definitive misses to the closest collection with a disclosed, non-cacheable response.');
+  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure, and reserve a real 404 for an unclassified definitive miss.');
 }
-// Client fallback redirects only on the hook's distinct confirmed status,
-// after local jewelry/Bridal fallbacks, and never for reversible archives
-// or transient Shopify failures.
-requireText(productDetail, "shopifyLookupStatus === 'not_found'", 'client confirmed-not-found redirect guard');
-requireText(productDetail, '!isReversiblyArchivedProduct(handle)', 'client reversible-archive redirect exclusion');
+if (productRoute.includes('deadProductRedirectTarget') || productDetail.includes('<Navigate')) {
+  failures.push('Unverified handle keywords must not create product/category redirects; use only explicit source-verified replacement rules.');
+}
+// The client retains typed lookup states for the unavailable UI. It must not
+// turn a missing variant or an unverified handle into a permanent navigation.
+requireText(productDetail, "shopifyLookupStatus === 'unavailable'", 'client unavailable lookup UI');
 requireText(productSingleHook, 'fetchProductLookupByHandle', 'client typed product lookup');
 requireText(productSingleHook, "setStatus('unavailable')", 'client unavailable lookup status');
 requireText(productSingleHook, 'getLocalJewelryProductByHandle', 'client local jewelry fallback resolution');
@@ -208,5 +210,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay 503 (never redirect), definitive misses 301 to closest collection after local fallbacks, product variant query URLs remain crawlable with clean canonicals, oversized category prerenders are capped, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
+  'Indexation recovery validation passed: public query duplicates expose clean canonicals, transient Shopify failures stay 503 (never redirect), unclassified misses remain real 404s while explicit replacements/410s/archives keep priority, product variant query URLs remain crawlable with clean canonicals, oversized category prerenders are capped, the first 50 collection products paint immediately, the full catalog refreshes after hydration, and the complete crawlable product directory remains available.',
 );

@@ -1,4 +1,5 @@
 import { mensPurchasePresentation, isMensSharedStockActive, ALTERATION_SERVICE_ID } from '@/lib/mensSharedStock';
+import { findRequestedVariant, hasExplicitVariantId } from '@/lib/productVariantSelection';
 import {
   DESTINATION_IMPORT_NOTICE,
   alterationShippingTimingNotice,
@@ -332,6 +333,11 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   const presentation = useMemo(() => mensPurchasePresentation(rawProduct, searchParams.get('variant')), [rawProduct, searchParams]);
   const product = presentation.product;
   const requestedVariantId = presentation.requested;
+  const hasRequestedVariant = hasExplicitVariantId(requestedVariantId);
+  const requestedVariant = hasRequestedVariant
+    ? findRequestedVariant(product.variants.edges, requestedVariantId)
+    : undefined;
+  const invalidExplicitVariant = hasRequestedVariant && !requestedVariant;
   const metaToken = searchParams.get('meta_context');
   const metaContentId = searchParams.get('meta_item');
   const metaContext = readMetaContext(metaToken);
@@ -380,38 +386,34 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     || (product.tags || []).some(tag => /ready-to-wear|saree-with-jacket/i.test(tag)));
 
   // Honor Merchant Center variant links while preserving the first available
-  // variant as the normal default when no variant query parameter is present.
+  // variant as the normal default only when no variant parameter is present.
   const defaultOptions = useMemo(() => {
     const defaults: Record<string, string> = {};
+    if (hasRequestedVariant) {
+      // A historical fit URL must never silently switch to another physical
+      // size. The exact edge is used even when it is sold out.
+      if (presentation.alteration && requestedVariant) {
+        requestedVariant.selectedOptions.forEach(option => { defaults[option.name] = option.value; });
+        return defaults;
+      }
+      requestedVariant?.selectedOptions.forEach(option => { defaults[option.name] = option.value; });
+      // Unknown and empty explicit IDs deliberately leave the selection empty;
+      // they must not fall through to another variant's options.
+      return defaults;
+    }
     // Meta product-level IDs cannot choose a shopper's size or fit implicitly.
     if (metaToken && product.variants.edges.length > 1) {
-      const explicit = product.variants.edges.find(edge => edge.node.id === requestedVariantId && edge.node.availableForSale);
-      if (explicit) { explicit.node.selectedOptions.forEach(option => { defaults[option.name] = option.value; }); return defaults; }
       product.options.filter(option => option.values.length === 1).forEach(option => { defaults[option.name] = option.values[0]; });
       return defaults;
     }
-    const requestedVariant = requestedVariantId
-      ? product.variants.edges.find((edge) =>
-          edge.node.id === requestedVariantId ||
-          edge.node.id.endsWith(`/${requestedVariantId}`)
-        )
-      : undefined;
-    // A historical fit URL must never silently switch to another physical size.
-    if (presentation.alteration && requestedVariant) {
-      requestedVariant.node.selectedOptions.forEach(option => { defaults[option.name] = option.value; });
-      return defaults;
-    }
-    const requestedPurchasable = requestedVariant?.node.availableForSale !== false
-      ? requestedVariant
-      : undefined;
-    const readymadeBaseVariant = !requestedPurchasable && isUtsavBridal
+    const readymadeBaseVariant = isUtsavBridal
       ? product.variants.edges.find(
           (edge) =>
             edge.node.availableForSale !== false
             && edge.node.selectedOptions.some((o) => o.name === 'Size' && o.value === '38'),
         )
       : undefined;
-    const firstPurchasable = requestedPurchasable ?? readymadeBaseVariant ?? product.variants.edges.find(
+    const firstPurchasable = readymadeBaseVariant ?? product.variants.edges.find(
       (edge) => edge.node.availableForSale !== false
     ) ?? product.variants.edges[0];
 
@@ -420,7 +422,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     });
 
     return defaults;
-  }, [product.variants.edges, product.options, requestedVariantId, metaToken, presentation.alteration, isUtsavBridal]);
+  }, [product.variants.edges, product.options, requestedVariantId, metaToken, presentation.alteration, isUtsavBridal, hasRequestedVariant, requestedVariant]);
 
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(defaultOptions);
   const [quantity, setQuantity] = useState(metaRequestedLine?.quantity || 1);
@@ -510,26 +512,35 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     product, selectedAvailableServiceAddOnCodes,
   );
 
-  // Find the matching variant based on selected options
-  const selectedVariant = product.variants.edges.find((variant) => {
+  // Find the matching variant based on selected options. An invalid explicit
+  // link never turns an empty option object into the first edge's match.
+  const selectedVariant = invalidExplicitVariant ? undefined : product.variants.edges.find((variant) => {
     return variant.node.selectedOptions.every(
       (option) => selectedOptions[option.name] === option.value
     );
   });
+  const requestedEdge = hasRequestedVariant && requestedVariant
+    ? product.variants.edges.find(edge => edge.node.id === requestedVariant.id)
+    : undefined;
+  const requestedSelectionActive = Boolean(requestedEdge && requestedVariant?.selectedOptions.every(
+    option => selectedOptions[option.name] === option.value,
+  ));
 
   // Products with a single Shopify variant do not need an option selection.
-  // Keep that variant available even when Shopify returns an option name that
-  // is not represented by the tailoring controls shown on this page.
-  const purchasableVariant = (
-    selectedVariant?.node.availableForSale
-      ? selectedVariant
-      : product.variants.edges.find((edge) =>
-          edge.node.availableForSale && edge.node.selectedOptions.every(
-            (option) => selectedOptions[option.name] === option.value
+  // An explicit sold-out edge remains the active edge so its own price and
+  // availability are shown; it is still blocked from purchase below.
+  const purchasableVariant = invalidExplicitVariant ? undefined : (
+    requestedSelectionActive
+      ? requestedEdge
+      : selectedVariant?.node.availableForSale
+        ? selectedVariant
+        : product.variants.edges.find((edge) =>
+            edge.node.availableForSale && edge.node.selectedOptions.every(
+              (option) => selectedOptions[option.name] === option.value
+            )
           )
-        )
   ) ?? (
-    product.variants.edges.length === 1 ? product.variants.edges[0] : undefined
+    !hasRequestedVariant && product.variants.edges.length === 1 ? product.variants.edges[0] : undefined
   );
   const selectionRequiresEnquiry = isEnquiryOnlyVariant(product.handle, purchasableVariant?.node.id,
     purchasableVariant?.node.selectedOptions ?? Object.entries(selectedOptions).map(([name, value]) => ({ name, value })))
@@ -537,6 +548,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
   // Find the best-matching variant for price display even when not all options are selected.
   const bestMatchVariant = useMemo(() => {
+    if (invalidExplicitVariant) return null;
     if (purchasableVariant) return purchasableVariant;
 
     const selectedKeys = Object.keys(selectedOptions);
@@ -559,7 +571,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     }
 
     return bestVar;
-  }, [purchasableVariant, selectedOptions, product]);
+  }, [purchasableVariant, selectedOptions, product, invalidExplicitVariant]);
 
   // Shopify's selected variant is the only source of truth for the garment
   // price. Never infer a surcharge from option labels: that would make the
@@ -591,7 +603,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   ); 
   const hasSemiStitchedVariant = useMemo(() => product.variants.edges.some((edge) => (edge.node.selectedOptions ?? []).some((opt) => /\bsemi[-\s]?stitched\b/i.test(opt.value))), [product.variants.edges]);
   const isAvailable = purchasableVariant?.node.availableForSale ?? false;
-  const sku = purchasableVariant?.node.sku || product.variants.edges[0]?.node.sku;
+  const sku = purchasableVariant?.node.sku || (hasRequestedVariant ? undefined : product.variants.edges[0]?.node.sku);
   
   const includedBulletItems = useMemo(() => getWhatsIncludedItems(product.descriptionHtml || ''), [product.descriptionHtml]);
 
@@ -846,6 +858,10 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       toast.error('Please select all options');
       return;
     }
+    if (purchasableVariant.node.availableForSale === false) {
+      toast.error('This variant is currently unavailable.');
+      return;
+    }
 
     if (!isBlouseServiceSelectionConfirmed(product, selectedAvailableServiceAddOnCodes, blouseServiceConfirmed)) {
       if (typeof blouseConfirmationRef !== 'undefined') blouseConfirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1033,7 +1049,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   // but jewelry has no size/fit selection, so the message carries no size
   // line and the confirmation makes no bridal-order claim.
   const handlePreviewJewelryOrder = () => {
-    if (!purchasableVariant) {
+    if (!purchasableVariant || purchasableVariant.node.availableForSale === false) {
       toast.error('This piece is currently unavailable to order.');
       return;
     }
@@ -1053,8 +1069,8 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
   };
 
   const handlePreviewBridalOrder = () => {
-    if (!purchasableVariant) {
-      toast.error('Please select a size');
+    if (!purchasableVariant || purchasableVariant.node.availableForSale === false) {
+      toast.error('This variant is currently unavailable.');
       return;
     }
     if (isCustomSizeSelected && !customSizeConfirmed) {
@@ -1131,6 +1147,10 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
   useEffect(() => {
     if (!onStickyPurchaseStateChange) return;
+    if (invalidExplicitVariant) {
+      onStickyPurchaseStateChange(null);
+      return;
+    }
     onStickyPurchaseStateChange({
       priceAmount: currentPrice.amount,
       compareAtAmount: currentReferencePrice?.amount ?? null,
@@ -1154,7 +1174,22 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     isAvailable,
     canStickyDirectAdd,
     isAdding,
+    invalidExplicitVariant,
   ]);
+
+  if (invalidExplicitVariant) {
+    return (
+      <div id="product-purchase" className="scroll-mt-24 lg:scroll-mt-32 space-y-5">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif leading-tight">{product.title}</h1>
+        <p role="alert" className="text-sm text-muted-foreground">
+          This variant link does not match a current option. No different size, price, or availability has been substituted.
+        </p>
+        <Link className="inline-flex underline" to={`/product/${product.handle}`}>
+          View Product Options
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div id="product-purchase" className="scroll-mt-24 lg:scroll-mt-32 space-y-5">
