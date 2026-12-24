@@ -173,7 +173,7 @@ test('catalog normalization retires both obsolete final-sale and abandoned free-
   assert.match(feedText, /7 calendar days/);
   const tabs = read('src/components/product/ProductTabs.tsx');
   assert.match(tabs, /normalizeLegacyReturnCopy\(descriptionHtml/);
-  assert.match(tabs, /DOMPurify\.sanitize\(descriptionHtmlForDisplay/);
+  assert.match(tabs, /DOMPurify\.sanitize\(rewriteHiddenBillingDescriptionLinks\(descriptionHtmlForDisplay\)/);
 });
 
 function item({ id = '100', size = 'M', selected = 'Stitching: Standard Stitched', title = 'Blue Georgette Suit', type = 'Apparel &amp; Accessories &gt; Clothing &gt; Indian Suits' } = {}) {

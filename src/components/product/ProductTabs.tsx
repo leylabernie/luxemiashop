@@ -1,5 +1,5 @@
 import DOMPurify from 'dompurify';
-import { renderReviewedProductHtml } from '@/lib/reviewedProductCopy.mjs';
+import { renderReviewedProductHtml, rewriteHiddenBillingDescriptionLinks } from '@/lib/reviewedProductCopy.mjs';
 import { sanitizeUnsupportedExpressShippingHtml, sanitizeUnsupportedExpressShippingText } from '@/lib/productDescriptionEnrichment';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette, PenTool, Truck, Shield, RotateCcw, Gem, Crown, Sparkle, Heart } from 'lucide-react';
@@ -428,7 +428,7 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
   const shopifyDescriptionHtml = descriptionHtmlForDisplay
     ? (typeof window === 'undefined'
       ? renderReviewedProductHtml(descriptionHtmlForDisplay)
-      : DOMPurify.sanitize(descriptionHtmlForDisplay, { ALLOWED_TAGS: ['p', 'h2', 'h3', 'strong', 'em', 'b', 'ul', 'ol', 'li', 'br', 'table', 'tbody', 'tr', 'th', 'td', 'a'], ALLOWED_ATTR: ['href'] }))
+      : DOMPurify.sanitize(rewriteHiddenBillingDescriptionLinks(descriptionHtmlForDisplay), { ALLOWED_TAGS: ['p', 'h2', 'h3', 'strong', 'em', 'b', 'ul', 'ol', 'li', 'br', 'table', 'tbody', 'tr', 'th', 'td', 'a'], ALLOWED_ATTR: ['href'] }))
     : '';
   const showTailoringTab = isStitchable ?? isStitchableType(productType);
   const category = classifyProduct(productType);

@@ -22,6 +22,23 @@ test('does not publish scripts, event handlers, images, or unsafe link protocols
   assert.equal(output, '<h3>Care</h3><a>Bad link</a><a href="/contact">Contact</a>');
 });
 
+test('description links to the hidden billing service product point at the live alterations page', () => {
+  const billing = 'https://luxemia.shop/product/luxemia-tailoring-saree-finishing-add-ons';
+  const output = renderReviewedProductHtml(
+    `<p>Optional Finishing: <a href="${billing}">LuxeMia Tailoring &amp; Saree Finishing Add-Ons</a></p>`
+      + '<p><a href="/product/luxemia-tailoring-saree-finishing-add-ons?x=1">root relative</a></p>'
+      + '<p><a href="https://luxemia.shop/product/luxemia-tailoring-saree-finishing-add-ons-extra">similar handle</a></p>'
+      + '<p><a href="https://luxemia.shop/product/ivory-cream-red-blouse-soft-silk-blend-embroidered-saree">live product</a></p>',
+  );
+  assert.doesNotMatch(output, /luxemia-tailoring-saree-finishing-add-ons"/);
+  assert.match(output, /<a href="\/alterations">LuxeMia Tailoring &amp; Saree Finishing Add-Ons<\/a>/);
+  assert.match(output, /<a href="\/alterations">root relative<\/a>/);
+  assert.match(output, /luxemia-tailoring-saree-finishing-add-ons-extra/);
+  assert.match(output, /href="https:\/\/luxemia\.shop\/product\/ivory-cream-red-blouse-soft-silk-blend-embroidered-saree"/);
+  const source = readFileSync(new URL('../src/components/product/ProductTabs.tsx', import.meta.url), 'utf8');
+  assert.match(source, /DOMPurify\.sanitize\(rewriteHiddenBillingDescriptionLinks\(descriptionHtmlForDisplay\)/);
+});
+
 test('generic suit details do not invent a kameez for blouse and palazzo sets', () => {
   const source = readFileSync(new URL('../src/components/product/ProductTabs.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /identify the listed kameez, bottom, dupatta/);

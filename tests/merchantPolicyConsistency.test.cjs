@@ -425,7 +425,7 @@ test('product sizing tab adds only chart-sourced reference values and preserves 
   assert.match(blouse,/<table/);
   assert.doesNotMatch(render({productType:'Jewelry'}),/Product-specific fit guidance|Choose the stitched blouse size/);
   // Product-supplied descriptions/charts still use the existing sanitizer, including table tags.
-  assert.match(source,/DOMPurify.sanitize\(descriptionHtml/);
+  assert.match(source,/DOMPurify.sanitize\(rewriteHiddenBillingDescriptionLinks\(descriptionHtml/);
   assert.match(source,/'table', 'tbody', 'tr', 'th', 'td'/);
 });
 
