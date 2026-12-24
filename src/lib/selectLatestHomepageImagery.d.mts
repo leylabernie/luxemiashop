@@ -78,6 +78,5 @@ export function selectLatestHomepageImagery(
 
 export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS: Record<string, SelectedImageEntry>;
 
-export const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS: Record<string, SelectedImageEntry>;
 
 export function applyCuratedBridalVol3Slots<T extends object>(imagery: T, livePayload?: unknown): T;

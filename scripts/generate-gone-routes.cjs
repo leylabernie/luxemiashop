@@ -42,7 +42,7 @@ function readHandles(jsonPath, label) {
 }
 
 // A handle that is still listed in the approved sitemap inventory is a live,
-// submitted product URL. Serving it 410 would retire a page Google is asked to
+// submitted product URL. Serving it a retirement redirect would retire a page Google is asked to
 // index — the exact "valid product page returns a retirement response" conflict
 // Search Console reports. Approved inventory always wins.
 function readApprovedProductHandles() {
@@ -64,7 +64,7 @@ function readApprovedProductHandles() {
 function main() {
   // Automatically discovered removals are complemented by the verified GSC
   // legacy inventory. The latter covers historic product URLs that no longer
-  // appear in the active Shopify catalog and must receive an explicit 410.
+  // appear in the active Shopify catalog and must receive an explicit confirmed-retired disposition.
   const handles = [
     ...readHandles(JSON_PATH, 'automatic dead-product'),
     ...readHandles(LEGACY_JSON_PATH, 'verified legacy-product'),
@@ -88,9 +88,10 @@ function main() {
 // Regenerated on each build via: node scripts/generate-gone-routes.cjs
 //
 // Contains Shopify product handles that are KNOWN to be dead (removed from Shopify
-// or returning 404/410/500 on the storefront). These get a hard HTTP 410 Gone
-// response in middleware.ts so Google drops them from the index faster than a
-// 404 would.
+// or returning 404/500 on the storefront). Middleware confirms absence against
+// live Shopify + local catalogs, then permanently redirects (301) these handles
+// to the closest live parent collection so retirements forward equity instead
+// of leaking 404s.
 //
 // Source: dist/dead-product-handles.json (produced by scripts/generate-sitemap.cjs
 // after HEAD-checking every Shopify product URL against the live site).

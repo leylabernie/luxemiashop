@@ -657,7 +657,7 @@ console.log(
     'all have a prerendered response, one indexable robots directive, one self-canonical, and no exact redirect conflict.'
   );
 
-  // Active Storefront API products are never automatically converted to 410.
+  // Active Storefront API products are never automatically retired.
   const deadListPath = path.join(distDir, 'dead-product-handles.json');
   fs.writeFileSync(deadListPath, JSON.stringify([], null, 2));
 

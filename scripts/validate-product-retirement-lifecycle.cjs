@@ -4,7 +4,9 @@
  *
  * A deleted product must have one of two deliberate outcomes:
  *   1. A verified one-to-one product 301 in middleware.ts, or
- *   2. Inclusion in legacyGoneProductHandles.json for a real 410 Gone response.
+ *   2. Inclusion in legacyGoneProductHandles.json (or the reversible archive
+ *      list) for a confirmed-retired 301 to the closest live parent collection
+ *      in middleware product routing.
  *
  * The validator also compares the last built product manifest with Shopify's
  * current catalog. A formerly live product that disappears without either
@@ -72,6 +74,7 @@ async function main() {
     JSON.parse(read('src/data/legacyGoneProductHandles.json')).map((handle) => `/product/${handle}`)
   );
   const archivedProductPaths = new Set(JSON.parse(read('src/data/reversiblyArchivedProductHandles.json')).map(handle => `/product/${handle}`));
+  const emptyCatalogRoutes = new Set(JSON.parse(read('src/config/emptyCatalogRoutes.json')));
   const redirects = parseProductRedirects(read('middleware.ts'));
   const redirectSources = Object.keys(redirects);
   const redirectTargets = Object.values(redirects);
@@ -84,10 +87,11 @@ async function main() {
   fail('Active sitemap product URL is also marked retired', [...activeProductPaths].filter((value) => retiredProductPaths.has(value)));
   fail('Retired product URL still appears in the approved sitemap inventory', [...retiredProductPaths].filter((value) => activeProductPaths.has(value)));
   fail('Product 301 source still appears in the approved sitemap inventory', redirectSources.filter((value) => activeProductPaths.has(value)));
-  fail('Product 301 destination is not an active approved sitemap product', redirectTargets.filter((value) => !activeProductPaths.has(value)));
-  fail('Product 301 destination is also marked retired', redirectTargets.filter((value) => retiredProductPaths.has(value)));
+  fail('Product 301 destination is a retired or archived product', redirectTargets.filter((value) => retiredProductPaths.has(value) || archivedProductPaths.has(value)));
+  fail('Product 301 destination is itself a redirect source', redirectTargets.filter((value) => redirectSources.includes(value)));
+  fail('Product 301 destination is an empty catalog collection', redirectTargets.filter((value) => emptyCatalogRoutes.has(value)));
   fail('Product 301 contains a non-product source', redirectSources.filter((value) => !value.startsWith('/product/')));
-  fail('Product 301 contains a non-product destination', redirectTargets.filter((value) => !value.startsWith('/product/')));
+  fail('Product 301 destination is not an active product or a known evergreen route', redirectTargets.filter((value) => value.startsWith('/product/') && !activeProductPaths.has(value)));
   fail(
     'Sellable Storefront product is incorrectly marked retired',
     [...currentSellableShopifyProductPaths].filter((value) => retiredProductPaths.has(value))
@@ -103,7 +107,7 @@ async function main() {
     !archivedProductPaths.has(pathname) &&
     !redirects[pathname]
   );
-  fail('Previously deployed product disappeared from Shopify without a verified 301, permanent 410, or reversible archive 404 disposition', missingPriorProducts);
+  fail('Previously deployed product disappeared from Shopify without a verified one-to-one 301, a confirmed-retired collection redirect disposition, or a reversible archive disposition', missingPriorProducts);
 
   console.log(
     `[retirement-lifecycle] OK — ${retiredProductPaths.size} retired routes, ` +

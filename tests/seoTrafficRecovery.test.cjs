@@ -177,7 +177,7 @@ test('legacy collection aliases and ?sub= facets 301 cleanly with attribution pr
   }
 });
 
-test('Royal Bridal Vol. 3 homepage handles serve indexable 200 SSR HTML before Shopify import and retired 410s suggest matching categories', async () => {
+test('Royal Bridal Vol. 3 homepage handles serve indexable 200 SSR HTML before Shopify import and retired products 301 to matching live collections', async () => {
   const runMiddleware = await loadBundledMiddleware(async (input) => {
     const u = input instanceof URL ? input : new URL(typeof input === 'string' ? input : input.url);
     if (u.pathname === '/index.html') {
@@ -207,10 +207,8 @@ test('Royal Bridal Vol. 3 homepage handles serve indexable 200 SSR HTML before S
   const goneRes = await runMiddleware(
     'https://luxemia.shop/product/chinon-lime-yellow-wedding-wear-embroidery-work-readymade-sharara-suit',
   );
-  assert.equal(goneRes.status, 410);
-  assert.equal(goneRes.headers.get('X-Robots-Tag'), 'noindex, nofollow');
-  const goneHtml = await goneRes.text();
-  assert.match(goneHtml, /href="\/collections\/sharara-suits"/);
+  assert.equal(goneRes.status, 301);
+  assert.equal(goneRes.headers.get('Location'), 'https://luxemia.shop/collections/sharara-suits');
 });
 
 test('GMC JPEG helper and endpoint convert store .webp assets to .jpg and reject unsafe inputs', async () => {

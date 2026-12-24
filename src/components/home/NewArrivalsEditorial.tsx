@@ -12,9 +12,9 @@ export default function NewArrivalsEditorial({ pageHero = false }: { pageHero?: 
       {pageHero
         ? <a className="arrivals-editorial__cta" href="#new-arrivals-products">Explore the collection</a>
         : <Link className="arrivals-editorial__cta" to="/new-arrivals">Explore the collection</Link>}
-      <p className="arrivals-editorial__note">Featured: Midnight Navy Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set.</p>
+      <p className="arrivals-editorial__note">Browse the newest lehengas, sarees and suits from the current catalog.</p>
     </div>
-    <Link className="arrivals-editorial__photo" to="/product/midnight-navy-georgette-crepe-silk-blend-embroidered-jacket-style-shrug-lehenga-set" aria-label="View the featured Midnight Navy Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set">
+    <Link className="arrivals-editorial__photo" to="/new-arrivals" aria-label="View the new arrivals collection">
       <picture className="block h-full w-full">
         <source
           srcSet="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/midnight-navy-georgette-jacket-lehenga-front.jpg?v=1797727232&width=640&format=webp 640w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/midnight-navy-georgette-jacket-lehenga-front.jpg?v=1797727232&width=960&format=webp 960w, https://cdn.shopify.com/s/files/1/0746/4707/7035/files/midnight-navy-georgette-jacket-lehenga-front.jpg?v=1797727232&width=1280&format=webp 1280w"
@@ -23,7 +23,7 @@ export default function NewArrivalsEditorial({ pageHero = false }: { pageHero?: 
         />
         <img
           src="https://cdn.shopify.com/s/files/1/0746/4707/7035/files/midnight-navy-georgette-jacket-lehenga-front.jpg?v=1797727232&width=960&format=webp"
-          alt="Midnight Navy Georgette & Crepe Silk Blend Embroidered Jacket-Style Shrug Lehenga Set"
+          alt="New arrival lehenga set from the latest LuxeMia edit"
           width={960}
           height={1280}
           decoding="async"
