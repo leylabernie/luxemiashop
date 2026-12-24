@@ -179,8 +179,8 @@ const CartDrawer = ({ isOpen, onClose }: CartDrawerProps) => {
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-medium text-foreground" aria-live="polite">
                   {subtotal >= US_FREE_SHIPPING_THRESHOLD
-                    ? 'Free U.S. Standard Shipping unlocked!'
-                    : `Add ${formatPrice(US_FREE_SHIPPING_THRESHOLD - subtotal, currencyCode)} more for Free U.S. Standard Shipping ($150+)`}
+                    ? 'U.S. orders at $150+ after discounts may qualify for free standard shipping.'
+                    : `Add ${formatPrice(US_FREE_SHIPPING_THRESHOLD - subtotal, currencyCode)} more to reach $150; free standard shipping may apply after discounts`}
                 </p>
                 <span className="shrink-0 text-[10px] text-muted-foreground">${US_FREE_SHIPPING_THRESHOLD}+</span>
               </div>

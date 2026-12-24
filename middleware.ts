@@ -14,6 +14,7 @@ import { renderPrerenderedVariant, VARIANT_HTML_HEADERS } from './src/middleware
 import { readPrerender } from './src/middleware/prerenderResponse.js';
 import { generateBlogFallback } from './src/middleware/blogFallback.js';
 import { metaDiagnosticRequest, metaDiagnosticsEnabled } from './src/lib/metaCheckoutDiagnostics.js';
+import { hasExplicitVariantId, VariantNotFoundError } from './src/lib/productVariantSelection.js';
 
 /**
  * Vercel Edge Middleware (non-Next.js / Vite)
@@ -59,25 +60,6 @@ function isGoneProductPath(pathname: string): boolean {
   if (!pathname.startsWith('/product/')) return false;
   const handle = pathname.replace('/product/', '');
   return handle.length > 0 && !handle.includes('/') && GONE_PRODUCT_HANDLES.has(handle);
-}
-
-// Dead product handles (Shopify product(handle:) === null, confirmed not_found)
-// 301 to the closest live collection by slug keywords — same mapping as the
-// client fallback in src/pages/ProductDetail.tsx. Only reached after the
-// jewelry / Bridal Vol. 3 local-catalog fallbacks, and never on 'unavailable'
-// (Shopify error/timeout stays 503 so live products can never bounce).
-function deadProductRedirectTarget(handle: string): string {
-  const h = handle.toLowerCase();
-  if (h.includes('anarkali')) return '/collections/anarkali-suits';
-  if (h.includes('sharara')) return '/collections/sharara-suits';
-  if (h.includes('gharara')) return '/collections/gharara-suits';
-  if (h.includes('saree')) return '/sarees';
-  if (h.includes('lehenga') || h.includes('chaniya')) return '/collections/party-wear-lehengas';
-  if (h.includes('gown')) return '/collections/evening-gowns';
-  if (h.includes('sherwani') || h.includes('kurta-pajama') || h.includes('mens')) return '/menswear';
-  if (h.includes('jewel') || h.includes('necklace') || h.includes('earring') || h.includes('bangle')) return '/jewelry';
-  if (h.includes('suit') || h.includes('salwar') || h.includes('kurti')) return '/suits';
-  return '/collections';
 }
 
 function suggestLiveCollectionForRetiredPath(pathname: string): { href: string; label: string } {
@@ -574,9 +556,10 @@ async function routeRequest(request: Request): Promise<Response> {
 
   // Product pages use one response path for crawlers and shoppers. Existing
   // prerenders are fastest; products added since the latest deployment fall
-  // back to live Shopify rendering. Confirmed-missing handles 301 to the
-  // closest live collection (deadProductRedirectTarget); upstream failures
-  // stay 503. Explicit 410/reversible-archive handles are handled above.
+  // back to live Shopify rendering. Upstream failures stay 503. A confirmed
+  // miss without an explicit replacement stays a real 404: a handle's spelling
+  // is not evidence that a broad collection is the same garment. Explicit
+  // 410/reversible-archive handles are handled above.
   if (pathname.startsWith('/product/')) {
     const handle = pathname.replace('/product/', '');
     if (!handle || handle.includes('/')) {
@@ -601,7 +584,10 @@ async function routeRequest(request: Request): Promise<Response> {
       try {
         html = await attachShoppingApp(generateProductHtml(productLookup.product, canonicalUrl,
           url.searchParams.has('variant') ? url.searchParams.get('variant') : undefined), request);
-      } catch {
+      } catch (error) {
+        if (error instanceof VariantNotFoundError || (error instanceof Error && error.name === 'VariantNotFoundError')) {
+          return return404(request);
+        }
         return returnShopifyUnavailable();
       }
       return new Response(html, {
@@ -618,6 +604,10 @@ async function routeRequest(request: Request): Promise<Response> {
     // other upstream failure must stay transient instead of becoming a 404.
     const jewelryProduct = getJewelryProductByHandle(handle);
     if (jewelryProduct) {
+      const requestedVariantId = url.searchParams.has('variant') ? url.searchParams.get('variant') : undefined;
+      // This local fallback has no Shopify variant connection. Never treat an
+      // explicit variant link as a default product or dereference missing edges.
+      if (hasExplicitVariantId(requestedVariantId)) return return404(request);
       const canonicalUrl = `https://luxemia.shop/product/${handle}`;
       let html: string;
       try {
@@ -641,14 +631,17 @@ async function routeRequest(request: Request): Promise<Response> {
     const bridalVol3Product = getBridalVol3ProductByHandle(handle);
     if (bridalVol3Product) {
       const canonicalUrl = `https://luxemia.shop/product/${handle}`;
-      const selectedVariant = url.searchParams.get('variant') || undefined;
+      const selectedVariant = url.searchParams.has('variant') ? url.searchParams.get('variant') : undefined;
       let html: string;
       try {
         html = await attachShoppingApp(
           generateProductHtml(bridalVol3Product, canonicalUrl, selectedVariant),
           request,
         );
-      } catch {
+      } catch (error) {
+        if (error instanceof VariantNotFoundError || (error instanceof Error && error.name === 'VariantNotFoundError')) {
+          return return404(request);
+        }
         return returnShopifyUnavailable();
       }
       return new Response(html, {
@@ -665,26 +658,12 @@ async function routeRequest(request: Request): Promise<Response> {
       return returnShopifyUnavailable();
     }
 
-    // Confirmed dead handle (Shopify returned product: null; result cached
-    // 2 min in shopifyProxy): true server-side 301 so GSC 404 validation can
-    // pass. Attribution params preserved; variant dropped (dead product).
-    // Disclosure (Copilot PR #384): this IS a server-side permanent redirect,
-    // not only the client fallback in ProductDetail.tsx — a recreated handle
-    // may keep redirecting for crawlers even after recovery. The response is
-    // deliberately NOT cacheable (`no-store`, no shared/browser max-age) so
-    // re-creating the product takes effect on the very next request instead
-    // of after a cached hour.
-    const redirectTarget = copyAllowedAttributionParams(
-      url.searchParams,
-      new URL(deadProductRedirectTarget(handle), request.url),
-    );
-    return new Response(null, {
-      status: 301,
-      headers: {
-        Location: redirectTarget.toString(),
-        'Cache-Control': 'no-store',
-      },
-    });
+    // Shopify confirmed that this handle is absent. Do not turn that into a
+    // permanent category redirect without a source-verified replacement: an
+    // unknown handle may be a transient catalog/import state, and a slug keyword
+    // does not prove semantic equivalence. Exact replacements are handled by
+    // PRODUCT_301_REDIRECTS above; explicit retired URLs remain 410 above.
+    return return404(request);
   }
 
   // Preserve SEO equity for legacy size-guide URLs before the bot unknown-route

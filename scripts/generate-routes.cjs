@@ -16,6 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { fetchCompleteStorefrontCatalog } = require('./storefront-catalog.cjs');
 
 // ─── Config ─────────────────────────────────────────────────────────────────
 
@@ -139,72 +140,13 @@ const GET_ALL_PRODUCT_HANDLES_QUERY = `
  * Throws on any incomplete response so a partial source cannot be published.
  */
 async function fetchAllProductHandles() {
-  const handles = [];
-  let cursor = null;
-  let hasNextPage = true;
-  const MAX_PAGES = 50; // safety limit — 250 * 50 = 12,500 products
-
-  let page = 0;
-  try {
-    while (hasNextPage && page < MAX_PAGES) {
-      page++;
-      console.log(
-        `[generate-routes] Fetching product handles page ${page} (cursor: ${cursor || 'start'})...`
-      );
-
-      const resp = await fetch(SHOPIFY_STOREFRONT_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
-        },
-        body: JSON.stringify({
-          query: GET_ALL_PRODUCT_HANDLES_QUERY,
-          variables: { first: 250, after: cursor },
-        }),
-      });
-
-      if (!resp.ok) {
-        throw new Error(`Shopify API returned ${resp.status} ${resp.statusText}`);
-      }
-
-      const json = await resp.json();
-
-      if (Array.isArray(json.errors) && json.errors.length > 0) {
-        throw new Error(`Shopify GraphQL errors: ${JSON.stringify(json.errors)}`);
-      }
-
-      const data = json?.data?.products;
-      if (!data || !Array.isArray(data.edges) || typeof data.pageInfo?.hasNextPage !== 'boolean') {
-        throw new Error('Shopify returned an unexpected products response shape');
-      }
-
-      for (const edge of data.edges) {
-        if (edge.node?.handle) {
-          handles.push(edge.node.handle);
-        }
-      }
-
-      hasNextPage = data.pageInfo.hasNextPage;
-      const nextCursor = data.pageInfo.endCursor ?? null;
-      if (hasNextPage && (!nextCursor || nextCursor === cursor)) {
-        throw new Error('Shopify pagination did not provide a new end cursor');
-      }
-      cursor = nextCursor;
-    }
-  } catch (err) {
-    throw new Error(`Shopify product source failed on page ${page}: ${err.message}`);
-  }
-
-  if (hasNextPage) {
-    throw new Error(
-      `Shopify product source exceeded the ${MAX_PAGES}-page safety limit; refusing partial output`
-    );
-  }
-  if (handles.length === 0) {
-    throw new Error('Shopify product source returned zero handles; refusing partial output');
-  }
-
+  const products = await fetchCompleteStorefrontCatalog({
+    url: SHOPIFY_STOREFRONT_URL,
+    token: SHOPIFY_STOREFRONT_TOKEN,
+    query: GET_ALL_PRODUCT_HANDLES_QUERY,
+    fetchImpl: globalThis.fetch,
+  });
+  const handles = products.map(product => product.handle);
   console.log(`[generate-routes] Fetched ${handles.length} product handles from Shopify`);
   return handles;
 }

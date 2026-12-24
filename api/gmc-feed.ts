@@ -4,6 +4,7 @@ import { normalizeShopifyMerchantImageUrl } from '../src/lib/merchantImageUrl.js
 import { SHIPPING_TIMING_NOTICE } from '../src/config/shippingTiming.cjs';
 import legacyGoneProductHandles from '../src/data/legacyGoneProductHandles.json' with { type: 'json' };
 import reversiblyArchivedProductHandles from '../src/data/reversiblyArchivedProductHandles.json' with { type: 'json' };
+import { collectRemainingVariantPages } from '../src/lib/shopifyVariantPagination.js';
 
 const SITE_URL = 'https://luxemia.shop';
 const SHOPIFY_STORE_DOMAIN = 'lovable-project-zlh0w.myshopify.com';
@@ -53,7 +54,10 @@ export interface ShopifyFeedProductNode {
   materialMetafield?: { value: string } | null;
   fabricMetafield?: { value: string } | null;
   images?: { edges: Array<{ node: { url: string; altText?: string | null } }> };
-  variants?: { edges: Array<{ node: ShopifyFeedVariantNode }> };
+  variants?: {
+    edges: Array<{ node: ShopifyFeedVariantNode }>;
+    pageInfo?: { hasNextPage: boolean; endCursor: string | null };
+  };
 }
 
 export interface GmcFeedRow {
@@ -99,6 +103,26 @@ const INTERNATIONAL_SHIPPING_XML = [
       `      <g:shipping><g:country>${country}</g:country><g:service>Standard</g:service><g:price>${price}</g:price></g:shipping>`,
   )
   .join('\n');
+
+const GMC_VARIANT_FIELDS = `
+  id title sku barcode availableForSale
+  price { amount currencyCode }
+  compareAtPrice { amount currencyCode }
+  image { url altText }
+  selectedOptions { name value }
+`;
+
+const GMC_VARIANTS_QUERY = `
+  query GmcFeedVariants($handle: String!, $first: Int!, $after: String!) {
+    product(handle: $handle) {
+      id handle
+      variants(first: $first, after: $after) {
+        edges { node { ${GMC_VARIANT_FIELDS} } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+`;
 
 // Request original Image.url fields for both gallery and variant images.
 // Display-only url(transform: ...) / thumbnail helpers must not enter this feed.
@@ -158,6 +182,10 @@ const STOREFRONT_CATALOG_QUERY = `
                   value
                 }
               }
+            }
+            pageInfo {
+              hasNextPage
+              endCursor
             }
           }
         }
@@ -795,11 +823,12 @@ export async function fetchAllActiveShopifyProducts(
     DEFAULT_STOREFRONT_TOKEN;
 
   const products: ShopifyFeedProductNode[] = [];
+  const handles = new Set<string>();
+  const cursors = new Set<string>();
   let after: string | null = null;
-  let pages = 0;
+  let finished = false;
 
-  while (pages < 20) {
-    pages += 1;
+  for (let page = 0; page < 20; page += 1) {
     const response = await fetchImpl(SHOPIFY_STOREFRONT_URL, {
       method: 'POST',
       headers: {
@@ -811,10 +840,7 @@ export async function fetchAllActiveShopifyProducts(
         variables: { first: 100, after },
       }),
     });
-
-    if (!response.ok) {
-      throw new Error(`Shopify Storefront API returned HTTP ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`Shopify Storefront API returned HTTP ${response.status}`);
 
     const payload = (await response.json()) as {
       data?: {
@@ -825,22 +851,66 @@ export async function fetchAllActiveShopifyProducts(
       };
       errors?: Array<{ message?: string }>;
     };
-
-    if (payload.errors?.length) {
-      throw new Error(payload.errors.map((e) => e.message).join('; '));
-    }
-
+    if (payload.errors?.length) throw new Error(payload.errors.map((e) => e.message).join('; '));
     const connection = payload.data?.products;
-    for (const edge of connection?.edges || []) {
-      if (edge?.node) products.push(edge.node);
+    if (!connection || !Array.isArray(connection.edges)
+      || typeof connection.pageInfo?.hasNextPage !== 'boolean') {
+      throw new Error('Shopify returned an incomplete GMC catalog page');
     }
-
-    if (!connection?.pageInfo?.hasNextPage || !connection.pageInfo.endCursor) {
+    for (const edge of connection.edges) {
+      const product = edge?.node;
+      if (!product || typeof product.handle !== 'string' || !product.handle || handles.has(product.handle)) {
+        throw new Error('Shopify returned a missing or duplicate GMC product');
+      }
+      handles.add(product.handle);
+      products.push(product);
+    }
+    if (!connection.pageInfo.hasNextPage) {
+      finished = true;
       break;
     }
-    after = connection.pageInfo.endCursor;
+    const next = connection.pageInfo.endCursor;
+    if (!next || cursors.has(next) || next === after) throw new Error('Shopify GMC pagination did not advance');
+    cursors.add(next);
+    after = next;
   }
+  if (!finished || products.length === 0) throw new Error('Shopify returned an incomplete GMC catalog');
 
+  for (const product of products) {
+    if (!product.variants) throw new Error(`GMC product ${product.handle} has no variants`);
+    const variants = await collectRemainingVariantPages(product.variants, async (cursor) => {
+      const response = await fetchImpl(SHOPIFY_STOREFRONT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': token,
+        },
+        body: JSON.stringify({
+          query: GMC_VARIANTS_QUERY,
+          variables: { handle: product.handle, first: 50, after: cursor },
+        }),
+      });
+      if (!response.ok) throw new Error(`Shopify GMC variant page failed for ${product.handle}`);
+      const payload = await response.json() as {
+        data?: {
+          product?: {
+            id: string;
+            handle: string;
+            variants: NonNullable<ShopifyFeedProductNode['variants']>;
+          } | null;
+        };
+        errors?: Array<{ message?: string }>;
+      };
+      if (payload.errors?.length) throw new Error(payload.errors.map((e) => e.message).join('; '));
+      const nextProduct = payload.data?.product;
+      if (!nextProduct || nextProduct.id !== product.id || nextProduct.handle !== product.handle
+        || !nextProduct.variants) {
+        throw new Error(`Shopify changed the parent product for ${product.handle}`);
+      }
+      return nextProduct.variants;
+    });
+    product.variants = variants;
+  }
   return products;
 }
 

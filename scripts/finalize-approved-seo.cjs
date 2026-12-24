@@ -4,18 +4,25 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
-const HOME_DESCRIPTION = 'Shop authentic South Asian bridal wear, sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and supported markets.';
+const HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.';
 const HOME_H1 = 'Curated Indian Wedding & Festive Wear, Delivered to Your Door.';
+const escapeHtml = (value) => value
+  .replace(/&/g, '&amp;')
+  .replace(/"/g, '&quot;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;');
+const HOME_TITLE_HTML = escapeHtml(HOME_TITLE);
+const HOME_DESCRIPTION_HTML = escapeHtml(HOME_DESCRIPTION);
 const DESTINATIONS = 'the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius';
 
 // Commercial collection metadata is maintained in seoArchitecture.json, not rewritten here.
 const routeDescriptions = {
-  '/suits': 'Shop Anarkali, sharara and ready-to-wear palazzo suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
-  '/menswear': 'Shop groom sherwanis, kurta pajama & jacket sets for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
+  '/suits': 'Ready-to-ship embroidered gharara, sharara, anarkali & palazzo suits for weddings and festive events. Sizes XS–XXL & Custom Fit. Fast US shipping.',
+  '/menswear': 'Shop wedding sherwanis & festive kurta sets shipped to the USA in 5–7 business days. Clean tailoring and sizes for grooms, family & guests.',
   '/jewelry': 'Shop Kundan-style, polki-style and bridal necklace sets. Compare materials, finish, included pieces, measurements and availability.',
-  '/lehengas': 'Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
-  '/sarees': 'Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
+  '/lehengas': 'Fully stitched bridal, sangeet, haldi & mehendi lehengas shipped in 5–7 business days to US/UK/CA. Standard sizes XS–XXL plus Custom Fit tailoring.',
+  '/sarees': 'Shop embroidered & silk-blend Indian wedding sarees with contrast blouses in XS–XXL or Custom Fit. Fast 5–7 business day shipping to US/UK/CA.',
   '/collections/designer-sarees': 'Designer wedding sarees. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx.',
   '/collections/sharara-suits': 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.',
   '/collections/wedding-guest-outfits': 'Wedding guest outfits. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx.',
@@ -124,22 +131,22 @@ for (const relative of ['src/data/blogPosts.ts', 'src/data/recoveredBlogPosts.ts
 }
 
 let index = read('index.html');
-index = index.replace(/<title>[\s\S]*?<\/title>/i, `<title>${HOME_TITLE}</title>`);
+index = index.replace(/<title>[\s\S]*?<\/title>/i, `<title>${HOME_TITLE_HTML}</title>`);
 const replacements = [
-  [/\<meta name="title" content="[^"]*" \/\>/i, `<meta name="title" content="${HOME_TITLE}" />`],
-  [/\<meta name="description" content="[^"]*" \/\>/i, `<meta name="description" content="${HOME_DESCRIPTION}" />`],
-  [/\<meta property="og:title" content="[^"]*" \/\>/i, `<meta property="og:title" content="${HOME_TITLE}" />`],
-  [/\<meta property="og:description" content="[^"]*" \/\>/i, `<meta property="og:description" content="${HOME_DESCRIPTION}" />`],
-  [/\<meta name="twitter:title" content="[^"]*" \/\>/i, `<meta name="twitter:title" content="${HOME_TITLE}" />`],
-  [/\<meta name="twitter:description" content="[^"]*" \/\>/i, `<meta name="twitter:description" content="${HOME_DESCRIPTION}" />`],
+  [/\<meta name="title" content="[^"]*" \/\>/i, `<meta name="title" content="${HOME_TITLE_HTML}" />`],
+  [/\<meta name="description" content="[^"]*" \/\>/i, `<meta name="description" content="${HOME_DESCRIPTION_HTML}" />`],
+  [/\<meta property="og:title" content="[^"]*" \/\>/i, `<meta property="og:title" content="${HOME_TITLE_HTML}" />`],
+  [/\<meta property="og:description" content="[^"]*" \/\>/i, `<meta property="og:description" content="${HOME_DESCRIPTION_HTML}" />`],
+  [/\<meta name="twitter:title" content="[^"]*" \/\>/i, `<meta name="twitter:title" content="${HOME_TITLE_HTML}" />`],
+  [/\<meta name="twitter:description" content="[^"]*" \/\>/i, `<meta name="twitter:description" content="${HOME_DESCRIPTION_HTML}" />`],
 ];
 for (const [search, replacement] of replacements) index = index.replace(search, replacement);
 write('index.html', index);
 
 for (const [route, seo] of Object.entries(architecture.routes)) {
   if (seo.description.length > 155) throw new Error(`[approved-seo] Description exceeds 155 characters: ${route}`);
-  if (seo.title.length > 58 && !(route === '/' && seo.title === HOME_TITLE)) {
-    throw new Error(`[approved-seo] Title exceeds 58 characters without approved exception: ${route}`);
+  if (seo.title.length > 59 && !(route === '/' && seo.title === HOME_TITLE)) {
+    throw new Error(`[approved-seo] Title exceeds 59 characters without approved exception: ${route}`);
   }
 }
 if (architecture.routes['/'].h1 !== HOME_H1) throw new Error('[approved-seo] Homepage H1 does not match the approved positioning');

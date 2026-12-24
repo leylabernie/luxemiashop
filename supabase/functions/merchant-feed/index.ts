@@ -4,6 +4,7 @@ import {
   getMerchantGoogleProductCategory,
   isMerchantApparelCategory,
 } from '../../../src/lib/merchantTaxonomy.ts';
+import { collectRemainingVariantPages } from '../../../src/lib/shopifyVariantPagination.ts';
 
 // Supabase Edge Function: Google Merchant Center XML Product Feed
 // Fetches ALL products from Shopify Storefront API with pagination
@@ -60,7 +61,10 @@ interface ShopifyProduct {
   tags: string[];
   options: { name: string; values: string[] }[];
   images: { edges: { node: ShopifyImage }[] };
-  variants: { edges: { node: ShopifyVariant }[] };
+  variants: {
+    edges: { node: ShopifyVariant }[];
+    pageInfo?: { hasNextPage: boolean; endCursor: string | null };
+  };
 }
 
 interface ShopifyProductEdge {
@@ -71,7 +75,7 @@ interface ShopifyProductEdge {
 interface ShopifyProductsResponse {
   data: {
     products: {
-      pageInfo: { hasNextPage: boolean; endCursor: string };
+      pageInfo: { hasNextPage: boolean; endCursor: string | null };
       edges: ShopifyProductEdge[];
     };
   };
@@ -79,6 +83,27 @@ interface ShopifyProductsResponse {
 }
 
 // ─── GraphQL Query ───────────────────────────────────────────────────
+
+const MERCHANT_VARIANT_FIELDS = `
+  id title sku availableForSale
+  price { amount currencyCode }
+  compareAtPrice { amount currencyCode }
+  barcode
+  selectedOptions { name value }
+  image { url }
+`;
+
+const MERCHANT_VARIANTS_QUERY = `
+  query MerchantFeedVariants($handle: String!, $first: Int!, $after: String!) {
+    product(handle: $handle) {
+      id handle
+      variants(first: $first, after: $after) {
+        edges { node { ${MERCHANT_VARIANT_FIELDS} } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+`;
 
 const PRODUCTS_QUERY = `
 query FetchProducts($first: Int!, $after: String) {
@@ -127,6 +152,10 @@ query FetchProducts($first: Int!, $after: String) {
               image { url }
             }
           }
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
         }
       }
     }
@@ -138,17 +167,13 @@ query FetchProducts($first: Int!, $after: String) {
 
 async function fetchAllProducts(): Promise<ShopifyProduct[]> {
   const allProducts: ShopifyProduct[] = [];
-  let hasNextPage = true;
+  const handles = new Set<string>();
+  const cursors = new Set<string>();
   let cursor: string | null = null;
-  let page = 0;
+  let finished = false;
 
-  while (hasNextPage) {
-    page++;
-    console.log(`Fetching products page ${page}...`);
-
-    const variables: Record<string, unknown> = { first: 250 };
-    if (cursor) variables.after = cursor;
-
+  for (let page = 0; page < 50; page += 1) {
+    console.log(`Fetching products page ${page + 1}...`);
     const response = await fetch(STOREFRONT_API_URL, {
       method: "POST",
       headers: {
@@ -157,48 +182,77 @@ async function fetchAllProducts(): Promise<ShopifyProduct[]> {
       },
       body: JSON.stringify({
         query: PRODUCTS_QUERY,
-        variables,
+        variables: { first: 250, after: cursor },
       }),
     });
-
     if (!response.ok) {
       const errorText = await response.text();
-      console.error(
-        `Shopify API error (page ${page}): ${response.status} - ${errorText}`
-      );
-      throw new Error(
-        `Shopify API returned ${response.status}: ${errorText}`
-      );
+      throw new Error(`Shopify API returned ${response.status}: ${errorText}`);
     }
 
     const json = (await response.json()) as ShopifyProductsResponse;
-
     if (json.errors && json.errors.length > 0) {
-      const errorMessages = json.errors.map((e) => e.message).join("; ");
-      console.error(`Shopify GraphQL errors (page ${page}): ${errorMessages}`);
-      throw new Error(`Shopify GraphQL errors: ${errorMessages}`);
+      throw new Error(`Shopify GraphQL errors: ${json.errors.map((e) => e.message).join("; ")}`);
     }
-
-    const productsData = json.data.products;
-    const edges = productsData.edges;
-
-    for (const edge of edges) {
-      allProducts.push(edge.node);
+    const productsData = json.data?.products;
+    if (!productsData || !Array.isArray(productsData.edges)
+      || typeof productsData.pageInfo?.hasNextPage !== 'boolean') {
+      throw new Error('Shopify returned an incomplete merchant catalog response');
     }
-
-    hasNextPage = productsData.pageInfo.hasNextPage;
-    cursor = productsData.pageInfo.endCursor;
-
-    console.log(
-      `Page ${page}: fetched ${edges.length} products (total: ${allProducts.length})`
-    );
-
-    // Small delay to respect rate limits
-    if (hasNextPage) {
-      await new Promise((resolve) => setTimeout(resolve, 300));
+    for (const edge of productsData.edges) {
+      const product = edge?.node;
+      if (!product || typeof product.handle !== 'string' || !product.handle || handles.has(product.handle)) {
+        throw new Error('Shopify returned a missing or duplicate merchant product');
+      }
+      handles.add(product.handle);
+      allProducts.push(product);
     }
+    if (!productsData.pageInfo.hasNextPage) {
+      finished = true;
+      break;
+    }
+    const next = productsData.pageInfo.endCursor;
+    if (!next || cursors.has(next) || next === cursor) throw new Error('Shopify merchant pagination did not advance');
+    cursors.add(next);
+    cursor = next;
+    await new Promise((resolve) => setTimeout(resolve, 300));
   }
+  if (!finished || allProducts.length === 0) throw new Error('Shopify returned an incomplete merchant catalog');
 
+  for (const product of allProducts) {
+    const variants = await collectRemainingVariantPages(product.variants, async (after) => {
+      const response = await fetch(STOREFRONT_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
+        },
+        body: JSON.stringify({
+          query: MERCHANT_VARIANTS_QUERY,
+          variables: { handle: product.handle, first: 100, after },
+        }),
+      });
+      if (!response.ok) throw new Error(`Shopify merchant variant page failed for ${product.handle}`);
+      const payload = await response.json() as {
+        data?: {
+          product?: {
+            id: string;
+            handle: string;
+            variants: ShopifyProduct['variants'];
+          } | null;
+        };
+        errors?: Array<{ message?: string }>;
+      };
+      if (payload.errors?.length) throw new Error(payload.errors.map((e) => e.message).join('; '));
+      const nextProduct = payload.data?.product;
+      if (!nextProduct || nextProduct.id !== product.id || nextProduct.handle !== product.handle
+        || !nextProduct.variants) {
+        throw new Error(`Shopify changed the parent product for ${product.handle}`);
+      }
+      return nextProduct.variants;
+    });
+    product.variants = variants;
+  }
   console.log(`Total products fetched: ${allProducts.length}`);
   return allProducts;
 }

@@ -9,7 +9,8 @@ const failures = [];
 const requireAll = (relative, snippets) => {
   const source = read(relative);
   for (const snippet of snippets) {
-    if (!source.includes(snippet)) failures.push(`${relative} missing: ${snippet}`);
+    const escaped = snippet.replace(/&/g, '&amp;');
+    if (!source.includes(snippet) && !source.includes(escaped)) failures.push(`${relative} missing: ${snippet}`);
   }
 };
 
@@ -27,49 +28,63 @@ requireAll('src/config/shippingPolicy.ts', [
 ]);
 requireAll('src/pages/Shipping.tsx', [
   'Standard Shipping Rates',
-  'Processing and carrier transit are stated separately',
-  'Express service is never assumed',
+  'Handling happens before dispatch; carrier transit starts after dispatch.',
+  'SHIPPING_ZONES',
+  'formatShippingThreshold',
 ]);
 requireAll('src/pages/ShippingCustoms.tsx', [
   'International Shipping, Duties & Taxes',
   'DESTINATION_IMPORT_NOTICE',
 ]);
 requireAll('src/pages/ReadyToShip.tsx', [
-  'processingDays <= 3',
-  'Processing is the time before dispatch',
+  'isMadeToOrderProduct',
+  'product.node.availableForSale === false',
+  'SHIPPING_TIMING_NOTICE',
+  'Ready to Ship means the style is stocked',
 ]);
 requireAll('src/pages/Index.tsx', [
   'id="shop-by-need-heading"',
-  'Tracked delivery to 7 countries',
   'LuxeMia ships to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius',
+  'orders at $150+ after discounts may qualify for free standard shipping',
 ]);
 requireAll('src/components/cart/CartDrawer.tsx', [
   'US_FREE_SHIPPING_THRESHOLD',
   'Destination, local-currency conversion and final delivery options are confirmed at checkout.',
+  'U.S. orders at $150+ after discounts may qualify for free standard shipping.',
 ]);
 requireAll('src/config/seoArchitecture.ts', [
-  'LuxeMia Ethnic Wear | Indian Wedding Sarees & Bridal Lehengas USA',
-  'tracked shipping to the USA, Canada, UK and other supported markets',
+  'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop',
+  'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.',
+  'Indian Lehenga Choli Online USA | Ready-to-Ship | LuxeMia',
+  'Indian Sarees Online USA | Party & Wedding Sarees | LuxeMia',
+  'Indian Salwar Suits & Palazzo Sets Online USA | LuxeMia',
+  "Men's Indian Sherwanis & Kurta Sets Online USA | LuxeMia",
 ]);
 requireAll('src/config/seoArchitecture.json', [
-  'LuxeMia Ethnic Wear | Indian Wedding Sarees & Bridal Lehengas USA',
+  'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop',
+  'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.',
+  'Indian Lehenga Choli Online USA | Ready-to-Ship | LuxeMia',
+  'Indian Sarees Online USA | Party & Wedding Sarees | LuxeMia',
+  'Indian Salwar Suits & Palazzo Sets Online USA | LuxeMia',
+  "Men's Indian Sherwanis & Kurta Sets Online USA | LuxeMia",
 ]);
 requireAll('src/lib/schema.ts', [
   "SHIPPING_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'ZA', 'MU']",
-  "createService('us-standard-shipping'",
-  "createService('canada-uk-standard-shipping'",
-  "createService('australia-nz-standard-shipping'",
-  "createService('south-africa-standard-shipping'",
-  "createService('mauritius-standard-shipping'",
+  "ORGANIZATION_NAME = 'LuxeMia.shop'",
+  "ORGANIZATION_ALTERNATE_NAME = 'LuxeMia Indian Wedding Wear'",
+  'createService(\'us-standard-shipping\'',
+  'createService(\'canada-uk-standard-shipping\'',
+  'createService(\'australia-nz-standard-shipping\'',
+  'createService(\'south-africa-standard-shipping\'',
+  'createService(\'mauritius-standard-shipping\'',
 ]);
 requireAll('scripts/prerender.js', [
-  "...create(['CA', 'GB'], 24.99, 299)",
-  "...create(['AU', 'NZ'], 29.99, 349)",
-  "...create('ZA', 49.99)",
-  "...create('MU', 59.99)",
+  "loadTsModule('src/lib/schema.ts')",
+  'generateOfferShippingReferences',
+  'shippingDetails: generateOfferShippingReferences()',
 ]);
 requireAll('index.html', [
-  'LuxeMia Ethnic Wear | Indian Wedding Sarees & Bridal Lehengas USA',
+  'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop',
   'https://luxemia.shop/#canada-uk-standard-shipping',
   'https://luxemia.shop/#australia-nz-standard-shipping',
   'https://luxemia.shop/#south-africa-standard-shipping',

@@ -6,8 +6,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
-const HOME_DESCRIPTION = 'Shop authentic South Asian bridal wear, wedding sarees, lehengas, salwar kameez and menswear with tracked shipping to the USA, Canada, UK and other supported markets.';
+const HOME_TITLE = 'Indian Wedding Lehengas &amp; Sarees Online USA | LuxeMia.shop';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits &amp; sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL &amp; Custom Fit.';
 const SHIPPING_TITLE = 'Shipping Policy & International Rates | LuxeMia';
 const SHIPPING_DESCRIPTION = 'Review LuxeMia tracked shipping rates for the United States, Canada, United Kingdom, Australia, New Zealand, South Africa and Mauritius, plus processing, customs and tracking guidance.';
 const OG_IMAGE_ALT = 'LuxeMia Ethnic Wear — Sarees, Lehengas & Wedding Outfits';
@@ -51,8 +51,9 @@ function cleanSchema(value) {
     const isEditorialAuthor = output.name === 'LuxeMia Editorial Team'
       || (typeof output.url === 'string' && output.url.endsWith('/authors/luxemia-editorial-team'));
     if (!isEditorialAuthor) {
-      output.name = 'LuxeMia';
-      output.description = 'LuxeMia is an online Indian ethnic wear store serving shoppers in seven countries with product details, sizing guidance and tracking after dispatch.';
+      output.name = 'LuxeMia.shop';
+      output.alternateName = 'LuxeMia Indian Wedding Wear';
+      output.description = 'USA online boutique for ready-to-ship Indian wedding lehengas, sarees, salwar suits, and sherwanis.';
       if (output.contactPoint && typeof output.contactPoint === 'object') {
         output.contactPoint.email = 'hello@luxemia.shop';
         output.contactPoint.telephone = '+1-215-341-9990';

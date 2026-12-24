@@ -24,6 +24,7 @@ import { clampTitle, clampDescription } from '../lib/meta/clamp.js';
 import { generateMetaDescription } from '../lib/productDescriptionEnrichment.js';
 import { renderSelectedOptions, selectInitialVariant } from './variantPrerender.js';
 import { getVariantReferencePrice } from '../lib/variantReferencePrice.js';
+import { hasExplicitVariantId, VariantNotFoundError } from '../lib/productVariantSelection.js';
 
 const GA4_PREVIEW_HOST_MARKER = '__LUXEMIA_GA4_PREVIEW_HOST__';
 
@@ -218,7 +219,11 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   const description = clampDescription(reviewedSeoDescription || generateMetaDescription('', product.productType || '', displayTitle,
     minPrice.currencyCode === 'USD' ? minPrice.amount : undefined, productAttributes.color,
     productAttributes.material, productAttributes.includedPieces));
-  const selectedVariant = requestedVariantId !== undefined ? selectInitialVariant(product, requestedVariantId) : undefined;
+  const hasRequestedVariant = hasExplicitVariantId(requestedVariantId);
+  const selectedVariant = selectInitialVariant(product, requestedVariantId);
+  if (hasRequestedVariant && !selectedVariant) {
+    throw new VariantNotFoundError(requestedVariantId || '');
+  }
   const price = selectedVariant?.price.amount || product.priceRange.minVariantPrice.amount;
   const currency = selectedVariant?.price.currencyCode || product.priceRange.minVariantPrice.currencyCode;
   const compareAtPrice = selectedVariant ? getVariantReferencePrice(selectedVariant)?.amount : product.compareAtPriceRange?.minVariantPrice?.amount;
@@ -246,7 +251,8 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
     shopifyCategory,
     sizes,
   } = productAttributes;
-  const schemaVariant = product.variants.edges.find((variant) => variant.node.availableForSale)?.node
+  const schemaVariant = selectedVariant
+    || product.variants.edges.find((variant) => variant.node.availableForSale)?.node
     || product.variants.edges[0]?.node;
   const sku = schemaVariant?.sku || '';
   const gtin = schemaVariant?.barcode || '';

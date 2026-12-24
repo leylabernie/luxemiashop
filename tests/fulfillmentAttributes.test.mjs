@@ -165,18 +165,19 @@ test('drawer renders canonical automatic metadata even for an old unhydrated lin
 
 after(() => { globalThis.localStorage = originalStorage; globalThis.fulfillmentCheckoutCalls = originalCalls; });
 
-test('cart shipping progress shows the remaining U.S. threshold and unlock message from the subtotal', () => {
+test('cart shipping progress shows the remaining U.S. threshold and qualified eligibility message', () => {
   const previous = globalThis.fulfillmentRenderStore;
   try {
     globalThis.fulfillmentRenderStore = { items: [line([])], isLoading: false, checkoutError: null };
     let html = renderToStaticMarkup(React.createElement(CartDrawer, { isOpen: true, onClose() {} }));
-    assert.match(html, /Add \$50\.03 more for Free U\.S\. Standard Shipping \(\$150\+\)/);
+    assert.match(html, /Add \$50\.03 more to reach \$150; free standard shipping may apply after discounts/);
     assert.match(html, /aria-valuemax="150"/);
 
     globalThis.fulfillmentRenderStore = { items: [line([], 2)], isLoading: false, checkoutError: null };
     html = renderToStaticMarkup(React.createElement(CartDrawer, { isOpen: true, onClose() {} }));
-    assert.match(html, /Free U\.S\. Standard Shipping unlocked!/);
+    assert.match(html, /U\.S\. orders at \$150\+ after discounts may qualify for free standard shipping/);
     assert.match(html, /Eligible U\.S\. orders may qualify after discounts/);
+    assert.doesNotMatch(html, /Free U\.S\. Standard Shipping unlocked!|for Free U\.S\. Standard Shipping/);
   } finally {
     globalThis.fulfillmentRenderStore = previous;
   }

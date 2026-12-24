@@ -5,28 +5,28 @@
 const architecture = /* seo-architecture-json:start */ {
   "routes": {
     "/": {
-      "title": "Indian Ethnic Wear Online USA | LuxeMia",
-      "description": "Shop authentic South Asian bridal wear, sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and supported markets.",
+      "title": "Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop",
+      "description": "Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.",
       "h1": "Curated Indian Wedding & Festive Wear, Delivered to Your Door."
     },
     "/lehengas": {
-      "title": "Bridal & Party Lehengas Online USA | LuxeMia",
-      "description": "Shop bridal, sangeet & reception lehengas online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
+      "title": "Indian Lehenga Choli Online USA | Ready-to-Ship | LuxeMia",
+      "description": "Fully stitched bridal, sangeet, haldi & mehendi lehengas shipped in 5–7 business days to US/UK/CA. Standard sizes XS–XXL plus Custom Fit tailoring.",
       "h1": "Wedding & Festive Lehenga Choli Online in the USA"
     },
     "/sarees": {
-      "title": "Indian Wedding & Festive Sarees Online USA | LuxeMia",
-      "description": "Shop Indian wedding, reception & festive sarees online. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
+      "title": "Indian Sarees Online USA | Party & Wedding Sarees | LuxeMia",
+      "description": "Shop embroidered & silk-blend Indian wedding sarees with contrast blouses in XS–XXL or Custom Fit. Fast 5–7 business day shipping to US/UK/CA.",
       "h1": "Indian Wedding Sarees Online in the USA"
     },
     "/suits": {
-      "title": "Salwar Kameez & Suits Online | Anarkali, Sharara | LuxeMia",
-      "description": "Shop Anarkali, sharara and ready-to-wear palazzo suits for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
+      "title": "Indian Salwar Suits & Palazzo Sets Online USA | LuxeMia",
+      "description": "Ready-to-ship embroidered gharara, sharara, anarkali & palazzo suits for weddings and festive events. Sizes XS–XXL & Custom Fit. Fast US shipping.",
       "h1": "Salwar Kameez & Indian Suits Online in the USA"
     },
     "/menswear": {
-      "title": "Buy Sherwanis Online USA | Groom & Wedding | LuxeMia",
-      "description": "Shop groom sherwanis, kurta pajama & jacket sets for weddings. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.",
+      "title": "Men's Indian Sherwanis & Kurta Sets Online USA | LuxeMia",
+      "description": "Shop wedding sherwanis & festive kurta sets shipped to the USA in 5–7 business days. Clean tailoring and sizes for grooms, family & guests.",
       "h1": "Indian Wedding Menswear & Sherwanis Online in the USA"
     },
     "/jewelry": {

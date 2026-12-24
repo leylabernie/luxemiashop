@@ -115,16 +115,49 @@ test('client lookup distinguishes confirmed not-found from request failures', as
       { status: 'unavailable' },
     );
 
+    let continuationRequests = 0;
+    globalThis.fetch = async (_url, options) => {
+      const body = JSON.parse(options.body);
+      if (body.variables?.after === 'cursor-1') {
+        continuationRequests += 1;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ data: { product: {
+            id: foundProduct.id,
+            handle: foundProduct.handle,
+            variants: {
+              edges: [{ node: { id: 'gid://shopify/ProductVariant/123' } }],
+              pageInfo: { hasNextPage: false, endCursor: null },
+            },
+          } } }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ data: { product: foundProduct } }),
+      };
+    };
+    const found = await shopify.fetchProductLookupByHandle('synthetic-lehenga', { fresh: true });
+    assert.equal(found.status, 'found');
+    assert.equal(found.product.handle, 'synthetic-lehenga');
+    assert.equal(continuationRequests, 1);
+    assert.equal(found.variantsTruncated, false);
+    assert.deepEqual(found.product.variants.pageInfo, { hasNextPage: false, endCursor: null });
+    assert.deepEqual(found.product.variants.edges.map(({ node }) => node.id), ['gid://shopify/ProductVariant/123']);
+
+    // An unfinished or repeated continuation is inconclusive, never a confirmed
+    // product miss or a partial product that could authorize cart deletion.
     globalThis.fetch = async () => ({
       ok: true,
       status: 200,
       json: async () => ({ data: { product: foundProduct } }),
     });
-    const found = await shopify.fetchProductLookupByHandle('synthetic-lehenga', { fresh: true });
-    assert.equal(found.status, 'found');
-    assert.equal(found.product.handle, 'synthetic-lehenga');
-    // A first page with more variants behind it must be flagged truncated.
-    assert.equal(found.variantsTruncated, true);
+    assert.deepEqual(
+      await shopify.fetchProductLookupByHandle('synthetic-lehenga', { fresh: true }),
+      { status: 'unavailable' },
+    );
 
     // Direct GID verification finds the variant (and its current handle)
     // even when the saved handle no longer resolves.

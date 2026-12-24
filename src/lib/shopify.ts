@@ -8,6 +8,7 @@ import { isHiddenBillingProductHandle } from './serviceAddOns';
 import { appendGaLinkerParams } from './gaLinker';
 import { normalizeLegacyReturnCopy } from './returnPolicyCopy';
 import { compareArrivalsNewestFirst } from './catalogCategories.mjs';
+import { collectRemainingVariantPages } from './shopifyVariantPagination';
 
 // Shopify API Configuration
 const SHOPIFY_API_VERSION = '2025-10';
@@ -337,6 +338,20 @@ const STOREFRONT_LISTING_QUERY = `
   }
 `;
 
+const PRODUCT_VARIANT_FIELDS = `
+  id
+  title
+  sku
+  barcode
+  price { amount currencyCode }
+  compareAtPrice { amount currencyCode }
+  availableForSale
+  requiresComponents
+  quantityAvailable
+  image { url altText }
+  selectedOptions { name value }
+`;
+
 const PRODUCT_BY_HANDLE_QUERY = `
   query GetProductByHandle($handle: String!) {
     product(handle: $handle) {
@@ -452,8 +467,29 @@ const PRODUCT_BY_HANDLE_QUERY = `
   }
 `;
 
+const PRODUCT_VARIANTS_BY_HANDLE_QUERY = `
+  query GetProductVariantsByHandle($handle: String!, $first: Int!, $after: String!) {
+    product(handle: $handle) {
+      id
+      handle
+      variants(first: $first, after: $after) {
+        edges { node { ${PRODUCT_VARIANT_FIELDS} } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+`;
+
+type StorefrontVariantPageData = {
+  product: {
+    id: string;
+    handle: string;
+    variants: ShopifyProduct['node']['variants'];
+  } | null;
+};
+
 const COLLECTION_BY_HANDLE_QUERY = `
-  query GetCollectionByHandle($handle: String!, $first: Int!) {
+  query GetCollectionByHandle($handle: String!, $first: Int!, $after: String) {
     collection(handle: $handle) {
       id
       title
@@ -461,7 +497,11 @@ const COLLECTION_BY_HANDLE_QUERY = `
       description
       descriptionHtml
       image { url altText }
-      products(first: $first, sortKey: CREATED, reverse: true) {
+      products(first: $first, after: $after, sortKey: CREATED, reverse: true) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
         edges {
           node {
             id
@@ -636,7 +676,7 @@ type StorefrontProductData = {
 
 type StorefrontCollectionData = {
   collection: (Omit<ShopifyCollection, 'products'> & {
-    products: { edges: ShopifyProduct[] };
+    products: { edges: ShopifyProduct[]; pageInfo: { hasNextPage: boolean; endCursor: string | null } };
   }) | null;
 };
 
@@ -728,6 +768,20 @@ export async function fetchProducts(first: number = 12, query?: string): Promise
   }
 }
 
+function assertUniqueCatalogProducts(products: ShopifyProduct[]): void {
+  const productIds = new Set<string>();
+  const productHandles = new Set<string>();
+  for (const product of products) {
+    const { id, handle } = product.node;
+    if (!id || !handle) throw new Error('Shopify returned a product without a stable ID and handle');
+    if (productIds.has(id) || productHandles.has(handle)) {
+      throw new Error('Shopify returned a duplicate product across catalog pages');
+    }
+    productIds.add(id);
+    productHandles.add(handle);
+  }
+}
+
 export async function fetchAllProducts(
   query?: string,
   onPage?: (products: ShopifyProduct[]) => void,
@@ -736,14 +790,18 @@ export async function fetchAllProducts(
     const products = await loadCatalogPages(async (first, after) => {
       const data = await storefrontApiRequest<StorefrontProductsData>(STOREFRONT_LISTING_QUERY, { first, query, ...(after ? { after } : {}) });
       if (!data) throw new Error('Shopify catalog is unavailable');
-      const connection = data.data.products;
+      const connection = data.data?.products;
+      if (!connection || !Array.isArray(connection.edges) || !connection.pageInfo) {
+        throw new Error('Shopify returned an incomplete catalog page');
+      }
       return {
-        products: (connection.edges || []).map(sanitizeProductEdge)
+        products: connection.edges.map(sanitizeProductEdge)
           .filter((product: ShopifyProduct) => !isHiddenBillingProductHandle(product.node.handle)),
-        hasNextPage: connection.pageInfo?.hasNextPage ?? false,
-        endCursor: connection.pageInfo?.endCursor,
+        hasNextPage: connection.pageInfo.hasNextPage,
+        endCursor: connection.pageInfo.endCursor,
       };
     }, onPage);
+    assertUniqueCatalogProducts(products);
     // The API orders by createdAt; this also covers records that only have a
     // publishedAt timestamp and keeps every catalog consumer newest-first.
     return products.sort(compareArrivalsNewestFirst);
@@ -857,9 +915,25 @@ export async function fetchProductLookupByHandle(
     // `data.productByHandle`.
     const product = data.data.product ? sanitizeProductNode(data.data.product) : null;
     if (product && (!isHiddenBillingProductHandle(product.handle) || options.allowHiddenBillingProduct)) {
-      const variantsTruncated = product.variants.pageInfo?.hasNextPage
-        ?? product.variants.edges.length >= 100;
-      return { status: 'found', product, variantsTruncated };
+      const variants = await collectRemainingVariantPages(product.variants, async (after) => {
+        const page = await storefrontApiRequest<StorefrontVariantPageData>(
+          PRODUCT_VARIANTS_BY_HANDLE_QUERY,
+          { handle, first: 100, after },
+          signal,
+          options.fresh,
+        );
+        if (!page?.data?.product) throw new Error('Shopify variant continuation is unavailable');
+        const nextProduct = page.data.product;
+        if (nextProduct.id !== product.id || nextProduct.handle !== product.handle) {
+          throw new Error('Shopify changed the parent product during variant pagination');
+        }
+        return nextProduct.variants;
+      });
+      return {
+        status: 'found',
+        product: { ...product, variants },
+        variantsTruncated: false,
+      };
     }
     // Shopify answered successfully with no (permitted) product: confirmed miss.
     return { status: 'not_found' };
@@ -1050,25 +1124,42 @@ export async function fetchCollectionByHandle(
   signal?: AbortSignal,
 ): Promise<ShopifyCollection | null> {
   try {
-    const data = await storefrontApiRequest<StorefrontCollectionData>(
-      COLLECTION_BY_HANDLE_QUERY,
-      { handle, first: 250 },
-      signal,
-    );
-    const collection = data?.data?.collection;
-    if (!collection) return null;
-
-    return {
-      id: collection.id,
-      title: collection.title,
-      handle: collection.handle,
-      description: collection.description || '',
-      descriptionHtml: collection.descriptionHtml || '',
-      image: collection.image || null,
-      products: (collection.products?.edges || [])
-        .map(sanitizeProductEdge)
-        .filter((product: ShopifyProduct) => !isHiddenBillingProductHandle(product.node.handle)),
-    };
+    let collection: ShopifyCollection | null = null;
+    const products = await loadCatalogPages(async (first, after) => {
+      const data = await storefrontApiRequest<StorefrontCollectionData>(
+        COLLECTION_BY_HANDLE_QUERY,
+        { handle, first, ...(after ? { after } : {}) },
+        signal,
+      );
+      const nextCollection = data?.data?.collection;
+      const connection = nextCollection?.products;
+      if (!nextCollection || !connection || !Array.isArray(connection.edges) || !connection.pageInfo) {
+        throw new Error('Shopify returned an incomplete collection page');
+      }
+      if (collection && (collection.id !== nextCollection.id || collection.handle !== nextCollection.handle)) {
+        throw new Error('Shopify changed the parent collection during pagination');
+      }
+      if (!collection) {
+        collection = {
+          id: nextCollection.id,
+          title: nextCollection.title,
+          handle: nextCollection.handle,
+          description: nextCollection.description || '',
+          descriptionHtml: nextCollection.descriptionHtml || '',
+          image: nextCollection.image || null,
+          products: [],
+        };
+      }
+      return {
+        products: connection.edges.map(sanitizeProductEdge)
+          .filter((product: ShopifyProduct) => !isHiddenBillingProductHandle(product.node.handle)),
+        hasNextPage: connection.pageInfo.hasNextPage,
+        endCursor: connection.pageInfo.endCursor,
+      };
+    });
+    if (!collection) throw new Error('Shopify returned no collection');
+    assertUniqueCatalogProducts(products);
+    return { ...collection, products };
   } catch (error) {
     if ((error as Error).name !== 'AbortError') {
       console.error(`Error fetching collection ${handle}:`, error);

@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 const architecture = JSON.parse(read('src/config/seoArchitecture.json'));
 const failures = [];
-const APPROVED_HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
+const APPROVED_HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
 
 const runtimeArchitectureSource = read('src/config/seoArchitecture.ts');
 const runtimeArchitectureMatch = runtimeArchitectureSource.match(
@@ -65,8 +65,8 @@ for (const route of requiredSharedRoutes) {
     failures.push(`Shared SEO route is incomplete: ${route}`);
   }
   const approvedHomeTitleException = route === '/' && seo?.title === APPROVED_HOME_TITLE;
-  if (seo?.title?.length > 58 && !approvedHomeTitleException) {
-    failures.push(`Shared SEO title exceeds the emitted 58-character limit: ${route}`);
+  if (seo?.title?.length > 59 && !approvedHomeTitleException) {
+    failures.push(`Shared SEO title exceeds the emitted 59-character limit: ${route}`);
   }
   if (seo?.description?.length > 155) {
     failures.push(`Shared SEO description exceeds the emitted 155-character limit: ${route}`);

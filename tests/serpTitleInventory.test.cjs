@@ -41,7 +41,8 @@ test('no prerendered page title is truncated or repeats the brand', async () => 
     const emitted = clampTitle(route.title, undefined, route.titleMaxLength);
     if (emitted.includes('…')) failures.push(`${route.path}: truncated -> ${emitted}`);
     if ((emitted.match(/LuxeMia/g) || []).length > 1) failures.push(`${route.path}: duplicate brand -> ${emitted}`);
-    if (!emitted.endsWith(' | LuxeMia')) failures.push(`${route.path}: missing brand suffix -> ${emitted}`);
+    const expectedSuffix = route.path === '/' ? ' | LuxeMia.shop' : ' | LuxeMia';
+    if (!emitted.endsWith(expectedSuffix)) failures.push(`${route.path}: missing brand suffix -> ${emitted}`);
   }
   assert.deepEqual(failures, [], failures.join('\n'));
 });

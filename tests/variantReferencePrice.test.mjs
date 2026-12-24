@@ -76,7 +76,10 @@ test('the genuine unstitched discount survives separate selected-variant and def
   const [unstitched, stitched] = product.variants.edges.map(edge => edge.node);
   for (const id of [undefined, unstitched.id, stitched.id, unstitched.id, 'not-a-variant']) {
     const html = renderProduct(product, id);
-    if (id === stitched.id) assert.doesNotMatch(html, /line-through|You save/);
+    if (id === 'not-a-variant') {
+      assert.match(html, /This variant link does not match a current option/);
+      assert.doesNotMatch(html, /103\.25|132\.37|22% off/);
+    } else if (id === stitched.id) assert.doesNotMatch(html, /line-through|You save/);
     else {
       assert.match(html, /line-through/);
       assert.match(html, /132\.37/);
@@ -104,7 +107,7 @@ test('product metadata uses the selected variant price and only its valid refere
   assert.match(source, /node\.id === selectedVariantId/);
   assert.match(source, /variantSelection\?\.key === selectionKey \? variantSelection\.id : null/);
   assert.match(source, /key=\{`\$\{product\.id\}:\$\{selectionKey\}`\}/);
-  assert.match(source, /node\.id === requestedVariantId \|\| node\.id\.endsWith/);
+  assert.match(source, /findRequestedVariant\(product\.variants\.edges, requestedVariantId\)/);
   assert.match(source, /const schemaReferencePrice = getVariantReferencePrice\(schemaVariant\)/);
   assert.match(source, /price: schemaVariant\?\.price\.amount/);
   assert.match(source, /originalPrice: schemaReferencePrice\?\.amount/);

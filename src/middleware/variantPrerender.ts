@@ -1,18 +1,16 @@
 import type { ShopifyProduct } from './shopifyProxy.js';
 import { getVariantReferencePrice } from '../lib/variantReferencePrice.js';
+import { findRequestedVariant, hasExplicitVariantId, selectVariantForRequest } from '../lib/productVariantSelection.js';
 
 type Variant = ShopifyProduct['variants']['edges'][number]['node'];
 
-// Match ProductInfo's initial selection, including unavailable/invalid links.
+// No parameter uses the normal default. An explicit parameter resolves only
+// the exact edge, including a sold-out edge; invalid/unknown IDs return nothing.
 // Never mutate the shared snapshot: successive A/B/A requests must be isolated.
-export function selectInitialVariant(product: ShopifyProduct, requestedId: string | null): Variant | undefined {
-  const variants = product.variants.edges.map(({ node }) => node);
-  const requested = requestedId
-    ? variants.find(node => node.id === requestedId || node.id.endsWith(`/${requestedId}`))
-    : undefined;
-  return (requested?.availableForSale !== false ? requested : undefined)
-    ?? variants.find(node => node.availableForSale !== false)
-    ?? variants[0];
+export function selectInitialVariant(product: ShopifyProduct, requestedId?: string | null): Variant | undefined {
+  const edges = product.variants.edges;
+  if (hasExplicitVariantId(requestedId)) return findRequestedVariant(edges, requestedId);
+  return selectVariantForRequest(edges, requestedId);
 }
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -52,9 +50,7 @@ function replaceRegion(html: string, name: string, replacement: string): string 
   return html.slice(0, from + start.length) + replacement + html.slice(to);
 }
 
-// Read only our build-generated, JSON-escaped snapshot. No script evaluation,
-// schema editing or replacement of arbitrary page text is permitted here.
-export function personalizeProductPrerender(html: string, handle: string, requestedId: string | null): string | null {
+function readPrerenderProduct(html: string, handle: string): ShopifyProduct | null {
   try {
     const payload = html.match(/<script>window\.__INITIAL_PRODUCT_DATA__ = (\{[\s\S]*?\});<\/script>/)?.[1];
     if (!payload) return null;
@@ -62,6 +58,37 @@ export function personalizeProductPrerender(html: string, handle: string, reques
     const product: ShopifyProduct = snapshot.product;
     if (snapshot.handle !== handle || product?.handle !== handle || !Array.isArray(product.variants?.edges)
       || !Array.isArray(product.images?.edges)) return null;
+    return product;
+  } catch {
+    return null;
+  }
+}
+
+function hasCompleteVariantConnection(product: ShopifyProduct): boolean {
+  const connection = product.variants;
+  if (!connection.pageInfo || connection.pageInfo.hasNextPage !== false) return false;
+  const ids = new Set<string>();
+  for (const edge of connection.edges) {
+    const id = edge?.node?.id;
+    if (typeof id !== 'string' || !id || ids.has(id)) return false;
+    ids.add(id);
+  }
+  return true;
+}
+
+function invalidVariantResponse(): Response {
+  return new Response('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Variant Not Found — LuxeMia</title></head><body><main><h1>Variant Not Found</h1><p>This variant link does not match a current option. No different size, price, or availability has been substituted.</p></main></body></html>', {
+    status: 404,
+    headers: { ...VARIANT_HTML_HEADERS, 'X-Robots-Tag': 'noindex, nofollow' },
+  });
+}
+
+// Read only our build-generated, JSON-escaped snapshot. No script evaluation,
+// schema editing or replacement of arbitrary page text is permitted here.
+export function personalizeProductPrerender(html: string, handle: string, requestedId: string | null): string | null {
+  try {
+    const product = readPrerenderProduct(html, handle);
+    if (!product) return null;
     const variant = selectInitialVariant(product, requestedId);
     if (!variant || !Number.isFinite(Number(variant.price?.amount)) || Number(variant.price.amount) < 0
       || !/^[A-Z]{3}$/.test(variant.price.currencyCode)) return null;
@@ -109,7 +136,13 @@ export async function renderPrerenderedVariant(request: Request, handle: string,
       headers, signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) return null;
-    const html = personalizeProductPrerender(await response.text(), handle, requestedId);
+    const source = await response.text();
+    const product = readPrerenderProduct(source, handle);
+    if (hasExplicitVariantId(requestedId) && product && hasCompleteVariantConnection(product)
+      && !findRequestedVariant(product.variants.edges, requestedId)) {
+      return invalidVariantResponse();
+    }
+    const html = personalizeProductPrerender(source, handle, requestedId);
     return html === null ? null : new Response(html, { status: 200, headers: VARIANT_HTML_HEADERS });
   } catch {
     return null;

@@ -14,7 +14,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fetchCompleteStorefrontCatalog } = require('./storefront-catalog.cjs');
+const {
+  fetchCompleteStorefrontCatalog,
+  productVariantsPageQuery,
+} = require('./storefront-catalog.cjs');
 const { SHIPPING_TIMING_NOTICE } = require('../src/config/shippingTiming.cjs');
 const esbuild = require('esbuild');
 const {
@@ -167,6 +170,10 @@ const ALL_PRODUCTS_QUERY = `
                   value
                 }
               }
+            }
+            pageInfo {
+              hasNextPage
+              endCursor
             }
           }
           options {
@@ -1070,6 +1077,8 @@ async function fetchAllProducts() {
     url: SHOPIFY_STOREFRONT_URL,
     token: SHOPIFY_STOREFRONT_TOKEN,
     query: ALL_PRODUCTS_QUERY,
+    variantQuery: productVariantsPageQuery(),
+    completeVariants: true,
     fetchImpl: fetch,
   });
   return products.filter(product => product.availableForSale !== false && !HIDDEN_BILLING_PRODUCT_HANDLES.has(product.handle));

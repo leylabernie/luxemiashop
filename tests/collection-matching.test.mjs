@@ -194,8 +194,29 @@ test('a failed later catalog page cannot be cached as a complete catalog', async
     return { products: [1], hasNextPage: true, endCursor: 'next' };
   }), /network failed/);
 });
-test('catalog stops safely when a pagination cursor fails to advance', async () => {
+test('catalog rejects incomplete metadata and repeated or cyclic cursors', async () => {
+  for (const page of [
+    { products: [] },
+    { products: [], hasNextPage: 'false' },
+    { products: [], hasNextPage: false, endCursor: 42 },
+  ]) {
+    await assert.rejects(loadCatalogPages(async () => page), /incomplete catalog pagination metadata/);
+  }
   await assert.rejects(loadCatalogPages(async () => ({ products: [], hasNextPage: true, endCursor: null })), /did not advance/);
+
+  const cursors = ['next', 'other', 'next'];
+  let request = 0;
+  await assert.rejects(loadCatalogPages(async () => ({
+    products: [], hasNextPage: true, endCursor: cursors[request++],
+  })), /did not advance to a new cursor/);
+});
+
+test('catalog enforces its page cap and validates the configured cap', async () => {
+  let request = 0;
+  await assert.rejects(loadCatalogPages(async () => ({
+    products: [], hasNextPage: true, endCursor: `cursor-${++request}`,
+  }), undefined, { maxPages: 2 }), /exceeded 2 catalog pages/);
+  await assert.rejects(loadCatalogPages(async () => ({ products: [], hasNextPage: false }), undefined, { maxPages: 0 }), /Invalid catalog page limit/);
 });
 
 const { useShopifyProducts } = await loadSource('src/hooks/useShopifyProducts.ts');

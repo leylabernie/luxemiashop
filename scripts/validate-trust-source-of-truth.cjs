@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const HOME_TITLE = 'Indian Ethnic Wear Online USA | LuxeMia';
-const HOME_DESCRIPTION = 'Shop authentic South Asian bridal wear, sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and supported markets.';
+const HOME_TITLE = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop';
+const HOME_DESCRIPTION = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.';
 const SHIPPING_TITLE = 'Shipping Policy & International Rates | LuxeMia';
 const failures = [];
 
@@ -23,7 +23,8 @@ function requireFile(relative) {
 function requireAll(relative, snippets) {
   const source = requireFile(relative);
   for (const snippet of snippets) {
-    if (!source.includes(snippet)) failures.push(`${relative} missing required value: ${snippet}`);
+    const escaped = snippet.replace(/&/g, '&amp;');
+    if (!source.includes(snippet) && !source.includes(escaped)) failures.push(`${relative} missing required value: ${snippet}`);
   }
 }
 

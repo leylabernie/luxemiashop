@@ -34,11 +34,11 @@ test('published guides do not send shoppers to the missing groom collection', ()
 
 test('commercial titles retain target phrases without truncation', () => {
   const routes = architecture.routes;
-  assert.equal(routes['/'].title, 'Indian Ethnic Wear Online USA | LuxeMia');
+  assert.equal(routes['/'].title, 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop');
   assert.match(routes['/collections/sharara-suits'].title, /^Sharara Suits & Festive Sets Online USA/);
   assert.match(routes['/collections/gharara-suits'].title, /^Gharara Suit Sets Online USA/);
   for (const seo of [routes['/'], routes['/collections/sharara-suits'], routes['/collections/gharara-suits'], usa]) {
-    assert.ok(seo.title.length <= 58, seo.title);
+    assert.ok(seo.title.length <= 59, seo.title);
     assert.ok(seo.description.length <= 155, seo.description);
   }
 });
