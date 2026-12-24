@@ -1095,12 +1095,14 @@ export function selectLatestHomepageImagery(data, options = {}) {
  *   3. categories.lehengas    -> Mughal Paisley & Geometric (Royal Fuchsia, $356.78)
  *   4. promos['bridal-party'] -> Rajputana Palace & Motifs (Rani Magenta, $415.44)
  *
- * These preview-only listings are NEVER rendered directly: they carry local
- * `/images/bridal-vol3/` photos with no numeric variant IDs, no cart, and no
- * add-to-bag. They are used only as design-family identifiers for homepage
- * deduplication, and as the tier-1 lookup key for `applyCuratedBridalVol3Slots`
- * (Vol-3 design imported into Shopify -> adopt its live CDN media). Until such
- * an import happens, each slot resolves to HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.
+ * These listings carry local `/images/bridal-vol3/` photos until imported
+ * into Shopify; the middleware serves them through the local Bridal Vol. 3
+ * fallback catalog. Here they are used as design-family identifiers for
+ * homepage deduplication and as an empty-slot fill for
+ * `applyCuratedBridalVol3Slots` ONLY when the design is present in the live
+ * Shopify payload. Homepage slots are otherwise filled dynamically from the
+ * live catalog — no product handle is hard-coded as a pin, so a retired
+ * featured product is automatically replaced by the next live product.
  */
 export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS = {
   heroWeddingEdit: {
@@ -1150,144 +1152,20 @@ export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS = {
 };
 
 /**
- * Verified, fully purchasable catalog products that replace each preview-only
- * Vol-3 slot. Re-verified live on 2026-12-24 (PDPs and category pages HTTP
- * 200, in stock, add-to-bag enabled) after the previous pins were retired
- * from the catalog. Prices are the live sale prices shown on 2026-12-24.
- * Distinct design families — no product or colorway is duplicated across
- * the homepage.
- *   1. hero['wedding-edit']   -> Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding ($850.00)
- *   2. hero['lehengas-suits'] -> Embroidered Anarkali Suit in Onion Pink Silk Blend for Wedding Guest ($114.00)
- *   3. categories.lehengas    -> Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear ($349.00)
- *   4. promos['bridal-party'] -> Onion Dusty Rose Viscose Tissue Bridal Lehenga ($341.00)
- *   5. categories.sarees      -> Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree ($148.00)
- *   6. categories.suits       -> Purple Viscose Jacquard Embroidered Gharara Suit ($48.00)
- *   7. categories.indowestern -> Beaded Corset Draped Skirt Set in Grey Crepe for Cocktail ($110.00)
- *   8. categories.menswear    -> Floral Kurta Pajama in Black Silk Blend for Weddings ($65.00)
- *   9. categories.kids        -> Girls Embroidered Salwar Suit in Navy Blue Velvet for Eid ($65.00)
- *  10. categories.jewelry     -> Kundan Bridal Necklace Set in Teal Pearl Antique Gold for Weddings ($178.26)
- *
- * Intrinsic image dimensions are intentionally omitted on slots 2 and 4-10:
- * the picks were verified via the live product/category pages rather than a
- * Storefront API image query, and no homepage consumer renders entry
- * dimensions (tiles paint at fixed sizes; `width`/`height` are carried purely
- * as metadata). Do not guess them — populate from live Shopify data on the
- * next catalog sync.
- */
-export const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
-  heroWeddingEdit: {
-    handle: 'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
-    title: 'Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding',
-    price: 850,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-satin-silk-floral-embroidered-lehenga-choli-1.jpg?v=1796243253&width=1120',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/crimson-red-satin-silk-floral-embroidered-lehenga-choli-1.jpg?v=1796243253&width=1120&format=webp',
-    alt: 'Model wearing a ruby red zardozi embroidered silk lehenga choli with matching sheer net dupatta and heavy floral work',
-    width: 1194,
-    height: 1600,
-    createdAt: '2026-12-02T20:27:32Z',
-  },
-  heroLehengasSuits: {
-    handle: "embroidered-anarkali-suit-in-onion-pink-silk-blend-for-wedding-guest",
-    title: "Embroidered Anarkali Suit in Onion Pink Silk Blend for Wedding Guest",
-    price: 114,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Onion-Pink-Fandy-Silk-Occasional-Wear-Embroidery-Work-Readymade-Plus-Size-Anarakali-Suit-6739-234-B_1.jpg?v=1797607892&width=1080",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Onion-Pink-Fandy-Silk-Occasional-Wear-Embroidery-Work-Readymade-Plus-Size-Anarakali-Suit-6739-234-B_1.jpg?v=1797607892&width=1080&format=webp",
-    alt: "Embroidered Anarkali Suit in Onion Pink Silk Blend for Wedding Guest",
-    createdAt: null,
-  },
-  categoryLehengas: {
-    handle: 'champagne-gold-zari-embroidered-net-lehenga-choli',
-    title: 'Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear',
-    price: 349,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/champagne-gold-net-sequin-lehenga-choli-1.jpg?v=1796243139&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/champagne-gold-net-sequin-lehenga-choli-1.jpg?v=1796243139&width=900&format=webp',
-    alt: 'Champagne gold net lehenga choli with heavy zari and sequin embroidery paired with matching dupatta',
-    width: 1194,
-    height: 1600,
-    createdAt: '2026-12-02T20:25:38Z',
-  },
-  promoBridalParty: {
-    handle: "onion-dusty-rose-viscose-tissue-bridal-lehenga",
-    title: "Onion Dusty Rose Viscose Tissue Bridal Lehenga",
-    price: 341,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_3e393e4c-1f49-416b-b7b2-f568a95a2df0.jpg?v=1797879484&width=960",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_3e393e4c-1f49-416b-b7b2-f568a95a2df0.jpg?v=1797879484&width=960&format=webp",
-    alt: "Onion dusty rose viscose tissue bridal lehenga full-length model view with sequin, bead, pearl, and zari embroidery",
-    createdAt: null,
-  },
-  categorySarees: {
-    handle: "ivory-cream-red-blouse-soft-silk-blend-embroidered-saree",
-    title: "Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree",
-    price: 148,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=900",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=900&format=webp",
-    alt: "Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree - full length view",
-    createdAt: null,
-  },
-  categorySuits: {
-    handle: "purple-viscose-jacquard-embroidered-gharara-suit",
-    title: "Purple Viscose Jacquard Embroidered Gharara Suit",
-    price: 48,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_4d11d4bd-b57e-456b-8b31-2cba1624a6e0.jpg?v=1797881235&width=900",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_4d11d4bd-b57e-456b-8b31-2cba1624a6e0.jpg?v=1797881235&width=900&format=webp",
-    alt: "Purple viscose jacquard embroidered gharara suit full-length standing view with zari border and silk blend dupatta",
-    createdAt: null,
-  },
-  categoryIndowestern: {
-    handle: "beaded-corset-draped-skirt-set-in-grey-crepe-for-cocktail",
-    title: "Beaded Corset Draped Skirt Set in Grey Crepe for Cocktail",
-    price: 110,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/INDO_20WESTERN_201-0-2026-12-12_18_06_30.jpg?v=1797617063&width=900",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/INDO_20WESTERN_201-0-2026-12-12_18_06_30.jpg?v=1797617063&width=900&format=webp",
-    alt: "Beaded Corset Draped Skirt Set in Grey Crepe front full-length model view",
-    createdAt: null,
-  },
-  categoryMenswear: {
-    handle: "floral-kurta-pajama-in-black-silk-blend-for-weddings",
-    title: "Floral Kurta Pajama in Black Silk Blend for Weddings",
-    price: 65,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Outluk_20Wedding_2046_2017-16-2026-12-09_17_53_24.jpg?v=1797617115&width=900",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Outluk_20Wedding_2046_2017-16-2026-12-09_17_53_24.jpg?v=1797617115&width=900&format=webp",
-    alt: "Black silk blend floral embroidered kurta pajama front full view for men",
-    createdAt: null,
-  },
-  categoryKids: {
-    handle: "girls-embroidered-salwar-suit-in-navy-blue-velvet-for-eid",
-    title: "Girls Embroidered Salwar Suit in Navy Blue Velvet for Eid",
-    price: 65,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Velvet-Eid-Wear-Embroidery-Work-Redymade-Salwar-Suit-RRK-033_1.jpg?v=1797615753&width=900",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Velvet-Eid-Wear-Embroidery-Work-Redymade-Salwar-Suit-RRK-033_1.jpg?v=1797615753&width=900&format=webp",
-    alt: "Girls Embroidered Salwar Suit in Navy Blue Velvet full front view with sheer organza dupatta",
-    createdAt: null,
-  },
-  categoryJewelry: {
-    handle: "teal-emerald-pearl-kundan-bridal-set",
-    title: "Kundan Bridal Necklace Set in Teal Pearl Antique Gold for Weddings",
-    price: 178.26,
-    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/nzGlrybrtjkpQwtV.png?v=1796760997&width=900",
-    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/nzGlrybrtjkpQwtV.png?v=1796760997&width=900&format=webp",
-    alt: "Teal emerald pearl Kundan bridal jewelry set with antique gold finish",
-    createdAt: null,
-  },
-};
-
-/**
- * Resolves the homepage's four bridal & lehenga feature slots and its Shop by
- * Category tiles so that every rendered entry is purchasable. Per bridal slot,
- * in order:
- *   1. the Royal Bridal Silk Vol-3 design, when it has been imported into
- *      Shopify (adopt its live CDN media and variant pricing automatically);
- *   2. otherwise the verified catalog replacement
- *      (HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS) whenever the slot has any
- *      incoming content — build-time snapshot, live selection, or a
- *      preview-only `/images/bridal-vol3/` listing. A preview-only listing is
- *      never returned, and a live selection never displaces the verified
- *      product the slot was curated to feature;
- *   3. otherwise the slot is unfilled: normalize to `null`.
- * Category tiles carry no curated Vol-3 design, so they follow the same
- * contract via `pinSlot`: the incoming slot (live pick or committed snapshot)
- * is replaced with its verified purchasable pick, or normalized to `null`
- * when unfilled.
+ * Fills the homepage's bridal feature slots and Shop by Category tiles from
+ * the dynamic live-catalog selection. Rotating-catalog contract: no slot is
+ * ever pinned to a hard-coded product handle, so when a featured product
+ * retires the next live product takes its place instead of linking to a
+ * retired PDP (middleware also 301s any stale retired-product link to the
+ * closest live collection). Per slot, in order:
+ *   1. the incoming dynamic entry, upgraded to live CDN media/pricing when
+ *      its handle is present in the live payload (same product, fresh data);
+ *   2. for curated Bridal Vol-3 slots only, when the slot is empty, the Vol-3
+ *      design if it has been imported into Shopify (live in the payload);
+ *   3. otherwise the slot stays unfilled (`null`) and consumers render their
+ *      generic fallback.
+ * Incoming preview-only Vol-3 entries (served by the middleware local
+ * fallback catalog) are preserved as-is.
  */
 export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
   if (!imagery) return imagery;
@@ -1313,17 +1191,15 @@ export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
     }
   }
 
-  const resolveSlot = (curated, verified, incoming) => {
-    const liveVol3 = liveByHandle.get(curated.handle);
-    if (liveVol3) return liveVol3;
-    if (incoming) return { ...verified };
-    return null;
+  const upgradeIfLive = (incoming) => {
+    if (!incoming?.handle) return incoming ?? null;
+    const live = liveByHandle.get(incoming.handle);
+    return live ? { ...incoming, ...live } : incoming;
   };
-
-  // Category tiles have no curated Vol-3 design: whenever the slot carries any
-  // incoming content (live pick or committed snapshot), pin the verified
-  // purchasable catalog product instead of the auto-selected newest listing.
-  const pinSlot = (verified, incoming) => (incoming ? { ...verified } : null);
+  const resolveSlot = (curated, incoming) => {
+    if (incoming) return upgradeIfLive(incoming);
+    return liveByHandle.get(curated.handle) || null;
+  };
 
   return {
     ...imagery,
@@ -1331,12 +1207,10 @@ export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
       ...imagery.hero,
       'wedding-edit': resolveSlot(
         CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.heroWeddingEdit,
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.heroWeddingEdit,
         imagery.hero?.['wedding-edit'],
       ),
       'lehengas-suits': resolveSlot(
         CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.heroLehengasSuits,
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.heroLehengasSuits,
         imagery.hero?.['lehengas-suits'],
       ),
     },
@@ -1344,42 +1218,21 @@ export function applyCuratedBridalVol3Slots(imagery, livePayload = null) {
       ...imagery.categories,
       lehengas: resolveSlot(
         CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.categoryLehengas,
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryLehengas,
         imagery.categories?.lehengas,
       ),
-      sarees: pinSlot(
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categorySarees,
-        imagery.categories?.sarees,
-      ),
-      suits: pinSlot(
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categorySuits,
-        imagery.categories?.suits,
-      ),
-      indowestern: pinSlot(
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryIndowestern,
-        imagery.categories?.indowestern,
-      ),
-      menswear: pinSlot(
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryMenswear,
-        imagery.categories?.menswear,
-      ),
-      kids: pinSlot(
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryKids,
-        imagery.categories?.kids,
-      ),
-      jewelry: pinSlot(
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.categoryJewelry,
-        imagery.categories?.jewelry,
-      ),
+      sarees: upgradeIfLive(imagery.categories?.sarees),
+      suits: upgradeIfLive(imagery.categories?.suits),
+      indowestern: upgradeIfLive(imagery.categories?.indowestern),
+      menswear: upgradeIfLive(imagery.categories?.menswear),
+      kids: upgradeIfLive(imagery.categories?.kids),
+      jewelry: upgradeIfLive(imagery.categories?.jewelry),
     },
     promos: {
       ...imagery.promos,
       'bridal-party': resolveSlot(
         CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS.promoBridalParty,
-        HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS.promoBridalParty,
         imagery.promos?.['bridal-party'],
       ),
     },
   };
 }
-

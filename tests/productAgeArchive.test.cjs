@@ -35,7 +35,7 @@ test('fixed authorized age batch is exact, reversible, and preserves current mer
   assert.equal(baseline.retired.length, 1300);
   assert.equal(baseline.reversiblyArchived.length, 342);
 });
-test('real middleware rejects archives before stale prerender/live lookup and retains unrelated response paths', async () => {
+test('real middleware confirms archive absence against live lookup (never stale prerender) then 301s to a live collection and retains unrelated response paths', async () => {
   let lookups = 0;
   const output = await build({entryPoints:[path.join(root,'middleware.ts')],bundle:true,write:false,format:'cjs',platform:'node',packages:'external',plugins:[{
     name:'archive-fixtures', setup(b) {
@@ -51,11 +51,15 @@ test('real middleware rejects archives before stale prerender/live lookup and re
     }
   }]});
   const m={exports:{}};new Function('require','module','exports','archiveLookup',output.outputFiles[0].text)(require,m,m.exports,()=>lookups++);
+  const evergreenTargets = new Set(['/collections/anarkali-suits','/collections/bridal-lehengas','/collections/sharara-suits','/indowestern','/jewelry','/kids','/lehengas','/menswear','/new-arrivals','/sarees','/suits']);
   for(const handle of archived) for(const suffix of ['', '?variant=123&utm_source=dot_qa']) {
     const r=await m.exports.default(new Request(`https://luxemia.shop/product/${handle}${suffix}`));
-    assert.equal(r.status,404,handle);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.doesNotMatch(await r.text(),/ProductGroup|InStock|Add to cart/);
+    assert.equal(r.status,301,handle);
+    const location=new URL(r.headers.get('location'));
+    assert.ok(evergreenTargets.has(location.pathname),`${handle} -> ${location.pathname}`);
+    assert.doesNotMatch(await r.text(),/ProductGroup|InStock|Add to cart/);
   }
-  assert.equal(lookups,0);
+  assert.equal(lookups,archived.length*2);
   const originalFetch = globalThis.fetch;
   let retained;
   try {
@@ -65,7 +69,9 @@ test('real middleware rejects archives before stale prerender/live lookup and re
   assert.equal(retained.status, 200);
   assert.match(await retained.text(), /Retained/);
   const permanent=await m.exports.default(new Request('https://luxemia.shop/product/permanently-retired-fixture'));
-  assert.equal(permanent.status,410);
+  assert.equal(permanent.status,301);
+  assert.equal(new URL(permanent.headers.get('location')).pathname,'/new-arrivals');
+  assert.equal(lookups,archived.length*2+1);
 });
 test('checked-in shopping links and public exports contain no exact archived paths', () => {
   for (const file of ['src/data/blogPosts.ts','src/data/seoGrowthBlogPosts.ts','public/feeds/meta-catalog.csv','public/LUXEMIA-115-PRODUCTS-COLOR-VARIANTS-SEP19.txt','public/LUXEMIA-CATALOG-FIXED.txt','public/LUXEMIA-CATALOG-v2-FIXED.csv']) {

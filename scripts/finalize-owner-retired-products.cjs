@@ -3,7 +3,7 @@
 /**
  * Preserve the deliberate retirement of the two products the owner removed
  * during the catalog-cleanup release. They have no verified one-to-one
- * replacement, so their former product URLs must return a real 410 Gone rather
+ * replacement, so their former product URLs must redirect (301) rather
  * than an unresolved 404 or an unrelated redirect.
  *
  * This finalizer is idempotent and runs before the product-retirement lifecycle
@@ -14,7 +14,7 @@ const path = require('path');
 
 // Apply controlled, owner-approved catalog additions first. The catalog 35757
 // sherwanis now have reviewed, brand-free media and are deliberately released
-// from their temporary 410 quarantine before downstream validation.
+// from their temporary retirement quarantine before downstream validation.
 require('./apply-approved-sherwani-sitemap-additions.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -97,5 +97,5 @@ for (const pathname of REQUIRED_RETIRED_PATHS) {
 }
 
 console.log(
-  `[owner-retired-products] OK — ${REQUIRED_RETIRED_HANDLES.length} owner-removed product URLs are explicitly retired with 410 Gone handling and excluded from the approved sitemap inventory.`,
+  `[owner-retired-products] OK — ${REQUIRED_RETIRED_HANDLES.length} owner-removed product URLs are explicitly retired with confirmed-retired 301 handling and excluded from the approved sitemap inventory.`,
 );

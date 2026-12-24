@@ -65,7 +65,7 @@ lines.push('');
 lines.push('- [Sitemap index](https://luxemia.shop/sitemap.xml)');
 lines.push('- [Merchant product feed (Google Merchant Center format)](https://luxemia.shop/merchant-feed.xml)');
 lines.push('- [OpenAI search product feed, gzip JSONL](https://luxemia.shop/openai-search-products.jsonl.gz)');
-lines.push('- Product page pattern: https://luxemia.shop/product/{handle} (the legacy /products/{handle} route redirects there). Retired products return 410 and are excluded from sitemaps and feeds.');
+lines.push('- Product page pattern: https://luxemia.shop/product/{handle} (the legacy /products/{handle} route redirects there). Retired products permanently redirect (301) to the closest live parent collection and are excluded from sitemaps and feeds.');
 lines.push('');
 lines.push('## Help, policies and company');
 lines.push('');

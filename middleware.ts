@@ -54,8 +54,9 @@ const PRODUCT_301_REDIRECTS: Record<string, string> = {
 
 };
 
-// Combine manual GONE_ROUTES with auto-discovered dead product handles from build.
-// This produces 410 Gone for any /product/{handle} in the set.
+// Auto-discovered dead product handles from the build-time catalog capture.
+// Membership classifies a /product/{handle} as confirmed retired for the
+// product-routing redirect below (never a blanket keyword redirect).
 function isGoneProductPath(pathname: string): boolean {
   if (!pathname.startsWith('/product/')) return false;
   const handle = pathname.replace('/product/', '');
@@ -64,29 +65,45 @@ function isGoneProductPath(pathname: string): boolean {
 
 function suggestLiveCollectionForRetiredPath(pathname: string): { href: string; label: string } {
   const slug = pathname.toLowerCase();
-  if (slug.includes('couple')) return { href: '/collections/couple-outfits', label: 'Shop Couple Outfits' };
-  if (slug.includes('banarasi')) return { href: '/collections/banarasi-sarees', label: 'Shop Banarasi Sarees' };
+  // Targets are evergreen, currently stocked parent collections only: never an
+  // empty collection (couple-outfits, blouses, banarasi-sarees and
+  // ready-to-wear-palazzo-suits have no current listings) and never another
+  // product page, so a retired handle cannot chain into a second retirement.
+  if (slug.includes('couple')) return { href: '/menswear', label: 'Shop Menswear & Sherwanis' };
+  if (
+    slug.includes('jewel') || slug.includes('necklace') || slug.includes('earring') ||
+    slug.includes('kundan') || slug.includes('bangle')
+  ) return { href: '/jewelry', label: 'Shop Jewelry' };
   if (slug.includes('saree') || slug.includes('sari')) return { href: '/sarees', label: 'Shop Wedding & Party Sarees' };
   if (slug.includes('bridal') && slug.includes('lehenga')) return { href: '/collections/bridal-lehengas', label: 'Shop Bridal Lehengas' };
   if (slug.includes('lehenga') || slug.includes('lehnga') || slug.includes('chaniya')) return { href: '/lehengas', label: 'Shop Bridal & Wedding Lehengas' };
-  if (slug.includes('sharara') || slug.includes('gharara')) return { href: '/collections/sharara-suits', label: 'Shop Sharara Suits' };
+  if (slug.includes('sharara')) return { href: '/collections/sharara-suits', label: 'Shop Sharara Suits' };
   if (slug.includes('anarkali') || slug.includes('gown')) return { href: '/collections/anarkali-suits', label: 'Shop Anarkali Suits' };
-  if (slug.includes('palazzo') || slug.includes('plazzo')) return { href: '/collections/ready-to-wear-palazzo-suits', label: 'Shop Ready-to-Wear Palazzo Suits' };
-  if (slug.includes('sherwani') || slug.includes('kurta-pajama') || slug.includes('groom') || slug.includes('men-s') || slug.includes('mens')) {
+  if (slug.includes('kid') || slug.includes('boys') || slug.includes('girls')) return { href: '/kids', label: 'Shop Kids Ethnic Wear' };
+  if (
+    slug.includes('sherwani') || slug.includes('kurta-pajama') || slug.includes('groom') ||
+    slug.includes('men-s') || slug.includes('mens')
+  ) {
     return { href: '/menswear', label: 'Shop Menswear & Sherwanis' };
   }
-  if (slug.includes('blouse')) return { href: '/collections/blouses', label: 'Shop Saree & Lehenga Blouses' };
+  if (slug.includes('blouse')) return { href: '/sarees', label: 'Shop Wedding & Party Sarees' };
   if (slug.includes('indo-western') || slug.includes('indowestern') || slug.includes('coord') || slug.includes('jumpsuit')) {
     return { href: '/indowestern', label: 'Shop Indo-Western Styles' };
   }
-  if (slug.includes('suit') || slug.includes('salwar') || slug.includes('pakistani') || slug.includes('kurti')) {
+  if (
+    slug.includes('suit') || slug.includes('salwar') || slug.includes('pakistani') ||
+    slug.includes('kurti') || slug.includes('palazzo') || slug.includes('plazzo') ||
+    slug.includes('patiala') || slug.includes('patiyala') || slug.includes('gharara')
+  ) {
     return { href: '/suits', label: 'Shop Salwar Kameez & Suits' };
   }
   return { href: '/new-arrivals', label: 'Shop New Arrivals' };
 }
 
 // Helper: emit a 410 Gone response with proper noindex headers and helpful
-// shopper navigation into the closest active LuxeMia category.
+// shopper navigation into the closest active LuxeMia category. Reserved for
+// retired non-product URLs; retired products permanently redirect in the
+// product routing below.
 function return410(pathname = ''): Response {
   const suggestion = suggestLiveCollectionForRetiredPath(pathname);
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">` +
@@ -504,11 +521,12 @@ async function routeRequest(request: Request): Promise<Response> {
     }
   }
 
-  // Owner-authorized reversible archives must never serve stale prerenders or
-  // redirect into an unavailable garment. Do not add these to permanent 410s.
-  if (pathname.startsWith('/product/') && isReversiblyArchivedProduct(pathname.slice('/product/'.length))) {
-    return return404(request);
-  }
+  // Reversible archives and other confirmed-retired product handles are not
+  // short-circuited here: product routing below confirms absence against live
+  // Shopify and the local jewelry/Bridal Vol. 3 catalogs first (so a
+  // reactivated product serves 200 again), then permanently redirects the
+  // confirmed-retired handle to its closest live parent collection. Stale
+  // prerenders for retired handles are never served.
 
   // Preserve search equity when a legacy product has a confirmed replacement.
   if (PRODUCT_301_REDIRECTS[pathname]) {
@@ -519,10 +537,13 @@ async function routeRequest(request: Request): Promise<Response> {
     return Response.redirect(redirectTarget.toString(), 301);
   }
 
-  // 410 Gone check — explicit, confirmed retired URLs only.
-  // Confirmed replacement redirects above take precedence; every remaining
-  // retired URL stays 410 instead of falling through to a generic redirect.
-  if (GONE_ROUTES.has(pathname) || isGoneProductPath(pathname)) {
+  // 410 Gone check — explicit, confirmed retired NON-PRODUCT URLs only.
+  // Confirmed one-to-one replacement redirects above take precedence.
+  // Retired /product/ URLs (manual Gone routes, auto-discovered gone handles,
+  // and reversible archives) are handled in product routing below: after live
+  // and local-catalog confirmation, they 301 to the closest live parent
+  // collection so catalog rotation never leaks 404 traffic.
+  if (!pathname.startsWith('/product/') && GONE_ROUTES.has(pathname)) {
     return return410(pathname);
   }
 
@@ -555,17 +576,32 @@ async function routeRequest(request: Request): Promise<Response> {
   }
 
   // Product pages use one response path for crawlers and shoppers. Existing
-  // prerenders are fastest; products added since the latest deployment fall
-  // back to live Shopify rendering. Upstream failures stay 503. A confirmed
-  // miss without an explicit replacement stays a real 404: a handle's spelling
-  // is not evidence that a broad collection is the same garment. Explicit
-  // 410/reversible-archive handles are handled above.
+  // prerenders are fastest for live products; products added since the latest
+  // deployment fall back to live Shopify rendering, then the local jewelry and
+  // Bridal Vol. 3 catalogs. Upstream failures stay 503.
+  //
+  // Confirmed-retired handles (manual Gone routes, auto-discovered gone
+  // handles, reversible archives) skip the prerender shortcut so a stale
+  // prerender can never resurrect a retired garment. They are served only if
+  // live/local lookup finds them again (reactivation); once absence is
+  // confirmed, they 301 to the closest live parent collection by keyword —
+  // the rotating catalog must never turn a retirement into a 404 traffic leak.
+  // Handles with no retired classification keep a real 404 on a definitive
+  // miss: a keyword alone is not evidence of retirement.
   if (pathname.startsWith('/product/')) {
     const handle = pathname.replace('/product/', '');
     if (!handle || handle.includes('/')) {
       return return404(request);
     }
-    if (PRERENDERED_PRODUCT_HANDLES.has(handle)) {
+    // Confirmed-retired classification (inventories regenerated from Shopify
+    // catalog state at build time). Locally catalogued jewelry/Bridal Vol. 3
+    // handles are checked below before any redirect is issued, and a handle
+    // found live again in Shopify is served normally.
+    const isConfirmedRetiredHandle =
+      isGoneProductPath(pathname) ||
+      GONE_ROUTES.has(pathname) ||
+      isReversiblyArchivedProduct(handle);
+    if (!isConfirmedRetiredHandle && PRERENDERED_PRODUCT_HANDLES.has(handle)) {
       if (!url.searchParams.has('variant')) {
         const staticResponse = await readPrerender(request, `/_prerender/product/${handle}.html`, pathname);
         if (staticResponse) return staticResponse;
@@ -658,11 +694,20 @@ async function routeRequest(request: Request): Promise<Response> {
       return returnShopifyUnavailable();
     }
 
-    // Shopify confirmed that this handle is absent. Do not turn that into a
-    // permanent category redirect without a source-verified replacement: an
-    // unknown handle may be a transient catalog/import state, and a slug keyword
-    // does not prove semantic equivalence. Exact replacements are handled by
-    // PRODUCT_301_REDIRECTS above; explicit retired URLs remain 410 above.
+    // Shopify and both local catalogs confirm this handle is absent.
+    // Confirmed-retired handles permanently redirect to the closest live
+    // parent collection (keyword-matched, evergreen targets only) so a
+    // rotating-catalog retirement forwards shoppers and link equity instead
+    // of leaking a 404. Unclassified handles keep a real 404: a keyword alone
+    // is not evidence that the URL was ever a live product. Exact one-to-one
+    // replacements above still take precedence via PRODUCT_301_REDIRECTS.
+    if (isConfirmedRetiredHandle) {
+      const retiredTarget = copyAllowedAttributionParams(
+        url.searchParams,
+        new URL(suggestLiveCollectionForRetiredPath(pathname).href, request.url),
+      );
+      return Response.redirect(retiredTarget.toString(), 301);
+    }
     return return404(request);
   }
 

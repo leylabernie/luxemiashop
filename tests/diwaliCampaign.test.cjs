@@ -26,8 +26,8 @@ test('homepage and New Arrivals use evergreen current-product copy with working 
  const html=render(await component('src/components/home/NewArrivalsBanner.tsx'));
  assert.match(html,/href="\/new-arrivals"/);
  assert.match(html,/<h2>New Arrivals<\/h2>/);
- assert.match(html,/midnight-navy-georgette-crepe-silk-blend-embroidered-jacket-style-shrug-lehenga-set/);
- assert.match(html,/midnight navy|jacket-style shrug lehenga/i);
+ assert.doesNotMatch(html,/midnight-navy-georgette-crepe-silk-blend-embroidered-jacket-style-shrug-lehenga-set/);
+ assert.match(html,/Browse the newest lehengas, sarees and suits from the current catalog/);
  assert.doesNotMatch(html,/Diwali|Dussehra|luxemia-new-arrivals-2026|luxemia-diwali|Next banner|Previous banner/);
  const C=await component('src/components/home/NewArrivalsEditorial.tsx');const page=render(C,{pageHero:true});
  assert.match(page,/<h1>New Arrivals<\/h1>/);assert.match(page,/href="#new-arrivals-products"/);

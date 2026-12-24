@@ -1,17 +1,21 @@
-// Explicit 410 Gone routes — URLs that have been permanently retired and have
-// NO semantic replacement. Only manually confirmed deletions belong here.
+// Explicit retired routes — URLs permanently retired from the catalog. Only
+// manually confirmed deletions belong here. Retired /product/ URLs 301 to the
+// closest live parent collection in middleware product routing (after live
+// and local confirmation); retired non-product URLs return 410 Gone.
 //
 // Format: full pathname starting with '/'.
 // Example: '/collections/some-old-collection', '/some-old-landing-page'
 const GONE_ROUTES = new Set([
   // ── Manually maintained entries (add retired URLs from GSC export here) ──
   // Product was deleted from Shopify but still gets GSC impressions (8 imp, 1 click
-  // at pos 6.38 as of 2026-07-11). 410 tells Google to drop it from the index
-  // immediately, vs. 404 which Google retries for weeks.
+  // at pos 6.38 as of 2026-07-11). Retired product URLs 301 to the closest
+  // live collection in middleware product routing, forwarding equity instead
+  // of leaking a 404.
   '/product/art-silk-pista-green-groom-wear-thread-work-readymade-sherwani',
   // Search Console redirect examples checked on 22 Aug 2026. Shopify searches
-  // found no exact active replacement, so these retired product URLs must not
-  // redirect shoppers or crawlers to unrelated catalog items.
+  // found no exact active replacement, so these retired product URLs must
+  // never redirect to an unrelated product; middleware sends them to the
+  // closest live parent collection after confirming absence.
   '/product/luxemia-off-white-sequin-work-net-lehenga-choli-for-sangeet-and-wedding-guests',
   '/product/black-cotton-embroidered-men-s-kurta-pajama-set',
   // Current 404s from the 22 Aug 2026 Search Console crawled-not-indexed

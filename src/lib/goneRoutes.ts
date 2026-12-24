@@ -2,9 +2,10 @@
 // Regenerated on each build via: node scripts/generate-gone-routes.cjs
 //
 // Contains Shopify product handles that are KNOWN to be dead (removed from Shopify
-// or returning 404/410/500 on the storefront). These get a hard HTTP 410 Gone
-// response in middleware.ts so Google drops them from the index faster than a
-// 404 would.
+// or returning 404/500 on the storefront). Middleware confirms absence against
+// live Shopify + local catalogs, then permanently redirects (301) these handles
+// to the closest live parent collection so retirements forward equity instead
+// of leaking 404s.
 //
 // Source: dist/dead-product-handles.json (produced by scripts/generate-sitemap.cjs
 // after HEAD-checking every Shopify product URL against the live site).

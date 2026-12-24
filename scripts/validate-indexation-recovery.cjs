@@ -75,47 +75,39 @@ requireText(unavailableHelper, 'status: 503', 'Shopify unavailable 503 status');
 requireText(unavailableHelper, "'Cache-Control': 'no-store'", 'Shopify unavailable no-store directive');
 requireText(unavailableHelper, "'Retry-After': '60'", 'Shopify unavailable retry guidance');
 
-// Reversible archives keep 404 and run before product routing/redirect.
-// Match the executable guard + its 404 return, not the import line.
-const archiveGuard = "if (pathname.startsWith('/product/') && isReversiblyArchivedProduct(pathname.slice('/product/'.length))) {";
-const archiveGuardIndex = middleware.indexOf(archiveGuard);
-const archiveBlockEnd = archiveGuardIndex >= 0
-  ? middleware.indexOf('\n  }', archiveGuardIndex)
-  : -1;
-const archiveBlock = archiveGuardIndex >= 0 && archiveBlockEnd > archiveGuardIndex
-  ? middleware.slice(archiveGuardIndex, archiveBlockEnd)
-  : '';
-const archive404Offset = archiveBlock.indexOf('return return404(request);');
-const archive404Index = archive404Offset >= 0 ? archiveGuardIndex + archive404Offset : -1;
+// Confirmed-retired products 301 to the closest live parent collection, but
+// only after live Shopify + local catalogs confirm absence (product routing
+// below). Exact one-to-one PRODUCT_301_REDIRECTS keep precedence and run
+// before product routing; unclassified definitive misses keep a real 404.
 const product301BranchIndex = middleware.indexOf('if (PRODUCT_301_REDIRECTS[pathname]) {');
-// Actual product-routing block: the enclosing /product/ condition after the
-// archive guard (not isGoneProductPath, and not the archive guard itself).
-const productRouteStart = archive404Index >= 0
-  ? middleware.indexOf("if (pathname.startsWith('/product/')) {", archive404Index)
-  : -1;
-if (!(archiveGuardIndex >= 0
-  && archive404Index > archiveGuardIndex
-  && archive404Index < archiveBlockEnd
-  && product301BranchIndex > archiveBlockEnd
-  && archive404Index < product301BranchIndex
-  && product301BranchIndex < productRouteStart
-)) {
-  failures.push('Reversible-archive guard block must contain its 404 return and run before both the PRODUCT_301_REDIRECTS branch and the product-routing block.');
-}
-if (!(archive404Index >= 0 && archive404Index < productRouteStart)) {
-  failures.push('Reversible-archive 404 must run before product routing.');
-}
+const productRouteStart = middleware.indexOf(
+  "if (pathname.startsWith('/product/')) {\n    const handle = pathname.replace('/product/', '');",
+);
 const productRouteEnd = middleware.indexOf('// Preserve SEO equity for legacy size-guide URLs', productRouteStart);
 const productRoute = productRouteStart >= 0 && productRouteEnd > productRouteStart
   ? middleware.slice(productRouteStart, productRouteEnd)
   : '';
+const classificationIndex = productRoute.indexOf('const isConfirmedRetiredHandle =');
+const prerenderGateIndex = productRoute.indexOf('if (!isConfirmedRetiredHandle && PRERENDERED_PRODUCT_HANDLES.has(handle))');
 const lookupIndex = productRoute.indexOf('const productLookup = await fetchProductByHandle(handle);');
 const foundIndex = productRoute.indexOf("productLookup.status === 'found'", lookupIndex);
 const jewelryIndex = productRoute.indexOf('getJewelryProductByHandle(handle)', foundIndex);
 const bridalIndex = productRoute.indexOf('getBridalVol3ProductByHandle(handle)', jewelryIndex);
 const unavailableIndex = productRoute.indexOf("productLookup.status === 'unavailable'", bridalIndex);
 const unavailableResponseIndex = productRoute.indexOf('return returnShopifyUnavailable();', unavailableIndex);
-const final404Index = productRoute.indexOf('return return404(request);', unavailableResponseIndex);
+const retiredRedirectIndex = productRoute.indexOf('suggestLiveCollectionForRetiredPath(pathname).href', unavailableResponseIndex);
+const retired301Index = productRoute.indexOf('return Response.redirect(retiredTarget.toString(), 301);', retiredRedirectIndex);
+const final404Index = productRoute.indexOf('return return404(request);', retired301Index);
+if (!(product301BranchIndex >= 0 && productRouteStart > product301BranchIndex)) {
+  failures.push('Exact PRODUCT_301_REDIRECTS replacements must run before generic product routing.');
+}
+if (!(
+  classificationIndex >= 0
+  && classificationIndex < prerenderGateIndex
+  && prerenderGateIndex < lookupIndex
+)) {
+  failures.push('Confirmed-retired classification must run before the prerender shortcut (stale prerenders never serve retired handles) and before the live Shopify lookup.');
+}
 if (!(
   lookupIndex >= 0
   && lookupIndex < foundIndex
@@ -123,12 +115,18 @@ if (!(
   && jewelryIndex < bridalIndex
   && bridalIndex < unavailableIndex
   && unavailableIndex < unavailableResponseIndex
-  && unavailableResponseIndex < final404Index
+  && unavailableResponseIndex < retiredRedirectIndex
+  && retiredRedirectIndex < retired301Index
+  && retired301Index < final404Index
 )) {
-  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure, and reserve a real 404 for an unclassified definitive miss.');
+  failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure, 301 only confirmed-retired definitive misses to a live parent collection, and reserve a real 404 for unclassified definitive misses.');
+}
+requireText(middleware, "if (!pathname.startsWith('/product/') && GONE_ROUTES.has(pathname))", '410 handling reserved for retired non-product URLs');
+if (middleware.includes("isReversiblyArchivedProduct(pathname.slice('/product/'.length)))")) {
+  failures.push('Reversible archives must not short-circuit to 404 before live confirmation; classify them inside product routing.');
 }
 if (productRoute.includes('deadProductRedirectTarget') || productDetail.includes('<Navigate')) {
-  failures.push('Unverified handle keywords must not create product/category redirects; use only explicit source-verified replacement rules.');
+  failures.push('Blanket keyword redirects are forbidden: only the confirmed-retired classification inside product routing may 301 a definitive miss to a live parent collection; unclassified misses stay real 404s.');
 }
 // The client retains typed lookup states for the unavailable UI. It must not
 // turn a missing variant or an unverified handle into a permanent navigation.

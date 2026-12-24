@@ -41,11 +41,26 @@ export function hasReviewedProductCopy(tags = [], productId = '') {
     .includes(String(tag).trim().toLowerCase()));
 }
 
+// Some Shopify saree descriptions link to the hidden billing service
+// product (SERVICE_ADD_ON_PRODUCT_HANDLE in src/lib/serviceAddOns.ts).
+// That record must never be customer-facing: its only public route
+// deliberately renders NotFound, so publishing the link ships a dead
+// product URL on every affected saree page. Point any such description
+// link at the live alterations policy page instead.
+const HIDDEN_BILLING_PRODUCT_HANDLE = 'luxemia-tailoring-saree-finishing-add-ons';
+
+export function rewriteHiddenBillingDescriptionLinks(value = '') {
+  return String(value).replace(
+    new RegExp(`href\\s*=\\s*(["'])\\s*(?:https?:\\/\\/[^/"'\\s]+)?\\/product\\/${HIDDEN_BILLING_PRODUCT_HANDLE}(?:[/?#][^"'\\s]*)?\\1`, 'gi'),
+    'href="/alterations"',
+  );
+}
+
 // The crawler renderer has no browser DOM. Preserve a small formatting
 // vocabulary while dropping executable elements and all unneeded attributes.
 export function renderReviewedProductHtml(value = '') {
   const allowed = new Set(['p', 'h2', 'h3', 'strong', 'em', 'b', 'ul', 'ol', 'li', 'br', 'table', 'tbody', 'tr', 'th', 'td', 'a']);
-  const clean = String(value)
+  const clean = rewriteHiddenBillingDescriptionLinks(String(value))
     .replace(/<!--[^]*?-->/g, '')
     .replace(/<(script|style|iframe|object|template)\b[^>]*>[^]*?<\/\1\s*>/gi, '');
   return clean.split(/(<[^>]*>)/g).map((token) => {

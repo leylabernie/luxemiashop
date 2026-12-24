@@ -58,9 +58,9 @@ const { selectMerchantImage } = loadTsModule('src/lib/merchantImages.ts');
 const { normalizeShopifyMerchantImageUrl } = loadTsModule('src/lib/merchantImageUrl.ts');
 
 const SITE_URL = 'https://luxemia.shop';
-// Retired products return a real 410 from the storefront (see
+// Retired products redirect (301) from the storefront (see
 // src/data/legacyGoneProductHandles.json). A merchant feed item pointing at
-// a 410 wastes Merchant Center review and can trigger item disapprovals, so
+// a redirect wastes Merchant Center review and can trigger item disapprovals, so
 // retired handles are excluded at generation time in both the live-catalog
 // path and the checked-in snapshot fallback path.
 const GONE_PRODUCT_HANDLES = new Set(
@@ -816,7 +816,7 @@ function assertFeedSnapshotCoverage(xml, sourceLabel) {
   return stats;
 }
 
-// Remove feed items whose product link points at a retired (410) handle.
+// Remove feed items whose product link points at a retired (301-redirected) handle.
 // Used by every fallback path so a preserved snapshot can never publish
 // dead product URLs, even if it predates a retirement wave.
 function removeRetiredFeedItems(xml) {
@@ -838,11 +838,11 @@ function copyValidatedFallbackFeed() {
 
   const existingXml = fs.readFileSync(existingFeed, 'utf8');
   // The checked-in snapshot can predate a retirement wave (the current one
-  // is 100% retired handles). Strip 410 items and validate what would
+  // is 100% retired handles). Strip retired items and validate what would
   // actually be published; if nothing release-safe remains, fail loudly
   // via the caller instead of shipping a feed of dead URLs.
   const { xml: filteredXml, removed } = removeRetiredFeedItems(existingXml);
-  if (removed > 0) console.log(`[merchant-feed] Excluded ${removed} retired (410) items from the fallback snapshot`);
+  if (removed > 0) console.log(`[merchant-feed] Excluded ${removed} retired (301-redirected) items from the fallback snapshot`);
   let stats;
   try {
     stats = assertFeedSnapshotCoverage(filteredXml, 'Checked-in public/merchant-feed.xml (after retired-item filtering)');
@@ -1271,7 +1271,7 @@ async function main() {
 
   const liveProducts = products.filter((product) => !GONE_PRODUCT_HANDLES.has(product.handle));
   const retiredSkipped = products.length - liveProducts.length;
-  if (retiredSkipped > 0) console.log(`[merchant-feed] Excluded ${retiredSkipped} retired (410) products from the feed`);
+  if (retiredSkipped > 0) console.log(`[merchant-feed] Excluded ${retiredSkipped} retired (301-redirected) products from the feed`);
 
   const weddingPriorityHandles = selectWeddingPriorityHandles(liveProducts);
   console.log(`[merchant-feed] Prioritized ${weddingPriorityHandles.size} wedding & celebration product groups (clean landing-page-matched titles)`);

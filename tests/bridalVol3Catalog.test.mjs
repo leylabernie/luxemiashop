@@ -483,20 +483,24 @@ test('homepage snapshot features the four verified purchasable replacements and 
       },
     },
   });
+  // No hard-coded pins: incoming preview-only Vol-3 entries are served by the
+  // middleware local fallback catalog, so they are preserved as-is until the
+  // design is imported into Shopify (then the same handle upgrades to CDN).
   assert.equal(
     previewIncoming.hero['wedding-edit'].handle,
-    'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
+    'sindoori-red-silk-heritage-jharokha-bridal-lehenga-double-dupatta',
   );
   assert.equal(
     previewIncoming.hero['lehengas-suits'].handle,
-    'embroidered-anarkali-suit-in-onion-pink-silk-blend-for-wedding-guest',
+    'marigold-saffron-silk-royal-arch-bridal-lehenga-double-dupatta',
   );
   assert.equal(
     previewIncoming.categories.lehengas.handle,
-    'champagne-gold-zari-embroidered-net-lehenga-choli',
+    'royal-fuchsia-silk-mughal-paisley-bridal-lehenga-double-dupatta',
   );
-  // Filled Shop by Category slots are likewise pinned to their verified
-  // purchasable replacements regardless of what the live pipeline selected.
+  // Filled Shop by Category slots keep the dynamic live selection: when a
+  // featured product retires, the next live product fills the tile instead of
+  // a hard-coded pin linking to a retired PDP.
   const junkFilled = applyCuratedBridalVol3Slots({
     hero: {},
     categories: {
@@ -509,16 +513,15 @@ test('homepage snapshot features the four verified purchasable replacements and 
     },
     promos: {},
   });
-  const expectedCategoryPinHandles = {
-    sarees: 'ivory-cream-red-blouse-soft-silk-blend-embroidered-saree',
-    suits: 'purple-viscose-jacquard-embroidered-gharara-suit',
-    indowestern:
-      'beaded-corset-draped-skirt-set-in-grey-crepe-for-cocktail',
-    menswear: 'floral-kurta-pajama-in-black-silk-blend-for-weddings',
-    kids: 'girls-embroidered-salwar-suit-in-navy-blue-velvet-for-eid',
-    jewelry: 'teal-emerald-pearl-kundan-bridal-set',
+  const expectedDynamicCategoryHandles = {
+    sarees: 'newest-satin-ready-to-wear-saree',
+    suits: 'newest-blush-palazzo-suit',
+    indowestern: 'newest-fuchsia-jacket-set',
+    menswear: 'newest-linen-kurta-set',
+    kids: 'newest-cotton-kids-set',
+    jewelry: 'newest-kundan-set',
   };
-  for (const [slot, handle] of Object.entries(expectedCategoryPinHandles)) {
+  for (const [slot, handle] of Object.entries(expectedDynamicCategoryHandles)) {
     assert.equal(junkFilled.categories[slot].handle, handle, `categories.${slot}`);
     assert.match(
       junkFilled.categories[slot].url,
@@ -528,8 +531,8 @@ test('homepage snapshot features the four verified purchasable replacements and 
   }
   assert.equal(
     previewIncoming.promos['bridal-party'].handle,
-    'onion-dusty-rose-viscose-tissue-bridal-lehenga',
+    'rani-magenta-silk-rajputana-palace-bridal-lehenga-double-dupatta',
   );
-  assert.doesNotMatch(JSON.stringify(previewIncoming), /\/images\/bridal-vol3\//);
+  assert.match(previewIncoming.hero['wedding-edit'].url, /^\/images\/bridal-vol3\//);
 });
 

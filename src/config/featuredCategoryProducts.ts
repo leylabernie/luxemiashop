@@ -1,18 +1,19 @@
 /**
- * Category banner products pinned to verified, purchasable catalog listings
- * (re-verified live on 2026-12-24: every PDP/category page renders HTTP 200
- * with Add to Bag enabled). The Shop by Category tiles no longer auto-display
- * whatever the build-time "newest" refresh selects: `applyCuratedBridalVol3Slots`
- * swaps each incoming slot for its pinned pick in this file's source of truth
- * (`latestHomepageImagery.json`), and the tiles never duplicate a hero slot.
+ * Category banner imagery for the Shop by Category tiles and category-page
+ * heroes. Entries come from the build-time homepage imagery snapshot
+ * (`latestHomepageImagery.json`), which `refresh-latest-homepage-imagery.cjs`
+ * regenerates from the live Shopify catalog on every production build and
+ * `applyCuratedBridalVol3Slots` fills dynamically — no product is hard-coded
+ * here, so a retired featured product is replaced by the next live listing
+ * at the next build instead of linking to a retired PDP. Tiles link to the
+ * evergreen category pages (`/lehengas`, `/sarees`, ...), never to a PDP.
  *
  * Snapshot entries are read null-safely: if a future refresh ever writes a
- * `null` slot, the tile falls back to the same verified pin used by
- * `HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS` instead of dereferencing null.
+ * `null` slot, the tile falls back to generic brand imagery instead of
+ * dereferencing null.
  */
 
 import latestHomepageImagery from '@/data/latestHomepageImagery.json';
-import { HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS } from '@/lib/selectLatestHomepageImagery.mjs';
 
 export interface FeaturedCategoryProduct {
   category: string;
@@ -38,21 +39,30 @@ const latestCategories = latestHomepageImagery.categories as unknown as Record<
   string,
   CategoryImageryEntry | null
 >;
-const verifiedPins = HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS as unknown as Record<
-  string,
-  CategoryImageryEntry
->;
+const FALLBACK_IMAGE = '/images/social/luxemia-brand-preview-2026.jpg';
 
-const entryFor = (categoryKey: string, pinKey: string): CategoryImageryEntry =>
-  latestCategories[categoryKey] ?? verifiedPins[pinKey];
+const entryFor = (categoryKey: string, categoryLabel: string): CategoryImageryEntry => {
+  const snapshotEntry = latestCategories[categoryKey];
+  if (snapshotEntry) return snapshotEntry;
+  // Display-only generic fallback (handle is a stable list key, never linked
+  // to a PDP): used only if a future catalog refresh leaves a slot empty.
+  return {
+    title: categoryLabel,
+    handle: categoryKey,
+    price: 0,
+    url: FALLBACK_IMAGE,
+    webpUrl: FALLBACK_IMAGE,
+    alt: categoryLabel,
+  };
+};
 
-const lehengas = entryFor('lehengas', 'categoryLehengas');
-const sarees = entryFor('sarees', 'categorySarees');
-const suits = entryFor('suits', 'categorySuits');
-const kids = entryFor('kids', 'categoryKids');
-const menswear = entryFor('menswear', 'categoryMenswear');
-const indowestern = entryFor('indowestern', 'categoryIndowestern');
-const jewelry = entryFor('jewelry', 'categoryJewelry');
+const lehengas = entryFor('lehengas', 'Lehengas');
+const sarees = entryFor('sarees', 'Sarees');
+const suits = entryFor('suits', 'Salwar Kameez');
+const kids = entryFor('kids', 'Kids');
+const menswear = entryFor('menswear', 'Menswear');
+const indowestern = entryFor('indowestern', 'Indo-Western');
+const jewelry = entryFor('jewelry', 'Jewelry');
 
 export const FEATURED_CATEGORY_PRODUCTS = {
   lehengas: {
