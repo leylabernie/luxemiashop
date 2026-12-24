@@ -54,7 +54,7 @@ export const recoveredBlogPosts: BlogPost[] = [
 
       <h2>Standard sizing, alterations and selected customization</h2>
       <p>A standard-size item can work when the garment measurements and intended ease match your needs. Local alterations may be useful when a product has adequate seam allowance, but never assume that a garment can be enlarged or structurally changed.</p>
-      <p>Selected LuxeMia products are identified as customizable. That does not mean every product supports every measurement, color, sleeve or neckline request. Use the <a href="/collections/customizable-indian-outfits">current customizable collection</a> and obtain written confirmation for the exact design before checkout.</p>
+      <p>Selected LuxeMia products are identified as customizable. That does not mean every product supports every measurement, color, sleeve or neckline request. Use the <a href="/shop-by-fulfillment/customizable-outfits">current customizable collection</a> and obtain written confirmation for the exact design before checkout.</p>
 
       <h2>Questions to ask before ordering</h2>
       <ol>

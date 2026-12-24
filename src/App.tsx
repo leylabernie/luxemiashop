@@ -208,7 +208,6 @@ const App = () => (
                 <Route path="/collections/couple-outfits" element={<Suspense fallback={<PageLoader />}><CatalogCategory category="couple-outfits" /></Suspense>} />
                 <Route path="/collections/:handle" element={<Suspense fallback={<PageLoader />}><ShopifyCollection /></Suspense>} />
                 <Route path="/collections/designer-sarees" element={<Suspense fallback={<PageLoader />}><CommercialCollectionLanding landing="designer-sarees" /></Suspense>} />
-                <Route path="/blog/designer-wedding-dress-under-50000" element={<Navigate to="/blog/designer-wedding-dress-under-500" replace />} />
                 <Route path="/collections/indo-western" element={<Navigate to="/indowestern" replace />} />
                 <Route path="/collections/bridesmaid-dresses" element={<Navigate to="/sarees" replace />} />
                 <Route path="/collections/groomsman-outfits" element={<Navigate to="/menswear" replace />} />

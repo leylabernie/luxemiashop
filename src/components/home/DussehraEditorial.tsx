@@ -12,7 +12,7 @@ export default function DussehraEditorial() {
         <h2>Celebrate<br /><em>Dussehra</em></h2>
         <p className="dussehra-editorial__subline">A celebration of new beginnings.</p>
         <p className="dussehra-editorial__detail">Discover festive lehengas in<br />beautiful colors and intricate detail.</p>
-        <Link className="dussehra-editorial__cta" to="/collections/lehengas">Shop festive lehengas <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        <Link className="dussehra-editorial__cta" to="/lehengas">Shop festive lehengas <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <p className="dussehra-editorial__note">Shown styled. Explore stitching and sizing options on each product.</p>
       </div>
       <div className="dussehra-editorial__photographs">

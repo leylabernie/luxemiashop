@@ -41,6 +41,14 @@ async function main() {
     const goneHandles = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'src/data/legacyGoneProductHandles.json'), 'utf8'),
     );
+    const { GONE_ROUTES } = require(path.join(ROOT, 'src/lib/manualGoneRoutes.cjs'));
+    const retiredHandles = new Set([
+      ...archivedHandles,
+      ...goneHandles,
+      ...[...GONE_ROUTES]
+        .map((route) => route.replace(/^\/product\//, ''))
+        .filter((handle) => handle && !handle.includes('/')),
+    ]);
 
     const response = await fetch(SHOPIFY_STOREFRONT_URL, {
       method: 'POST',
@@ -80,6 +88,7 @@ async function main() {
       }
       if (
         fallbackEntry &&
+        !retiredHandles.has(fallbackEntry.handle) &&
         !usedEntries.some((prev) => isSameDesignFamily(prev, fallbackEntry))
       ) {
         usedEntries.push(fallbackEntry);

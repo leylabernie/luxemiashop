@@ -21,9 +21,17 @@ const retiredHandles = [
   'embroidered-silk-sharara-suit-georgette-dupatta-mt1079',
   'handcrafted-lavender-georgette-lehenga-choli-set-bridesmaid-ready-to-ship',
   'handcrafted-periwinkle-banarasi-brocade-saree-wedding-guest-ready-to-ship',
+  // Example listings retired after their guides were fact-checked; the guides
+  // now present them as dated snapshots and link live collections instead.
+  'sky-blue-faux-soft-silk-zari-plain-banarasi-saree-102039',
+  'brown-faux-georgette-zari-buti-banarasi-saree-102041',
+  'emerald-green-mashru-silk-blend-designer-border-banarasi-saree-106005',
+  'yellow-georgette-embroidered-lehenga-choli',
+  'lilac-organza-embroidered-lehenga-choli',
+  'rust-orange-art-silk-embroidered-lehenga-choli',
 ];
 
-test('published articles and source citations never link to the four retired audit destinations', () => {
+test('published articles and source citations never link to the retired audit destinations', () => {
   for (const post of blogPosts.filter(p => PUBLISHED_BLOG_SLUGS.includes(p.slug))) {
     const bodyAndSources = JSON.stringify({ content: post.content, sources: post.sources });
     for (const handle of retiredHandles) assert.ok(!bodyAndSources.includes(`/product/${handle}`), `${post.slug}: ${handle}`);
