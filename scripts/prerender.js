@@ -1711,9 +1711,9 @@ const routes = [
       </ul>
       <h2>Shop Suits by Style</h2>
       <ul>
-        <li><a href="/anarkali-suit-for-wedding-guest">Anarkali Suits for Wedding Guests</a> — Compare current flared-kurta styles</li>
-        <li><a href="/anarkali-suit-for-mother-of-bride">Anarkali Suits for the Mother of the Bride</a> — Occasion and fit considerations</li>
-        <li><a href="/sharara-for-bride-sister">Sharara Sets for the Bride's Sister</a> — Compare current wide-leg styles</li>
+        <li><a href="/suits">Anarkali Suits for Wedding Guests</a> — Compare current flared-kurta styles</li>
+        <li><a href="/suits">Anarkali Suits for the Mother of the Bride</a> — Occasion and fit considerations</li>
+        <li><a href="/suits">Sharara Sets for the Bride's Sister</a> — Compare current wide-leg styles</li>
         <li><strong>Gharara Suits</strong> — Review the style filters and exact listing for the supplied bottom silhouette</li>
         <li><a href="/suits?sub=palazzo">Palazzo Suits</a> — Modern wide-leg pants with kurta</li>
         <li><a href="/suits?sub=pakistani">Pakistani-Style Suits</a> — Straight-cut options</li>
@@ -1788,7 +1788,7 @@ const routes = [
         <li><a href="/collections/silk-sarees">Silk Sarees</a> — Check each listing for exact fiber and weave details</li>
         <li><a href="/sarees?sub=banarasi">Banarasi Sarees</a> — Check each listing for exact weave and origin details</li>
 
-        <li><a href="/kanjivaram-saree-for-wedding">Kanjivaram Wedding Saree Guide</a> — Compare wedding-shopping considerations</li>
+        <li><a href="/sarees">Kanjivaram Wedding Saree Guide</a> — Compare wedding-shopping considerations</li>
         <li><a href="/sarees?sub=georgette">Georgette Sarees</a> — Lightweight & elegant</li>
         <li><a href="/sarees?sub=chiffon">Chiffon Sarees</a> — Flowy & comfortable</li>
         <li><a href="/sarees?sub=organza">Organza Sarees</a> — Modern sheer fabric</li>
@@ -2876,7 +2876,7 @@ function generateHtml(template, route, allShopifyProducts) {
       : '';
     const productAttributes = getListedProductAttributes(live);
     const productCategory = isMadeToOrderProduct(live)
-      ? { label: 'Indian Outfits & Fit Requests', link: '/collections/customizable-indian-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
+      ? { label: 'Indian Outfits & Fit Requests', link: '/shop-by-fulfillment/customizable-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
       : getProductCategoryInfo(live?.productType || '', live?.title || route.h1);
 
     // Product schema must mirror Merchant Center's product grouping. Google
@@ -3070,7 +3070,7 @@ function generateHtml(template, route, allShopifyProducts) {
     const productAttributes = getListedProductAttributes(p);
     const styleReference = getVerifiedPrimaryStyleReference(p);
     const productCategory = isMadeToOrderProduct(p)
-      ? { label: 'Indian Outfits & Fit Requests', link: '/collections/customizable-indian-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
+      ? { label: 'Indian Outfits & Fit Requests', link: '/shop-by-fulfillment/customizable-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
       : getProductCategoryInfo(productType, p.title || route.h1);
 
     let priceHtml = `<strong>${currency} ${parseFloat(price).toFixed(2)}</strong>`;
@@ -3365,10 +3365,9 @@ function generateHtml(template, route, allShopifyProducts) {
         <a href="/">Home</a> |
         <a href="/lehengas">Lehengas</a> |
         <a href="/sarees">Sarees</a> |
-        <a href="/collections/designer-sarees">Designer Sarees</a> |
         <a href="/suits">Suits</a> |
         <a href="/menswear">Menswear</a> |
-        <a href="/collections/customizable-indian-outfits">Customizable Outfits</a> |
+        <a href="/shop-by-fulfillment/customizable-outfits">Customizable Outfits</a> |
         <a href="/blog">Blog</a> |
         <a href="/collections">Collections</a> |
         <a href="/sitemap">Product Directory</a> |

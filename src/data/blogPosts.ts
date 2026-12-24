@@ -179,8 +179,8 @@ const SOURCES = {
     'LuxeMia',
   ),
   luxemiaCustomizableCollection: source(
-    'Customizable Indian Outfits',
-    'https://luxemia.shop/collections/customizable-indian-outfits',
+    'Customizable Outfits',
+    'https://luxemia.shop/shop-by-fulfillment/customizable-outfits',
     'LuxeMia',
   ),
   luxemiaLehengas: source(
@@ -209,7 +209,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'saree-outfit-cost-blouse-stitching-finishing-shipping',
     seoTitle: 'True Cost of a Saree Outfit: Blouse & Shipping',
     title: 'What Does a Saree Outfit Cost Beyond the Saree Price?',
-    excerpt: 'Budget for a saree, optional blouse stitching, finishing, petticoat and shipping with three current LuxeMia examples and a clear pre-checkout checklist.',
+    excerpt: 'Budget for a saree, optional blouse stitching, finishing, petticoat and shipping with three dated LuxeMia saree examples and a pre-checkout checklist.',
     author: EDITORIAL_TEAM,
     publishedAt: '2026-10-23',
     updatedAt: '2026-10-23',
@@ -220,14 +220,12 @@ export const blogPosts: BlogPost[] = [
     imageFit: 'contain',
     readTime: 5,
     sources: [
-      {title: 'Sky Blue Faux Soft Silk Zari Plain Banarasi Saree', url: 'https://luxemia.shop/product/sky-blue-faux-soft-silk-zari-plain-banarasi-saree-102039', publisher: 'LuxeMia'},
-      {title: 'Brown Faux Georgette Zari Buti Banarasi Saree', url: 'https://luxemia.shop/product/brown-faux-georgette-zari-buti-banarasi-saree-102041', publisher: 'LuxeMia'},
-      {title: 'Emerald Green Mashru Silk Blend Designer Border Banarasi Saree', url: 'https://luxemia.shop/product/emerald-green-mashru-silk-blend-designer-border-banarasi-saree-106005', publisher: 'LuxeMia'},
+      {title: 'Sarees', url: 'https://luxemia.shop/sarees', publisher: 'LuxeMia'},
       {title: 'Shipping & Delivery', url: 'https://luxemia.shop/shipping', publisher: 'LuxeMia'},
     ],
     content: `
       <p>The saree price is the starting point, not always the cost of a wearable outfit. Your budget may also need blouse stitching, finishing, a petticoat, shipping and tax. The useful question is not simply “Which saree costs less?” but “What do I still need to wear it?”</p>
-      <p>This guide uses three current LuxeMia listings as U.S. shopping examples, checked on October 23, 2026. Prices and available options can change. Use the exact product page and checkout for your final order, rather than treating these planning examples as a quote.</p>
+      <p>This guide uses three LuxeMia saree examples checked on October 23, 2026; those listings have since retired, so treat the figures as a dated planning snapshot. Prices and available options can change: browse <a href="/sarees">current sarees</a>, then use the exact product page and checkout for your final order, rather than treating these planning examples as a quote.</p>
       <h2>What does the base saree price include?</h2>
       <p>Each saree below includes a matching <strong>unstitched blouse piece</strong>. That is blouse fabric, not a finished blouse ready to wear. The model photograph shows a styling reference; it does not establish that the photographed blouse, jewelry, shoes or other accessories are included.</p>
       <p>Read <a href="/blog/does-a-saree-come-with-a-blouse">Does a Saree Come With a Blouse?</a> if you need help distinguishing blouse fabric from a stitched blouse. Then check the particular listing again: the included pieces on one saree do not establish what comes with another.</p>
@@ -244,12 +242,12 @@ export const blogPosts: BlogPost[] = [
       <table>
       <thead><tr><th>Saree and base price</th><th>With $26 extras</th><th>Standard shipping</th><th>Total before tax</th></tr></thead>
       <tbody>
-      <tr><td><a href="/product/sky-blue-faux-soft-silk-zari-plain-banarasi-saree-102039">Sky Blue Faux Soft Silk Zari Plain Banarasi Saree</a><br>$57.87</td><td>$83.87</td><td>$14.99</td><td><strong>$98.86</strong></td></tr>
-      <tr><td><a href="/product/brown-faux-georgette-zari-buti-banarasi-saree-102041">Brown Faux Georgette Zari Buti Banarasi Saree</a><br>$97.07</td><td>$123.07</td><td>$14.99</td><td><strong>$138.06</strong></td></tr>
-      <tr><td><a href="/product/emerald-green-mashru-silk-blend-designer-border-banarasi-saree-106005">Emerald Green Mashru Silk Blend Designer Border Banarasi Saree</a><br>$173.60</td><td>$199.60</td><td>$0.00</td><td><strong>$199.60</strong></td></tr>
+      <tr><td>Sky Blue Faux Soft Silk Zari Plain Banarasi Saree<br>$57.87</td><td>$83.87</td><td>$14.99</td><td><strong>$98.86</strong></td></tr>
+      <tr><td>Brown Faux Georgette Zari Buti Banarasi Saree<br>$97.07</td><td>$123.07</td><td>$14.99</td><td><strong>$138.06</strong></td></tr>
+      <tr><td>Emerald Green Mashru Silk Blend Designer Border Banarasi Saree<br>$173.60</td><td>$199.60</td><td>$0.00</td><td><strong>$199.60</strong></td></tr>
       </tbody>
       </table>
-      <p>For example, the Sky Blue calculation is $57.87 + $10 + $8 + $8 + $14.99 = $98.86 before tax. The fabric names are deliberately different: faux soft silk, faux georgette and Mashru silk blend are not interchangeable material claims. Compare the listing's fabric, work and included pieces alongside the total.</p>
+      <p>For example, the Sky Blue calculation is $57.87 + $10 + $8 + $8 + $14.99 = $98.86 before tax. The fabric names are deliberately different: faux soft silk, faux georgette and Mashru silk blend are not interchangeable material claims. Compare the listing's fabric, work and included pieces alongside the total, and compare current styles in the <a href="/collections/wedding-sarees">wedding saree collection</a> before budgeting.</p>
       <h2>How does shipping affect the budget?</h2>
       <p>The current <a href="/shipping">LuxeMia shipping policy</a> lists U.S. standard shipping at $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. A discount or a different combination of items can change the qualifying subtotal, so recheck the shipping line at checkout. Do not add an unwanted item merely to reach a threshold without comparing the overall amount.</p>
       <p>These are U.S. examples only. Other supported destinations have their own shipping rates and thresholds, and may involve duties, import taxes, brokerage or carrier fees unless checkout states otherwise. Checkout controls the final available service, currency conversion and applicable tax.</p>
@@ -258,7 +256,7 @@ export const blogPosts: BlogPost[] = [
       <p>Before ordering for a fixed date, contact LuxeMia with the product link, selected services, destination and event date. Allow time to inspect and try the complete outfit. For a winter celebration, the <a href="/blog/winter-indian-wedding-guest-outfits-layering-guide">winter wedding guest and layering guide</a> can help you plan an outer layer and shoes without assuming those pieces come with the saree.</p>
       <h2>What should you check before paying?</h2>
       <ol>
-      <li>Confirm the exact fabric and included pieces, especially whether the blouse is unstitched.</li>
+      <li>Confirm the exact fabric and included pieces on the <a href="/sarees">live saree you choose</a>, especially whether the blouse is unstitched.</li>
       <li>Select only the finishing, blouse and petticoat options you actually want.</li>
       <li>Confirm tailoring details and timing before the work begins.</li>
       <li>Review the item subtotal, any discount, shipping, tax and final checkout total.</li>
@@ -346,7 +344,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2>Shop by style and check your measurements</h2>
       <p>Use each listing’s own measurements and construction details before choosing a size. Need help? <a href="/sizing-measurements-guide">Use our measurement guide</a> or <a href="/contact">contact us</a>.</p>
-      <p>Explore <a href="/collections/wedding-guest-outfits">wedding guest outfits</a>, <a href="/collections/sharara-suits">sharara suits</a>, <a href="/collections/wedding-sarees">wedding sarees</a>, <a href="/collections/designer-sarees">designer sarees</a>, <a href="/collections/bridal-lehengas">bridal lehengas</a> or <a href="/lehengas">all lehengas</a>.</p>
+      <p>Explore <a href="/collections/wedding-guest-outfits">wedding guest outfits</a>, <a href="/collections/sharara-suits">sharara suits</a>, <a href="/collections/wedding-sarees">wedding sarees</a>, <a href="/sarees">designer sarees</a>, <a href="/collections/bridal-lehengas">bridal lehengas</a> or <a href="/lehengas">all lehengas</a>.</p>
 
       <h2>Indian-to-US Size Reference Table</h2>
       <p>Use these illustrative adult retail ranges to start a measurement comparison, not as a universal conversion or a LuxeMia product chart. Indian S, M, L and XL labels may cover different measurements from the example letters below. The approximate U.S. dress sizes are shopping starting points only; the exact product chart takes priority.</p>
@@ -443,7 +441,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Plan an Indian wedding guest outfit by event, then compare three lehengas with fabric-only, standard-stitched and custom-stitched prices explained.',
     content: `
       <p><strong>Review note:</strong> Product details and prices were checked on October 19, 2026. The retained cultural and textile references were originally reviewed on August 8, 2026. Styling suggestions are optional; the invitation and hosts guide your event choices.</p>
-      <p>Choosing an Indian wedding guest outfit starts with the invitation: which events you are attending, the requested dress code and the venue. Once those are clear, compare the outfit’s fit, finishing and full price. Below are practical ways to narrow your search, plus three current LuxeMia lehengas with stitching costs explained.</p>
+      <p>Choosing an Indian wedding guest outfit starts with the invitation: which events you are attending, the requested dress code and the venue. Once those are clear, compare the outfit’s fit, finishing and full price. Below are practical ways to narrow your search, plus three example lehengas checked on October 19, 2026 with stitching costs explained.</p>
       <p><a href="/collections/wedding-guest-outfits">Browse Indian wedding guest outfits</a>, or start with <a href="/lehengas">lehengas</a>, <a href="/sarees">sarees</a>, <a href="/suits">salwar suits</a> and <a href="/menswear">menswear</a>.</p>
       <h2>Match your outfit to the invitation</h2>
       <p>Ask the hosts about formality, requested or reserved colors and any religious-venue requirements. The same event name can mean different things to different families. Red, white and black are not universally forbidden, and a color recommendation online should never override the couple’s instructions.</p>
@@ -456,16 +454,13 @@ export const blogPosts: BlogPost[] = [
       <h2>Which type of outfit should you shop?</h2>
       <p>A <a href="/lehengas">lehenga</a> is a useful starting point if you want a skirt-and-choli look. Check which pieces are included and whether they arrive stitched. If you prefer a draped outfit, explore <a href="/sarees">sarees</a> and check the blouse and petticoat requirements. For a tunic-and-trouser option, browse <a href="/suits">salwar suits, anarkalis and shararas</a>. The <a href="/menswear">menswear collection</a> offers another starting point for the host’s requested look. Your comfort and the invitation matter more than a rule about which silhouette a guest should wear.</p>
       <h2>Three lehengas to compare, with stitching prices</h2>
-      <p>These product details and USD prices were checked on October 19, 2026. Prices below include the stated stitching selection, but exclude shipping, tax and optional alterations. Follow each link to confirm current availability and the selected option before buying. Occasion suggestions are styling ideas, not guarantees that an outfit meets your event’s dress code.</p>
+      <p>These product details and USD prices were checked on October 19, 2026. Prices below include the stated stitching selection, but exclude shipping, tax and optional alterations. Those three listings have since retired, so use these figures as a dated stitching-cost snapshot and confirm current availability and the selected option on a live listing before buying. Occasion suggestions are styling ideas, not guarantees that an outfit meets your event’s dress code.</p>
       <h3>Yellow Georgette Embroidered Lehenga Choli</h3>
       <p>If your invitation calls for yellow, start with this embroidered georgette design. <strong>Standard stitched is $68.92</strong>; custom stitched is $83.92. The $39.92 option is unstitched fabric and needs tailoring before wear. Standard stitched choices are 32, 34, 36, 38, 40, 42, 44 and 46. Custom stitched requires your measurements.</p>
-      <p><a href="/product/yellow-georgette-embroidered-lehenga-choli">Compare yellow georgette sizes and stitching</a>.</p>
       <h3>Lilac Organza Embroidered Lehenga Choli</h3>
       <p>Consider this lilac embroidered organza design if you want a softer color for a celebration. <strong>Standard stitched is $117.25</strong>; custom stitched is $132.25. The $88.25 option is unstitched fabric. Standard stitched choices are 32, 34, 36, 38, 40, 42, 44 and 46. Confirm your measurements and the listed components before ordering.</p>
-      <p><a href="/product/lilac-organza-embroidered-lehenga-choli">Compare lilac organza sizes and stitching</a>.</p>
       <h3>Rust Orange Art Silk Embroidered Lehenga Choli</h3>
       <p>This rust orange embroidered art silk design is listed as <strong>stitched at $79.08</strong>, with size choices from 32 to 46. Optional garment alteration carries a separate charge. If you need a custom fit, discuss the measurements and alteration service with LuxeMia before choosing it. Stitched construction does not establish a dispatch or arrival date.</p>
-      <p><a href="/product/rust-orange-art-silk-embroidered-lehenga-choli">View the stitched rust orange lehenga</a>.</p>
       <h2>Check fit and timing before you order</h2>
       <p>Compare your measurements with the exact garment requirements rather than choosing only by a familiar clothing size. Start with the <a href="/blog/how-to-measure-for-a-lehenga-ordered-online">lehenga measurement checklist</a>. Confirm included pieces, lining and any finishing needed; accessories in a photograph may be styling props.</p>
       <p>For a fixed wedding date, <a href="/contact">contact LuxeMia</a> with the product, size or stitching option, destination and event date. Confirm availability, processing and carrier transit before ordering. Standard and custom stitching require tailoring; there is no universal arrival promise. Review the <a href="/shipping">shipping policy</a> and <a href="/returns">returns and covered-issue policy</a> before checkout.</p>
@@ -483,9 +478,7 @@ export const blogPosts: BlogPost[] = [
     sources: [
       SOURCES.vaIndianTextiles,
       SOURCES.ftcTextiles,
-      source('Yellow Georgette Embroidered Lehenga Choli', 'https://luxemia.shop/product/yellow-georgette-embroidered-lehenga-choli', 'LuxeMia'),
-      source('Lilac Organza Embroidered Lehenga Choli', 'https://luxemia.shop/product/lilac-organza-embroidered-lehenga-choli', 'LuxeMia'),
-      source('Rust Orange Art Silk Embroidered Lehenga Choli — Stitched', 'https://luxemia.shop/product/rust-orange-art-silk-embroidered-lehenga-choli', 'LuxeMia'),
+      source('Lehengas', 'https://luxemia.shop/lehengas', 'LuxeMia'),
     ],
   },
   {
@@ -992,7 +985,7 @@ export const blogPosts: BlogPost[] = [
     content: `
       ${growthEditorialNote}
       <h2>Can you order a custom bridesmaid or wedding guest lehenga online in the USA?</h2>
-      <p>Yes, for selected LuxeMia designs that are currently identified as customizable. This is not a promise that every lehenga, saree or suit can be changed in every way. The <a href="/collections/customizable-indian-outfits">Customizable Indian Outfits collection</a> and the individual product page are the current sources of truth.</p>
+      <p>Yes, for selected LuxeMia designs that are currently identified as customizable. This is not a promise that every lehenga, saree or suit can be changed in every way. The <a href="/shop-by-fulfillment/customizable-outfits">Customizable Indian Outfits collection</a> and the individual product page are the current sources of truth.</p>
       <p>Browse the current lehenga and saree collections, then open the individual listing to check its available sizing and customization choices. A collection is a starting point for comparison, not confirmation that any particular design, color or custom-fit option is available.</p>
 
       <h2>What to verify before ordering</h2>
@@ -1054,7 +1047,7 @@ export const blogPosts: BlogPost[] = [
     content: `
       ${growthEditorialNote}
       <h2>Can you order this exact blouse combination?</h2>
-      <p>A custom saree blouse with a deep neckline and elbow-length sleeves may be possible only when those choices are offered or confirmed for a specific LuxeMia product. The reviewed catalog does not establish those details as universal options. Before ordering, use the <a href="/collections/customizable-indian-outfits">current customizable collection</a> and obtain written confirmation for the exact neckline, sleeve and fit request.</p>
+      <p>A custom saree blouse with a deep neckline and elbow-length sleeves may be possible only when those choices are offered or confirmed for a specific LuxeMia product. The reviewed catalog does not establish those details as universal options. Before ordering, use the <a href="/shop-by-fulfillment/customizable-outfits">current customizable collection</a> and obtain written confirmation for the exact neckline, sleeve and fit request.</p>
       <p>Browse the current saree collection and check the selected listing for its blouse and stitching options. A saree appearing in that collection does not establish that a custom neckline or sleeve can be made; confirm the exact request before ordering.</p>
 
       <h2>Define “deep neckline” with measurements</h2>
@@ -1126,3 +1119,4 @@ export const getRelatedPosts = (currentPost: BlogPost, limit: number = 3): BlogP
       return sameCategoryB - sameCategoryA;
     })
     .slice(0, limit);
+

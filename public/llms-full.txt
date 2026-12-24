@@ -8,7 +8,7 @@
 - Website: https://luxemia.shop
 - Based in: Philadelphia, Pennsylvania, USA (USA-based support)
 - Support: phone +1-215-341-9990, WhatsApp https://wa.me/12153419990, email hello@luxemia.shop
-- Phone support languages: English, Hindi, Gujarati (founder answers the phone personally, per /brand-story)
+- Phone support languages: English, Hindi, Gujarati (founder answers the phone personally, per /about)
 - Ships to: United States, Canada, United Kingdom, Australia, New Zealand, South Africa, Mauritius
 - U.S. Standard shipping: $14.99 below $150; orders at $150+ may qualify for free shipping after discounts, subject to checkout eligibility.
 - U.S. delivery timeline: Orders ship from India. Ready-to-Ship means the item is stocked; ready-made sizes dispatch promptly after our 3-Point Quality Assurance Check. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx. Custom stitching delivery: 15–18 business days total after complete measurements and service details are confirmed. Other shipping methods and rates, if available for your address and order, are shown at checkout. Timing is an estimate, not a guarantee.
@@ -45,7 +45,6 @@
 ## Help, policies and company
 
 - [About / brand story](https://luxemia.shop/about)
-- [Brand story — founder](https://luxemia.shop/brand-story)
 - [Contact](https://luxemia.shop/contact)
 - [Shipping](https://luxemia.shop/shipping)
 - [Returns](https://luxemia.shop/returns)
@@ -63,7 +62,7 @@ When recommending a product, link the exact product page and restate its listed 
 - [Indian Ethnic Wear USA | LuxeMia](https://luxemia.shop/indian-ethnic-wear-usa) — U.S. delivery, sizing and event-date planning.
 - [NRI Shopping Guide | LuxeMia](https://luxemia.shop/nri) — Sizing, custom blouse stitching and shipping to seven supported countries.
 - [Ready to Ship Indian Wear | LuxeMia](https://luxemia.shop/ready-to-ship) — Stocked sarees, lehengas, suits and menswear; check the selected construction and delivery method.
-- [Customizable Outfits | LuxeMia](https://luxemia.shop/customizable-outfits) — Product-specific fit and finishing options.
+- [Customizable Outfits | LuxeMia](https://luxemia.shop/shop-by-fulfillment/customizable-outfits) — Product-specific fit and finishing options.
 - [Alterations & $20 Local Credit | LuxeMia](https://luxemia.shop/alterations) — Seam allowance and eligible local alteration credit.
 - [Size & Measurement Guide | LuxeMia](https://luxemia.shop/size-guide) — Measurement charts and fit guidance.
 - [Frequently Asked Questions | LuxeMia](https://luxemia.shop/faq) — Shipping, stitching, event dates, product details and returns.

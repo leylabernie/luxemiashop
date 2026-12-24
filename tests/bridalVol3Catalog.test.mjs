@@ -365,14 +365,14 @@ test('homepage snapshot features the four verified purchasable replacements and 
     fs.readFileSync(path.join(root, 'src/data/latestHomepageImagery.json'), 'utf8'),
   );
 
-  // Verified live 6 Dec 2026: HTTP 200, InStock, numeric variant IDs, cart handoff
+  // Verified live 24 Dec 2026: HTTP 200, InStock, numeric variant IDs, cart handoff
   assert.equal(
     snapshot.hero['wedding-edit'].handle,
     'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
   );
   assert.equal(snapshot.hero['wedding-edit'].price, 850);
-  assert.equal(snapshot.hero['lehengas-suits'].handle, 'anarkali-rust');
-  assert.equal(snapshot.hero['lehengas-suits'].price, 310.99);
+  assert.equal(snapshot.hero['lehengas-suits'].handle, 'embroidered-anarkali-suit-in-onion-pink-silk-blend-for-wedding-guest');
+  assert.equal(snapshot.hero['lehengas-suits'].price, 114);
   assert.equal(
     snapshot.categories.lehengas.handle,
     'champagne-gold-zari-embroidered-net-lehenga-choli',
@@ -380,22 +380,22 @@ test('homepage snapshot features the four verified purchasable replacements and 
   assert.equal(snapshot.categories.lehengas.price, 349);
   assert.equal(
     snapshot.promos['bridal-party'].handle,
-    'red-bridal-lehenga-with-heavy-embroidery',
+    'onion-dusty-rose-viscose-tissue-bridal-lehenga',
   );
-  assert.equal(snapshot.promos['bridal-party'].price, 598.99);
+  assert.equal(snapshot.promos['bridal-party'].price, 341);
 
-  // Shop by Category tiles are pinned to verified purchasable picks (re-verified live 2026-12-06)
+  // Shop by Category tiles are pinned to verified purchasable picks (re-verified live 2026-12-24)
   const expectedCategoryPins = {
-    sarees: ['maroon-banarasi-silk-saree-with-ornate-pallu', 101.25],
+    sarees: ['ivory-cream-red-blouse-soft-silk-blend-embroidered-saree', 148],
     lehengas: ['champagne-gold-zari-embroidered-net-lehenga-choli', 349],
-    suits: ['anarkali-cream-lucknowi', 141.99],
+    suits: ['purple-viscose-jacquard-embroidered-gharara-suit', 48],
     indowestern: [
-      'black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women',
-      138,
+      'beaded-corset-draped-skirt-set-in-grey-crepe-for-cocktail',
+      110,
     ],
-    menswear: ['maroon-embroidered-silk-kurta-pajama-with-jacket', 55.77],
-    kids: ['kids-kurta-set-yellow', 66.99],
-    jewelry: ['green-scalloped-floral-statement-jewelry', 88.33],
+    menswear: ['floral-kurta-pajama-in-black-silk-blend-for-weddings', 65],
+    kids: ['girls-embroidered-salwar-suit-in-navy-blue-velvet-for-eid', 65],
+    jewelry: ['teal-emerald-pearl-kundan-bridal-set', 178.26],
   };
   for (const [slot, [handle, price]] of Object.entries(expectedCategoryPins)) {
     assert.equal(snapshot.categories[slot].handle, handle, `categories.${slot}`);
@@ -489,7 +489,7 @@ test('homepage snapshot features the four verified purchasable replacements and 
   );
   assert.equal(
     previewIncoming.hero['lehengas-suits'].handle,
-    'anarkali-rust',
+    'embroidered-anarkali-suit-in-onion-pink-silk-blend-for-wedding-guest',
   );
   assert.equal(
     previewIncoming.categories.lehengas.handle,
@@ -510,13 +510,13 @@ test('homepage snapshot features the four verified purchasable replacements and 
     promos: {},
   });
   const expectedCategoryPinHandles = {
-    sarees: 'maroon-banarasi-silk-saree-with-ornate-pallu',
-    suits: 'anarkali-cream-lucknowi',
+    sarees: 'ivory-cream-red-blouse-soft-silk-blend-embroidered-saree',
+    suits: 'purple-viscose-jacquard-embroidered-gharara-suit',
     indowestern:
-      'black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women',
-    menswear: 'maroon-embroidered-silk-kurta-pajama-with-jacket',
-    kids: 'kids-kurta-set-yellow',
-    jewelry: 'green-scalloped-floral-statement-jewelry',
+      'beaded-corset-draped-skirt-set-in-grey-crepe-for-cocktail',
+    menswear: 'floral-kurta-pajama-in-black-silk-blend-for-weddings',
+    kids: 'girls-embroidered-salwar-suit-in-navy-blue-velvet-for-eid',
+    jewelry: 'teal-emerald-pearl-kundan-bridal-set',
   };
   for (const [slot, handle] of Object.entries(expectedCategoryPinHandles)) {
     assert.equal(junkFilled.categories[slot].handle, handle, `categories.${slot}`);
@@ -528,7 +528,7 @@ test('homepage snapshot features the four verified purchasable replacements and 
   }
   assert.equal(
     previewIncoming.promos['bridal-party'].handle,
-    'red-bridal-lehenga-with-heavy-embroidery',
+    'onion-dusty-rose-viscose-tissue-bridal-lehenga',
   );
   assert.doesNotMatch(JSON.stringify(previewIncoming), /\/images\/bridal-vol3\//);
 });

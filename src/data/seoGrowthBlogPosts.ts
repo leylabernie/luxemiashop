@@ -66,8 +66,8 @@ const SOURCES = {
     'LuxeMia',
   ),
   luxemiaCustom: source(
-    'Customizable Indian Outfits',
-    'https://luxemia.shop/collections/customizable-indian-outfits',
+    'Customizable Outfits',
+    'https://luxemia.shop/shop-by-fulfillment/customizable-outfits',
     'LuxeMia',
   ),
   luxemiaSharara: source(
@@ -194,7 +194,7 @@ export const seoGrowthBlogPosts: BlogPost[] = [
       ${editorialNote}
       <h2>What is the difference between Ready to Ship and Made to Order?</h2>
       <p><strong>The difference is what must happen before dispatch.</strong> On LuxeMia, Ready to Ship means the listed non-custom selection is stocked for normal order handling and dispatch. It does not mean that the parcel leaves immediately or that carrier transit has already begun. Made to Order or Made to Measure means that stated production, sourcing or tailoring work must occur before dispatch.</p>
-      <p>These definitions describe catalog workflow, not a universal promise for every retailer. Read the status, selected variant and current estimate on the actual product page. Start with LuxeMia's <a href="/collections">current catalog</a> and verify each listing's status; the <a href="/collections/customizable-indian-outfits">customizable collection</a> identifies verified designs offered with the listed made-to-order options.</p>
+      <p>These definitions describe catalog workflow, not a universal promise for every retailer. Read the status, selected variant and current estimate on the actual product page. Start with LuxeMia's <a href="/collections">current catalog</a> and verify each listing's status; the <a href="/shop-by-fulfillment/customizable-outfits">customizable collection</a> identifies verified designs offered with the listed made-to-order options.</p>
 
       <table>
         <thead>
@@ -470,7 +470,7 @@ export const seoGrowthBlogPosts: BlogPost[] = [
       <p>FTC guidance separately addresses <a href="https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts" rel="noopener noreferrer">textile fiber and origin labeling</a> and <a href="https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule" rel="noopener noreferrer">care labeling</a>. When the listing is unclear, ask what the garment label states and what care instruction accompanies the finished item. Terms such as silk, art silk, velvet, georgette and net should be read exactly as documented, not upgraded based on appearance.</p>
 
       <h2>What does customization actually include?</h2>
-      <p>Only the options confirmed for the exact design. A customizable product may support stated measurements or a stated color choice without permitting a different neckline, sleeve, fabric, embroidery layout or skirt construction. Never treat “custom” as unlimited redesign. Use LuxeMia's <a href="/collections/customizable-indian-outfits">verified customizable collection</a> and obtain written confirmation before checkout.</p>
+      <p>Only the options confirmed for the exact design. A customizable product may support stated measurements or a stated color choice without permitting a different neckline, sleeve, fabric, embroidery layout or skirt construction. Never treat “custom” as unlimited redesign. Use LuxeMia's <a href="/shop-by-fulfillment/customizable-outfits">verified customizable collection</a> and obtain written confirmation before checkout.</p>
       <p>Keep the submitted measurements, unit, chosen color and confirmed design notes. Made-to-measure work can reduce uncertainty but does not guarantee subjective comfort or eliminate the need to measure accurately.</p>
 
       <h2>How should you plan shipping around the wedding date?</h2>

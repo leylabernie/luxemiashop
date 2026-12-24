@@ -19,6 +19,7 @@ const GONE_ROUTES = new Set([
   // handles are absent from Shopify, except one explicitly archived product.
   // No exact live replacement was source-verified for any of them.
   '/blog/designer-wedding-dress-under-50000',
+  '/blog/designer-wedding-dress-under-500',
   '/blog/red-bridal-lehenga-trends-2026',
   '/blog/unstitched-vs-ready-to-wear-vs-made-to-measure',
   '/product/chinon-lime-yellow-wedding-wear-embroidery-work-readymade-sharara-suit',

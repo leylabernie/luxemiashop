@@ -99,7 +99,7 @@ test('size conversion article answers numeric shirt queries without inventing US
 test('sizing article offers relevant collection links without implying universal conversions', () => {
   const source = fs.readFileSync(path.join(root, 'src/data/blogPosts.ts'), 'utf8');
   const article = source.split("slug: 'indian-to-us-clothing-size-conversion-guide'")[1].split("id: '10'")[0];
-  for (const href of ['/collections/wedding-guest-outfits', '/collections/sharara-suits', '/collections/wedding-sarees', '/collections/designer-sarees', '/collections/bridal-lehengas', '/lehengas', '/sizing-measurements-guide']) {
+  for (const href of ['/collections/wedding-guest-outfits', '/collections/sharara-suits', '/collections/wedding-sarees', '/sarees', '/collections/bridal-lehengas', '/lehengas', '/sizing-measurements-guide']) {
     assert.ok(article.includes(`href="${href}"`), href);
   }
   assert.match(article, /no universal conversion/);

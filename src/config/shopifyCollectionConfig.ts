@@ -103,7 +103,7 @@ const collectionConfigs: Record<string, ShopifyCollectionPageConfig> = {
     eyebrow: 'Kerala Christian Bridal Sarees',
     title: 'Manthrakodi Sarees for Kerala Christian Weddings | LuxeMia',
     description: 'Shop Manthrakodi sarees for Kerala Christian weddings. Browse bridal sarees with clearly stated fabric, border, blouse and product details for U.S. delivery.',
-    canonical: 'https://luxemia.shop/collections/manthrakodi-sarees',
+    canonical: 'https://luxemia.shop/sarees',
     intro: 'This collection shows current listings identified for Manthrakodi sarees associated with Kerala Christian wedding traditions. Review each product page for the exact fabric, border, blouse and availability details.',
     editorialTitle: 'Selecting a Manthrakodi Saree',
     editorial: [

@@ -32,7 +32,6 @@ const footerLinks = {
   ],
   collections: [
     { name: 'Bridal Lehengas', href: '/collections/bridal-lehengas' },
-    { name: 'Designer Sarees', href: '/collections/designer-sarees' },
     { name: 'Silk Sarees', href: '/collections/silk-sarees' },
     ...reviewedShoppingLinks.sarees,
     { name: 'Jewelry', href: '/jewelry' },

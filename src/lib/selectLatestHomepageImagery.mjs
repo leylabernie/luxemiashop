@@ -1151,36 +1151,30 @@ export const CURATED_BRIDAL_VOL3_HOMEPAGE_SLOTS = {
 
 /**
  * Verified, fully purchasable catalog products that replace each preview-only
- * Vol-3 slot. Verified live on 2026-12-06: HTTP 200, InStock, numeric variant
- * IDs, and `https://luxemia.shop/cart/<variant>:1` hands off to the Shopify
- * cart host. Prices are the live minVariantPrice (sale price when present);
- * the hero lehengas-suits and bridal-party promos list $310.99-$325.99 and
- * $598.99-$606.99 ranges across size/stitching variants. Distinct design
- * families — no product or colorway is duplicated across the homepage.
+ * Vol-3 slot. Re-verified live on 2026-12-24 (PDPs and category pages HTTP
+ * 200, in stock, add-to-bag enabled) after the previous pins were retired
+ * from the catalog. Prices are the live sale prices shown on 2026-12-24.
+ * Distinct design families — no product or colorway is duplicated across
+ * the homepage.
  *   1. hero['wedding-edit']   -> Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding ($850.00)
- *   2. hero['lehengas-suits'] -> Rust Zari Embroidered Georgette Anarkali Gown For Weddings ($310.99-$325.99)
+ *   2. hero['lehengas-suits'] -> Embroidered Anarkali Suit in Onion Pink Silk Blend for Wedding Guest ($114.00)
  *   3. categories.lehengas    -> Champagne Gold Zari Embroidered Net Lehenga Choli For Bridal Wear ($349.00)
- *   4. promos['bridal-party'] -> Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery ($598.99-$606.99)
+ *   4. promos['bridal-party'] -> Onion Dusty Rose Viscose Tissue Bridal Lehenga ($341.00)
+ *   5. categories.sarees      -> Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree ($148.00)
+ *   6. categories.suits       -> Purple Viscose Jacquard Embroidered Gharara Suit ($48.00)
+ *   7. categories.indowestern -> Beaded Corset Draped Skirt Set in Grey Crepe for Cocktail ($110.00)
+ *   8. categories.menswear    -> Floral Kurta Pajama in Black Silk Blend for Weddings ($65.00)
+ *   9. categories.kids        -> Girls Embroidered Salwar Suit in Navy Blue Velvet for Eid ($65.00)
+ *  10. categories.jewelry     -> Kundan Bridal Necklace Set in Teal Pearl Antique Gold for Weddings ($178.26)
  *
- * Re-verified 2026-12-06 against live product pages (HTTP 200, Add to Bag
- * enabled on every PDP) before pinning the Shop by Category tiles:
- *   5. categories.sarees      -> Maroon Woven Banarasi Silk Saree For Traditional Indian Wedding ($101.25)
- *   6. categories.suits       -> Cream Chikankari Georgette Anarkali Gown For Indian Wedding ($141.99)
- *   7. categories.indowestern -> Indo-Western Gown Set in Black Georgette for Wedding Reception ($138.00 sale; list $275.99)
- *   8. categories.menswear    -> Maroon Embroidered Silk Kurta Pajama With Jacket For Wedding Guest ($55.77)
- *   9. categories.kids        -> Yellow Malai Satin Embellished Kurta Pajama with Koti Jacket for Boys ($66.99)
- *  10. categories.jewelry     -> Green Floral Scalloped Statement Jewelry Set For Indian Weddings ($88.33)
- *      (the previous Majestic Magenta Kundan fallback pointed at a gone handle;
- *      no jewelry SKU exists in the public merchant feed, so the jewelry tile
- *      was pinned to a live PDP verified on 2026-12-06 instead.)
- *
- * Intrinsic image dimensions are intentionally omitted on slots 5-10: the
- * picks were verified via the live product pages rather than a Storefront API
- * image query, and no homepage consumer renders entry dimensions (tiles paint
- * at fixed 360x480, `width`/`height` are carried purely as metadata). Do not
- * guess them — populate from live Shopify data on the next catalog sync.
+ * Intrinsic image dimensions are intentionally omitted on slots 2 and 4-10:
+ * the picks were verified via the live product/category pages rather than a
+ * Storefront API image query, and no homepage consumer renders entry
+ * dimensions (tiles paint at fixed sizes; `width`/`height` are carried purely
+ * as metadata). Do not guess them — populate from live Shopify data on the
+ * next catalog sync.
  */
-const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
+export const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
   heroWeddingEdit: {
     handle: 'ruby-red-zardozi-embroidered-silk-lehenga-choli-for-wedding',
     title: 'Ruby Red Zardozi Embroidered Silk Lehenga Choli for Wedding',
@@ -1193,15 +1187,13 @@ const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
     createdAt: '2026-12-02T20:27:32Z',
   },
   heroLehengasSuits: {
-    handle: 'anarkali-rust',
-    title: 'Rust Zari Embroidered Georgette Anarkali Gown For Weddings',
-    price: 310.99,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-rust-01_653cf845-fc48-4be6-b502-db1b3d6c5d2e.jpg?v=1791219995&width=1080',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-rust-01_653cf845-fc48-4be6-b502-db1b3d6c5d2e.jpg?v=1791219995&width=1080&format=webp',
-    alt: 'Rust premium quiet luxury embroidered Anarkali - front view',
-    width: 2000,
-    height: 3000,
-    createdAt: '2026-10-05T17:06:28Z',
+    handle: "embroidered-anarkali-suit-in-onion-pink-silk-blend-for-wedding-guest",
+    title: "Embroidered Anarkali Suit in Onion Pink Silk Blend for Wedding Guest",
+    price: 114,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Onion-Pink-Fandy-Silk-Occasional-Wear-Embroidery-Work-Readymade-Plus-Size-Anarakali-Suit-6739-234-B_1.jpg?v=1797607892&width=1080",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Onion-Pink-Fandy-Silk-Occasional-Wear-Embroidery-Work-Readymade-Plus-Size-Anarakali-Suit-6739-234-B_1.jpg?v=1797607892&width=1080&format=webp",
+    alt: "Embroidered Anarkali Suit in Onion Pink Silk Blend for Wedding Guest",
+    createdAt: null,
   },
   categoryLehengas: {
     handle: 'champagne-gold-zari-embroidered-net-lehenga-choli',
@@ -1215,68 +1207,66 @@ const HOMEPAGE_VERIFIED_CATALOG_REPLACEMENTS = {
     createdAt: '2026-12-02T20:25:38Z',
   },
   promoBridalParty: {
-    handle: 'red-bridal-lehenga-with-heavy-embroidery',
-    title: 'Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery',
-    price: 598.99,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/bridal-lehenga-red-01_ab91820e-4480-48d5-97fd-ab0e8ec5d0f4.jpg?v=1791235038&width=960&format=webp',
-    alt: 'Red Georgette Bridal Lehenga with Heavy Gold Zari Embroidery',
-    width: 1024,
-    height: 1403,
-    createdAt: '2026-10-05T18:33:12Z',
+    handle: "onion-dusty-rose-viscose-tissue-bridal-lehenga",
+    title: "Onion Dusty Rose Viscose Tissue Bridal Lehenga",
+    price: 341,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_3e393e4c-1f49-416b-b7b2-f568a95a2df0.jpg?v=1797879484&width=960",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_3e393e4c-1f49-416b-b7b2-f568a95a2df0.jpg?v=1797879484&width=960&format=webp",
+    alt: "Onion dusty rose viscose tissue bridal lehenga full-length model view with sequin, bead, pearl, and zari embroidery",
+    createdAt: null,
   },
   categorySarees: {
-    handle: 'maroon-banarasi-silk-saree-with-ornate-pallu',
-    title: 'Maroon Woven Banarasi Silk Saree For Traditional Indian Wedding',
-    price: 101.25,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/maroon-banarasi-silk-saree-with-ornate-pallu-original-1.jpg?v=1793034566&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/maroon-banarasi-silk-saree-with-ornate-pallu-original-1.jpg?v=1793034566&width=900&format=webp',
-    alt: 'Maroon Banarasi silk saree with ornate pallu shown on model, full-length view',
+    handle: "ivory-cream-red-blouse-soft-silk-blend-embroidered-saree",
+    title: "Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree",
+    price: 148,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=900",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/ivory-cream-red-blouse-soft-silk-blend-saree-full.jpg?v=1797727251&width=900&format=webp",
+    alt: "Ivory Cream Red Blouse Soft Silk Blend Embroidered Saree - full length view",
     createdAt: null,
   },
   categorySuits: {
-    handle: 'anarkali-cream-lucknowi',
-    title: 'Cream Chikankari Georgette Anarkali Gown For Indian Wedding',
-    price: 141.99,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-cream-lucknowi-01_09cf3f1e-7262-4a48-95b8-28b229c71b7a.jpg?v=1791219912&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/anarkali-cream-lucknowi-01_09cf3f1e-7262-4a48-95b8-28b229c71b7a.jpg?v=1791219912&width=900&format=webp',
-    alt: 'Cream Lucknowi chikankari hand-embroidered Anarkali gown, front view',
+    handle: "purple-viscose-jacquard-embroidered-gharara-suit",
+    title: "Purple Viscose Jacquard Embroidered Gharara Suit",
+    price: 48,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_4d11d4bd-b57e-456b-8b31-2cba1624a6e0.jpg?v=1797881235&width=900",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/download_4d11d4bd-b57e-456b-8b31-2cba1624a6e0.jpg?v=1797881235&width=900&format=webp",
+    alt: "Purple viscose jacquard embroidered gharara suit full-length standing view with zari border and silk blend dupatta",
     createdAt: null,
   },
   categoryIndowestern: {
-    handle: 'black-georgette-embroidered-gown-set-indo-western-designer-jacket-wedding-reception-wear-for-women',
-    title: 'Indo-Western Gown Set in Black Georgette for Wedding Reception',
-    price: 138,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4585627021-1.jpg?v=1791589451&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-4585627021-1.jpg?v=1791589451&width=900&format=webp',
-    alt: 'Indo-western gown set in black embroidered Georgette with designer jacket, wedding reception wear',
+    handle: "beaded-corset-draped-skirt-set-in-grey-crepe-for-cocktail",
+    title: "Beaded Corset Draped Skirt Set in Grey Crepe for Cocktail",
+    price: 110,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/INDO_20WESTERN_201-0-2026-12-12_18_06_30.jpg?v=1797617063&width=900",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/INDO_20WESTERN_201-0-2026-12-12_18_06_30.jpg?v=1797617063&width=900&format=webp",
+    alt: "Beaded Corset Draped Skirt Set in Grey Crepe front full-length model view",
     createdAt: null,
   },
   categoryMenswear: {
-    handle: 'maroon-embroidered-silk-kurta-pajama-with-jacket',
-    title: 'Maroon Embroidered Silk Kurta Pajama With Jacket For Wedding Guest',
-    price: 55.77,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-maroon-embroidered-silk-kurta-pajama-with-jacket-maroon-1.jpg?v=1793034293&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/luxemia-maroon-embroidered-silk-kurta-pajama-with-jacket-maroon-1.jpg?v=1793034293&width=900&format=webp',
-    alt: 'Maroon silk kurta pajama with jacket, full-length model view',
+    handle: "floral-kurta-pajama-in-black-silk-blend-for-weddings",
+    title: "Floral Kurta Pajama in Black Silk Blend for Weddings",
+    price: 65,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Outluk_20Wedding_2046_2017-16-2026-12-09_17_53_24.jpg?v=1797617115&width=900",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Outluk_20Wedding_2046_2017-16-2026-12-09_17_53_24.jpg?v=1797617115&width=900&format=webp",
+    alt: "Black silk blend floral embroidered kurta pajama front full view for men",
     createdAt: null,
   },
   categoryKids: {
-    handle: 'kids-kurta-set-yellow',
-    title: 'Yellow Malai Satin Embellished Kurta Pajama with Koti Jacket for Boys',
-    price: 66.99,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/kids-kurta-yellow-img-01_2adc8a34-d7f6-4977-b7c7-1e04a2776edc.jpg?v=1791220369&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/kids-kurta-yellow-img-01_2adc8a34-d7f6-4977-b7c7-1e04a2776edc.jpg?v=1791220369&width=900&format=webp',
-    alt: 'Boy wearing yellow Malai satin embellished kurta pajama with koti jacket, front view',
+    handle: "girls-embroidered-salwar-suit-in-navy-blue-velvet-for-eid",
+    title: "Girls Embroidered Salwar Suit in Navy Blue Velvet for Eid",
+    price: 65,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Velvet-Eid-Wear-Embroidery-Work-Redymade-Salwar-Suit-RRK-033_1.jpg?v=1797615753&width=900",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/Navy-Blue-Velvet-Eid-Wear-Embroidery-Work-Redymade-Salwar-Suit-RRK-033_1.jpg?v=1797615753&width=900&format=webp",
+    alt: "Girls Embroidered Salwar Suit in Navy Blue Velvet full front view with sheer organza dupatta",
     createdAt: null,
   },
   categoryJewelry: {
-    handle: 'green-scalloped-floral-statement-jewelry',
-    title: 'Green Floral Scalloped Statement Jewelry Set For Indian Weddings',
-    price: 88.33,
-    url: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900',
-    webpUrl: 'https://cdn.shopify.com/s/files/1/0746/4707/7035/files/green-2650-statement-jewelry.png?v=1793390573&width=900&format=webp',
-    alt: 'Green and clear scalloped floral statement jewelry set displayed together',
+    handle: "teal-emerald-pearl-kundan-bridal-set",
+    title: "Kundan Bridal Necklace Set in Teal Pearl Antique Gold for Weddings",
+    price: 178.26,
+    url: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/nzGlrybrtjkpQwtV.png?v=1796760997&width=900",
+    webpUrl: "https://cdn.shopify.com/s/files/1/0746/4707/7035/files/nzGlrybrtjkpQwtV.png?v=1796760997&width=900&format=webp",
+    alt: "Teal emerald pearl Kundan bridal jewelry set with antique gold finish",
     createdAt: null,
   },
 };
