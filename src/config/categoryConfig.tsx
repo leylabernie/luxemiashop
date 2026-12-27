@@ -11,6 +11,7 @@
  *   occasion:wedding, role:bridesmaid) with fallback to substring match
  */
 
+import { SIZING_DELIVERY_RETURNS_FAQS } from '@/config/sizingDeliveryReturnsFaq';
 import type { ReactNode } from 'react';
 import reviewedShoppingLinks from '@/config/reviewedShoppingLinks.json';
 import collectionIntros from '@/config/commercialCollectionIntros.json';
@@ -315,21 +316,14 @@ const LEHENGAS: CategoryConfig = {
       answer: "LuxeMia offers bridal, reception, festive and party-wear lehengas. Fabrics and work vary by design, so review each product page for the exact supplied details."
     },
     {
-      question: "How do I find the right lehenga size?",
-      answer: "Available sizes and tailoring options vary by product. Review the size selector and listing details, use the Size Guide for measurements, and contact LuxeMia before ordering if you need fit help."
-    },
-    {
       question: "What is included in a lehenga set?",
       answer: "Included pieces vary by design. Check the product description for the exact skirt, blouse or choli, dupatta, lining, cancan, and accessory details before ordering."
     },
     {
-      question: "How long does it take to receive a bridal lehenga?",
-      answer: "Lehengas ship with tracking after dispatch. Timing depends on the product and any selected tailoring, so contact LuxeMia before ordering for a time-sensitive event."
-    },
-    {
       question: "Can I customize the color of my lehenga?",
       answer: "Color and customization options vary by product. Review the listed variants or contact LuxeMia to ask whether another option is available before ordering."
-    }
+    },
+    ...SIZING_DELIVERY_RETURNS_FAQS,
   ],
   // SEO editorial content (Item #14) — keyword-rich copy below the product grid
   editorialTitle: 'Shop Lehengas Online — Bridal, Wedding Guest & Festive',
@@ -541,7 +535,8 @@ const SAREES: CategoryConfig = {
     {
       question: "Do you ship sarees to the United States?",
       answer: "Yes. LuxeMia ships to United States addresses. Shipping is $14.99 below $150; orders at $150+ after discounts may qualify for free standard shipping, with eligibility confirmed at checkout. Tracking is provided after dispatch."
-    }
+    },
+    ...SIZING_DELIVERY_RETURNS_FAQS,
   ],
   // SEO editorial content (Item #14)
   editorialTitle: 'Shop Sarees Online — Silk, Wedding & Festive Styles',

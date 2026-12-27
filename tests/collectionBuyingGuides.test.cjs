@@ -47,7 +47,7 @@ test('wedding-guest collection copy uses current route timing and qualified ship
   assert.match(weddingGuest, /US_SHIPPING_RATE_NOTICE/);
   assert.match(read('src/config/shippingPolicy.ts'), /Orders at \$150\+ after discounts may qualify for free standard shipping; checkout confirms eligibility/);
   assert.doesNotMatch(weddingGuest, /with free U\.S\. standard shipping on orders \$150\+/);
-  assert.match(description, /5–7 business days to US\/UK\/CA via DHL\/FedEx/);
+  assert.match(description, /Fast 5–7 business day delivery/);
   assert.doesNotMatch(`${weddingGuest} ${description}`, /2[–-]4 business days|3[–-]5 business days|6[–-]9 business days|8[–-]12 business days/);
 });
 

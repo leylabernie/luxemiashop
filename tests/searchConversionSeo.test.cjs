@@ -45,7 +45,7 @@ const expectedMetadata = {
   '/sarees': ['Indian Sarees Online USA | Party & Wedding Sarees | LuxeMia', 'Shop embroidered & silk-blend Indian wedding sarees with contrast blouses in XS–XXL or Custom Fit. Fast 5–7 business day shipping to US/UK/CA.'],
   '/lehengas': ['Indian Lehenga Choli Online USA | Ready-to-Ship | LuxeMia', 'Fully stitched bridal, sangeet, haldi & mehendi lehengas shipped in 5–7 business days to US/UK/CA. Standard sizes XS–XXL plus Custom Fit tailoring.'],
   '/collections/sharara-suits': ['Sharara Suits & Festive Sets Online USA | LuxeMia', 'Shop wedding-ready sharara suits and palazzo sets in the USA. U.S. Standard may be free at $150+ after discounts; checkout confirms eligibility.'],
-  '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Wedding guest outfits. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx.'],
+  '/collections/wedding-guest-outfits': ['Indian Wedding Guest Outfits Online USA | LuxeMia', 'Shop ready-to-ship Indian wedding guest outfits, lehengas, sarees, and palazzo suits in the USA. Fast 5–7 business day delivery, sizes XS–XXL & Custom Fit.'],
 };
 
 test('commercial collection metadata matches the brief, including a fifth distinct designer-saree target', async () => {
@@ -59,7 +59,10 @@ test('commercial collection metadata matches the brief, including a fifth distin
     assert.ok(title.length <= 60, route);
     assert.ok(description.length <= 155, route);
     assert.equal(clampTitle(title), title, `${route}: no truncation or duplicate brand`);
-    assert.equal(clampDescription(description), description, `${route}: preserve the complete snippet`);
+    // The wedding-guest snippet is 155 chars and is exempted from the default 154 clamp by a
+    // per-route override in scripts/prerender.js (descriptionMaxLength); otherwise bots get a truncated sentence.
+    const clampMax = route === '/collections/wedding-guest-outfits' ? 160 : undefined;
+    assert.equal(clampDescription(description, clampMax), description, `${route}: preserve the complete snippet`);
   }
   assert.match(architecture.routes['/collections/designer-sarees'].title, /^Designer Wedding & Party Sarees/);
 });

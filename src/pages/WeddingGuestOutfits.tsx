@@ -16,6 +16,7 @@ import { getIndexableRouteSeo } from '@/config/seoArchitecture';
 import CommercialCollectionIntro from '@/components/collections/CommercialCollectionIntro';
 import { SHIPPING_TIMING_NOTICE } from '@/config/shippingTiming.cjs';
 import { US_SHIPPING_RATE_NOTICE } from '@/config/shippingPolicy';
+import { WEDDING_GUEST_FAQS } from '@/config/weddingGuestFaqs';
 
 const weddingGuestSeo = getIndexableRouteSeo('/collections/wedding-guest-outfits');
 const usShippingRateNotice = US_SHIPPING_RATE_NOTICE;
@@ -27,28 +28,6 @@ const sortOptions = [
   { label: 'Price: High to Low', value: 'price-desc' },
 ];
 
-const weddingGuestFaqs = [
-  {
-    question: 'How do I choose an outfit for an Indian wedding?',
-    answer: 'Use the invitation and the host or family as the source of truth for each event’s dress code, color guidance, and formality. Customs vary. Then compare the exact product listing for included pieces, fabric, sizes, price, and availability.',
-  },
-  {
-    question: 'Which colors should a wedding guest avoid?',
-    answer: 'There is no single rule that applies to every Indian wedding. Follow the invitation and ask the couple, host, or family when a color or dress expectation is unclear.',
-  },
-  {
-    question: 'How do I compare a saree and a salwar kameez?',
-    answer: 'Compare the dressing method, movement, fabric, included pieces, available sizes, and measurements on each exact listing. Choose a silhouette that fits the event guidance and that you can wear comfortably.',
-  },
-  {
-    question: 'Do you ship Indian wedding guest outfits to the United States?',
-    answer: `LuxeMia ships Indian wedding guest outfits to the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius. ${usShippingRateNotice} ${SHIPPING_TIMING_NOTICE}`,
-  },
-  {
-    question: 'Can I repeat an outfit at multiple wedding events?',
-    answer: 'Ask the host if separate events have different dress codes. If one outfit satisfies the stated guidance for more than one event, repeating it is a personal choice.',
-  },
-];
 
 const WeddingGuestOutfits = () => {
   const { products, isLoading } = useShopifyProducts('occasion:wedding-guest');
@@ -67,7 +46,7 @@ const WeddingGuestOutfits = () => {
           { name: 'Occasions', url: '/collections' },
           { name: 'Wedding Guest Outfits', url: '/collections/wedding-guest-outfits' },
         ]}
-        faqs={weddingGuestFaqs}
+        faqs={WEDDING_GUEST_FAQS}
       />
       <Header />
       <main className="pt-[88px] lg:pt-[130px]">
@@ -205,7 +184,7 @@ const WeddingGuestOutfits = () => {
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <h2 className="font-serif text-2xl mb-8 text-center">Frequently Asked Questions — Indian Wedding Guest Outfits</h2>
           <Accordion type="single" collapsible className="space-y-3">
-            {weddingGuestFaqs.map((faq, i) => (
+            {WEDDING_GUEST_FAQS.map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="bg-background border border-border rounded-lg px-5">
                 <AccordionTrigger className="text-sm font-medium text-left hover:no-underline py-4">{faq.question}</AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground pb-4">{faq.answer}</AccordionContent>

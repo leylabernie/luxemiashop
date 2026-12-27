@@ -83,7 +83,7 @@ const architecture = /* seo-architecture-json:start */ {
     },
     "/collections/wedding-guest-outfits": {
       "title": "Indian Wedding Guest Outfits Online USA | LuxeMia",
-      "description": "Wedding guest outfits. Ready-to-ship delivery: 5–7 business days to US/UK/CA via DHL/FedEx.",
+      "description": "Shop ready-to-ship Indian wedding guest outfits, lehengas, sarees, and palazzo suits in the USA. Fast 5–7 business day delivery, sizes XS–XXL & Custom Fit.",
       "h1": "Indian Wedding Guest Outfits Online in the USA"
     },
     "/kids": {
