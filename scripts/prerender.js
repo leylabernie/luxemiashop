@@ -25,11 +25,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import catalogSource from './storefront-catalog.cjs';
 import reviewedLehengaCatalog from '../src/lib/reviewedLehengaCollections.cjs';
 const { reviewedLehengaCollections, isReviewedLehengaCollection, filterReviewedLehengaProducts } = reviewedLehengaCatalog;
-const {
-  fetchCompleteStorefrontCatalog,
-  retainLiveProductRoutes,
-  productVariantsPageQuery,
-} = catalogSource;
+const { fetchCompleteStorefrontCatalog, retainLiveProductRoutes } = catalogSource;
 const { getPrerenderProductLimit, getPrerenderOverflowLinkLimit } = prerenderPayloadPolicy;
 import { getPrimaryCategory, getCatalogDisplayCategory, NEW_ARRIVALS_PER_CATEGORY, selectLatestArrivalsAcrossCategories } from '../src/lib/catalogCategories.mjs';
 import { hasReviewedProductCopy, renderReviewedProductHtml } from '../src/lib/reviewedProductCopy.mjs';
@@ -576,11 +572,6 @@ function truncateAtWord(value, maxLength) {
 
 // Use the same limits, brand normalization and word boundaries as the client.
 const { clampTitle, clampDescription } = await loadTsModule('src/lib/meta/clamp.ts');
-// Visible FAQ copy shared with the SPA pages; the same arrays feed the HTML and FAQPage JSON-LD.
-const { SIZING_DELIVERY_RETURNS_FAQS } = await loadTsModule('src/config/sizingDeliveryReturnsFaq.ts');
-const { WEDDING_GUEST_FAQS } = await loadTsModule('src/config/weddingGuestFaqs.ts');
-const { USA_LANDING_FAQS } = await loadTsModule('src/config/usaLandingFaqs.ts');
-const { CATEGORY_CONFIGS } = await loadTsModule('src/config/categoryConfig.tsx');
 
 // Clean supplier-title artifacts for display and SEO:
 // 1. Recover titles stored pre-truncated (trailing "…"/"...") by preferring
@@ -773,10 +764,6 @@ query GetAllProducts($first: Int!, $after: String) {
               }
             }
           }
-          pageInfo {
-            hasNextPage
-            endCursor
-          }
         }
         options {
           name
@@ -843,8 +830,6 @@ async function fetchAllShopifyProducts() {
     token: SHOPIFY_STOREFRONT_TOKEN,
     query: ALL_PRODUCTS_QUERY,
     pageSize: 100,
-    variantQuery: productVariantsPageQuery(),
-    completeVariants: true,
     fetchImpl: fetch,
   });
   const map = new Map(products
@@ -1716,9 +1701,9 @@ const routes = [
       </ul>
       <h2>Shop Suits by Style</h2>
       <ul>
-        <li><a href="/suits">Anarkali Suits for Wedding Guests</a> — Compare current flared-kurta styles</li>
-        <li><a href="/suits">Anarkali Suits for the Mother of the Bride</a> — Occasion and fit considerations</li>
-        <li><a href="/suits">Sharara Sets for the Bride's Sister</a> — Compare current wide-leg styles</li>
+        <li><a href="/anarkali-suit-for-wedding-guest">Anarkali Suits for Wedding Guests</a> — Compare current flared-kurta styles</li>
+        <li><a href="/anarkali-suit-for-mother-of-bride">Anarkali Suits for the Mother of the Bride</a> — Occasion and fit considerations</li>
+        <li><a href="/sharara-for-bride-sister">Sharara Sets for the Bride's Sister</a> — Compare current wide-leg styles</li>
         <li><strong>Gharara Suits</strong> — Review the style filters and exact listing for the supplied bottom silhouette</li>
         <li><a href="/suits?sub=palazzo">Palazzo Suits</a> — Modern wide-leg pants with kurta</li>
         <li><a href="/suits?sub=pakistani">Pakistani-Style Suits</a> — Straight-cut options</li>
@@ -1756,7 +1741,6 @@ const routes = [
   },
   {
     path: '/lehengas',
-    faqs: CATEGORY_CONFIGS.lehengas.faqs,
     category: 'lehengas',
     title: getIndexableRouteSeo('/lehengas').title,
     description: getIndexableRouteSeo('/lehengas').description,
@@ -1775,7 +1759,6 @@ const routes = [
   },
   {
     path: '/sarees',
-    faqs: CATEGORY_CONFIGS.sarees.faqs,
     category: 'sarees',
     title: getIndexableRouteSeo('/sarees').title,
     description: getIndexableRouteSeo('/sarees').description,
@@ -1795,7 +1778,7 @@ const routes = [
         <li><a href="/collections/silk-sarees">Silk Sarees</a> — Check each listing for exact fiber and weave details</li>
         <li><a href="/sarees?sub=banarasi">Banarasi Sarees</a> — Check each listing for exact weave and origin details</li>
 
-        <li><a href="/sarees">Kanjivaram Wedding Saree Guide</a> — Compare wedding-shopping considerations</li>
+        <li><a href="/kanjivaram-saree-for-wedding">Kanjivaram Wedding Saree Guide</a> — Compare wedding-shopping considerations</li>
         <li><a href="/sarees?sub=georgette">Georgette Sarees</a> — Lightweight & elegant</li>
         <li><a href="/sarees?sub=chiffon">Chiffon Sarees</a> — Flowy & comfortable</li>
         <li><a href="/sarees?sub=organza">Organza Sarees</a> — Modern sheer fabric</li>
@@ -2430,7 +2413,6 @@ const routes = [
   },
   {
     path: '/indian-ethnic-wear-usa',
-    faqs: USA_LANDING_FAQS,
     category: 'all',
     title: USA_LANDING.title,
     description: USA_LANDING.description,
@@ -2468,9 +2450,6 @@ const routes = [
   },
   {
     path: '/collections/wedding-guest-outfits',
-    faqs: WEDDING_GUEST_FAQS,
-    // This description is 155 characters; the default 154 clamp would cut it to its first sentence.
-    descriptionMaxLength: 160,
     category: 'occasion:wedding-guest',
     title: getIndexableRouteSeo('/collections/wedding-guest-outfits').title,
     description: getIndexableRouteSeo('/collections/wedding-guest-outfits').description,
@@ -2672,10 +2651,6 @@ const routes = [
  * of main(). It is only consumed by collection routes (route.category set) —
  * product detail routes already receive their product via route.product.
  */
-function renderRouteFaqHtml(faqs) {
-  return `<section aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2>${faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join('')}</section>`;
-}
-
 function generateHtml(template, route, allShopifyProducts) {
   route = { ...route, ...(INDEXABLE_ROUTE_SEO[route.path] || {}) };
   // Reviewed collection landing pages become noindex/follow when their current
@@ -2694,11 +2669,10 @@ function generateHtml(template, route, allShopifyProducts) {
   let html = template;
   const canonical = getCanonicalUrl(route.product?.handle ? `/product/${route.product.handle}` : route.path);
   const seoTitle = clampTitle(route.title, undefined, route.path.startsWith('/product/') ? Infinity : route.titleMaxLength);
-  const seoDescription = clampDescription(route.description, route.descriptionMaxLength);
+  const seoDescription = clampDescription(route.description);
   const routeContent = renderToStaticMarkup(createElement(CommercialCollectionIntro, { pathname: route.path })) +
     (route.quickAnswer ? `<section aria-label="Quick answer"><h2>Quick Answer</h2><p>${escapeHtml(route.quickAnswer)}</p></section>` : '') +
     normalizeInternalNavigationHtml(route.content) +
-    (route.faqs?.length ? renderRouteFaqHtml(route.faqs) : '') +
     (['/lehengas', '/collections'].includes(route.path)
       ? '<nav aria-label="Lehenga fabrics and details">' + Object.values(reviewedLehengaCollections)
         .filter(config => !EMPTY_CATALOG_ROUTES.has(`/collections/${config.handle}`))
@@ -2837,23 +2811,6 @@ function generateHtml(template, route, allShopifyProducts) {
     html = html.replace('</head>', () => `    ${routeSchemas}\n</head>`);
   }
 
-  if (!route.noIndex && route.faqs?.length) {
-    const routeFaqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': `${SITE_URL}${route.path}#faq`,
-      mainEntity: route.faqs.map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-      })),
-    };
-    html = html.replace(
-      '</head>',
-      () => `    <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(routeFaqSchema)}</script>\n</head>`
-    );
-  }
-
   // CollectionPage references below must resolve to this complete breadcrumb.
   // Include top-level catalogs as well as collection landings; an unresolved
   // #breadcrumb reference is reported by Google as missing itemListElement.
@@ -2909,7 +2866,7 @@ function generateHtml(template, route, allShopifyProducts) {
       : '';
     const productAttributes = getListedProductAttributes(live);
     const productCategory = isMadeToOrderProduct(live)
-      ? { label: 'Indian Outfits & Fit Requests', link: '/shop-by-fulfillment/customizable-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
+      ? { label: 'Indian Outfits & Fit Requests', link: '/collections/customizable-indian-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
       : getProductCategoryInfo(live?.productType || '', live?.title || route.h1);
 
     // Product schema must mirror Merchant Center's product grouping. Google
@@ -3028,6 +2985,7 @@ function generateHtml(template, route, allShopifyProducts) {
     html = setProductSocialMetadata(html, {
       image: productOgImage,
       name: sanitizeProductTitle(live?.title || route.h1),
+      imageAlt: live?.images?.edges?.[0]?.node?.altText || '',
     });
     html = html.replace(
       /<meta name="twitter:image" content="[^"]*" \/>/,
@@ -3103,7 +3061,7 @@ function generateHtml(template, route, allShopifyProducts) {
     const productAttributes = getListedProductAttributes(p);
     const styleReference = getVerifiedPrimaryStyleReference(p);
     const productCategory = isMadeToOrderProduct(p)
-      ? { label: 'Indian Outfits & Fit Requests', link: '/shop-by-fulfillment/customizable-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
+      ? { label: 'Indian Outfits & Fit Requests', link: '/collections/customizable-indian-outfits', schemaCategory: 'Apparel & Accessories > Clothing' }
       : getProductCategoryInfo(productType, p.title || route.h1);
 
     let priceHtml = `<strong>${currency} ${parseFloat(price).toFixed(2)}</strong>`;
@@ -3398,9 +3356,10 @@ function generateHtml(template, route, allShopifyProducts) {
         <a href="/">Home</a> |
         <a href="/lehengas">Lehengas</a> |
         <a href="/sarees">Sarees</a> |
+        <a href="/collections/designer-sarees">Designer Sarees</a> |
         <a href="/suits">Suits</a> |
         <a href="/menswear">Menswear</a> |
-        <a href="/shop-by-fulfillment/customizable-outfits">Customizable Outfits</a> |
+        <a href="/collections/customizable-indian-outfits">Customizable Outfits</a> |
         <a href="/blog">Blog</a> |
         <a href="/collections">Collections</a> |
         <a href="/sitemap">Product Directory</a> |
@@ -3627,7 +3586,7 @@ async function main() {
         // entries go stale the moment Shopify SEO fields change, so prefer
         // the live Search-engine listing whenever it is present and the
         // listing carries a reviewed-copy or source-verified tag.
-        const liveSeoTitle = hasReviewedProductCopy(live.tags, live.id) ? (live.seo?.title || '').trim() : sanitizeProductTitle((live.seo?.title || '').trim());
+        const liveSeoTitle = sanitizeProductTitle((live.seo?.title || '').trim());
         const liveSeoDescription = hasReviewedProductCopy(live.tags, live.id)
           ? (live.seo?.description || '')
           : '';
@@ -3650,7 +3609,7 @@ async function main() {
     // field is the complete title the user wants shown in search results —
     // Shopify itself often auto-populates it as "{productTitle} | {shopName}",
     // so appending " | LuxeMia" here would produce "... | LuxeMia | LuxeMia".
-    const seoTitle = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.title || '').trim() : sanitizeProductTitle((p.seo?.title || '').trim());
+    const seoTitle = sanitizeProductTitle((p.seo?.title || '').trim());
     const seoDescription = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.description || '') : '';
 
     // ─── USP-enhanced title generation ──────────────────────────────────────
@@ -3729,7 +3688,7 @@ async function main() {
     const p = route.product;
     const attrs = getListedProductAttributes(p);
     const price = p.priceRange?.minVariantPrice;
-    const reviewedSeoTitle = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.title || '').trim() : sanitizeProductTitle((p.seo?.title || '').trim());
+    const reviewedSeoTitle = sanitizeProductTitle((p.seo?.title || '').trim());
     const reviewedSeoDescription = hasReviewedProductCopy(p.tags, p.id) ? (p.seo?.description || '').trim() : '';
     route.title = reviewedSeoTitle || `${sanitizeProductTitle(p.title)} | LuxeMia`;
     route.description = reviewedSeoDescription || generateProductMetaDescription('', p.productType || '', p.title,

@@ -24,7 +24,6 @@ import { clampTitle, clampDescription } from '../lib/meta/clamp.js';
 import { generateMetaDescription } from '../lib/productDescriptionEnrichment.js';
 import { renderSelectedOptions, selectInitialVariant } from './variantPrerender.js';
 import { getVariantReferencePrice } from '../lib/variantReferencePrice.js';
-import { hasExplicitVariantId, VariantNotFoundError } from '../lib/productVariantSelection.js';
 
 const GA4_PREVIEW_HOST_MARKER = '__LUXEMIA_GA4_PREVIEW_HOST__';
 
@@ -211,7 +210,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   const displayTitle = sanitizeProductTitle(product.title);
   const cleanProductDescription = buildVerifiedProductDescription(product);
   const productAttributes = getListedProductAttributes(product);
-  const reviewedSeoTitle = hasReviewedProductCopy(product.tags, product.id) ? (product.seo?.title || '').trim() : sanitizeProductTitle((product.seo?.title || '').trim());
+  const reviewedSeoTitle = sanitizeProductTitle((product.seo?.title || '').trim());
   const reviewedSeoDescription = hasReviewedProductCopy(product.tags, product.id)
     ? (product.seo?.description || '').trim() : '';
   const title = clampTitle(reviewedSeoTitle || `${displayTitle} | LuxeMia`, undefined, Infinity);
@@ -219,11 +218,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   const description = clampDescription(reviewedSeoDescription || generateMetaDescription('', product.productType || '', displayTitle,
     minPrice.currencyCode === 'USD' ? minPrice.amount : undefined, productAttributes.color,
     productAttributes.material, productAttributes.includedPieces));
-  const hasRequestedVariant = hasExplicitVariantId(requestedVariantId);
-  const selectedVariant = selectInitialVariant(product, requestedVariantId);
-  if (hasRequestedVariant && !selectedVariant) {
-    throw new VariantNotFoundError(requestedVariantId || '');
-  }
+  const selectedVariant = requestedVariantId !== undefined ? selectInitialVariant(product, requestedVariantId) : undefined;
   const price = selectedVariant?.price.amount || product.priceRange.minVariantPrice.amount;
   const currency = selectedVariant?.price.currencyCode || product.priceRange.minVariantPrice.currencyCode;
   const compareAtPrice = selectedVariant ? getVariantReferencePrice(selectedVariant)?.amount : product.compareAtPriceRange?.minVariantPrice?.amount;
@@ -251,8 +246,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
     shopifyCategory,
     sizes,
   } = productAttributes;
-  const schemaVariant = selectedVariant
-    || product.variants.edges.find((variant) => variant.node.availableForSale)?.node
+  const schemaVariant = product.variants.edges.find((variant) => variant.node.availableForSale)?.node
     || product.variants.edges[0]?.node;
   const sku = schemaVariant?.sku || '';
   const gtin = schemaVariant?.barcode || '';
@@ -483,6 +477,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${escapeHtml(gmcSafeImage)}">
+  <meta property="og:image:alt" content="${escapeHtml(product.images.edges[0]?.node.altText?.trim() || displayTitle)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="LuxeMia">
@@ -503,6 +498,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   <meta name="twitter:url" content="${escapeHtml(canonicalUrl)}">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(product.images.edges[0]?.node.altText?.trim() || displayTitle)}">
   <meta name="twitter:image" content="${escapeHtml(gmcSafeImage)}">
   <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(organizationSchema)}</script>
   <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(productSchema)}</script>

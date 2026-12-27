@@ -43,6 +43,7 @@ interface SEOHeadProps {
     price: string;
     currency: string;
     image: string;
+    imageAlt?: string;
     description: string;
     availability?: 'InStock' | 'OutOfStock' | 'PreOrder';
     sku?: string;
@@ -81,9 +82,9 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({
-  title = 'Indian Wedding Lehengas & Sarees Online USA | LuxeMia.shop',
+  title = 'Indian Ethnic Wear Online USA | LuxeMia',
   titleMaxLength,
-  description = 'Shop ready-to-ship Indian wedding outfits, bridal lehengas, sarees, suits & sherwanis in the USA. Fast 5–7 day delivery, sizes XS–XXL & Custom Fit.',
+  description = 'Shop authentic South Asian bridal wear, sarees, lehengas, suits and menswear with tracked shipping to the USA, Canada, UK and supported markets.',
   canonical,
   image = 'https://luxemia.shop/images/social/luxemia-brand-preview-2026.jpg',
   type = 'website',
@@ -208,7 +209,7 @@ const SEOHead = ({
       <meta property="og:title" content={seoTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={product ? gmcSafeImage : absoluteImage} />
-      <meta property="og:image:alt" content={product?.name || seoTitle} />
+      <meta property="og:image:alt" content={product?.imageAlt?.trim() || product?.name || seoTitle} />
       {/* Only the known brand fallback has verified fixed dimensions. Product
           URLs may be resized or retain their original aspect ratio. */}
       {!product && absoluteImage === 'https://luxemia.shop/images/social/luxemia-brand-preview-2026.jpg' && (
@@ -247,7 +248,7 @@ const SEOHead = ({
       <meta name="twitter:url" content={canonicalUrl} />
       <meta name="twitter:title" content={seoTitle} />
       <meta name="twitter:description" content={seoDescription} />
-      <meta name="twitter:image:alt" content={product?.name || seoTitle} />
+      <meta name="twitter:image:alt" content={product?.imageAlt?.trim() || product?.name || seoTitle} />
       <meta name="twitter:image" content={product ? gmcSafeImage : absoluteImage} />
       <meta name="twitter:site" content="@LuxeMia" />
       {product && <meta name="twitter:label1" content="Price" />}

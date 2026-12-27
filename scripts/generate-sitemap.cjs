@@ -374,18 +374,15 @@ function generateSitemap(products, pages = staticPages, posts = blogPosts) {
     }
     const loc = `${SITE_URL}/product/${escapeXml(product.handle)}`;
     const lastmod = product.updatedAt ? new Date(product.updatedAt).toISOString().split('T')[0] : null;
-    const imageUrl = product.images?.edges?.[0]?.node?.url;
-    const imageTitle = sanitizeProductTitle(product.images?.edges?.[0]?.node?.altText || product.title);
-
-    let imageTag = '';
-    if (imageUrl) {
-      imageTag = `
+    const imageTag = (product.images?.edges || []).filter(e => e?.node?.url).map(e => {
+      const imageTitle = sanitizeProductTitle(e.node.altText?.trim() || product.title);
+      return `
     <image:image>
-      <image:loc>${escapeXml(forceJpeg(imageUrl))}</image:loc>
+      <image:loc>${escapeXml(forceJpeg(e.node.url))}</image:loc>
       <image:title>${escapeXml(imageTitle)}</image:title>
-      <image:caption>${escapeXml(sanitizeProductTitle(product.title))} - ${escapeXml(product.productType || 'Ethnic Wear')} | LuxeMia</image:caption>
+      <image:caption>${escapeXml(imageTitle)}</image:caption>
     </image:image>`;
-    }
+    }).join('');
 
     urls.push(`  <url>
     <loc>${loc}</loc>
@@ -657,7 +654,7 @@ console.log(
     'all have a prerendered response, one indexable robots directive, one self-canonical, and no exact redirect conflict.'
   );
 
-  // Active Storefront API products are never automatically retired.
+  // Active Storefront API products are never automatically converted to 410.
   const deadListPath = path.join(distDir, 'dead-product-handles.json');
   fs.writeFileSync(deadListPath, JSON.stringify([], null, 2));
 
