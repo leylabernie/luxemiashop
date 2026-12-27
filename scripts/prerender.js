@@ -576,6 +576,11 @@ function truncateAtWord(value, maxLength) {
 
 // Use the same limits, brand normalization and word boundaries as the client.
 const { clampTitle, clampDescription } = await loadTsModule('src/lib/meta/clamp.ts');
+// Visible FAQ copy shared with the SPA pages; the same arrays feed the HTML and FAQPage JSON-LD.
+const { SIZING_DELIVERY_RETURNS_FAQS } = await loadTsModule('src/config/sizingDeliveryReturnsFaq.ts');
+const { WEDDING_GUEST_FAQS } = await loadTsModule('src/config/weddingGuestFaqs.ts');
+const { USA_LANDING_FAQS } = await loadTsModule('src/config/usaLandingFaqs.ts');
+const { CATEGORY_CONFIGS } = await loadTsModule('src/config/categoryConfig.tsx');
 
 // Clean supplier-title artifacts for display and SEO:
 // 1. Recover titles stored pre-truncated (trailing "…"/"...") by preferring
@@ -1751,6 +1756,7 @@ const routes = [
   },
   {
     path: '/lehengas',
+    faqs: CATEGORY_CONFIGS.lehengas.faqs,
     category: 'lehengas',
     title: getIndexableRouteSeo('/lehengas').title,
     description: getIndexableRouteSeo('/lehengas').description,
@@ -1769,6 +1775,7 @@ const routes = [
   },
   {
     path: '/sarees',
+    faqs: CATEGORY_CONFIGS.sarees.faqs,
     category: 'sarees',
     title: getIndexableRouteSeo('/sarees').title,
     description: getIndexableRouteSeo('/sarees').description,
@@ -2423,6 +2430,7 @@ const routes = [
   },
   {
     path: '/indian-ethnic-wear-usa',
+    faqs: USA_LANDING_FAQS,
     category: 'all',
     title: USA_LANDING.title,
     description: USA_LANDING.description,
@@ -2460,6 +2468,9 @@ const routes = [
   },
   {
     path: '/collections/wedding-guest-outfits',
+    faqs: WEDDING_GUEST_FAQS,
+    // This description is 155 characters; the default 154 clamp would cut it to its first sentence.
+    descriptionMaxLength: 160,
     category: 'occasion:wedding-guest',
     title: getIndexableRouteSeo('/collections/wedding-guest-outfits').title,
     description: getIndexableRouteSeo('/collections/wedding-guest-outfits').description,
@@ -2661,6 +2672,10 @@ const routes = [
  * of main(). It is only consumed by collection routes (route.category set) —
  * product detail routes already receive their product via route.product.
  */
+function renderRouteFaqHtml(faqs) {
+  return `<section aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2>${faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join('')}</section>`;
+}
+
 function generateHtml(template, route, allShopifyProducts) {
   route = { ...route, ...(INDEXABLE_ROUTE_SEO[route.path] || {}) };
   // Reviewed collection landing pages become noindex/follow when their current
@@ -2679,10 +2694,11 @@ function generateHtml(template, route, allShopifyProducts) {
   let html = template;
   const canonical = getCanonicalUrl(route.product?.handle ? `/product/${route.product.handle}` : route.path);
   const seoTitle = clampTitle(route.title, undefined, route.path.startsWith('/product/') ? Infinity : route.titleMaxLength);
-  const seoDescription = clampDescription(route.description);
+  const seoDescription = clampDescription(route.description, route.descriptionMaxLength);
   const routeContent = renderToStaticMarkup(createElement(CommercialCollectionIntro, { pathname: route.path })) +
     (route.quickAnswer ? `<section aria-label="Quick answer"><h2>Quick Answer</h2><p>${escapeHtml(route.quickAnswer)}</p></section>` : '') +
     normalizeInternalNavigationHtml(route.content) +
+    (route.faqs?.length ? renderRouteFaqHtml(route.faqs) : '') +
     (['/lehengas', '/collections'].includes(route.path)
       ? '<nav aria-label="Lehenga fabrics and details">' + Object.values(reviewedLehengaCollections)
         .filter(config => !EMPTY_CATALOG_ROUTES.has(`/collections/${config.handle}`))
@@ -2819,6 +2835,23 @@ function generateHtml(template, route, allShopifyProducts) {
       .map((schema) => `<script type="application/ld+json" data-prerender-schema>${serializeJsonLd(schema)}</script>`)
       .join('\n    ');
     html = html.replace('</head>', () => `    ${routeSchemas}\n</head>`);
+  }
+
+  if (!route.noIndex && route.faqs?.length) {
+    const routeFaqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${route.path}#faq`,
+      mainEntity: route.faqs.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    };
+    html = html.replace(
+      '</head>',
+      () => `    <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(routeFaqSchema)}</script>\n</head>`
+    );
   }
 
   // CollectionPage references below must resolve to this complete breadcrumb.
