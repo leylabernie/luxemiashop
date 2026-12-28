@@ -49,7 +49,7 @@ const ALL_PRODUCTS_QUERY = `
           title
           updatedAt
           productType
-          images(first: 1) {
+          images(first: 20) {
             edges {
               node {
                 url
