@@ -426,6 +426,7 @@ const ProductDetail = () => {
             price: schemaVariant?.price.amount || product.priceRange.minVariantPrice.amount,
             currency: schemaVariant?.price.currencyCode || product.priceRange.minVariantPrice.currencyCode,
             image: schemaVariant?.image?.url || product.images.edges[0]?.node.url || '',
+            imageAlt: schemaVariant?.image?.altText || product.images.edges[0]?.node.altText || '',
             description: enrichedDescription || product.description || '',
             availability: schemaVariant?.availableForSale ? 'InStock' : 'OutOfStock',
             sku: schemaVariant?.sku || '',

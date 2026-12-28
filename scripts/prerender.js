@@ -3028,6 +3028,7 @@ function generateHtml(template, route, allShopifyProducts) {
     html = setProductSocialMetadata(html, {
       image: productOgImage,
       name: sanitizeProductTitle(live?.title || route.h1),
+      imageAlt: live?.images?.edges?.[0]?.node?.altText || '',
     });
     html = html.replace(
       /<meta name="twitter:image" content="[^"]*" \/>/,

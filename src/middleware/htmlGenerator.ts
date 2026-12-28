@@ -483,6 +483,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${escapeHtml(gmcSafeImage)}">
+  <meta property="og:image:alt" content="${escapeHtml(product.images.edges[0]?.node.altText?.trim() || displayTitle)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="LuxeMia">
@@ -503,6 +504,7 @@ export function generateProductHtml(product: ShopifyProduct, canonicalUrl: strin
   <meta name="twitter:url" content="${escapeHtml(canonicalUrl)}">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(product.images.edges[0]?.node.altText?.trim() || displayTitle)}">
   <meta name="twitter:image" content="${escapeHtml(gmcSafeImage)}">
   <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(organizationSchema)}</script>
   <script type="application/ld+json" data-prerender-schema>${serializeJsonLd(productSchema)}</script>
