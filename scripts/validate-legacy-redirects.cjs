@@ -21,6 +21,14 @@ function loadTsModule(relativePath) {
   return module.exports;
 }
 
+// Owner-approved retired-product 301s to category pages (exact source -> destination pairs only).
+const APPROVED_PRODUCT_TO_CATEGORY_REDIRECTS = new Map([
+  ['/product/couple-combo-pink', '/collections/wedding-guest-outfits'],
+  ['/product/couple-combo-blue', '/collections/wedding-guest-outfits'],
+  ['/product/rani-pink-floral-woven-georgette-saree', '/sarees'],
+  ['/product/allover-floral-embroidered-linen-kurta-pajama-set', '/menswear'],
+]);
+
 function isParameterized(route) {
   return /[:*()]/.test(route);
 }
@@ -112,7 +120,7 @@ for (const redirect of redirects) {
   if (source === destination) fail(`${source} redirects to itself.`);
   if (publishedBlogPaths.has(source)) fail(`${source} is published and must not be shadowed by a redirect.`);
 
-  if (source.startsWith('/product/') && !isParameterized(source) && !destination.startsWith('/product/')) {
+  if (source.startsWith('/product/') && !isParameterized(source) && !destination.startsWith('/product/') && APPROVED_PRODUCT_TO_CATEGORY_REDIRECTS.get(source) !== destination) {
     fail(`${source} redirects a product URL to a non-product destination (${destination}).`);
   }
   if (

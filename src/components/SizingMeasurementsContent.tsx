@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import SizingCallout from '@/components/SizingCallout';
 import SizingShopLinks from '@/components/SizingShopLinks';
+import ShopTheLook from '@/components/ShopTheLook';
 import { SIZING_CALLOUT_TOP, SIZING_CALLOUT_FIT, SIZING_CALLOUT_END } from '@/data/sizingCalloutCopy';
 
 type MeasurementRow = {
@@ -218,6 +219,11 @@ export default function SizingMeasurementsContent({ isStaticFallback = false }: 
         </section>
 
         <SizingCallout ariaLabel="Fit support" {...SIZING_CALLOUT_FIT} />
+
+        <div className="container mx-auto px-4">
+          {/* wedding-guest link omitted here: the fit callout above already links it */}
+          <ShopTheLook excludeHrefs={['/collections/wedding-guest-outfits']} />
+        </div>
 
         <section className="no-print bg-secondary/30 py-16">
           <div className="container mx-auto px-4">
