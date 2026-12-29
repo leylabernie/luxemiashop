@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SizeChartModal } from './SizeChartModal';
 import { HowToMeasureModal } from './HowToMeasureModal';
 
@@ -36,7 +37,7 @@ export const StitchingSizeSelector = ({ selectedSize, onSizeChange, showValidati
       )}
 
       {/* Size Chart & How to Measure links */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <button
           type="button"
           onClick={() => setSizeChartOpen(true)}
@@ -51,6 +52,12 @@ export const StitchingSizeSelector = ({ selectedSize, onSizeChange, showValidati
         >
           How to Measure
         </button>
+        <Link
+          to="/sizing-measurements-guide"
+          className="text-sm font-medium text-link hover:text-link/80 underline underline-offset-4 transition-colors"
+        >
+          Sizing &amp; Measurements Guide
+        </Link>
       </div>
 
       <SizeChartModal open={sizeChartOpen} onOpenChange={setSizeChartOpen} />

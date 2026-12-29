@@ -3537,6 +3537,13 @@ async function main() {
       const sourceReview = sourceItems
         ? `<section aria-labelledby="prerender-sources"><h2 id="prerender-sources">Sources and review basis</h2><p>Sources were checked on ${escapeHtml(post.factCheckedAt)}. Brand-owned sources are identified by publisher and attributed in the article.</p><ul>${sourceItems}</ul></section>`
         : '';
+      const featuredProductsHtml = Array.isArray(post.featuredProducts) && post.featuredProducts.length > 0
+        ? `<section aria-label="${escapeHtml(post.featuredProductsHeading || 'Shop These Featured Outfits')}"><h2>${escapeHtml(post.featuredProductsHeading || 'Shop These Featured Outfits')}</h2><ul>${post.featuredProducts.map((item) => `<li><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" /><h3><a href="/product/${escapeHtml(item.handle)}">${escapeHtml(item.title)}</a></h3><p>$${Number(item.price).toFixed(2)}</p><p><a href="/product/${escapeHtml(item.handle)}">Shop This Outfit</a></p></li>`).join('')}</ul></section>`
+        : '';
+      const rawBody = post.content || `<p>${escapeHtml(post.excerpt || post.title)}</p>`;
+      const hydratedBody = featuredProductsHtml && rawBody.includes('<div id="featured-shop-picks"></div>')
+        ? rawBody.replace('<div id="featured-shop-picks"></div>', featuredProductsHtml)
+        : `${rawBody}${featuredProductsHtml}`;
       routes.push({
         path: `/blog/${post.slug}`,
         // seoTitle/seoDescription override head metadata only; h1 and the
@@ -3544,7 +3551,7 @@ async function main() {
         title: post.seoTitle || `${post.title} | LuxeMia`,
         description: post.seoDescription || post.excerpt || `${post.title} — read the full guide on the LuxeMia blog.`,
         h1: post.title,
-        content: `${post.slug === 'indian-to-us-clothing-size-conversion-guide' ? sizingNextStepsHtml : ''}${post.content || `<p>${escapeHtml(post.excerpt || post.title)}</p>`}${SHOP_THE_LOOK_BLOG_SLUGS.has(post.slug) ? shopTheLookHtml() : ''}${sourceReview}`,
+        content: `${post.slug === 'indian-to-us-clothing-size-conversion-guide' ? sizingNextStepsHtml : ''}${hydratedBody}${SHOP_THE_LOOK_BLOG_SLUGS.has(post.slug) ? shopTheLookHtml() : ''}${sourceReview}`,
         blogPost: {
           publishedAt: post.publishedAt,
           updatedAt: post.updatedAt,

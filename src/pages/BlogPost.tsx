@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import BlogPostVisual from '@/components/blog/BlogPostVisual';
+import BlogEmbeddedProducts from '@/components/blog/BlogEmbeddedProducts';
 import { getBlogCategoryGroup } from '@/data/blogCategories';
 import { getAuthorByName } from '@/data/blogAuthors';
 
@@ -104,6 +105,8 @@ const postShopCta: Record<string, { eyebrow: string; heading: string; href: stri
   'does-a-saree-come-with-a-blouse': { eyebrow: 'Check current saree listings', heading: 'Compare included pieces before choosing a saree.', href: '/sarees', label: 'Shop Sarees' },
   'how-should-a-sherwani-fit-measurement-checklist': { eyebrow: 'Shop with measurements ready', heading: 'Browse current sherwanis and menswear.', href: '/menswear', label: 'Shop Menswear' },
   'how-to-buy-a-bridal-lehenga-online-checklist': { eyebrow: 'Use the checklist while you shop', heading: 'Compare current bridal lehengas listing by listing.', href: '/collections/bridal-lehengas', label: 'Shop Bridal Lehengas' },
+  'indian-wedding-guest-outfits-under-100-usa': { eyebrow: 'Shop wedding guest looks', heading: 'Browse wedding guest outfits with U.S. delivery.', href: '/collections/wedding-guest-outfits', label: 'Shop Wedding Guest Outfits' },
+  'what-to-wear-indian-sangeet-mehendi-usa': { eyebrow: 'Shop by wedding event', heading: 'Explore Sangeet and Mehendi outfits ready to ship.', href: '/collections/mehendi-outfits', label: 'Shop Mehendi & Sangeet Looks' },
 };
 
 const BlogPost = () => {
@@ -588,11 +591,44 @@ const BlogPost = () => {
               )}
 
               {/* Content */}
-              <div 
-                id="article-content"
-                className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h3:text-xl prose-p:text-muted-foreground prose-li:text-muted-foreground prose-a:text-primary prose-strong:text-foreground"
-                dangerouslySetInnerHTML={{ __html: contentWithIds }}
-              />
+              {post.featuredProducts?.length && contentWithIds.includes('<div id="featured-shop-picks"></div>') ? (() => {
+                const [beforeProducts, ...restParts] = contentWithIds.split('<div id="featured-shop-picks"></div>');
+                const afterProducts = restParts.join('');
+                return (
+                  <div id="article-content">
+                    <div
+                      className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h3:text-xl prose-p:text-muted-foreground prose-li:text-muted-foreground prose-a:text-primary prose-strong:text-foreground"
+                      dangerouslySetInnerHTML={{ __html: beforeProducts }}
+                    />
+                    <BlogEmbeddedProducts
+                      products={post.featuredProducts}
+                      heading={post.featuredProductsHeading}
+                      subheading={post.featuredProductsSubheading}
+                    />
+                    {afterProducts && (
+                      <div
+                        className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h3:text-xl prose-p:text-muted-foreground prose-li:text-muted-foreground prose-a:text-primary prose-strong:text-foreground"
+                        dangerouslySetInnerHTML={{ __html: afterProducts }}
+                      />
+                    )}
+                  </div>
+                );
+              })() : (
+                <>
+                  <div
+                    id="article-content"
+                    className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h3:text-xl prose-p:text-muted-foreground prose-li:text-muted-foreground prose-a:text-primary prose-strong:text-foreground"
+                    dangerouslySetInnerHTML={{ __html: contentWithIds }}
+                  />
+                  {post.featuredProducts?.length ? (
+                    <BlogEmbeddedProducts
+                      products={post.featuredProducts}
+                      heading={post.featuredProductsHeading}
+                      subheading={post.featuredProductsSubheading}
+                    />
+                  ) : null}
+                </>
+              )}
 
               {(post.slug === 'indian-to-us-clothing-size-conversion-guide' || post.slug === 'indian-wedding-terms-glossary-50-events-rituals-roles') && <ShopTheLook />}
 

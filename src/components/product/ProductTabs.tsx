@@ -6,6 +6,7 @@ import { Shirt, Sparkles, Droplets, Scissors, Info, CheckCircle2, Clock, Palette
 import { COVERED_ORDER_ISSUE_ANSWER, RETURN_CLAIM_WINDOW, RETURN_POLICY_SUMMARY, US_RETURNS_SHORT_SUMMARY, normalizeLegacyReturnCopy } from '@/lib/returnPolicyCopy';
 import { SHIPPING_TIMING_NOTICE } from '@/config/shippingPolicy';
 import { sizeChart } from '@/data/sizeChart';
+import { StructuredProductDescription } from '@/components/product/StructuredProductDescription';
 
 const NUMERIC_US_SIZE_LABELS: Record<number, string> = {
   34: 'XS',
@@ -24,6 +25,7 @@ const US_SIZE_REFERENCE_ROWS = sizeChart
   }));
 
 interface ProductTabsProps {
+  title?: string;
   description?: string;
   descriptionHtml?: string;
   productType?: string;
@@ -32,6 +34,12 @@ interface ProductTabsProps {
   /** Product tags for fabric-specific care lookup (e.g. ['fabric:silk', 'color:red']) */
   tags?: string[];
   blouseSizeValues?: string[];
+  fabric?: string;
+  color?: string;
+  includedPieces?: string;
+  occasions?: string[];
+  isMadeToOrder?: boolean;
+  hasNativeSizes?: boolean;
 }
 
 // Product types that support stitching
@@ -416,7 +424,21 @@ function getLabel(key: string): string {
   return labels[key] || titleCase(key);
 }
 
-export const ProductTabs = ({ description, descriptionHtml, productType, isStitchable, tags, blouseSizeValues }: ProductTabsProps) => {
+export const ProductTabs = ({
+  title,
+  description,
+  descriptionHtml,
+  productType,
+  isStitchable,
+  tags,
+  blouseSizeValues,
+  fabric,
+  color,
+  includedPieces,
+  occasions,
+  isMadeToOrder,
+  hasNativeSizes,
+}: ProductTabsProps) => {
   // Shopify is the source of truth for visible listing details. The API client
   // sanitizes the source, and DOMPurify preserves only safe catalog markup.
   const descriptionHtmlForDisplay = sanitizeUnsupportedExpressShippingHtml(
@@ -525,22 +547,43 @@ export const ProductTabs = ({ description, descriptionHtml, productType, isStitc
 
       {/* ─── Details Tab ─── */}
       <TabsContent value="details" className="pt-6">
-        <div className="prose prose-sm max-w-none text-muted-foreground">
-          {shopifyDescriptionHtml ? <div dangerouslySetInnerHTML={{ __html: shopifyDescriptionHtml }} /> : <p className="leading-relaxed">
-            {descriptionTextForDisplay || (
-              isJewelry
-                ? 'Review the product images and listed details for the exact pieces, finish, colors, measurements, and closure.'
-                : 'Review the product images and listed details for the exact pieces, fabric, color, work, and available sizing.'
+        <div className="space-y-6">
+          <StructuredProductDescription
+            title={title || productType || 'Indian Ethnic Outfit'}
+            productType={productType}
+            description={descriptionTextForDisplay}
+            descriptionHtml={descriptionHtmlForDisplay}
+            tags={tags}
+            fabric={fabric || parsedTags.fabric}
+            work={parsedTags.work}
+            color={color || parsedTags.color}
+            includedPieces={includedPieces}
+            occasions={occasions}
+            isMadeToOrder={isMadeToOrder}
+            hasStitchedBlouse={Boolean(blouseSizeValues && blouseSizeValues.length > 0)}
+            hasNativeSizes={hasNativeSizes}
+          />
+          <div className="prose prose-sm max-w-none text-muted-foreground">
+            {shopifyDescriptionHtml ? (
+              <div dangerouslySetInnerHTML={{ __html: shopifyDescriptionHtml }} />
+            ) : (
+              <p className="leading-relaxed">
+                {descriptionTextForDisplay || (
+                  isJewelry
+                    ? 'Review the product images and listed details for the exact pieces, finish, colors, measurements, and closure.'
+                    : 'Review the product images and listed details for the exact pieces, fabric, color, work, and available sizing.'
+                )}
+              </p>
             )}
-          </p>}
-          <ul className="mt-4 space-y-2">
-            {detailBullets.map((bullet, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-4 space-y-2">
+              {detailBullets.map((bullet, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </TabsContent>
 

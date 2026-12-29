@@ -1,6 +1,7 @@
 import { recoveredBlogPosts } from './recoveredBlogPosts.js';
 import { seoGrowthBlogPosts } from './seoGrowthBlogPosts.js';
 import { semanticCommerceGuides } from './semanticCommerceGuides.js';
+import { buyerGuideBlogPosts, BUYER_GUIDE_BLOG_SLUGS } from './buyerGuideBlogPosts.js';
 import { sizingFitCalloutHtml, sizingEndCalloutHtml } from './sizingCalloutCopy.js';
 import { SHIPPING_TIMING_NOTICE } from '../config/shippingPolicy.js';
 
@@ -8,6 +9,15 @@ export interface BlogSource {
   title: string;
   url: string;
   publisher: string;
+}
+
+export interface BlogFeaturedProduct {
+  handle: string;
+  title: string;
+  price: number;
+  image: string;
+  badge?: string;
+  highlight?: string;
 }
 
 export interface BlogPost {
@@ -36,6 +46,9 @@ export interface BlogPost {
   imageFit?: 'cover' | 'contain';
   readTime: number;
   sources: BlogSource[];
+  featuredProducts?: BlogFeaturedProduct[];
+  featuredProductsHeading?: string;
+  featuredProductsSubheading?: string;
 }
 
 /**
@@ -48,6 +61,7 @@ export interface BlogPost {
  * included pieces, sizing and availability.
  */
 export const PUBLISHED_BLOG_SLUGS = [
+  ...BUYER_GUIDE_BLOG_SLUGS,
   'saree-outfit-cost-blouse-stitching-finishing-shipping',
   'winter-indian-wedding-guest-outfits-layering-guide',
   'what-should-a-male-guest-wear-to-a-three-day-indian-wedding',
@@ -204,6 +218,7 @@ const editorialNote = editorialNoteFor('August 8, 2026');
 const growthEditorialNote = editorialNoteFor('August 28, 2026');
 
 export const blogPosts: BlogPost[] = [
+  ...buyerGuideBlogPosts,
   {
     id: 'saree-outfit-cost-20261023',
     slug: 'saree-outfit-cost-blouse-stitching-finishing-shipping',

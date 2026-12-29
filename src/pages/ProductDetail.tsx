@@ -561,12 +561,19 @@ const ProductDetail = () => {
               {/* Product Tabs */}
               <div className="mb-16">
                 <ProductTabs 
+                  title={sanitizeProductTitle(product.title)}
                   description={enrichedDescription || product.description}
                   descriptionHtml={product.descriptionHtml}
                   productType={product.productType}
                   isStitchable={!madeToOrderProduct && hasExplicitTailoringOffer(product.productType, product.tags)}
                   tags={product.tags ?? undefined}
                   blouseSizeValues={product.tags?.includes('construction:Saree with stitched blouse') ? productSizeValues : undefined}
+                  fabric={productMaterial}
+                  color={productColor}
+                  includedPieces={productComponents.length > 0 ? productComponents.join(', ') : undefined}
+                  occasions={productOccasions.length > 0 ? productOccasions : undefined}
+                  isMadeToOrder={madeToOrderProduct}
+                  hasNativeSizes={productSizeValues.length > 0}
                 />
               </div>
 

@@ -1,10 +1,4 @@
-import { Layers, PackageCheck, Scissors } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '../ui/accordion';
+import { ChevronDown, Layers, PackageCheck, Scissors } from 'lucide-react';
 
 export interface SizingAlterationDetailsInput {
   productTitle: string;
@@ -123,50 +117,46 @@ export const SizingAlterationCallout = (props: SizingAlterationDetailsInput) => 
   if (!details) return null;
 
   return (
-    <Accordion
-      type="single"
-      collapsible
-      defaultValue="sizing-alteration"
-      className="rounded-sm border border-border/70 bg-secondary/20 px-3.5"
+    <details
+      className="group rounded-sm border border-border/70 bg-secondary/20 px-3.5"
       data-testid="sizing-alteration-callout"
     >
-      <AccordionItem value="sizing-alteration" className="border-b-0">
-        <AccordionTrigger className="py-3 text-left text-xs sm:text-sm font-medium hover:no-underline">
-          <span className="flex items-center gap-2">
-            <Scissors className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>Sizing, Lining, Included Pieces &amp; 2&quot; Alteration Margin</span>
-          </span>
-        </AccordionTrigger>
-        <AccordionContent className="pb-3.5 pt-0.5 text-xs sm:text-sm text-muted-foreground">
-          <ul className="space-y-2.5 leading-relaxed">
-            <li className="flex items-start gap-2">
-              <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-              <span>
-                <strong className="font-medium text-foreground">Inner Lining Fabric:</strong>{' '}
-                {details.innerLiningCopy}
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <PackageCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-              <span>
-                <strong className="font-medium text-foreground">Included Pieces:</strong>{' '}
-                {details.includedPiecesCopy}
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <Scissors className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-              <span>
-                <strong className="font-medium text-foreground">2-Inch Seam Margin &amp; $20 Fit Credit:</strong>{' '}
-                {details.alterationMarginCopy}{' '}
-                <a href="/alterations" className="text-primary underline underline-offset-4">
-                  Learn more
-                </a>
-              </span>
-            </li>
-          </ul>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-3 text-left text-xs sm:text-sm font-medium text-foreground hover:text-link [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-2">
+          <Scissors className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>Sizing, Lining, Included Pieces &amp; 2&quot; Alteration Margin</span>
+        </span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="pb-3.5 pt-1 text-xs sm:text-sm text-muted-foreground border-t border-border/50">
+        <ul className="space-y-2.5 leading-relaxed pt-2">
+          <li className="flex items-start gap-2">
+            <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <strong className="font-medium text-foreground">Inner Lining Fabric:</strong>{' '}
+              {details.innerLiningCopy}
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <PackageCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <strong className="font-medium text-foreground">Included Pieces:</strong>{' '}
+              {details.includedPiecesCopy}
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <Scissors className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <strong className="font-medium text-foreground">2-Inch Seam Margin &amp; $20 Fit Credit:</strong>{' '}
+              {details.alterationMarginCopy}{' '}
+              <a href="/alterations" className="text-primary underline underline-offset-4">
+                Learn more
+              </a>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </details>
   );
 };
 

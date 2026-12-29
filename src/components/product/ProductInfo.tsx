@@ -12,7 +12,7 @@ import { getVariantReferencePrice } from '@/lib/variantReferencePrice';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Heart, Check, CheckCircle2, Minus, Plus, ShoppingBag, Truck, Package, Lock, Info, Scissors, MessageCircle, BadgeCheck, Copy } from 'lucide-react';
+import { Heart, Check, CheckCircle2, Minus, Plus, ShoppingBag, Truck, Info, Scissors, MessageCircle, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { getColorwaysForHandle } from '@/config/colorwayLinks';
@@ -27,6 +27,7 @@ import { emptyMeasurementDraft, measurementError, measurementAttributes, type Me
 import { StitchingSizeSelector } from '@/components/StitchingSizeSelector';
 import { DeliveryEstimate } from './DeliveryEstimate';
 import { ProductDeliverySummary } from './ProductDeliverySummary';
+import { StructuredProductDescription } from './StructuredProductDescription';
 import { EstimatedDeliveryBadge } from '../pdp/EstimatedDeliveryBadge';
 import { SizingAlterationCallout } from '../pdp/SizingAlterationCallout';
 import { WhyBuyFromLuxeMia } from '../pdp/WhyBuyFromLuxeMia';
@@ -620,23 +621,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
     [product.tags, product.productType, product.title, product.metadata, product.fabricMetafield, product.materialMetafield, product.descriptionHtml, product.description],
   );
 
-  // Utsav-style short lead: first two sentences of the listing description.
-  // The full description stays available in the Details tab below.
-  const shortDescription = useMemo(() => {
-    const raw = (product.description || '').trim();
-    if (!raw) {
-      return 'Review the product images and listed options for the exact color, materials, included pieces, and sizing. Contact LuxeMia before ordering if any detail is unclear.';
-    }
-    const sentences = raw.match(/[^.!?]+[.!?]+(\s|$)/g) || [raw];
-    let lead = sentences.slice(0, 2).join(' ').trim();
-    if (lead.length > 280) {
-      lead = sentences[0].trim();
-    }
-    if (lead.length > 280) {
-      lead = lead.slice(0, 277).replace(/[,;:\s]+\S*$/, '') + '.';
-    }
-    return lead;
-  }, [product.description]);
   // Keep the existing native timing scope; broader blouse measurement guidance
   // must not change delivery estimates or duplicate service timing attributes.
   const requiresNativeTimingConfirmation = requiresNativeStitchingTimingConfirmation(
@@ -1214,7 +1198,24 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif leading-tight">{product.title}</h1>
 
       <section aria-label="Garment details" className="space-y-3">
-        <p className="text-sm leading-relaxed text-muted-foreground">{shortDescription}</p>
+        <StructuredProductDescription
+          title={product.title}
+          productType={product.productType}
+          description={product.description}
+          descriptionHtml={product.descriptionHtml}
+          tags={product.tags}
+          fabric={productSpecs.fabric}
+          work={productSpecs.work}
+          color={productSpecs.color}
+          includedPieces={(!includedBulletItems.length && productSpecs.includedPieces) || includedBulletItems.join(', ') || undefined}
+          occasions={product.metadata?.occasion ?? undefined}
+          isUnstitched={isUnstitchedDelivery}
+          isMadeToOrder={currentSelectionIsMadeToOrder}
+          hasStitchedBlouse={hasStitchedBlouse}
+          isReadyToWearSaree={isReadyToWearSaree}
+          hasSemiStitchedVariant={hasSemiStitchedVariant}
+          hasNativeSizes={productHasNativeSizes}
+        />
         {includedBulletItems.length > 0 && (
           <section aria-labelledby="whats-included-heading" className="rounded-sm bg-secondary/30 p-3.5 text-sm">
             <h2 id="whats-included-heading" className="font-semibold">What's included</h2>
@@ -1222,13 +1223,6 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               {includedBulletItems.map(item => <li key={item}>{item}</li>)}
             </ul>
           </section>
-        )}
-        {(productSpecs.fabric || (!includedBulletItems.length && productSpecs.includedPieces) || productSpecs.work) && (
-          <dl className="grid gap-2 rounded-sm bg-secondary/30 p-3.5 text-sm sm:grid-cols-2">
-            {productSpecs.fabric && <div><dt className="font-medium">Fabric</dt><dd className="text-muted-foreground">{productSpecs.fabric}</dd></div>}
-            {!includedBulletItems.length && productSpecs.includedPieces && <div><dt className="font-medium">Included pieces</dt><dd className="text-muted-foreground">{productSpecs.includedPieces}</dd></div>}
-            {productSpecs.work && <div className="sm:col-span-2"><dt className="font-medium">Work &amp; embellishment</dt><dd className="text-muted-foreground">{productSpecs.work}</dd></div>}
-          </dl>
         )}
       </section>
 
@@ -1258,15 +1252,17 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
         )}
       </div>
 
-      <section aria-label="Product at a glance" className="space-y-1.5 rounded-sm border border-border/60 bg-card/50 p-3.5 text-xs leading-relaxed">
-        {(product.metadata?.includedComponents?.length || includedBulletItems.length > 0) ? (
-          <p><strong>Includes:</strong> {product.metadata?.includedComponents?.length ? product.metadata.includedComponents.join(', ') : includedBulletItems.join(', ')}</p>
-        ) : null}
-        {Object.entries(selectedOptions).filter(([name, value]) => isProductSizeOptionName(name) && value && value !== 'Default Title').map(([name, value]) => (
-          <p key={name}><strong>Fit ({name}):</strong> {value}</p>
-        ))}
-        <p>Inspected before dispatch · Coverage for shipping damage or defects · Up to $20 local alteration credit for eligible custom-stitched blouses and suit tops · U.S. support in Philadelphia. <Link to="/returns" className="text-link underline">See terms</Link>.</p>
-      </section>
+      {((product.metadata?.includedComponents?.length || includedBulletItems.length > 0) ||
+        Object.entries(selectedOptions).some(([name, value]) => isProductSizeOptionName(name) && value && value !== 'Default Title')) && (
+        <section aria-label="Product at a glance" className="space-y-1 rounded-sm border border-border/60 bg-card/50 px-3.5 py-2.5 text-xs leading-relaxed">
+          {(product.metadata?.includedComponents?.length || includedBulletItems.length > 0) ? (
+            <p><strong>Includes:</strong> {product.metadata?.includedComponents?.length ? product.metadata.includedComponents.join(', ') : includedBulletItems.join(', ')}</p>
+          ) : null}
+          {Object.entries(selectedOptions).filter(([name, value]) => isProductSizeOptionName(name) && value && value !== 'Default Title').map(([name, value]) => (
+            <p key={name}><strong>Fit ({name}):</strong> {value}</p>
+          ))}
+        </section>
+      )}
 
       {WELCOME_OFFER.enabled && (
         <div className="flex flex-wrap items-center gap-2 gap-y-1">
@@ -1344,7 +1340,15 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
                   )}
                 </label>
                 {option.kind === 'size' && (
-                  <SizeGuideModal category={product.productType} />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <SizeGuideModal category={product.productType} />
+                    <Link
+                      to="/sizing-measurements-guide"
+                      className="text-xs font-medium text-link hover:text-link/80 underline underline-offset-4"
+                    >
+                      Sizing &amp; Measurements Guide
+                    </Link>
+                  </div>
                 )}
               </div>
               {option.kind === 'tailoring-request' && <p className="text-xs sm:text-sm text-muted-foreground">A tailoring request is not an additional supplied garment size.</p>}
@@ -1804,6 +1808,38 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
             
           </div>
+          {/* Concise, reassuring 3-line summary directly below Add to Cart */}
+          <div
+            data-testid="buybox-reassurance-summary"
+            className="space-y-1.5 rounded-sm border border-border/60 bg-secondary/25 px-3.5 py-3 text-xs leading-relaxed text-foreground"
+          >
+            <p className="flex items-start gap-2">
+              <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                Estimated U.S. Delivery: 5–7 business days (Ready-to-Ship) or 15–18 business days (Custom Stitched) • Zero U.S. import fees at your door.
+              </span>
+            </p>
+            <p className="flex items-start gap-2">
+              <MessageCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                Need custom sizing or an urgent wedding deadline? Call/Text our U.S. support team at{' '}
+                <a href="tel:+12153419990" className="font-medium text-link underline underline-offset-2">
+                  +1-215-341-9990
+                </a>
+                .
+              </span>
+            </p>
+            <p className="flex items-start gap-2 text-muted-foreground">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-600" aria-hidden="true" />
+              <span>
+                3-Point QA Checked · Secure Shopify checkout ·{' '}
+                <Link to="/sizing-measurements-guide" className="font-medium text-link underline underline-offset-2">
+                  Sizing &amp; Measurements Guide
+                </Link>
+              </span>
+            </p>
+          </div>
+
           <SocialShare
               productTitle={product.title}
               productUrl={`https://luxemia.shop/product/${product.handle}`}
@@ -1816,24 +1852,17 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
               className="hidden sm:flex gap-2"
             />
 
-          <p className="text-xs leading-relaxed text-muted-foreground">{WELCOME_OFFER.enabled ? <>{WELCOME_OFFER.code} saves {WELCOME_OFFER.discountPercent}% on an eligible first order · </> : null}<a href="https://wa.me/12153419990" className="font-medium text-link underline underline-offset-2">10-min styling on WhatsApp: +1-215-341-9990</a> · <a href="mailto:hello@luxemia.shop" className="font-medium text-link underline underline-offset-2">hello@luxemia.shop</a></p>
-
-          {/* Dynamic Estimated Delivery Badge directly under Add to Cart */}
+          {/* Closed-by-default detailed delivery breakdown */}
           <details className="text-xs">
-            <summary className="cursor-pointer font-medium">Estimated delivery</summary>
-            <EstimatedDeliveryBadge
-              isCustomTailored={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
-              confirmAvailability={product.tags?.includes('availability:Confirm before ordering')}
-              isUnstitched={isUnstitchedDelivery}
-            />
+            <summary className="cursor-pointer font-medium text-muted-foreground hover:text-foreground">Delivery timing breakdown</summary>
+            <div className="mt-2">
+              <EstimatedDeliveryBadge
+                isCustomTailored={requiresNativeTimingConfirmation || hasSelectedAlterations || currentSelectionIsMadeToOrder}
+                confirmAvailability={product.tags?.includes('availability:Confirm before ordering')}
+                isUnstitched={isUnstitchedDelivery}
+              />
+            </div>
           </details>
-
-          {/* Trust micro-strip */}
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-green-600" />3-Point QA Checked</span>
-            <span className="flex items-center gap-1"><Lock className="h-3.5 w-3.5" />Secure checkout</span>
-            <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5" />Philadelphia, PA support</span>
-          </div>
 
           <WhyBuyFromLuxeMia />
         </div>
@@ -1890,6 +1919,13 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
 
         {/* Shipping terms — timing is confirmed from the selected product and service */}
         <DeliveryEstimate hasSemiStitchedVariant={hasSemiStitchedVariant} hasStitching={needsStitchingSize} isMadeToOrder={currentSelectionIsMadeToOrder} isUnstitched={isUnstitchedDelivery} hasStitchedBlouse={hasStitchedBlouse} confirmAvailability={product.tags?.includes('availability:Confirm before ordering')} requiresTailoringTimingConfirmation={requiresNativeTimingConfirmation} hasSelectedAlterations={hasSelectedAlterations} />
+
+        <p className="text-xs text-muted-foreground">
+          Payment methods available for this order are shown at secure Shopify checkout.{' '}
+          <Link to="/shipping" className="text-link underline">Shipping policy</Link> ·{' '}
+          <Link to="/returns" className="text-link underline">Returns &amp; restocking rules</Link> ·{' '}
+          <Link to="/alterations" className="text-link underline">Alterations &amp; $20 fit credit</Link>
+        </p>
       </ProductDeliverySummary>
 
       {/* ─── Utsav-style "Customize" Section ─── */}
@@ -1905,7 +1941,7 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       )}
 
       <nav aria-label="Purchase help" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs">
-        <Link to="/size-guide" className="font-medium text-link hover:text-link/80 underline underline-offset-4">
+        <Link to="/sizing-measurements-guide" className="font-medium text-link hover:text-link/80 underline underline-offset-4">
           {SIZING_GUIDANCE_LABEL}
         </Link>
         <Link to="/shipping" className="font-medium text-link hover:text-link/80 underline underline-offset-4">
@@ -2006,93 +2042,30 @@ export const ProductInfo = ({ product: rawProduct, onSelectedVariantChange, onSt
       <Separator />
 
       {/* Description */}
-      <section aria-labelledby="product-description-heading" className="space-y-2">
+      <section aria-labelledby="product-description-heading" className="space-y-3">
         <h2 id="product-description-heading" className="font-serif text-2xl">Product Description</h2>
-        <p className="text-muted-foreground leading-relaxed text-sm">
-          {shortDescription}
-        </p>
+        <StructuredProductDescription
+          title={product.title}
+          productType={product.productType}
+          description={product.description}
+          descriptionHtml={product.descriptionHtml}
+          tags={product.tags}
+          fabric={productSpecs.fabric}
+          work={productSpecs.work}
+          color={productSpecs.color}
+          includedPieces={includedBulletItems.length > 0 ? includedBulletItems.join(', ') : productSpecs.includedPieces}
+          occasions={product.metadata?.occasion ?? undefined}
+          isUnstitched={isUnstitchedDelivery}
+          isMadeToOrder={currentSelectionIsMadeToOrder}
+          hasStitchedBlouse={hasStitchedBlouse}
+          isReadyToWearSaree={isReadyToWearSaree}
+          hasSemiStitchedVariant={hasSemiStitchedVariant}
+          hasNativeSizes={productHasNativeSizes}
+        />
         <p className="text-xs text-muted-foreground">
-          Full specifications, set contents, shipping and care details are in the Product Details tabs below.
-        </p>
-        <p className="text-xs text-muted-foreground">
-          On-screen colors can vary slightly between devices and finished fabric. Decorative items shown for styling are not part of this listing unless listed in Product Details.
+          Full specifications, care guidance, and complete Shopify listing notes are in the Product Details tabs below.
         </p>
       </section>
-
-      <Separator />
-
-      {/* Fit guidance — no unsupported refund or credit promise. */}
-      <div className="flex items-center gap-3 p-3 bg-card/50 rounded-sm border border-border/30">
-        <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <BadgeCheck className="h-5 w-5 text-primary" />
-        </div>
-        <div>
-          <p className="text-sm font-medium">Order with sizing confidence</p>
-          <p className="text-xs text-muted-foreground">
-            Message Mini on WhatsApp for personal sizing help before you order.
-          </p>
-        </div>
-      </div>
-
-      {/* Trust Badges - Enhanced */}
-      <div className="grid grid-cols-2 gap-3 pt-4">
-        <div className="flex items-center gap-3 p-3 bg-card/50 rounded-sm border border-border/30">
-          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <MessageCircle className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">U.S.-Based Support</p>
-            <p className="text-xs text-muted-foreground">Product and sizing help before purchase</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 p-3 bg-card/50 rounded-sm border border-border/30">
-          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <Truck className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">Tracked shipping</p>
-            <p className="text-xs text-muted-foreground">the United States, Canada, the United Kingdom, Australia, New Zealand, South Africa, and Mauritius</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 p-3 bg-card/50 rounded-sm border border-border/30">
-          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <Lock className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">Secure Checkout</p>
-            <p className="text-xs text-muted-foreground">Secure Shopify checkout</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 p-3 bg-card/50 rounded-sm border border-border/30">
-          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <Info className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">Order Issue Support</p>
-            <p className="text-xs text-muted-foreground">Guidance for reporting a damaged, incorrect, or missing item</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Additional Trust Elements */}
-      <div className="space-y-3 pt-4">
-        {/* Urgency info now shown in DeliveryEstimate component */}
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <MessageCircle className="h-4 w-4 text-primary" />
-          <span>Contact LuxeMia before ordering for product or sizing help</span>
-        </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Package className="h-4 w-4 text-primary" />
-          <span>Carefully packaged for transit</span>
-        </div>
-      </div>
-
-      {/* Payment methods vary by order, device, and Shopify eligibility. */}
-      <div className="pt-4 border-t border-border/30 mt-4">
-        <p className="text-xs text-muted-foreground">
-          Payment methods available for this order are shown at secure Shopify checkout.
-        </p>
-      </div>
     </div>
   );
 };
