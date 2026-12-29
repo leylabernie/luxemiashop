@@ -129,8 +129,8 @@ test('all five collection intros and shopping links render identically in React 
 test('size-conversion article has exact metadata, illustrative U.S. references, caveats and a prominent shopping funnel', async () => {
   const { blogPosts } = await load('src/data/blogPosts.ts');
   const post = blogPosts.find(post => post.id === '67');
-  assert.equal(post.seoTitle, 'Indian to US Clothing Size Chart (Women & Men) | LuxeMia');
-  assert.equal(post.seoDescription, "Compare Indian and US clothing sizes using example women’s and men’s measurements. Check the garment’s size chart before choosing your fit.");
+  assert.equal(post.seoTitle, 'Indian to US Size Chart 2026: Kurta & Saree | LuxeMia');
+  assert.equal(post.seoDescription, 'Convert Indian sizes (32–46) to US sizes. Exact bust, waist & hip charts for kurtas, lehengas, sarees & sherwanis, plus a printable template.');
   assert.match(post.content, /Indian-to-US Size Reference Table/);
   assert.match(post.content, /Approx\. U\.S\. dress sizes to compare/);
   assert.match(post.content, /Bust \(in\).*Waist \(in\).*Hip \(in\)/);

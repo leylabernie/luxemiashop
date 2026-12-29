@@ -43,3 +43,22 @@ const htmlCallout = (callout: Callout, ariaLabel: string) =>
 /** Static HTML versions for blog article bodies (sanitized by the blog renderer). */
 export const sizingFitCalloutHtml = htmlCallout(SIZING_CALLOUT_FIT, 'Fit support');
 export const sizingEndCalloutHtml = htmlCallout(SIZING_CALLOUT_END, 'Shop LuxeMia collections');
+
+/**
+ * "Shop the look" internal links shared by the sizing guide, the size-conversion
+ * article and the wedding terms glossary (React block and prerendered HTML).
+ */
+export const SHOP_THE_LOOK_LINKS = [
+  { href: '/indian-ethnic-wear-usa', label: 'Shop Indian ethnic wear in the USA' },
+  { href: '/sarees', label: 'Indian wedding guest sarees' },
+  { href: '/lehengas', label: 'Ready-to-wear lehengas' },
+  { href: '/collections/wedding-guest-outfits', label: 'Haldi outfits & Indian wedding guest outfits' },
+] as const;
+
+const escapeText = (value: string) => value.replace(/&/g, '&amp;');
+
+export const shopTheLookHtml = (excludeHrefs: readonly string[] = []) =>
+  `<aside class="${ASIDE_CLASS}" aria-label="Shop the look"><p class="${TEXT_CLASS}"><strong>Shop the look</strong></p><ul class="space-y-2 text-sm">${SHOP_THE_LOOK_LINKS
+    .filter(link => !excludeHrefs.includes(link.href))
+    .map(link => `<li><a class="text-primary underline" href="${escapeText(link.href)}">${escapeText(link.label)}</a></li>`)
+    .join('')}</ul></aside>`;

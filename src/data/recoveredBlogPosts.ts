@@ -176,8 +176,8 @@ export const recoveredBlogPosts: BlogPost[] = [
   {
     id: 'recovery-wedding-terms-53',
     slug: 'indian-wedding-terms-glossary-50-events-rituals-roles',
-    seoTitle: 'Indian Wedding Terms: 50-Event Glossary',
-    seoDescription: '50 wedding terms guests may encounter, with a reminder that language and ceremonies vary by region, religion, community and family.',
+    seoTitle: '50+ Indian Wedding Terms Glossary | LuxeMia',
+    seoDescription: 'Decode Haldi, Mehendi, Sangeet, Baraat & 45+ Indian wedding terms, with every ceremony, role and what guests should wear.',
     title: 'Indian Wedding Terms Glossary: 50 Events, Rituals & Roles',
     excerpt: 'A careful orientation to 50 terms guests and shoppers may encounter across Indian weddings, with a clear reminder that language and ceremonies vary by region, religion, community and family.',
     content: `

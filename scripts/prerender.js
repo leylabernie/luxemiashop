@@ -578,6 +578,8 @@ function truncateAtWord(value, maxLength) {
 const { clampTitle, clampDescription } = await loadTsModule('src/lib/meta/clamp.ts');
 // Visible FAQ copy shared with the SPA pages; the same arrays feed the HTML and FAQPage JSON-LD.
 const { SIZING_DELIVERY_RETURNS_FAQS } = await loadTsModule('src/config/sizingDeliveryReturnsFaq.ts');
+const { shopTheLookHtml } = await loadTsModule('src/data/sizingCalloutCopy.ts', true);
+const SHOP_THE_LOOK_BLOG_SLUGS = new Set(['indian-to-us-clothing-size-conversion-guide', 'indian-wedding-terms-glossary-50-events-rituals-roles']);
 const { WEDDING_GUEST_FAQS } = await loadTsModule('src/config/weddingGuestFaqs.ts');
 const { USA_LANDING_FAQS } = await loadTsModule('src/config/usaLandingFaqs.ts');
 const { CATEGORY_CONFIGS } = await loadTsModule('src/config/categoryConfig.tsx');
@@ -3542,7 +3544,7 @@ async function main() {
         title: post.seoTitle || `${post.title} | LuxeMia`,
         description: post.seoDescription || post.excerpt || `${post.title} — read the full guide on the LuxeMia blog.`,
         h1: post.title,
-        content: `${post.slug === 'indian-to-us-clothing-size-conversion-guide' ? sizingNextStepsHtml : ''}${post.content || `<p>${escapeHtml(post.excerpt || post.title)}</p>`}${sourceReview}`,
+        content: `${post.slug === 'indian-to-us-clothing-size-conversion-guide' ? sizingNextStepsHtml : ''}${post.content || `<p>${escapeHtml(post.excerpt || post.title)}</p>`}${SHOP_THE_LOOK_BLOG_SLUGS.has(post.slug) ? shopTheLookHtml() : ''}${sourceReview}`,
         blogPost: {
           publishedAt: post.publishedAt,
           updatedAt: post.updatedAt,

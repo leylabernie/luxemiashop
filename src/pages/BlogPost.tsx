@@ -1,4 +1,5 @@
 import SizingNextSteps from '@/components/SizingNextSteps';
+import ShopTheLook from '@/components/ShopTheLook';
 import { stripPausedCustomizationLinks } from '@/lib/pausedCollectionLinks.cjs';
 import { canPromoteCollection } from '@/lib/collectionPromotion';
 import { useMemo, useState, useEffect, useCallback } from 'react';
@@ -592,6 +593,8 @@ const BlogPost = () => {
                 className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-h2:text-2xl prose-h3:text-xl prose-p:text-muted-foreground prose-li:text-muted-foreground prose-a:text-primary prose-strong:text-foreground"
                 dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
+
+              {(post.slug === 'indian-to-us-clothing-size-conversion-guide' || post.slug === 'indian-wedding-terms-glossary-50-events-rituals-roles') && <ShopTheLook />}
 
               <section className="mt-10 rounded-xl border border-border bg-muted/20 p-5 sm:p-6" aria-labelledby="article-sources-heading">
                 <div className="mb-3 flex items-center gap-2">

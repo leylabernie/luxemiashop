@@ -320,14 +320,14 @@ export const blogPosts: BlogPost[] = [
     id: '67',
     slug: 'indian-to-us-clothing-size-conversion-guide',
     title: 'Indian to US Clothing Size Conversion: M, L & XL',
-    seoTitle: "Indian to US Clothing Size Chart (Women & Men) | LuxeMia",
-    seoDescription: "Compare Indian and US clothing sizes using example women’s and men’s measurements. Check the garment’s size chart before choosing your fit.",
+    seoTitle: 'Indian to US Size Chart 2026: Kurta & Saree | LuxeMia',
+    seoDescription: 'Convert Indian sizes (32–46) to US sizes. Exact bust, waist & hip charts for kurtas, lehengas, sarees & sherwanis, plus a printable template.',
     excerpt: 'Indian to US clothing size conversion: what M, L or XL means in US dress sizes, with bust, waist and hip measurements plus inch-to-cm examples.',
     content: `
       ${editorialNote}
       <h2>The factual answer: there is no universal conversion</h2>
       <p>Indian and U.S. apparel labels are not one standardized system. Two brands can assign different measurements to the same letter or number. A label such as M, U.S. 8, or 38 is therefore not enough to predict fit across retailers or garments.</p>
-      <p>NIST's apparel-sizing work describes sizing systems through body dimensions and measurement definitions. The practical conclusion for online shopping is simple: use inches or centimeters, not a country-to-country conversion claim.</p>
+      <p>NIST's apparel-sizing work describes sizing systems through body dimensions and measurement definitions. The practical conclusion for online shopping is simple: use inches or centimeters, not a country-to-country conversion claim. Check the garment’s size chart before choosing your fit.</p>
 
       <h2>What is Indian medium, large or XL in US sizes?</h2>
       <p>There is no dependable one-to-one conversion for Indian M, L or XL to a U.S. letter or dress size. The same applies when converting a U.S. medium, large or XL to Indian clothing. Compare your measurements with the chart for the exact design, including whether its numbers describe the body or the finished garment.</p>
