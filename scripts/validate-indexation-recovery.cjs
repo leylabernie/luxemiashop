@@ -97,7 +97,7 @@ const unavailableIndex = productRoute.indexOf("productLookup.status === 'unavail
 const unavailableResponseIndex = productRoute.indexOf('return returnShopifyUnavailable();', unavailableIndex);
 const retiredRedirectIndex = productRoute.indexOf('suggestLiveCollectionForRetiredPath(pathname).href', unavailableResponseIndex);
 const retired301Index = productRoute.indexOf('return Response.redirect(retiredTarget.toString(), 301);', retiredRedirectIndex);
-const final404Index = productRoute.indexOf('return return404(request);', retired301Index);
+const final410Index = productRoute.indexOf('return return410(pathname);', retired301Index);
 if (!(product301BranchIndex >= 0 && productRouteStart > product301BranchIndex)) {
   failures.push('Exact PRODUCT_301_REDIRECTS replacements must run before generic product routing.');
 }
@@ -117,7 +117,7 @@ if (!(
   && unavailableIndex < unavailableResponseIndex
   && unavailableResponseIndex < retiredRedirectIndex
   && retiredRedirectIndex < retired301Index
-  && retired301Index < final404Index
+  && retired301Index < final410Index
 )) {
   failures.push('Product routing must serve found/local (jewelry/Bridal) products, return 503 for upstream failure, 301 only confirmed-retired definitive misses to a live parent collection, and reserve a real 404 for unclassified definitive misses.');
 }

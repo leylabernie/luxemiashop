@@ -154,6 +154,11 @@ for (const redirect of redirects) {
 }
 
 const middleware = fs.readFileSync(path.join(PROJECT_ROOT, 'middleware.ts'), 'utf8');
+for (const [source, destination] of APPROVED_PRODUCT_TO_CATEGORY_REDIRECTS.entries()) {
+  const expected = `'${source}': '${destination}'`;
+  if (!middleware.includes(expected)) fail(`${source} is not mapped to ${destination} in middleware.ts PRODUCT_301_REDIRECTS.`);
+}
+
 for (const legacySizePath of [
   '/blog/indian-size-to-us-clothing-size-conversion-guide',
   '/blog/indian-size-to-us-size-conversion-chart',
