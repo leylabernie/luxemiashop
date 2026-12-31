@@ -154,7 +154,7 @@ for (const redirect of redirects) {
 }
 
 const middleware = fs.readFileSync(path.join(PROJECT_ROOT, 'middleware.ts'), 'utf8');
-for (const [source, destination] of Object.entries(APPROVED_PRODUCT_TO_CATEGORY_REDIRECTS)) {
+for (const [source, destination] of APPROVED_PRODUCT_TO_CATEGORY_REDIRECTS.entries()) {
   const expected = `'${source}': '${destination}'`;
   if (!middleware.includes(expected)) fail(`${source} is not mapped to ${destination} in middleware.ts PRODUCT_301_REDIRECTS.`);
 }
