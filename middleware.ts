@@ -42,6 +42,10 @@ const LEGACY_REGIONAL_REDIRECT_ROUTES = new Set([
 // Google impressions. Run before the 410/404 checks so ranking signals transfer
 // to the same current product instead of being discarded.
 const PRODUCT_301_REDIRECTS: Record<string, string> = {
+  '/product/couple-combo-pink': '/collections/wedding-guest-outfits',
+  '/product/couple-combo-blue': '/collections/wedding-guest-outfits',
+  '/product/rani-pink-floral-woven-georgette-saree': '/sarees',
+  '/product/allover-floral-embroidered-linen-kurta-pajama-set': '/menswear',
   // Verified same garment: legacy naming was normalized, but the current yellow
   // Crunchy Silk Zari Anarkali listing remains the matching purchasable product.
   // Verified retired-inventory replacements. Each source and destination share
@@ -108,7 +112,7 @@ function return410(pathname = ''): Response {
   const suggestion = suggestLiveCollectionForRetiredPath(pathname);
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">` +
     `<meta name="viewport" content="width=device-width,initial-scale=1">` +
-    `<meta name="robots" content="noindex,nofollow">` +
+    `<meta name="robots" content="noindex, follow">` +
     `<title>Style No Longer Available — LuxeMia</title>` +
     `<style>body{margin:0;font-family:Georgia,serif;background:#faf8f5;color:#1f1c19;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}` +
     `.card{max-width:560px;text-align:center;background:#fff;border:1px solid #e6dfd5;padding:40px 32px}` +
@@ -131,7 +135,7 @@ function return410(pathname = ''): Response {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'public, max-age=86400',
-      'X-Robots-Tag': 'noindex, nofollow',
+      'X-Robots-Tag': 'noindex, follow',
     },
   });
 }
@@ -708,7 +712,7 @@ async function routeRequest(request: Request): Promise<Response> {
       );
       return Response.redirect(retiredTarget.toString(), 301);
     }
-    return return404(request);
+    return return410(pathname);
   }
 
   // Preserve SEO equity for legacy size-guide URLs before the bot unknown-route
